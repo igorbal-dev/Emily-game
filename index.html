@@ -86,6 +86,20 @@ body.dev #gear{opacity:1}
 .hairbox{display:flex;flex-direction:column;align-items:center;gap:6px}
 .hairbox .devown{font-size:11px;padding:4px 6px}
 
+/* быстрые кнопки вверху: «дальше» (следующий уровень), мини-игры, альбом — картинками, без текста */
+.quick{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.quick a{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;background:var(--card);border:4px solid #fff;border-radius:26px;box-shadow:0 7px 0 var(--shadow);text-decoration:none;color:var(--ink);font:800 30px/1 var(--display)}
+.quick a:active{transform:translateY(4px);box-shadow:0 3px 0 var(--shadow)}
+.quick a.go{background:#32b67a;border-color:#fff;color:#fff;box-shadow:0 7px 0 #1f8a58;flex:1;min-width:230px}
+.quick a.go:active{box-shadow:0 3px 0 #1f8a58}
+.quick .qpic{width:92px;height:70px;border-radius:16px;background:var(--sky);display:grid;place-items:center;flex:none;overflow:hidden}
+.quick .qpic svg,.quick .qpic img{max-width:88%;max-height:88%}
+.quick .qnum{width:50px;height:50px;border-radius:50%;background:#fff;color:#1f8a58;display:grid;place-items:center;font-size:26px;flex:none}
+.quick .qplay{margin-left:auto;width:54px;height:54px;flex:none}
+.quick a.ic{padding:10px;justify-content:center;min-width:92px}
+.quick a.ic svg{width:64px;height:64px}
+a.lvl.next{border-color:#32b67a;box-shadow:0 0 0 5px #b9f0d2,0 7px 0 var(--shadow)}
+@media (max-height:500px){ header img{height:64px} .wrap{gap:12px;padding-block:10px 30px} .mode{margin:0 0 6px} body{background:linear-gradient(var(--sky) 0 190px, var(--grass) 190px)} .quick .qpic{width:76px;height:56px} }
 .mode .nodevoice{font-size:22px;line-height:1;cursor:help}
 color:#2f5a1e;font-size:14px;font-weight:700;max-width:65ch}
 </style>
@@ -101,6 +115,7 @@ color:#2f5a1e;font-size:14px;font-weight:700;max-width:65ch}
     <label>Кошелёк Эмили: <input id="devwallet" type="number" min="0" inputmode="numeric"></label><button type="button" id="devsave">Записать</button>
     <button type="button" class="warn" id="devreset">Сбросить всё</button>
   </div>
+  <nav class="quick" id="quick" aria-label="Быстрые кнопки"></nav>
   <div class="mode" id="mode" role="group" aria-label="Повторение фраз">
     <b>Повторение фраз:</b>
     <button type="button" data-m="easy">Лёгкий</button><button type="button" data-m="medium">Средний</button><button type="button" data-m="normal">Обычный</button>
@@ -108,9 +123,9 @@ color:#2f5a1e;font-size:14px;font-weight:700;max-width:65ch}
     <span class="note" id="modenote"></span>
   </div>
   <div class="map" id="map"></div>
-  <h2>Mini-Spiele</h2>
+  <h2 id="minisH">Mini-Spiele</h2>
   <div class="map" id="minis"></div>
-  <section class="album" aria-label="Альбом">
+  <section class="album" id="album" aria-label="Альбом">
     <h2>Mein Album</h2>
     <div class="row" id="stickers"></div>
     <div class="row" id="friends"></div>
@@ -153,6 +168,22 @@ LEVELS.forEach((l, i) => {
   map.appendChild(a);
   const s = document.createElement('div'); s.className = 'stk' + (done[i] ? '' : ' off'); s.innerHTML = l.pic; s.title = l.de; st.appendChild(s);
 });
+/* быстрые кнопки: «дальше» — первый открытый непройденный уровень (всё пройдено — последний), мини-игры, альбом */
+(function(){
+  let nx = LEVELS.findIndex((l, i) => !done[i] && Game.levelOpen(i)); if (nx < 0) nx = LEVELS.findIndex((l, i) => !done[i]); const all = nx < 0; if (all) nx = LEVELS.length - 1;
+  const q = document.getElementById('quick');
+  const PLAY = '<svg class="qplay" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="#fff"/><path d="M21 15l19 12-19 12z" fill="#32b67a"/></svg>';
+  const PAD = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="52" height="32" rx="16" fill="#ff7a59" stroke="#d65a3b" stroke-width="3"/><path d="M20 28v12M14 34h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="30" r="4" fill="#ffd84d"/><circle cx="50" cy="38" r="4" fill="#fff"/></svg>';
+  const BOOK = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="8" fill="#9b6bff" stroke="#6b3fc4" stroke-width="3"/><path d="M32 20l3.5 7.5 8 .9-6 5.5 1.7 8-7.2-4.2-7.2 4.2 1.7-8-6-5.5 8-.9z" fill="#ffd84d" stroke="#d6a21e" stroke-width="2"/></svg>';
+  const go = document.createElement('a'); go.className = 'go'; go.href = 'l' + nx + '.html'; go.setAttribute('aria-label', 'Играть дальше: уровень ' + nx);
+  go.innerHTML = `<span class="qpic">${LEVELS[nx].pic}</span><span class="qnum">${nx}</span>${PLAY}`;
+  q.appendChild(go);
+  for (const [id, svg, label] of [['minisH', PAD, 'Мини-игры'], ['album', BOOK, 'Альбом']]){
+    const a = document.createElement('a'); a.className = 'ic'; a.href = '#' + id; a.setAttribute('aria-label', label); a.innerHTML = svg;
+    a.addEventListener('click', e => { e.preventDefault(); document.getElementById(id).scrollIntoView({behavior: 'smooth', block: 'start'}); }); q.appendChild(a);
+  }
+  const card = map.children[nx]; if (card && !all) card.classList.add('next');
+})();
 FRIENDS.forEach(f => {
   const d = document.createElement('div'); d.className = 'friend' + (met[f.id] ? '' : ' off');
   d.innerHTML = `<span class="f"><img src="${f.img}" alt=""></span><span></span>`; d.lastChild.textContent = f.name; fr.appendChild(d);
