@@ -106,7 +106,7 @@ class THero {
   show(p){ if (!this.imgs[p]) p = 'idle'; if (p === this.pose) return; this.imgs[this.pose].hidden = true; this.imgs[p].hidden = false; this.pose = p; }
   set(p){ this.base = p; if (!this.talking) this.show(p); }
   face(left){ this.el.classList.toggle('flip', !!left); }
-  async blink(){ while (true){ await sleep(2400 + Math.random()*3000); if (this.pose === 'idle' && !this.talking && this.imgs.blink){ this.show('blink'); await sleep(140); if (this.pose === 'blink') this.show('idle'); } } }
+  async blink(){ while (true){ await sleep(2400 + Math.random()*3000); if (!this.el.isConnected) return; if (this.pose === 'idle' && !this.talking && this.imgs.blink){ this.show('blink'); await sleep(140); if (this.pose === 'blink') this.show('idle'); } } }
   /* говорит запись: рот открывается и закрывается, пока она звучит (p — уже начатое воспроизведение, например медленное из js/repeat.js) */
   async say(clip, p = play(clip)){
     this.talking = true; let done = false; p.finally(() => done = true);
@@ -146,7 +146,7 @@ T.tap = (els, hintDe, hintRu) => {
   els = els.map(e => e.el || e); tapSet = els; els.forEach(e => { e.classList.add('tapme'); e.classList.add('tap'); });
   const p = new Promise(r => tapR = r); let done = false;
   p.then(() => { done = true; els.forEach(e => { e.classList.remove('tapme', 'glow', 'tap'); }); });
-  (async () => { let k = 0; while (!done){ await sleep(7000); if (done) break; k++;
+  (async () => { let k = 0; while (!done){ await sleep(k < 6 ? 7000 : 30000); if (done) break; k++;   /* ребёнок ушёл — подсказки реже */
     els.forEach(e => e.classList.add('glow')); setTimeout(() => els.forEach(e => e.classList.remove('glow')), 2500);
     const de = Array.isArray(hintDe) ? hintDe[(k - 1) % hintDe.length] : hintDe;
     if (!speaking) await play(k % 3 === 0 ? hintRu : de); } })();
@@ -209,7 +209,7 @@ T.choose = async (opts, askClip, ruAsk, wrongClip) => {
     cards.forEach((c, i) => c.addEventListener('click', () => { if (picked === null){ picked = i; res(i); } }));
     const narrate = async () => { for (let i = 0; i < opts.length && picked === null; i++){ cards[i].classList.add('lit'); await play(opts[i].clip); cards[i].classList.remove('lit'); await sleep(200); } };
     (async () => { await narrate(); if (picked === null) await play(askClip); let k = 0;
-      while (picked === null){ await sleep(9000); if (picked !== null) break; k++; if (k % 3 === 2) await play(ruAsk); else { await narrate(); if (picked === null) await play(askClip); } } })();
+      while (picked === null){ await sleep(k < 6 ? 9000 : 30000); if (picked !== null) break; k++; if (k % 3 === 2) await play(ruAsk); else { await narrate(); if (picked === null) await play(askClip); } } })();
     const i = await p;
     if (opts[i].ok !== false){ cards[i].classList.add('lit'); sfx.ding(); await sleep(500); box.hidden = true; return i; }
     cards[i].classList.add('no'); sfx.bonk(); await sleep(400); box.hidden = true; await play(wrongClip); await sleep(300);
@@ -302,5 +302,5 @@ T.finish = async () => {
 T.start = (goImg, reset) => {
   addEventListener('resize', tLayout); addEventListener('orientationchange', () => setTimeout(tLayout, 200));
   tLayout();
-  miniStart(goImg, async () => { T.bones = 0; T.stars = 0; $('#purse').hidden = true; if (reset) reset(); tLayout(); await sleep(300); await story(); await T.finish(); });
+  miniStart(goImg, async () => { T.bones = 0; T.stars = 0; $('#purse').hidden = true; if (reset) reset(); tLayout(); await sleep(300); try { await story(); } catch(e){ console.error(e); } await T.finish(); });
 };
