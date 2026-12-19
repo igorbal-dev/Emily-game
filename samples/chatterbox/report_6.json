@@ -1,6 +1,6 @@
 [
   {
-    "file": "i48_stern__A__isabel.wav",
+    "file": "n51_pfuetzen__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -10,12 +10,87 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich will auch den Stern aufhängen!",
+    "text": "So viele Pfützen! Tipp auf eine Pfütze und zähl mit!",
+    "audio_sec": 4.6,
+    "gen_sec": 37.5
+  },
+  {
+    "file": "p51_wurm__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Iiih, ein Wurm! Ich trete drauf!",
+    "audio_sec": 4.16,
+    "gen_sec": 52.6
+  },
+  {
+    "file": "n51_gelb__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf den gelben Tropfen!",
+    "audio_sec": 2.16,
+    "gen_sec": 16.6
+  },
+  {
+    "file": "r52_tipp__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Найди этот подарок: большой или маленький? Какого цвета? Нажми на него!",
+    "audio_sec": 5.32,
+    "gen_sec": 29.8
+  },
+  {
+    "file": "p52_kurz__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nur ganz kurz! Ich bin so neugierig!",
+    "audio_sec": 3.72,
+    "gen_sec": 23.0
+  },
+  {
+    "file": "n52_socken__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Und in Emilys Geschenk? Oh … Socken.",
     "audio_sec": 2.96,
-    "gen_sec": 47.8
+    "gen_sec": 19.8
   },
   {
-    "file": "e51_platsch__A__emily2.wav",
+    "file": "e52_frohe__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -25,12 +100,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Platsch!",
-    "audio_sec": 1.6,
-    "gen_sec": 26.6
+    "text": "Frohe Weihnachten!",
+    "audio_sec": 1.72,
+    "gen_sec": 15.3
   },
   {
-    "file": "e51_lebt__A__emily2.wav",
+    "file": "e46_gross__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -40,57 +115,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!",
-    "audio_sec": 4.12,
-    "gen_sec": 44.0
+    "text": "Die große Kugel kommt nach unten.",
+    "audio_sec": 4.16,
+    "gen_sec": 63.2
   },
   {
-    "file": "n51_gruen__A__narr.wav",
+    "file": "i46_okay__A__isabel.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "narr",
+    "voice": "isabel",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Tipp auf den grünen Tropfen!",
+    "text": "Okay! Nur auf die Beine.",
     "audio_sec": 2.32,
-    "gen_sec": 31.9
+    "gen_sec": 17.3
   },
   {
-    "file": "e52_paul__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das ist für dich, Paul!",
-    "audio_sec": 1.68,
-    "gen_sec": 26.9
-  },
-  {
-    "file": "e52_zurueck__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nein! Leg es bitte zurück. Wir machen alle zusammen auf.",
-    "audio_sec": 4.0,
-    "gen_sec": 43.4
-  },
-  {
-    "file": "n52_opt_baeh__A__narr.wav",
+    "file": "n46_ups__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -100,12 +145,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Emily ruft: Bäh, Socken!",
-    "audio_sec": 2.84,
-    "gen_sec": 35.3
+    "text": "Ups! Emily stößt gegen den Schneemann. Der Hut fällt runter.",
+    "audio_sec": 4.84,
+    "gen_sec": 27.1
   },
   {
-    "file": "n52_ende__A__narr.wav",
+    "file": "n47_zieh__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -115,8 +160,53 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Super! Emily hat gewartet, Danke gesagt und Isabel getröstet. Und Isabel hat geteilt!",
-    "audio_sec": 7.2,
-    "gen_sec": 65.7
+    "text": "Der Schlitten muss den Berg hoch. Tipp auf den Schlitten und zähl die Schritte!",
+    "audio_sec": 4.48,
+    "gen_sec": 25.9
+  },
+  {
+    "file": "b47_du__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Jetzt bist du dran, Emily!",
+    "audio_sec": 1.88,
+    "gen_sec": 16.1
+  },
+  {
+    "file": "p47_hey__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Hey! Pass doch auf!",
+    "audio_sec": 1.76,
+    "gen_sec": 15.5
+  },
+  {
+    "file": "n47_ende__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily hat laut „Bahn frei!“ gerufen, den Schlitten geteilt und sich entschuldigt.",
+    "audio_sec": 6.48,
+    "gen_sec": 34.3
   }
 ]
