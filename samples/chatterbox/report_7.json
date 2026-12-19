@@ -1,96 +1,6 @@
 [
   {
-    "file": "e45_darf__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Paul, darf ich bitte den Stern haben?",
-    "audio_sec": 2.56,
-    "gen_sec": 26.9
-  },
-  {
-    "file": "n45_opt_sofort__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Emily nimmt sofort ein Plätzchen.",
-    "audio_sec": 2.72,
-    "gen_sec": 18.6
-  },
-  {
-    "file": "b45_schlimm__A__abiha2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "abiha2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nicht schlimm! Hilfst du mir?",
-    "audio_sec": 2.6,
-    "gen_sec": 18.4
-  },
-  {
-    "file": "n48_rot__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Eine rote Kugel! Tipp auf die rote Kugel!",
-    "audio_sec": 3.28,
-    "gen_sec": 21.2
-  },
-  {
-    "file": "i48_immer__A__isabel.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "isabel",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Paul macht immer alles kaputt!",
-    "audio_sec": 2.12,
-    "gen_sec": 16.5
-  },
-  {
-    "file": "e48_heike__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Heike, eine Kugel ist kaputt!",
-    "audio_sec": 3.16,
-    "gen_sec": 20.6
-  },
-  {
-    "file": "s48_lied__A__heike.wav",
+    "file": "s51_anziehen__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -100,8 +10,98 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "O Tannenbaum, o Tannenbaum, wie grün sind deine Blätter!",
-    "audio_sec": 5.12,
-    "gen_sec": 29.0
+    "text": "Es regnet! Wir gehen trotzdem raus. Zieht eure Gummistiefel und Regenjacken an!",
+    "audio_sec": 5.92,
+    "gen_sec": 55.1
+  },
+  {
+    "file": "b51_nass__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Brr! Ich habe keinen Schirm. Ich werde ganz nass!",
+    "audio_sec": 5.04,
+    "gen_sec": 39.5
+  },
+  {
+    "file": "e51_gras__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wir bringen ihn ins Gras.",
+    "audio_sec": 1.44,
+    "gen_sec": 18.9
+  },
+  {
+    "file": "n51_blau__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf den blauen Tropfen!",
+    "audio_sec": 2.24,
+    "gen_sec": 23.8
+  },
+  {
+    "file": "s52_isabel__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das kleine rote Geschenk ist für Isabel.",
+    "audio_sec": 3.36,
+    "gen_sec": 30.2
+  },
+  {
+    "file": "i52_unfair__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das ist unfair! Paul hat ein größeres!",
+    "audio_sec": 2.96,
+    "gen_sec": 28.1
+  },
+  {
+    "file": "n52_opt_danke__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily sagt: Danke schön!",
+    "audio_sec": 2.56,
+    "gen_sec": 25.5
   }
 ]
