@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised} abiha_{idle,blink,mouth1,mouth2,wave,peace,walk,jump,laugh,sit,cross} isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised} abiha_{idle,blink,mouth1,mouth2,wave,peace,walk,jump,laugh,sit,cross} isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump,laugh} sommer_{idle,blink,talk,wave}*/
 const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was p_hihi b22_danke b27_okay*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, p — Пауль, s — Хайке) */
 const SAY = {
@@ -145,7 +145,7 @@ function setup(){
   heike = T.hero('sommer', {x: 0.41, d: 0.55, h: 1.45, poses: ['idle', 'blink', 'talk', 'wave']}); heike.el.style.zIndex = 20;
   abiha = T.hero('abiha', {x: -0.3, poses: AP});
   isabel = T.hero('isabel', {x: -0.3, h: 0.95, poses: KP});
-  paul = T.hero('paul', {x: -0.3, h: 0.97, poses: KP});
+  paul = T.hero('paul', {x: -0.3, h: 0.97, poses: [...KP, 'laugh']});
   emily = T.hero('emily', {x: 0.07, poses: EP}); emily.el.style.zIndex = 62;   /* светящиеся препятствия (.tapme, z 60) не закрывают Эмили */ fitPoses(emily);
 }
 /* позы Эмили нарисованы в одном масштабе, но картинки разной ширины: не даём широким позам (машет, прыгает) сжиматься в рамке «стоит» */
@@ -234,7 +234,7 @@ async function story(){
   abiha.set('sit'); sfx.bonk(); await T.glide(abiha, abiha.x, 0, 300, 'ease-in'); T.burst([L.W*abiha.x, L.floorY], null, '#f3e3c0', 8); T.tears(abiha, true); emily.set('surprised');
   /* Пауль смеётся — заступаемся за подругу */
   paul.el.style.zIndex = 53; await Promise.all([paul.walkTo(0.31, 800), isabel.walkTo(0.07, 800)]);
-  paul.set('jump'); paul.hop(); await play('p_hihi'); await paul.say('p50_haha'); emily.set('idle');
+  paul.set('laugh'); paul.hop(); await play('p_hihi'); await play('p50_haha'); emily.set('idle');
   await T.repeat('e50_lach');
   paul.hop(); await play('p_hihi'); paul.hop();
   await play('n24_fester');
