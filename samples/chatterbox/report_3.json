@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "file": "n34_ende2__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily hat gefragt, mit fester Stimme gesprochen und Hilfe geholt. Und dann hat sie Abiha mitspielen lassen.",
+    "audio_sec": 6.96,
+    "gen_sec": 85.4
+  }
+]
