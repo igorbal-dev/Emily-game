@@ -1,6 +1,36 @@
 [
   {
-    "file": "e51_stiefel__A__emily2.wav",
+    "file": "n58_piep__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Piep, piep! Emily hat Fieber. Mama fragt: Was tut dir weh?",
+    "audio_sec": 4.2,
+    "gen_sec": 46.5
+  },
+  {
+    "file": "n58_kalender__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ein neuer Tag! Tipp auf den Kalender!",
+    "audio_sec": 3.48,
+    "gen_sec": 32.9
+  },
+  {
+    "file": "e58_anstecken__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -10,12 +40,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich brauche Gummistiefel.",
-    "audio_sec": 2.28,
-    "gen_sec": 23.5
+    "text": "Ich will dich nicht anstecken. Später spielen wir!",
+    "audio_sec": 3.6,
+    "gen_sec": 33.8
   },
   {
-    "file": "e51_nicht__A__emily2.wav",
+    "file": "n60_intro__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Die Kita macht einen Ausflug. Alle warten an der Haltestelle auf den Bus.",
+    "audio_sec": 4.2,
+    "gen_sec": 37.8
+  },
+  {
+    "file": "e60_aussteigen__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -25,188 +70,23 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Nein! Ich will das nicht. Spritz mich nicht nass!",
-    "audio_sec": 3.72,
-    "gen_sec": 20.3
+    "text": "Erst aussteigen lassen!",
+    "audio_sec": 3.16,
+    "gen_sec": 31.1
   },
   {
-    "file": "n51_sonne__A__narr.wav",
+    "file": "s60_fest__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "narr",
+    "voice": "heike",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Der Regen hört auf. Die Sonne kommt raus!",
-    "audio_sec": 3.08,
-    "gen_sec": 18.2
-  },
-  {
-    "file": "n52_intro__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Heute ist Wichteln in der Kita! Jedes Kind hat ein kleines Geschenk mitgebracht. Emily hilft beim Verteilen.",
-    "audio_sec": 7.08,
-    "gen_sec": 32.6
-  },
-  {
-    "file": "p52_was__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Was ist denn da drin? Ich mach mal auf!",
-    "audio_sec": 2.56,
-    "gen_sec": 16.5
-  },
-  {
-    "file": "e52_ball__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich glaube, das ist ein Ball!",
-    "audio_sec": 1.88,
-    "gen_sec": 14.7
-  },
-  {
-    "file": "n52_sticker__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Wie viele Sticker sind es? Tipp und zähl!",
-    "audio_sec": 3.4,
-    "gen_sec": 19.6
-  },
-  {
-    "file": "n46_unten__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Welche Kugel kommt nach unten? Tipp darauf!",
-    "audio_sec": 3.04,
-    "gen_sec": 18.5
-  },
-  {
-    "file": "i46_sorry__A__isabel.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "isabel",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Entschuldigung. Ich wollte nur Spaß machen.",
-    "audio_sec": 4.16,
-    "gen_sec": 22.6
-  },
-  {
-    "file": "r46_karotte__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Где морковка? Нажми на неё!",
-    "audio_sec": 3.32,
-    "gen_sec": 19.2
-  },
-  {
-    "file": "n47_intro__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Es hat geschneit! Emily und Abiha gehen im Park Schlitten fahren.",
-    "audio_sec": 4.6,
-    "gen_sec": 23.4
-  },
-  {
-    "file": "p47_seite__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Oh! Ich gehe zur Seite!",
-    "audio_sec": 2.84,
-    "gen_sec": 39.5
-  },
-  {
-    "file": "e47_zusammen__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "isabel",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ja! Komm, wir fahren zusammen!",
-    "audio_sec": 3.04,
-    "gen_sec": 18.2
-  },
-  {
-    "file": "b47_bitte__A__abiha2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "abiha2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ja, bitte!",
-    "audio_sec": 0.92,
-    "gen_sec": 10.7
+    "text": "Emily, halt dich gut fest! Der Bus fährt gleich los.",
+    "audio_sec": 4.04,
+    "gen_sec": 36.8
   }
 ]
