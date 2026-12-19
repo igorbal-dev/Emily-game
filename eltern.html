@@ -99,7 +99,7 @@ footer{color:#2f5a1e;font-size:13px;font-weight:700;text-align:center}
   const list = document.getElementById('list');
   const byLevel = {};
   for (const r of REVIEW) (byLevel[r.l] = byLevel[r.l] || []).push(r);
-  const nLevels = Math.max(REVIEW_LEVELS.length, ...Object.keys(byLevel).map(n => +n + 1));
+  const nLevels = REVIEW_LEVELS.length || Math.max(0, ...Object.keys(byLevel).map(n => +n + 1));   /* только уровни, которые уже есть на карте */
 
   /* одна запись за раз: повторное нажатие останавливает */
   let audio = null, cur = null;
@@ -138,7 +138,7 @@ footer{color:#2f5a1e;font-size:13px;font-weight:700;text-align:center}
     } else { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'В этом уровне пока нет записанных фраз для повторения.'; d.appendChild(e); }
     list.appendChild(d);
   }
-  const uniq = new Set(REVIEW.map(r => r.de.toLowerCase())).size;
+  const uniq = new Set(REVIEW.filter(r => r.l < nLevels).map(r => r.de.toLowerCase())).size;
   document.getElementById('stat').innerHTML = `<span>Уровней: ${nLevels}</span><span>Фраз: ${uniq}</span><span class="ok">Пройдено уровней: ${nDone}</span>` + (nDone ? `<span class="ok">Фраз в пройденных: ${phDone}</span>` : '');
 
   const fAll = document.getElementById('fAll'), fDone = document.getElementById('fDone'), fOpen = document.getElementById('fOpen');

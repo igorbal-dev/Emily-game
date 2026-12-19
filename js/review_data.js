@@ -9,15 +9,15 @@ const REVIEW = [
  {"l": 1, "k": "e_mark_tisch", "de": "Mark ist unter dem Tisch!", "snd": "assets/snd/d7870cd30956.mp3", "ru": "Марк под столом!", "s": "wo"},
  {"l": 1, "k": "e_mark_schrank", "de": "Mark ist im Schrank!", "snd": "assets/snd/835e44140b64.mp3", "ru": "Марк в шкафу!", "s": "wo"},
  {"l": 1, "k": "e_mark_sofa", "de": "Mark ist hinter dem Sofa!", "snd": "assets/snd/bcbde05d1c3d.mp3", "ru": "Марк за диваном!", "s": "wo"},
- {"l": 1, "k": "e_mark_kiste", "de": "Mark ist in der Kiste!", "snd": "assets/snd/3600fafbe584.mp3", "ru": "Марк в ящике!", "s": "wo"},
+ {"l": 1, "k": "e_mark_kiste", "de": "Mark ist in der Kiste!", "snd": "assets/snd/3600fafbe584.mp3", "ru": "Марк в коробке!", "s": "wo"},
  {"l": 1, "k": "e_theo_tisch", "de": "Theo ist unter dem Tisch!", "snd": "assets/snd/27ef8fe10adb.mp3", "ru": "Тео под столом!", "s": "wo"},
  {"l": 1, "k": "e_theo_schrank", "de": "Theo ist im Schrank!", "snd": "assets/snd/bc7333ac77df.mp3", "ru": "Тео в шкафу!", "s": "wo"},
  {"l": 1, "k": "e_theo_sofa", "de": "Theo ist hinter dem Sofa!", "snd": "assets/snd/0bacb5f7bf6b.mp3", "ru": "Тео за диваном!", "s": "wo"},
- {"l": 1, "k": "e_theo_kiste", "de": "Theo ist in der Kiste!", "snd": "assets/snd/59d8b4c30564.mp3", "ru": "Тео в ящике!", "s": "wo"},
+ {"l": 1, "k": "e_theo_kiste", "de": "Theo ist in der Kiste!", "snd": "assets/snd/59d8b4c30564.mp3", "ru": "Тео в коробке!", "s": "wo"},
  {"l": 1, "k": "e_ich_tisch", "de": "Ich bin unter dem Tisch!", "snd": "assets/snd/0a7109a2f666.mp3", "ru": "Я под столом!", "s": "wo"},
  {"l": 1, "k": "e_ich_schrank", "de": "Ich bin im Schrank!", "snd": "assets/snd/bf70324e0ed2.mp3", "ru": "Я в шкафу!", "s": "wo"},
  {"l": 1, "k": "e_ich_sofa", "de": "Ich bin hinter dem Sofa!", "snd": "assets/snd/860c125e62ec.mp3", "ru": "Я за диваном!", "s": "wo"},
- {"l": 1, "k": "e_ich_kiste", "de": "Ich bin in der Kiste!", "snd": "assets/snd/c32bd0800fdf.mp3", "ru": "Я в ящике!", "s": "wo"},
+ {"l": 1, "k": "e_ich_kiste", "de": "Ich bin in der Kiste!", "snd": "assets/snd/c32bd0800fdf.mp3", "ru": "Я в коробке!", "s": "wo"},
  {"l": 1, "k": "e_wollt_ihr", "de": "Hallo! Wollt ihr mit mir Verstecken spielen?", "snd": "assets/snd/a74f0a37484a.mp3", "ru": "Привет! Хотите поиграть со мной в прятки?"},
  {"l": 1, "k": "e_lass_uns", "de": "Lass uns Verstecken spielen!", "snd": "assets/snd/a8d7a36da59a.mp3", "ru": "Давай играть в прятки!"},
  {"l": 2, "k": "e_mark_baum", "de": "Mark ist hinter dem Baum!", "snd": "assets/snd/0efbe36b1b93.mp3", "ru": "Марк за деревом!", "s": "wo"},
@@ -342,7 +342,10 @@ const REVIEW = [
  {"l": 42, "k": "e42_auch", "de": "Nein, Paul! Das Puzzle ist für uns beide. Ein Teil du, ein Teil ich.", "snd": "assets/snd/2988b127261f.mp3", "ru": "Нет, Пауль! Пазл для нас обоих. Одну деталь ты, одну — я."},
  {"l": 42, "k": "e42_du", "de": "Jetzt du, Paul!", "snd": "assets/snd/86492e630aa6.mp3", "ru": "Теперь ты, Пауль!"},
  {"l": 42, "k": "e42_gefunden", "de": "Ich habe es gefunden! Es war unter dem Tisch.", "snd": "assets/snd/8f8822497741.mp3", "ru": "Я нашла! Она была под столом."},
- {"l": 42, "k": "e42_beide", "de": "Wir legen das letzte Teil zusammen!", "snd": "assets/snd/5657e2ba1acd.mp3", "ru": "Последнюю деталь кладём вместе!"}
+ {"l": 42, "k": "e42_beide", "de": "Wir legen das letzte Teil zusammen!", "snd": "assets/snd/5657e2ba1acd.mp3", "ru": "Последнюю деталь кладём вместе!"},
+ {"l": 45, "k": "e_danke", "de": "Danke!", "snd": "assets/snd/46d2c9e33597.mp3", "ru": "Спасибо!"},
+ {"l": 53, "k": "e34_appetit", "de": "Guten Appetit!", "snd": "assets/snd/8177b0713b9b.mp3", "ru": "Приятного аппетита!"},
+ {"l": 54, "k": "e20_wuetend", "de": "Ich bin wütend.", "snd": "assets/snd/af645c2b7119.mp3", "ru": "Я злюсь."}
 ];
 const REVIEW_LEVELS = [
  {"de": "Hallo!", "ru": "Здороваемся, называем себя, считаем до 3", "pic": "<img src=\"assets/img/e2a2a3c50086.webp\" alt=\"\">"},

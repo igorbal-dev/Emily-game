@@ -238,7 +238,9 @@ async function game(){
   sfx.fanfare(); pose(emilyEl, 'emily_jump_out'); theoHop();
   await play('n7_ende');
   pose(emilyEl, 'emily_idle_out');
+  slots.hidden = true;                                  /* место сверху — для больших цифр счёта */
   await saveMini('review', bones);
+  slots.hidden = false;
   if (bones) await praise();
   running = false; $('#again').hidden = false;
 }
