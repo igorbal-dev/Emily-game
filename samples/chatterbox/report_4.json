@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "file": "n38_ende2__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily hat gesagt: Die Bank ist für alle! Und dann durfte sie selbst rufen.",
+    "audio_sec": 6.0,
+    "gen_sec": 68.3
+  }
+]
