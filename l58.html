@@ -1,0 +1,440 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Ich bin krank. Уровень 58</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 58 «Ich bin krank» — Эмили простудилась и неделю сидит дома в кровати; рядом брат Марк и Тео, мамы в кадре нет (за неё говорит ведущая).
+     Понедельник: «Heute ist Montag.»; градусник — считаем до 10 по табличке; «Ich habe Halsschmerzen.», «Mir ist kalt.» (тянем одеяло до подбородка);
+     куда чихать — «Ich niese in den Ellenbogen.»; сморкаемся в платок. Вторник: Марк лезет обниматься — «Mark, nicht so nah. Ich bin krank.» →
+     шаг 2 «Ich will dich nicht anstecken. Später spielen wir!». Среда: Марк (уже не подходит близко) приносит мишку — «Danke, Mark! Das ist lieb.».
+     Четверг: Тео приносит свои игрушки (считаем 1–4) и ложится у кровати. Пятница: градусник зелёный — «Ich bin wieder gesund!», «Komm, Mark! Jetzt spielen wir!» -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = {"emily_idle": ["assets/img/c64929b2d467.webp", 208, 407], "emily_blink": ["assets/img/bb16d273f7a0.webp", 208, 407], "emily_mouth1": ["assets/img/b6fea28bbe9b.webp", 208, 407], "emily_mouth2": ["assets/img/159e6b3f3df4.webp", 208, 407], "emily_talk": ["assets/img/d36ef0e49481.webp", 270, 413], "emily_wave": ["assets/img/1fdaea62d38d.webp", 252, 394], "emily_jump": ["assets/img/7b1a90a6eb6d.webp", 279, 346], "emily_surprised": ["assets/img/080d300a6733.webp", 208, 407], "emily_think": ["assets/img/e8fa8b9343c5.webp", 224, 417], "emily_sad_shoes": ["assets/img/148e09d7930f.webp", 226, 408], "emily_cold_shoes": ["assets/img/c12cf4f9a2ab.webp", 226, 404], "emily_give_shoes": ["assets/img/d74461107eea.webp", 226, 414], "emily_laugh_shoes": ["assets/img/e3f04395de90.webp", 222, 406], "emily_hips_shoes": ["assets/img/87f25023d9b7.webp", 216, 408], "emily_comfort_shoes": ["assets/img/e8bec019ed7a.webp", 238, 419], "mark_idle": ["assets/img/13c388a98a6d.webp", 186, 397], "mark_blink": ["assets/img/33d1a4b2bf81.webp", 186, 397], "mark_talk": ["assets/img/1aaa73be62ad.webp", 186, 397], "mark_mouth": ["assets/img/bfd0f2508288.webp", 186, 397], "mark_sad": ["assets/img/2ecc9da5e9f2.webp", 186, 397], "mark_walk": ["assets/img/a28d60306ee6.webp", 254, 394], "mark_surprised": ["assets/img/009aba113652.webp", 186, 397], "theo_idle": ["assets/img/8ce5fe0202bd.webp", 258, 346], "theo_blink": ["assets/img/5bd18fc57314.webp", 259, 347], "theo_happy": ["assets/img/e2a2a3c50086.webp", 322, 316], "theo_bark": ["assets/img/9a746a81bb63.webp", 258, 347], "theo_lie": ["assets/img/9355ae5995a1.webp", 325, 255], "theo_run1": ["assets/img/3b191919007b.webp", 343, 407], "theo_run2": ["assets/img/fef68db15d46.webp", 296, 390], "theo_run3": ["assets/img/41f6c10d7050.webp", 337, 381]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,think} emily_{sad,cold,give,laugh,hips,comfort}_shoes mark_{idle,blink,talk,mouth,sad,walk,surprised} theo_{idle,blink,happy,bark,lie} theo_run{1..3}*/
+const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_10": "assets/snd/46a8ffbe7b43.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "e_6": "assets/snd/f1d18f32c4f6.mp3", "e_7": "assets/snd/ce569c9a5108.mp3", "e_8": "assets/snd/ee98e8bfbe63.mp3", "e_9": "assets/snd/742279368294.mp3", "k_ja": "assets/snd/bfbf45261edb.mp3", "k_laugh": "assets/snd/403616bb79cf.mp3", "k_mark_auch": "assets/snd/12e677cd021f.mp3", "n24_fester": "assets/snd/62af96e91cb6.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "r19_was": "assets/snd/b08bdfeafaf6.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3", "t_bark": "assets/snd/d5a7365a3230.mp3"};  /*SND: e_{1..10} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht r19_was n24_fester n_lauter r_lauter k_mark_auch k_ja k_laugh t_bark*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, она же говорит за маму; r — русская подсказка; e — Эмили; k — Марк) */
+const SAY = {
+  n58_intro: 'Oh je! Emily ist krank. Sie bleibt heute zu Hause im Bett.',
+  e58_montag: 'Heute ist Montag.',
+  n58_fieber: 'Mama misst Fieber. Tipp auf das Thermometer und zähl bis zehn!',
+  r58_fieber: 'Мама меряет температуру. Нажимай на градусник и считай до десяти!',
+  n58_piep: 'Piep, piep! Emily hat Fieber. Mama fragt: Was tut dir weh?',
+  e58_hals: 'Ich habe Halsschmerzen.',
+  e58_kalt: 'Mir ist kalt.',
+  n58_decke: 'Tipp auf die Decke! Dann wird Emily schön warm.',
+  n58_niesen: 'Oh! Emily muss niesen. Wohin niest sie? Tipp auf ein Bild!',
+  n58_mark_nein: 'Nein! Dann wird Mark auch krank. Wir niesen in den Ellenbogen.',
+  e58_niese: 'Ich niese in den Ellenbogen.',
+  n58_tuch: 'Und jetzt die Nase putzen! Tipp auf die Taschentücher!',
+  n58_kalender: 'Ein neuer Tag! Tipp auf den Kalender!',
+  e58_di: 'Dienstag!',
+  e58_mi: 'Mittwoch!',
+  e58_do: 'Donnerstag!',
+  e58_fr: 'Freitag!',
+  k58_spielen: 'Emmi, spielen!',
+  n58_mark: 'Mark will kuscheln und spielen. Aber Emily ist krank!',
+  e58_nah: 'Mark, nicht so nah. Ich bin krank.',
+  e58_anstecken: 'Ich will dich nicht anstecken. Später spielen wir!',
+  k58_teddy: 'Emmi! Teddy! Für dich!',
+  e58_lieb: 'Danke, Mark! Das ist lieb.',
+  n58_theo: 'Theo bringt Emily seine Spielsachen. Tipp auf Theo und zähl!',
+  r58_theo: 'Тео приносит Эмили свои игрушки. Нажимай на Тео и считай!',
+  e58_gesund: 'Ich bin wieder gesund!',
+  e58_jetzt: 'Komm, Mark! Jetzt spielen wir!',
+  n58_ende: 'Super! Emily hat gesagt, was ihr wehtut. Sie hat in den Ellenbogen geniest und Mark nicht angesteckt.'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script>
+/* кусочки трудных фраз Эмили (правила — в начале js/chunks.js) */
+Object.assign(CHUNKS, {
+  e58_hals: ['Ich habe …', 'Halsschmerzen.'],
+  e58_niese: ['Ich niese …', 'in den Ellenbogen.'],
+  e58_nah: ['Mark, nicht so nah.', 'Ich bin krank.'],
+  e58_anstecken: ['Ich will dich …', 'nicht anstecken.', 'Später …', 'spielen wir!'],
+  e58_lieb: ['Danke, Mark!', 'Das ist lieb.'],
+  e58_jetzt: ['Komm, Mark!', 'Jetzt spielen wir!']
+});
+/* Уровень 58 «Ich bin krank»: комната Эмили. Эмили сидит в кровати (кровать спереди, одеяло закрывает её по пояс), на шее шарф.
+   Слева корзинка Тео и коврик (там Марк), на стене календарь недели (5 столбиков Mo–Fr: цвет сверху, после дня — наклейка-рожица), справа тумбочка
+   (градусник, платки, чай), мусорка. Дни меняются ночью (экран темнеет, луна), потом «Ein neuer Tag! Tipp auf den Kalender!» — Эмили называет день.
+   1. Пн: «Heute ist Montag.» Градусник под мышкой, вверху табличка 1–10 — каждое нажатие зажигает число, Эмили считает. «Piep, piep! Emily hat Fieber.»
+      «Ich habe Halsschmerzen.» Эмили дрожит: «Mir ist kalt.» — нажимаем одеяло, оно до подбородка. Чих: в облачке две картинки
+      (чихает на Марка / в локоть), неверно — «Nein! Dann wird Mark auch krank.»; «Ich niese in den Ellenbogen.» Платок: сморкаемся, платок — в мусорку.
+   2. Вт: Марк с мячом: «Emmi, spielen!», тянет руки обниматься — шаг 1 «Mark, nicht so nah. Ich bin krank.» — «Mark auch!», лезет на кровать —
+      шаг 2 (T.firm) «Ich will dich nicht anstecken. Später spielen wir!» — Марк отходит, грустит, уходит.
+   3. Ср: Марк сам держится подальше и бросает мишку на кровать: «Emmi! Teddy! Für dich!» — «Danke, Mark! Das ist lieb.»
+   4. Чт: Тео бегает за игрушками (утка, мячик, кольцо, косточка) — нажимаем на Тео, считаем 1–4; Тео ложится у кровати.
+   5. Пт: градусник снова — табличка зелёная, рожица; шарф долой, Эмили выпрыгивает из кровати: «Ich bin wieder gesund!» — «Komm, Mark! Jetzt spielen wir!» */
+const LEVEL = 58, FRIENDS = [];
+const STICKER = '<svg viewBox="0 0 100 100"><g stroke="#ffb020" stroke-width="6" stroke-linecap="round"><path d="M44 4v12M44 72v12M4 44h12M72 44h12M16 16l8 8M64 64l8 8M16 72l8-8M64 24l8-8"/></g><circle cx="44" cy="44" r="24" fill="#ffd34d" stroke="#f0b820" stroke-width="4"/><circle cx="36" cy="40" r="3.5" fill="#5a3a1e"/><circle cx="52" cy="40" r="3.5" fill="#5a3a1e"/><path d="M33 50 Q44 61 55 50" fill="none" stroke="#5a3a1e" stroke-width="4" stroke-linecap="round"/><g transform="rotate(32 80 72)"><rect x="73" y="46" width="14" height="46" rx="7" fill="#fff" stroke="#5aa8f0" stroke-width="3.5"/><rect x="76.5" y="62" width="7" height="24" rx="3.5" fill="#32b67a"/><circle cx="80" cy="54" r="3" fill="#cfe8ff"/></g></svg>';
+
+/* ---------- позы героев — всё в одном месте ----------
+   Дома Эмили в носочках (картинки без суффикса). POSE — позы этого уровня → готовая картинка из IMG (ноги в туфлях не видно: Эмили под одеялом).
+   STUB — заглушка: нужной картинки ещё нет, стоит похожая. Появится настоящая — вписать её ключ сюда (и в список IMG вверху). */
+const POSE = {
+  emily: {
+    sick: 'emily_sad_shoes',      /* есть: грустная, руки вниз — больная в кровати */
+    throat: 'emily_sad_shoes',    /*STUB: emily_throat_shoes — держится за горло («Ich habe Halsschmerzen.»); сейчас просто грустная*/
+    cold: 'emily_cold_shoes',     /* есть: обхватила себя руками, дрожит («Mir ist kalt.») */
+    give: 'emily_give_shoes',     /* есть: протягивает руку — берёт платок, мишку */
+    laugh: 'emily_laugh_shoes',   /* есть: смеётся (emily_laugh без суффикса — в куртке) */
+    hips: 'emily_hips_shoes',     /* есть: руки в боки — шаг 2 (js/firm.js берёт сам) */
+    comfort: 'emily_comfort_shoes', /* есть: ладонь вперёд — мягко «Mark, nicht so nah.» */
+    sneeze: 'emily_surprised',    /*STUB: emily_sneeze_shoes — чихает в локоть (нос в сгибе руки); сейчас удивлена «Ha… ha…», локоть — на картинке в облачке*/
+    blow: 'emily_think'           /*STUB: emily_blow_shoes — сморкается в платок; сейчас рука у лица, платок рисуется кодом*/
+  },
+  mark: {
+    hug: 'mark_walk',             /*STUB: mark_hug — тянет руки обниматься; сейчас «идёт» с вытянутыми ручками*/
+    give: 'mark_walk'             /*STUB: mark_give — протягивает мишку; сейчас «идёт» с вытянутыми ручками*/
+  }
+};
+/* Марк смеётся / машет дома. В art/race_img.json mark_laugh и mark_wave — Марк на беговеле (гонки), а сборка берёт race первым,
+   поэтому домашние картинки уровней 0–12 подставлены по пути (те же, что в l1.html) */
+IMG.mark_laugh = ['assets/img/06e66d39bc29.webp', 232, 402]; IMG.mark_wave = ['assets/img/a3ae5a7e74d6.webp', 247, 389];
+for (const [h, ps] of Object.entries(POSE)) for (const [p, k] of Object.entries(ps)) IMG[h + '_' + p] = IMG[k];
+
+/* ---------- раскладка (в ростах hE): тумбочка у правого края, кровать левее, слева корзинка Тео и место Марка ---------- */
+const NX = () => L.W - 0.45*L.hE;          /* тумбочка */
+const BX = () => NX() - 1.12*L.hE;         /* кровать — середина (здесь сидит Эмили) */
+const KX = () => 0.34*L.hE;                /* корзинка Тео */
+const MX = () => BX() - 1.0*L.hE;          /* Марк играет на коврике */
+const SIDE = () => BX() - 0.86*L.hE;       /* у кровати слева */
+const CX = () => BX() - 1.05*L.hE;         /* календарь на стене */
+const BW = () => Math.min(0.56*L.W/L.hE, 2.9);   /* ширина таблички градусника (в ростах) */
+const CLR = () => BX() - 0.29*L.hE;                         /* облачко «куда чихнуть»: правый край — левее Эмили */
+const CLW = () => Math.min(1.7*L.hE, CLR() - 0.02*L.W);      /* его ширина (px) */
+const CLX = () => CLR() - CLW()/2;
+
+/* ---------- фон: комната — обои, окно с заснеженными крышами, изголовье, подушки, пол, коврик, корзинка Тео, тумбочка ---------- */
+function drawScene(g, W, H, L){
+  reseat();
+  const fy = L.floorY, hE = L.hE, bx = BX(), nx = NX(); g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, fy); gr.addColorStop(0, '#eaf1ff'); gr.addColorStop(1, '#dce7fa'); g.fillStyle = gr; g.fillRect(0, 0, W, fy);
+  g.fillStyle = 'rgba(255,255,255,.55)'; for (let x = 0; x < W; x += hE*0.28) g.fillRect(x, 0, hE*0.1, fy);
+  g.fillStyle = 'rgba(155,107,255,.16)'; for (let i = 0, x = hE*0.19; x < W; x += hE*0.28, i++) for (let y = hE*(0.16 + (i % 2)*0.14); y < fy - hE*0.3; y += hE*0.28){ g.beginPath(); g.arc(x, y, hE*0.018, 0, 7); g.fill(); }
+  /* окно над кроватью: за окном зима */
+  { const ww = hE*0.76, wh = hE*0.52, wx = bx - ww/2, wy = fy - hE*1.66;
+    gr = g.createLinearGradient(0, wy, 0, wy + wh); gr.addColorStop(0, '#8fc9f2'); gr.addColorStop(1, '#dcf0fc'); g.fillStyle = gr; g.fillRect(wx, wy, ww, wh);
+    g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip();
+    g.fillStyle = '#ead1b4'; g.fillRect(wx - 2, wy + wh*0.6, ww*0.46, wh*0.5); g.fillStyle = '#d9c3dc'; g.fillRect(wx + ww*0.52, wy + wh*0.46, ww*0.5, wh*0.6);
+    g.fillStyle = 'rgba(90,120,160,.35)'; g.fillRect(wx + ww*0.1, wy + wh*0.74, ww*0.1, wh*0.12); g.fillRect(wx + ww*0.66, wy + wh*0.62, ww*0.1, wh*0.12); g.fillRect(wx + ww*0.84, wy + wh*0.62, ww*0.1, wh*0.12);
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(wx - 4, wy + wh*0.56, ww*0.48, wh*0.08, wh*0.04); g.fill(); g.beginPath(); g.roundRect(wx + ww*0.5, wy + wh*0.42, ww*0.54, wh*0.08, wh*0.04); g.fill();
+    for (let i = 0; i < 9; i++){ g.beginPath(); g.arc(wx + ((i*37.7) % 100)/100*ww, wy + ((i*53.3 + 9) % 100)/100*wh*0.5, hE*0.011, 0, 7); g.fill(); }
+    g.restore();
+    g.strokeStyle = '#fff'; g.lineWidth = hE*0.035; g.strokeRect(wx, wy, ww, wh); g.beginPath(); g.moveTo(wx + ww/2, wy); g.lineTo(wx + ww/2, wy + wh); g.stroke();
+    g.fillStyle = '#e9e0f2'; g.fillRect(wx - hE*0.04, wy + wh, ww + hE*0.08, hE*0.035);
+    /* шторы */
+    g.fillStyle = '#ffa8c0'; g.strokeStyle = '#e07a98'; g.lineWidth = hE*0.012;
+    for (const s of [-1, 1]){ const ex = s < 0 ? wx : wx + ww, ox = ex + s*hE*0.12;
+      g.beginPath(); g.moveTo(ex - s*hE*0.05, wy - hE*0.06); g.lineTo(ox, wy - hE*0.06); g.lineTo(ox, wy + wh + hE*0.1);
+      g.quadraticCurveTo(ex + s*hE*0.02, wy + wh + hE*0.06, ex + s*hE*0.03, wy + wh*0.45); g.quadraticCurveTo(ex - s*hE*0.02, wy + wh*0.2, ex - s*hE*0.05, wy - hE*0.06); g.closePath(); g.fill(); g.stroke(); }
+    g.strokeStyle = '#b98a55'; g.lineWidth = hE*0.02; g.beginPath(); g.moveTo(wx - hE*0.18, wy - hE*0.06); g.lineTo(wx + ww + hE*0.18, wy - hE*0.06); g.stroke(); }
+  /* пол и плинтус */
+  g.fillStyle = '#fff'; g.fillRect(0, fy - hE*0.1, W, hE*0.05);
+  gr = g.createLinearGradient(0, fy - hE*0.06, 0, H); gr.addColorStop(0, '#d9a35f'); gr.addColorStop(1, '#c48a4a'); g.fillStyle = gr; g.fillRect(0, fy - hE*0.06, W, H - fy + hE*0.06);
+  g.strokeStyle = 'rgba(120,70,30,.22)'; g.lineWidth = 2; for (let x = 0; x < W + hE; x += hE*0.42){ g.beginPath(); g.moveTo(x, fy - hE*0.06); g.lineTo(x - hE*0.22, H); g.stroke(); }
+  /* коврик слева */
+  { const cx = Math.max(MX() - 0.1*hE, 0.75*hE), rx = Math.min(0.8*hE, cx);
+    g.fillStyle = '#a8d8b0'; g.beginPath(); g.ellipse(cx, fy + hE*0.04, rx, hE*0.12, 0, 0, 7); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = hE*0.018; g.setLineDash([hE*0.05, hE*0.04]); g.beginPath(); g.ellipse(cx, fy + hE*0.04, rx*0.88, hE*0.09, 0, 0, 7); g.stroke(); g.setLineDash([]); }
+  /* корзинка Тео: задний край и подушка (передний край — предмет поверх Тео) */
+  { const kx = KX(); g.fillStyle = '#a06a32'; g.beginPath(); g.ellipse(kx, fy - hE*0.02, hE*0.31, hE*0.11, 0, 0, 7); g.fill();
+    g.fillStyle = '#ff9db8'; g.beginPath(); g.ellipse(kx, fy + hE*0.0, hE*0.25, hE*0.07, 0, 0, 7); g.fill(); }
+  /* изголовье кровати и подушки (за Эмили) */
+  { const w = hE*1.36, top = fy - hE*0.92, x = bx - w/2;
+    g.fillStyle = '#e3ac6c'; g.strokeStyle = '#a8733a'; g.lineWidth = hE*0.018;
+    g.beginPath(); g.roundRect(x, top, w, fy - top - hE*0.02, [hE*0.3, hE*0.3, hE*0.02, hE*0.02]); g.fill(); g.stroke();
+    g.fillStyle = '#efc58f'; g.beginPath(); g.roundRect(x + hE*0.09, top + hE*0.08, w - hE*0.18, hE*0.36, hE*0.18); g.fill();
+    g.fillStyle = '#ff8fa8'; g.beginPath(); const hx = bx, hy = top + hE*0.2, s = hE*0.07;
+    g.moveTo(hx, hy + s*0.9); g.bezierCurveTo(hx - s*1.4, hy, hx - s*0.6, hy - s*0.9, hx, hy - s*0.25); g.bezierCurveTo(hx + s*0.6, hy - s*0.9, hx + s*1.4, hy, hx, hy + s*0.9); g.fill();
+    g.fillStyle = '#fff'; g.strokeStyle = '#c9d5e6'; g.lineWidth = hE*0.012;
+    for (const dx of [-0.31, 0.31]){ g.beginPath(); g.ellipse(bx + dx*hE, fy - hE*0.6, hE*0.27, hE*0.13, dx*0.35, 0, 7); g.fill(); g.stroke(); } }
+  /* тумбочка */
+  { const w = hE*0.5, h = hE*0.42, x = nx - w/2, top = fy - h;
+    g.fillStyle = '#9a6a3a'; g.fillRect(x + hE*0.03, fy - hE*0.06, hE*0.05, hE*0.08); g.fillRect(x + w - hE*0.08, fy - hE*0.06, hE*0.05, hE*0.08);
+    g.fillStyle = '#f3c78f'; g.strokeStyle = '#b98a55'; g.lineWidth = hE*0.015; g.beginPath(); g.roundRect(x, top, w, h - hE*0.04, hE*0.03); g.fill(); g.stroke();
+    g.fillStyle = '#e8b072'; g.beginPath(); g.roundRect(x - hE*0.03, top - hE*0.035, w + hE*0.06, hE*0.05, hE*0.02); g.fill(); g.stroke();
+    g.fillStyle = '#ffd9a8'; g.beginPath(); g.roundRect(x + hE*0.05, top + hE*0.06, w - hE*0.1, hE*0.12, hE*0.02); g.fill(); g.stroke();
+    g.beginPath(); g.roundRect(x + hE*0.05, top + hE*0.21, w - hE*0.1, hE*0.12, hE*0.02); g.fill(); g.stroke();
+    g.fillStyle = '#b98a55'; for (const dy of [0.12, 0.27]){ g.beginPath(); g.arc(nx, top + hE*dy, hE*0.018, 0, 7); g.fill(); } }
+}
+
+/* ---------- предметы (svg) ---------- */
+/* одеяло спереди кровати: низ — деревянная рама; DOWN — по пояс, UP — до подбородка (одинаковый размер рисунка) */
+const QUILT = top => { const t = top, s = top + 14;
+  return `<svg viewBox="0 0 270 135"><rect x="10" y="112" width="250" height="16" rx="6" fill="#c98f55" stroke="#8a5a2e" stroke-width="4"/><rect x="14" y="120" width="16" height="15" rx="4" fill="#a8733a"/><rect x="240" y="120" width="16" height="15" rx="4" fill="#a8733a"/>` +
+  `<path d="M6 ${s} Q40 ${t + 6} 72 ${t + 10} Q104 ${t - 4} 135 ${t} Q166 ${t - 4} 198 ${t + 10} Q230 ${t + 6} 264 ${s} L266 112 Q135 122 4 112 Z" fill="#8cc4f0" stroke="#4f8fcf" stroke-width="4" stroke-linejoin="round"/>` +
+  `<g fill="#fff" opacity=".75">${[[34, 70], [78, 92], [120, 66], [160, 96], [200, 70], [238, 92], [56, 104], [140, 104], [222, 104]].filter(([, y]) => y > t + 18).map(([x, y]) => `<path d="M${x} ${y - 7} L${x + 2.2} ${y - 2.2} L${x + 7} ${y} L${x + 2.2} ${y + 2.2} L${x} ${y + 7} L${x - 2.2} ${y + 2.2} L${x - 7} ${y} L${x - 2.2} ${y - 2.2} Z"/>`).join('')}</g>` +
+  `<path d="M6 ${s} Q40 ${t + 6} 72 ${t + 10} Q104 ${t - 4} 135 ${t} Q166 ${t - 4} 198 ${t + 10} Q230 ${t + 6} 264 ${s} L264 ${s + 13} Q230 ${t + 19} 198 ${t + 23} Q166 ${t + 9} 135 ${t + 13} Q104 ${t + 9} 72 ${t + 23} Q40 ${t + 19} 6 ${s + 13} Z" fill="#fff" stroke="#c9d5e6" stroke-width="3" stroke-linejoin="round"/>` +
+  `<path d="M70 ${t + 40} Q100 ${t + 52} 96 112 M190 ${t + 40} Q168 ${t + 52} 176 112" fill="none" stroke="#6aa8e0" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>`; };
+const DOWN = QUILT(38), UP = QUILT(4);
+const BASKET = '<svg viewBox="0 0 140 50"><path d="M4 8 Q70 28 136 8 L128 40 Q70 54 12 40 Z" fill="#c98f55" stroke="#8a5a2e" stroke-width="4" stroke-linejoin="round"/><g stroke="#a06a32" stroke-width="3" fill="none" opacity=".8"><path d="M14 24 Q70 40 126 24"/><path d="M30 16 L28 44 M50 20 L49 48 M70 22 L70 50 M90 20 L91 48 M110 16 L112 44"/></g></svg>';
+const THERMO = '<svg viewBox="0 0 120 32"><rect x="28" y="4" width="88" height="24" rx="12" fill="#fff" stroke="#5aa8f0" stroke-width="4"/><rect x="58" y="9" width="40" height="14" rx="4" fill="#cfe8ff" stroke="#5aa8f0" stroke-width="2"/><circle cx="106" cy="16" r="4.5" fill="#5aa8f0"/><path d="M28 12 H8 Q2 16 8 20 H28 Z" fill="#c9d0d8" stroke="#8a95a2" stroke-width="3" stroke-linejoin="round"/></svg>';
+const TISSUES = '<svg viewBox="0 0 80 64"><path d="M30 22 Q26 4 40 2 Q56 4 50 22 Z" fill="#fff" stroke="#c9d5e6" stroke-width="3" stroke-linejoin="round"/><rect x="4" y="20" width="72" height="42" rx="7" fill="#ff9db8" stroke="#d9607e" stroke-width="4"/><ellipse cx="40" cy="22" rx="14" ry="4" fill="#d9607e"/><g fill="#fff" opacity=".8"><circle cx="18" cy="40" r="5"/><circle cx="40" cy="48" r="5"/><circle cx="62" cy="38" r="5"/></g></svg>';
+const TISSUE = '<svg viewBox="0 0 60 50"><path d="M6 20 Q4 6 18 8 Q28 0 38 8 Q54 4 54 20 Q60 32 48 42 Q36 50 22 44 Q6 44 6 30 Z" fill="#fff" stroke="#c9d5e6" stroke-width="3" stroke-linejoin="round"/><path d="M18 22 Q28 30 40 20" fill="none" stroke="#dde6f2" stroke-width="3"/></svg>';
+const CUP = '<svg viewBox="0 0 60 70"><path d="M20 26 q-8 -8 0 -14 q6 -6 0 -12 M34 26 q-8 -8 0 -14 q6 -6 0 -12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M44 40 q16 2 12 14 q-3 9 -14 8" fill="none" stroke="#d9607e" stroke-width="5"/><path d="M8 32 H46 L42 62 Q41 68 35 68 H19 Q13 68 12 62 Z" fill="#ff9db8" stroke="#d9607e" stroke-width="4" stroke-linejoin="round"/><ellipse cx="27" cy="33" rx="17" ry="4" fill="#e0a050"/></svg>';
+const BIN = '<svg viewBox="0 0 60 70"><path d="M6 12 H54 L48 66 H12 Z" fill="#b9c4d2" stroke="#7a8898" stroke-width="4" stroke-linejoin="round"/><path d="M20 22 L22 58 M30 22 V58 M40 22 L38 58" stroke="#8f9cad" stroke-width="3" stroke-linecap="round"/><rect x="2" y="6" width="56" height="9" rx="4" fill="#9aa8b8" stroke="#7a8898" stroke-width="3"/></svg>';
+const SCARF = '<svg viewBox="0 0 100 60"><path d="M62 30 L70 58 L86 52 L76 26 Z" fill="#e8504a" stroke="#a92f2a" stroke-width="3" stroke-linejoin="round"/><path d="M70 50 L84 46 M67 40 L81 36" stroke="#fff" stroke-width="3"/><path d="M8 14 Q50 30 92 14 L94 28 Q50 46 6 28 Z" fill="#e8504a" stroke="#a92f2a" stroke-width="3" stroke-linejoin="round"/><path d="M30 26 Q32 32 30 38 M50 29 V40 M70 26 Q68 32 70 38" stroke="#fff" stroke-width="3" fill="none"/></svg>';
+const BALL = '<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="44" fill="#fff"/><path d="M50 52 L50 8 A44 44 0 0 1 94 52 Z" fill="#e8504a"/><path d="M50 52 L50 96 A44 44 0 0 1 6 52 Z" fill="#4a8ff0"/><path d="M50 52 L6 52 A44 44 0 0 1 50 8 Z" fill="#ffd34d"/><circle cx="50" cy="52" r="44" fill="none" stroke="#2f5fb0" stroke-width="4"/><circle cx="50" cy="52" r="9" fill="#fff" stroke="#2f5fb0" stroke-width="3"/></svg>';
+const BLOCKS = '<svg viewBox="0 0 100 80"><rect x="6" y="46" width="30" height="30" fill="#ff7a59" stroke="#c4553a" stroke-width="4"/><rect x="38" y="46" width="30" height="30" fill="#2f80ed" stroke="#1d5fb8" stroke-width="4"/><rect x="70" y="46" width="26" height="30" fill="#32b67a" stroke="#1f8a5a" stroke-width="4"/><rect x="22" y="14" width="30" height="30" fill="#ffd34d" stroke="#c99a1e" stroke-width="4"/><path d="M58 44 l15 -28 l15 28 z" fill="#9b6bff" stroke="#6f45d1" stroke-width="4" stroke-linejoin="round"/></svg>';
+const TEDDY = '<svg viewBox="0 0 100 100"><g fill="#c98f55" stroke="#8a5a2a" stroke-width="3.5"><circle cx="30" cy="18" r="9"/><circle cx="70" cy="18" r="9"/><ellipse cx="50" cy="70" rx="24" ry="24"/><circle cx="24" cy="62" r="9"/><circle cx="76" cy="62" r="9"/><circle cx="34" cy="90" r="9"/><circle cx="66" cy="90" r="9"/><circle cx="50" cy="32" r="20"/></g><ellipse cx="50" cy="38" rx="9" ry="7" fill="#f3d2a8"/><circle cx="50" cy="35" r="3" fill="#3a2a1a"/><circle cx="43" cy="28" r="2.5" fill="#3a2a1a"/><circle cx="57" cy="28" r="2.5" fill="#3a2a1a"/><ellipse cx="50" cy="72" rx="12" ry="13" fill="#f3d2a8"/><path d="M40 50 L50 56 L60 50 L56 60 L44 60 Z" fill="#e8504a" stroke="#a92f2a" stroke-width="2"/></svg>';
+/* игрушки Тео */
+const TOYS = [
+  ['<svg viewBox="0 0 100 90"><path d="M14 52 Q10 82 46 84 Q84 86 88 60 Q90 44 74 44 Q62 44 60 50 Q58 34 66 26 Q70 10 52 8 Q34 8 34 28 Q34 40 42 46 Q26 40 14 52 Z" fill="#ffd34d" stroke="#d6a21e" stroke-width="4" stroke-linejoin="round"/><path d="M36 22 L16 25 L34 31 Z" fill="#ff8a2a" stroke="#d9661a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="47" cy="20" r="4" fill="#3a2a1a"/><path d="M48 62 Q62 74 76 60" fill="none" stroke="#d6a21e" stroke-width="4" stroke-linecap="round"/></svg>', 0.9],
+  ['<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#c8e64a" stroke="#8aa82a" stroke-width="4"/><path d="M14 30 Q44 50 14 72 M86 30 Q56 50 86 72" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>', 1],
+  ['<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="#e8504a" stroke-width="16"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="13 13"/><circle cx="50" cy="50" r="42" fill="none" stroke="#a92f2a" stroke-width="2.5"/><circle cx="50" cy="50" r="26" fill="none" stroke="#a92f2a" stroke-width="2.5"/></svg>', 1],
+  ['<svg viewBox="0 0 100 44"><path d="M22 10a10 10 0 1 0-9 15a10 10 0 1 0 9 15h56a10 10 0 1 0 9-15a10 10 0 1 0-9-15z" fill="#5aa8f0" stroke="#2f6fb5" stroke-width="4" stroke-linejoin="round"/></svg>', 0.44]
+];
+const SLOT = [-0.55, -0.35, 0.33, 0.54];   /* куда Тео кладёт игрушки на одеяло (в ростах от середины кровати) */
+/* календарь недели: 5 столбиков (Mo–Fr), сверху цвет дня; сегодняшний — в красной рамке; прожитый — наклейка-рожица */
+const DAYC = ['#ff7a59', '#ffb347', '#ffd34d', '#32b67a', '#5aa8f0'];
+const MOOD = ['sick', 'sick', 'better', 'good', 'sun'];
+const FACE = (k, x, y) => {
+  if (k === 'sun') return `<g transform="translate(${x} ${y})"><g stroke="#ffb020" stroke-width="3" stroke-linecap="round"><path d="M0 -15v4M0 11v4M-15 0h4M11 0h4M-10.5 -10.5l3 3M7.5 7.5l3 3M-10.5 10.5l3 -3M7.5 -7.5l3 -3"/></g><circle r="9" fill="#ffd34d" stroke="#f0b820" stroke-width="2"/><path d="M-4 2 Q0 6 4 2" fill="none" stroke="#5a3a1e" stroke-width="1.8" stroke-linecap="round"/><circle cx="-3" cy="-2" r="1.3" fill="#5a3a1e"/><circle cx="3" cy="-2" r="1.3" fill="#5a3a1e"/></g>`;
+  const c = {sick: ['#d6ecb0', '#8ab060'], better: ['#ffe9a0', '#d6b040'], good: ['#ffd34d', '#d6a21e']}[k];
+  const m = {sick: 'M-5 5 Q0 0 5 5', better: 'M-5 3 H5', good: 'M-5 1 Q0 7 5 1'}[k];
+  return `<g transform="translate(${x} ${y})"><circle r="11" fill="${c[0]}" stroke="${c[1]}" stroke-width="2.5"/><circle cx="-4" cy="-3" r="1.6" fill="#3a2a1a"/><circle cx="4" cy="-3" r="1.6" fill="#3a2a1a"/><path d="${m}" fill="none" stroke="#3a2a1a" stroke-width="2" stroke-linecap="round"/>${k === 'sick' ? '<path d="M8 -9 q2 4 0 6 q-2 -2 0 -6 Z" fill="#5aa8f0"/>' : ''}</g>`;
+};
+const CAL = (day, lived) => { let s = '<svg viewBox="0 0 200 150"><rect x="6" y="14" width="188" height="130" rx="12" fill="#fff" stroke="#c9b08a" stroke-width="4"/>';
+  for (const x of [52, 148]) s += `<rect x="${x - 5}" y="3" width="10" height="22" rx="5" fill="#8a9bb0" stroke="#5f6f84" stroke-width="2"/>`;
+  for (let i = 0; i < 5; i++){ const x = 16 + i*35.5;
+    s += `<rect x="${x}" y="32" width="32" height="16" rx="4" fill="${DAYC[i]}"/><rect x="${x}" y="52" width="32" height="80" rx="5" fill="#fdf7ec" stroke="#eadcc6" stroke-width="2"/>`;
+    if (i < lived) s += FACE(MOOD[i], x + 16, 92);
+    if (i + 1 === day) s += `<rect x="${x - 4}" y="28" width="40" height="108" rx="8" fill="none" stroke="#e8504a" stroke-width="5"/>`; }
+  return s + '</svg>'; };
+/* табличка градусника: колба и 10 клеток с цифрами; hot — красная (температура), иначе зелёная; done — в конце рожица */
+const BOARD = (n, hot, done) => { const c = hot ? '#ff6b5a' : '#32b67a', d = hot ? '#c43a2e' : '#1f8a5a';
+  let s = `<svg viewBox="0 0 520 84"><rect x="3" y="3" width="514" height="78" rx="39" fill="#fff" stroke="#9fb4c8" stroke-width="5"/>`;
+  s += `<rect x="58" y="24" width="390" height="36" rx="18" fill="#f3efe8" stroke="#d9cfc0" stroke-width="3"/><circle cx="42" cy="42" r="27" fill="${n ? c : '#e6dccd'}" stroke="${n ? d : '#c9bca8'}" stroke-width="4"/>`;
+  for (let i = 1; i <= 10; i++){ const x = 64 + (i - 1)*38, on = i <= n;
+    s += `<rect x="${x}" y="27" width="34" height="30" rx="9" fill="${on ? c : '#f3efe8'}"/><text x="${x + 17}" y="50" text-anchor="middle" font-family="Trebuchet MS,system-ui,sans-serif" font-weight="800" font-size="21" fill="${on ? '#fff' : '#a89a88'}">${i}</text>`; }
+  if (done) s += hot ? '<g transform="translate(482 42)"><circle r="26" fill="#ff8a5a" stroke="#c43a2e" stroke-width="4"/><circle cx="-8" cy="-5" r="3" fill="#3a2a1a"/><circle cx="8" cy="-5" r="3" fill="#3a2a1a"/><path d="M-8 10 Q0 3 8 10" fill="none" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"/><path d="M-12 -18 q3 -6 0 -10 M0 -20 q3 -6 0 -10 M12 -18 q3 -6 0 -10" fill="none" stroke="#c43a2e" stroke-width="3" stroke-linecap="round" transform="translate(0 -4)"/></g>'
+    : '<g transform="translate(482 42)"><circle r="26" fill="#ffd34d" stroke="#d6a21e" stroke-width="4"/><circle cx="-8" cy="-6" r="3" fill="#3a2a1a"/><circle cx="8" cy="-6" r="3" fill="#3a2a1a"/><path d="M-10 4 Q0 16 10 4" fill="none" stroke="#3a2a1a" stroke-width="3.5" stroke-linecap="round"/></g>';
+  return s + '</svg>'; };
+/* облачко «куда чихнуть?» (хвостик справа внизу — к Эмили) и две картинки */
+const THINK = '<svg viewBox="0 0 300 170" preserveAspectRatio="none"><circle cx="262" cy="160" r="8" fill="#fff" stroke="#c9d8e6" stroke-width="3"/><circle cx="244" cy="142" r="6" fill="#fff" stroke="#c9d8e6" stroke-width="3"/><rect x="8" y="6" width="284" height="128" rx="48" fill="#fff" stroke="#c9d8e6" stroke-width="4"/></svg>';
+const HEADE = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-26 6 Q-30 -26 -2 -28 Q22 -28 24 -6 Z" fill="#e2a25a"/><path d="M-22 -12 Q-44 -14 -40 12 Q-34 2 -24 0 Z" fill="#e2a25a"/><circle cx="-34" cy="-14" r="4" fill="#ff8fb8"/><circle cx="0" cy="0" r="22" fill="#f6cfb0" stroke="#d9a67e" stroke-width="2.5"/><path d="M20 -2 Q28 2 21 7" fill="#f6cfb0" stroke="#d9a67e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="9" cy="-6" r="2.8" fill="#3a2a1a"/><ellipse cx="13" cy="13" rx="4" ry="5" fill="#b5523a"/><circle cx="2" cy="6" r="4" fill="#ffb0a0" opacity=".7"/><path d="M-18 -18 Q-2 -30 18 -12" fill="none" stroke="#e2a25a" stroke-width="9" stroke-linecap="round"/></g>`;
+const SPRAY = pts => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#7cc4f5" stroke="#4f9ad6" stroke-width="1.2"/>`).join('');
+const PIC_MARK = `<svg viewBox="0 0 120 100"><path d="M6 100 Q8 76 34 74 Q58 76 60 100 Z" fill="#ff8fb8"/>${HEADE(32, 48)}${SPRAY([[58, 60, 2.5], [66, 52, 3], [70, 64, 2.6], [78, 56, 3.2], [84, 46, 2.4], [86, 66, 2.8], [92, 56, 2.2]])}` +
+  `<g transform="translate(100 62)"><path d="M-16 38 Q-14 20 0 18 Q16 20 18 38 Z" fill="#1f2f6a"/><path d="M-6 18 h12 l-6 6 Z" fill="#fff"/><circle r="15" fill="#f8d3b5" stroke="#d9a67e" stroke-width="2.5"/><path d="M-15 -4 Q-16 -18 -4 -18 Q2 -24 8 -18 Q18 -18 15 -4 Q10 -12 0 -12 Q-10 -12 -15 -4 Z" fill="#e8a050"/><circle cx="-6" cy="-1" r="2.3" fill="#3a2a1a"/><circle cx="5" cy="-1" r="2.3" fill="#3a2a1a"/><ellipse cx="-1" cy="8" rx="3" ry="3.5" fill="#b5523a"/></g></svg>`;
+const PIC_ARM = `<svg viewBox="0 0 120 100"><path d="M16 100 Q18 76 44 74 Q68 76 70 100 Z" fill="#ff8fb8"/>${HEADE(40, 46)}` +
+  '<path d="M34 98 L84 62" stroke="#d9607e" stroke-width="21" stroke-linecap="round"/><path d="M34 98 L84 62" stroke="#ff8fb8" stroke-width="15" stroke-linecap="round"/>' +
+  '<path d="M84 62 L56 31" stroke="#c98a5e" stroke-width="16" stroke-linecap="round"/><path d="M84 62 L56 31" stroke="#f6cfb0" stroke-width="11" stroke-linecap="round"/><circle cx="54" cy="29" r="7.5" fill="#f6cfb0" stroke="#c98a5e" stroke-width="2"/>' +
+  `${SPRAY([[71, 55, 1.8], [74, 50, 1.5], [69, 60, 1.6]])}</svg>`;
+const MOON = '<svg viewBox="0 0 120 80"><path d="M70 8 A30 30 0 1 0 98 52 A24 24 0 1 1 70 8 Z" fill="#fff3b0" stroke="#f0d060" stroke-width="3"/><g fill="#fff">' + [[14, 14, 2.5], [30, 40, 2], [10, 62, 2.2], [46, 10, 1.8], [108, 14, 2], [110, 66, 2.4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('') + '</g></svg>';
+
+(() => { const css = document.createElement('style'); css.textContent = `
+  .prop.nohit{pointer-events:none} .prop.nohit.tapme{pointer-events:auto}
+  .badge{position:absolute;pointer-events:none}
+  .badge svg{width:100%;height:100%;display:block}
+  #night{position:absolute;inset:0;z-index:88;background:linear-gradient(#17204a,#34447e);opacity:0;pointer-events:none;transition:opacity .6s}
+  #night.on{opacity:.84}
+  #night svg{position:absolute;right:10%;top:6%;width:min(22vw,30vh);height:auto}
+  .wobble{animation:wobble .3s ease-in-out infinite}`; document.head.appendChild(css); })();
+
+/* ---------- герои и предметы ---------- */
+let emily, mark, theo, quilt, basket, cal, board, thermo, tissues, cup, bin, scarf, blocks, teddy, think, opts = [], toys = [], day = 1;
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'think', ...Object.keys(POSE.emily)];
+const MP = ['idle', 'blink', 'talk', 'mouth', 'sad', 'walk', 'surprised', 'laugh', 'wave', ...Object.keys(POSE.mark)];
+const TP = ['idle', 'blink', 'happy', 'bark', 'lie', 'run1', 'run2', 'run3'];
+function reseat(){ if (!L.W) return; for (const h of Object.values(T.heroes)) if (h.slot) h.x = h.slot()/L.W; }
+const put = (h, f) => { h.slot = f; h.x = f()/L.W; h.place(); };
+const go = (h, f, ms) => { h.slot = f; return h.walkTo(f()/L.W, ms); };
+function setup(){
+  stage.querySelectorAll('.char,.prop,#night').forEach(e => e.remove()); T.heroes = {}; T.props = []; opts = []; toys = []; day = 1; numAt('', '');
+  const n = document.createElement('div'); n.id = 'night'; n.innerHTML = MOON; stage.appendChild(n);
+  cal = T.prop(CAL(1, 0), {px: CX, py: () => L.floorY - 1.18*L.hE, w: 0.62, ratio: 0.75, z: 32});
+  tissues = T.prop(TISSUES, {px: () => NX() - 0.11*L.hE, py: () => L.floorY - 0.45*L.hE, w: 0.24, ratio: 64/80, z: 34});
+  cup = T.prop(CUP, {px: () => NX() + 0.14*L.hE, py: () => L.floorY - 0.45*L.hE, w: 0.13, ratio: 70/60, z: 34}); cup.el.style.pointerEvents = 'none';
+  thermo = T.prop(THERMO, {px: () => NX() + 0.02*L.hE, py: () => L.floorY - 0.44*L.hE, w: 0.26, ratio: 32/120, z: 35}); thermo.el.style.pointerEvents = 'none';
+  bin = T.prop(BIN, {px: () => NX() + 0.2*L.hE, py: () => L.floorY + 0.06*L.hE, w: 0.17, ratio: 70/60, z: 36}); bin.el.style.pointerEvents = 'none';
+  blocks = T.prop(BLOCKS, {px: () => MX() + 0.28*L.hE, py: () => L.floorY + 0.05*L.hE, w: 0.26, ratio: 0.8, z: 52}); blocks.el.style.pointerEvents = 'none';
+  theo = T.hero('theo', {h: 0.42, poses: TP}); put(theo, KX); theo.lift = 0.03; theo.place(); theo.set('lie'); theo.el.style.zIndex = 44;
+  basket = T.prop(BASKET, {px: KX, py: () => L.floorY + 0.07*L.hE, w: 0.66, ratio: 50/140, z: 45}); basket.el.style.pointerEvents = 'none';
+  mark = T.hero('mark', {h: 0.62, poses: MP}); put(mark, MX);
+  emily = T.hero('emily', {poses: EP}); put(emily, BX); emily.set('sick');
+  scarf = badge(emily, SCARF, 28, 30, 44, 60);
+  board = T.prop(BOARD(0, true, false), {px: () => L.W/2, py: () => 0.03*L.H + L.hE*BW()*84/520, get w(){ return BW(); }, ratio: 84/520, z: 70}); board.el.hidden = true;
+  quilt = T.prop(DOWN, {px: BX, py: () => L.floorY + 0.05*L.hE, w: 1.4, ratio: 0.5, z: 55}); quilt.el.classList.add('nohit', 'tight');
+}
+/* картинка внутри героя (двигается вместе с ним): x, y, w — в % его рамки, ar — высота/ширина в % */
+function badge(h, svg, x, y, w, ar, rot = 0){ const b = document.createElement('div'); b.className = 'badge'; b.innerHTML = svg;
+  Object.assign(b.style, {left: x + '%', top: y + '%', width: w + '%', aspectRatio: `100/${ar}`, transform: rot ? `rotate(${rot}deg)` : ''}); h.body.appendChild(b); return b; }
+async function fly(p, px, py, ms = 500){
+  const r0 = p.el.getBoundingClientRect(); p.o.px = px; p.o.py = py; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+const numAt = (left, top) => Object.assign($('#count').style, {left, top});
+const pop = (p, ms = 380) => (p.el || p).animate([{transform: 'scale(.2)'}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,1.6,.5,1)'}).finished.catch(() => {});
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const tween = (ms, f) => new Promise(res => { const t0 = performance.now(); const step = () => { const u = Math.min(1, (performance.now() - t0)/ms); f(u); if (u < 1) requestAnimationFrame(step); else res(); }; step(); });
+const sneeze = () => { sfx.noise(120, 900, .25); setTimeout(() => sfx.noise(260, 2600, .4), 160); };
+const beep = () => { sfx.tone(1800, 1800, 120, 'square', .07); setTimeout(() => sfx.tone(1800, 1800, 120, 'square', .07), 220); };
+/* Тео бежит (позы бега из гонок), рядом может нести игрушку в зубах */
+async function theoTo(x, ms = 700, toy){ const x0 = theo.x; theo.slot = null; theo.face(x < x0);
+  await tween(ms, u => { theo.x = x0 + (x - x0)*u; theo.place(); theo.show('run' + (1 + Math.floor(performance.now()/90) % 3)); if (toy) toy.place(); });
+  theo.show('idle'); theo.set('idle'); theo.face(false); }
+/* табличка градусника вверху по центру: каждое нажатие — следующая клетка, Эмили считает */
+async function measure(hot){
+  thermo.el.style.zIndex = 57; thermo.el.style.rotate = '-50deg';
+  await fly(thermo, () => emily.x*L.W - 0.19*L.hE, () => L.floorY - 0.47*L.hE, 650); sfx.pop();
+  board.el.innerHTML = BOARD(0, hot, false); board.el.hidden = false; pop(board);
+  await play('n58_fieber');
+  for (let i = 1; i <= 10; i++){
+    await T.tap([board], 'n58_fieber', 'r58_fieber');
+    board.el.innerHTML = BOARD(i, hot, false); sfx.pop();
+    board.el.querySelectorAll('rect')[i + 1].animate([{transform: 'scale(1.4)', transformOrigin: 'center', transformBox: 'fill-box'}, {transform: 'none', transformBox: 'fill-box', transformOrigin: 'center'}], {duration: 300});
+    await emily.say('e_' + i);
+  }
+  beep(); board.el.innerHTML = BOARD(10, hot, true); await sleep(400);
+}
+async function unmeasure(){ board.el.hidden = true; thermo.el.style.zIndex = 35; thermo.el.style.rotate = '';
+  await fly(thermo, () => NX() + 0.02*L.hE, () => L.floorY - 0.44*L.hE, 500); }
+/* ночь: экран темнеет, Эмили спит; утром день в календаре сдвигается — «Ein neuer Tag! Tipp auf den Kalender!» — Эмили называет день */
+async function nextDay(n, clip){
+  emily.set('blink'); $('#night').classList.add('on'); await sleep(1500);
+  cal.el.innerHTML = CAL(day, day); await sleep(300);
+  $('#night').classList.remove('on'); await sleep(650);
+  emily.set(n === 5 ? 'idle' : 'sick');
+  await play('n58_kalender');
+  await T.tap([cal], 'n58_kalender', 'r_tipp_licht');
+  day = n; cal.el.innerHTML = CAL(day, day - 1); pop(cal, 450); sfx.ding();
+  await emily.say(clip);
+}
+
+async function story(){
+  /* ---------- Понедельник: градусник, горло, холодно, чих, платок ---------- */
+  await play('n58_intro');
+  cal.el.classList.add('glow'); pop(cal, 450);
+  await T.repeat('e58_montag'); cal.el.classList.remove('glow');
+  await measure(true);
+  emily.set('sick'); await play('n58_piep');
+  emily.set('throat'); await T.repeat('e58_hals'); emily.set('sick');
+  await unmeasure();
+  await T.bone(emily);
+  /* холодно: дрожит, тянем одеяло до подбородка */
+  emily.set('cold'); emily.el.classList.add('wobble');
+  await T.repeat('e58_kalt');
+  await play('n58_decke');
+  await T.tap([quilt], 'n58_decke', 'r_tipp_licht');
+  emily.el.classList.remove('wobble'); sfx.whoosh(); quilt.el.innerHTML = UP;
+  quilt.el.animate([{transform: 'scaleY(.82)'}, {transform: 'scaleY(1.04)'}, {transform: 'none'}], {duration: 450, easing: 'ease-out'});
+  emily.set('laugh'); T.hearts(emily); await praise(); await sleep(400);
+  /* чих: куда? */
+  quilt.el.innerHTML = DOWN; emily.set('sneeze'); await sleep(300);
+  think = T.prop(THINK, {px: CLX, py: () => L.floorY - 0.66*L.hE, get w(){ return CLW()/L.hE; }, ratio: 0.366, z: 57}); think.el.style.pointerEvents = 'none';
+  opts = [['mark', PIC_MARK], ['arm', PIC_ARM]].map(([k, svg], i) => { const p = T.prop(svg, {px: () => CLX() + (i ? 0.24 : -0.24)*CLW(), py: () => L.floorY - 0.66*L.hE - 0.105*CLW(), get w(){ return 0.38*CLW()/L.hE; }, ratio: 100/120, z: 58}); p.k = k; p.el.classList.add('tight'); return p; });
+  pop(think); opts.forEach(p => pop(p)); sfx.pop();
+  await play('n58_niesen');
+  while (true){ const el = await T.tap(opts, 'n58_niesen', 'r19_was'), p = opts.find(x => x.el === el);
+    if (p.k === 'arm'){ sfx.ding(); p.el.classList.add('glow'); break; }
+    shake(el); sfx.bonk(); await play('n58_mark_nein'); }
+  sneeze(); T.burst([emily.x*L.W - 0.12*L.hE, L.floorY - 0.78*L.hE], [emily.x*L.W - 0.3*L.hE, L.floorY - 0.7*L.hE], '#9fd2f7', 5);
+  await sleep(500); emily.set('sick');
+  await T.repeat('e58_niese');
+  [think, ...opts].forEach(p => p.el.hidden = true);
+  /* платок: сморкаемся, платок — в мусорку */
+  await play('n58_tuch');
+  await T.tap([tissues], 'n58_tuch', 'r_tipp_licht');
+  emily.set('give');
+  const t = T.prop(TISSUE, {px: () => NX() - 0.11*L.hE, py: () => L.floorY - 0.6*L.hE, w: 0.14, ratio: 50/60, z: 58}); t.el.style.pointerEvents = 'none'; pop(t, 250);
+  await fly(t, () => emily.x*L.W + 0.02*L.hE, () => L.floorY - 0.68*L.hE, 600);
+  emily.set('blow'); sfx.noise(500, 300, .35); await sleep(350); sfx.noise(400, 260, .3); await sleep(500);
+  await fly(t, () => NX() + 0.2*L.hE, () => L.floorY - 0.02*L.hE, 650); t.el.hidden = true; sfx.pop();
+  emily.set('sick'); await praise(); await T.bone(emily);
+  /* вечер: Марк уходит спать */
+  mark.set('wave'); await sleep(500); mark.set('walk'); await go(mark, () => -0.15*L.hE, 1100); mark.set('idle'); blocks.el.hidden = true;
+
+  /* ---------- Вторник: Марк лезет обниматься ---------- */
+  await nextDay(2, 'e58_di');
+  const ball = badge(mark, BALL, 22, 48, 56, 100);
+  put(mark, () => -0.2*L.hE); mark.set('walk'); await go(mark, () => MX() - 0.25*L.hE, 1000);
+  mark.set('talk'); mark.hop(); await mark.say('k58_spielen');
+  ball.remove(); mark.set('hug'); await go(mark, SIDE, 700);
+  await play('n58_mark');
+  emily.set('comfort'); await T.repeat('e58_nah'); emily.set('sick');
+  mark.set('laugh'); mark.hop(); await mark.say('k_mark_auch');
+  mark.set('hug'); await go(mark, () => BX() - 0.76*L.hE, 600);
+  await play('n24_fester');
+  await T.firm('e58_anstecken', {who: mark, step: 2, dir: -1});
+  mark.slot = null; mark.set('sad'); await sleep(700);
+  await praise();
+  emily.set('wave'); mark.set('walk'); await go(mark, () => -0.2*L.hE, 1300); mark.set('idle'); emily.set('sick');
+  await T.bone(emily);
+
+  /* ---------- Среда: Марк приносит мишку и не подходит близко ---------- */
+  await nextDay(3, 'e58_mi');
+  teddy = T.prop(TEDDY, {px: () => mark.x*L.W + 0.04*L.hE, py: () => L.floorY - 0.2*L.hE, w: 0.24, ratio: 1, z: 56}); teddy.el.style.pointerEvents = 'none';
+  put(mark, () => -0.2*L.hE); mark.set('give');
+  await tween(1100, u => { mark.x = (-0.2*L.hE + (MX() + 0.2*L.hE)*u)/L.W; mark.place(); teddy.place(); });
+  put(mark, () => MX() - 0.05*L.hE); teddy.place();
+  await mark.say('k58_teddy');
+  emily.set('give'); sfx.whoosh();
+  await fly(teddy, () => BX() + 0.05*L.hE, () => L.floorY - 0.33*L.hE, 700); sfx.pop();
+  await T.repeat('e58_lieb');
+  emily.set('laugh'); T.hearts(emily); mark.set('laugh'); mark.hop(); await mark.say('k_laugh');
+  mark.set('wave'); await sleep(600);
+  mark.set('walk'); await go(mark, () => -0.2*L.hE, 1200); mark.set('idle'); emily.set('sick');
+  await T.bone(teddy);
+
+  /* ---------- Четверг: Тео носит игрушки, считаем ---------- */
+  await nextDay(4, 'e58_do');
+  emily.set('idle');
+  theo.el.style.zIndex = 50; theo.set('happy'); theo.hop(); await sleep(300);
+  await theoTo(SIDE()/L.W, 600); theo.set('happy');
+  numAt(`${Math.max(0.14, (BX() - 1.1*L.hE)/L.W)*100}%`, `${(L.floorY - 0.78*L.hE)/L.H*100}%`);
+  await play('n58_theo');
+  for (let i = 1; i <= 4; i++){
+    await T.tap([theo], 'n58_theo', 'r58_theo');
+    await theoTo(-0.08, 650);
+    const [svg, r] = TOYS[i - 1], toy = T.prop(svg, {px: () => theo.x*L.W + (theo.el.classList.contains('flip') ? -1 : 1)*0.16*L.hE, py: () => L.floorY - 0.14*L.hE, w: 0.2, ratio: r, z: 56});
+    toy.el.style.pointerEvents = 'none'; toys.push(toy);
+    await theoTo(SIDE()/L.W, 650, toy); theo.set('happy');
+    toy.el.style.zIndex = 56; await fly(toy, () => BX() + SLOT[i - 1]*L.hE, () => L.floorY - 0.35*L.hE, 550); sfx.pop();
+    showNum(i); await emily.say('e_' + i);
+  }
+  hideNum(); numAt('', '');
+  theo.set('lie'); emily.set('laugh'); T.hearts(theo); await praise(); emily.set('idle');
+  await T.bone(theo);
+
+  /* ---------- Пятница: градусник зелёный — здорова! ---------- */
+  await nextDay(5, 'e58_fr');
+  await measure(false);
+  await unmeasure();
+  theo.set('happy'); theo.el.style.zIndex = 58; await theoTo((BX() + 0.45*L.hE)/L.W, 600); theo.set('happy');
+  scarf.remove(); sfx.whoosh();
+  emily.el.style.zIndex = 57; emily.set('jump'); emily.hop(); await T.glide(emily, (BX() - 0.55*L.hE)/L.W, 0, 700, 'ease-out'); put(emily, () => BX() - 0.55*L.hE);
+  cal.el.innerHTML = CAL(5, 5); pop(cal, 450); sfx.fanfare();
+  await T.repeat('e58_gesund'); emily.set('idle');
+  theo.set('bark'); play('t_bark'); theo.hop(); await sleep(500); theo.set('happy');
+  put(mark, () => -0.2*L.hE); mark.set('walk'); await go(mark, () => Math.max(BX() - 1.45*L.hE, 0.34*L.hE), 1100); mark.set('surprised'); await sleep(400); mark.set('idle');
+  emily.set('wave'); await T.repeat('e58_jetzt');
+  mark.set('laugh'); mark.el.style.zIndex = 57; await go(mark, () => BX() - 1.05*L.hE, 600); mark.hop(); await mark.say('k_ja');
+  T.hearts(mark); T.hearts(emily); await T.bone(mark);
+  emily.set('jump'); emily.hop(); mark.set('laugh'); mark.hop(); theo.set('bark'); play('t_bark');
+  await play('n58_ende');
+  emily.set('idle'); mark.set('idle'); theo.set('happy');
+}
+T.start(IMG.emily_jump[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

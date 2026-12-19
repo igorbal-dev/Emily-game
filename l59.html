@@ -1,0 +1,445 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Bücherei. Уровень 59</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 59 «Bücherei» — детская библиотека, поход с Хайке: здесь говорят тихо (T.soft: «Hier sprechen wir leise.»); находим книги по картинке на обложке (Tiere, Autos, Dinos);
+     Эмили и Изабель хотят одну книгу — карточки (тянуть / договориться) → «Wollen wir das Buch zusammen anschauen?»; Пауль бегает и шумит → шёпотом «Psst, Paul! Hier ist es leise.»;
+     раскладываем вернувшиеся книги по ящикам с картинками, считаем 1–5, Эмили ошиблась: «Oh, das gehört hierhin.»; «Ich möchte das Buch ausleihen, bitte.» (Хайке с читательским билетом);
+     дома читаем с Марком. План: docs/agents/LEVELS_TODO_2.md -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = {"emily_idle_shoes": ["assets/img/f3c638bc729d.webp", 208, 407], "emily_blink_shoes": ["assets/img/0f33b1ccf809.webp", 208, 407], "emily_mouth1_shoes": ["assets/img/3b7a1bb44669.webp", 208, 407], "emily_mouth2_shoes": ["assets/img/349db2cdaea9.webp", 208, 407], "emily_talk_shoes": ["assets/img/d3e54ca225ed.webp", 270, 413], "emily_wave_shoes": ["assets/img/2ab85334263f.webp", 252, 394], "emily_jump_shoes": ["assets/img/31f33a5548ba.webp", 279, 346], "emily_surprised_shoes": ["assets/img/b65576956668.webp", 208, 407], "emily_hips_shoes": ["assets/img/87f25023d9b7.webp", 216, 408], "emily_give_shoes": ["assets/img/d74461107eea.webp", 226, 414], "emily_reach_shoes": ["assets/img/c4ca80205581.webp", 242, 424], "emily_sit_shoes": ["assets/img/9e51ee65be4a.webp", 252, 408], "emily_laugh_shoes": ["assets/img/e3f04395de90.webp", 222, 406], "emily_idle": ["assets/img/c64929b2d467.webp", 208, 407], "emily_blink": ["assets/img/bb16d273f7a0.webp", 208, 407], "emily_mouth1": ["assets/img/b6fea28bbe9b.webp", 208, 407], "emily_mouth2": ["assets/img/159e6b3f3df4.webp", 208, 407], "emily_talk": ["assets/img/d36ef0e49481.webp", 270, 413], "emily_wave": ["assets/img/1fdaea62d38d.webp", 252, 394], "emily_jump": ["assets/img/7b1a90a6eb6d.webp", 279, 346], "emily_surprised": ["assets/img/080d300a6733.webp", 208, 407], "abiha_idle": ["assets/img/fa848f76752c.webp", 252, 361], "abiha_blink": ["assets/img/80c0b58f8e9f.webp", 252, 361], "abiha_mouth1": ["assets/img/d3289978defd.webp", 252, 361], "abiha_mouth2": ["assets/img/3569203761d0.webp", 252, 361], "abiha_wave": ["assets/img/3d7524d2c8fa.webp", 252, 361], "abiha_peace": ["assets/img/540be744bd81.webp", 252, 361], "abiha_jump": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_laugh": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_give": ["assets/img/3a64ba636468.webp", 186, 362], "abiha_sitchair": ["assets/img/5b2d7915f000.webp", 150, 340], "isabel_idle": ["assets/img/7961dcd89080.svg", 240, 420], "isabel_blink": ["assets/img/c5a76f73e7d4.svg", 240, 420], "isabel_talk": ["assets/img/baef4844e6b3.svg", 240, 420], "isabel_wave": ["assets/img/288d5ba24e38.svg", 240, 420], "isabel_jump": ["assets/img/0127eade7189.svg", 240, 420], "isabel_pull": ["assets/img/60623f7da1d5.webp", 288, 416], "isabel_laugh": ["assets/img/87872aa55368.webp", 198, 422], "isabel_sit": ["assets/img/df893f33eaee.webp", 204, 432], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "paul_jump": ["assets/img/5d83645ea6ea.svg", 240, 420], "paul_walk": ["assets/img/ae5500d81bef.webp", 186, 390], "paul_sorry": ["assets/img/9a02f2e8c4a3.webp", 188, 388], "paul_laugh": ["assets/img/495f595694da.webp", 251, 396], "paul_sit": ["assets/img/e68098e0eb0f.webp", 170, 382], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600], "sommer_warn": ["assets/img/eec7dbdb43e1.webp", 270, 601], "sommer_give": ["assets/img/ae7ee4c97f5e.webp", 373, 602], "mark_idle": ["assets/img/13c388a98a6d.webp", 186, 397], "mark_blink": ["assets/img/33d1a4b2bf81.webp", 186, 397], "mark_talk": ["assets/img/1aaa73be62ad.webp", 186, 397], "mark_mouth": ["assets/img/bfd0f2508288.webp", 186, 397], "mark_surprised": ["assets/img/009aba113652.webp", 186, 397], "theo_idle": ["assets/img/8ce5fe0202bd.webp", 258, 346], "theo_blink": ["assets/img/5bd18fc57314.webp", 259, 347], "theo_happy": ["assets/img/e2a2a3c50086.webp", 322, 316], "theo_lie": ["assets/img/9355ae5995a1.webp", 325, 255]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,hips,give,reach,sit,laugh}_shoes emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised} abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh,give,sitchair} isabel_{idle,blink,talk,wave,jump,pull,laugh,sit} paul_{idle,blink,talk,wave,jump,walk,sorry,laugh,sit} sommer_{idle,blink,talk,wave,warn,give} mark_{idle,blink,talk,mouth,surprised} theo_{idle,blink,happy,lie}*/
+const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "b22_danke": "assets/snd/9396131538db.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "e_danke_schoen": "assets/snd/acc27f7b887e.mp3", "e_helfen": "assets/snd/e748cee03ed0.mp3", "k19_hihi": "assets/snd/43566723f3f3.mp3", "k_da": "assets/snd/5a588ba0aa12.mp3", "n19_was": "assets/snd/a410e8e1a1bc.mp3", "n_leiser": "assets/snd/8f1f77241852.mp3", "p35_danke": "assets/snd/472216010fdf.mp3", "p41_oh": "assets/snd/89cedca7493b.mp3", "r19_was": "assets/snd/b08bdfeafaf6.mp3", "r_leiser": "assets/snd/3f70e79d554f.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3"};  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n_leiser r_leiser b22_danke p35_danke p41_oh e_helfen e_danke_schoen k_da k19_hihi*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке, k — Марк) */
+const SAY = {
+  n59_intro: 'Heute geht die Kita in die Bücherei. Hier gibt es ganz viele Bücher!',
+  s59_leise: 'Psst! In der Bücherei sprechen wir leise. Sagt es mal ganz leise!',
+  e59_leise: 'Hier sprechen wir leise.',
+  b59_tiere: 'Ich mag Tiere. Wo ist ein Buch mit Tieren?',
+  p59_autos: 'Und ich will ein Buch mit Autos!',
+  r59_buch: 'Найди книгу с такой картинкой на обложке и нажми!',
+  n59_dino: 'Und Emily? Sie mag Dinos. Wo ist das Dino-Buch?',
+  i59_auch: 'Das Dino-Buch will ich auch!',
+  n59_opt_ziehen: 'Emily zieht fester am Buch.',
+  n59_opt_zusammen: 'Emily fragt: Wollen wir zusammen lesen?',
+  n59_ziehen_nein: 'Oh nein! So geht das Buch kaputt. Noch mal!',
+  e59_zusammen: 'Wollen wir das Buch zusammen anschauen?',
+  i59_ja: 'Ja! Zusammen ist es schöner.',
+  p59_brumm: 'Brumm, brumm! Ich bin ein Rennauto! Juhu!',
+  e59_psst: 'Psst, Paul! Hier ist es leise.',
+  s59_aufraeumen: 'Hier sind Bücher zurückgekommen. Wer hilft beim Einräumen?',
+  n59_kiste: 'Jedes Buch kommt in die Kiste mit dem gleichen Bild. Tipp auf die richtige Kiste!',
+  r59_kiste: 'Посмотри на картинку на книжке и нажми на ящик с такой же картинкой!',
+  b59_falsch: 'Emily, das ist ein Dino-Buch. Das gehört nicht zu den Autos!',
+  e59_hierhin: 'Oh, das gehört hierhin.',
+  s59_ausleihen: 'Das Dino-Buch nehmen wir mit nach Hause. Kommt, wir gehen zur Ausleihe!',
+  e59_ausleihen: 'Ich möchte das Buch ausleihen, bitte.',
+  s59_ausweis: 'Hier ist unser Büchereiausweis. Tipp darauf!',
+  r59_ausweis: 'Нажми на читательский билет — его приложат к сканеру!',
+  n59_piep: 'Piep! Das Buch ist ausgeliehen. In drei Wochen bringen wir es zurück.',
+  e59_mark: 'Komm, Mark! Wir lesen zusammen.',
+  n59_zuhause: 'Mark will die Dinos sehen. Tipp auf das Buch und blättere um!',
+  n59_ende: 'Super! Emily hat leise gesprochen, das Buch mit Isabel geteilt und es selbst ausgeliehen.'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+Object.assign(CHUNKS, {
+  e59_leise: ['Hier sprechen wir …', 'leise.'],
+  e59_zusammen: ['Wollen wir …', 'das Buch …', 'zusammen anschauen?'],
+  e59_psst: ['Psst, Paul!', 'Hier ist es leise.'],
+  e59_hierhin: ['Oh, …', 'das gehört hierhin.'],
+  e59_ausleihen: ['Ich möchte …', 'das Buch ausleihen, …', 'bitte.'],
+  e59_mark: ['Komm, Mark!', 'Wir lesen zusammen.']
+});
+/* Уровень 59 «Bücherei»: Хайке приводит группу в детскую библиотеку. Здесь говорят тихо — Эмили повторяет шёпотом (T.soft: громко не засчитывается).
+   1. Полка с книгами обложками вперёд: Абиха хочет книгу про животных, Пауль — про машины; находим по картинке, книга летит в руки. «Und Emily? Sie mag Dinos.» — книга с динозавром.
+   2. Изабель хватает ту же книгу: «Das Dino-Buch will ich auch!» — карточки (тянуть / вместе) → шёпотом «Wollen wir das Buch zusammen anschauen?» — «Ja! Zusammen ist es schöner.» — садятся читать.
+   3. Пауль носится с книгой про машины: «Brumm, brumm! Ich bin ein Rennauto!» — Эмили подходит и шёпотом: «Psst, Paul! Hier ist es leise.» — «Oh! Entschuldigung. Ich spiele leiser.»
+   4. Хайке: «Hier sind Bücher zurückgekommen. Wer hilft beim Einräumen?» — «Ich helfe dir!» Три ящика с картинками (Tiere, Autos, Dinos), с тележки по одной книге — нажимаем нужный ящик, считаем 1–5.
+      Третью книгу (динозавры) Эмили торопливо кладёт к машинам — Абиха: «Das gehört nicht zu den Autos!» — нажимаем правильный ящик: «Oh, das gehört hierhin.»
+   5. У стойки выдачи (библиотекарь нарисован кодом, без голоса): «Ich möchte das Buch ausleihen, bitte.» — Хайке даёт читательский билет — нажимаем — «Piep!», штамп — «Danke schön!»
+   6. Дома: «Komm, Mark! Wir lesen zusammen.» — листаем книгу (3 разворота), Марк: «Da!» */
+const LEVEL = 59, FRIENDS = ['abiha', 'isabel', 'paul'];
+
+/* ---------- позы героев: все в одном месте. Значение — поза, которая есть сейчас; STUB — нужной картинки пока нет (главный заменит) ---------- */
+const POSE = {
+  emily_reach: 'reach',         /* есть: emily_reach_shoes — тянется к полке */
+  emily_give: 'give',           /* есть: emily_give_shoes — даёт книгу, держит книгу перед собой */
+  emily_read: 'sit',            /* есть: emily_sit_shoes — сидит на стульчике и читает */
+  emily_quiet: 'idle',          /*STUB: emily_psst_shoes — палец у губ «Psst!» (такой картинки нет и в списке Gemini)*/
+  emily_happy: 'laugh',
+  isabel_pull: 'pull',          /* есть: isabel_pull — тянет книгу к себе */
+  isabel_happy: 'laugh',
+  isabel_read: 'sit',           /* есть: isabel_sit — на стульчике */
+  paul_run: 'walk',             /* есть: paul_walk — бегает с книгой (бег — шагом, позы «бежит» нет) */
+  paul_sorry: 'sorry',
+  paul_read: 'sit',
+  abiha_happy: 'laugh',
+  abiha_point: 'give',          /* есть: abiha_give — показывает рукой: «Das gehört nicht zu den Autos!» */
+  abiha_read: 'sitchair',       /* есть: abiha_sitchair — читает на стульчике */
+  heike_quiet: 'warn',          /* есть: sommer_warn — палец вверх: «Psst! Hier sprechen wir leise.» */
+  heike_give: 'give'            /* есть: sommer_give — даёт читательский билет */
+};
+const posesOf = (who, base) => [...new Set([...base, ...Object.keys(POSE).filter(k => k.startsWith(who + '_')).map(k => POSE[k])])];
+
+/* ---------- картинки на обложках (100×100) ---------- */
+const STAR5 = (cx, cy, R, k = 0.45) => { let d = ''; for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i % 2 ? R*k : R; d += (i ? 'L' : 'M') + (cx + Math.cos(a)*r).toFixed(1) + ' ' + (cy + Math.sin(a)*r).toFixed(1); } return d + 'Z'; };
+const ICON = {
+  tiere: (() => { let s = ''; for (let i = 0; i < 12; i++){ const a = i/12*Math.PI*2; s += `<circle cx="${(50 + Math.cos(a)*33).toFixed(1)}" cy="${(52 + Math.sin(a)*33).toFixed(1)}" r="13" fill="#e8892a"/>`; }
+    return s + '<circle cx="50" cy="52" r="34" fill="#e8892a"/><circle cx="31" cy="31" r="8" fill="#ffd27a" stroke="#c98a2a" stroke-width="2.5"/><circle cx="69" cy="31" r="8" fill="#ffd27a" stroke="#c98a2a" stroke-width="2.5"/>' +
+      '<circle cx="50" cy="54" r="26" fill="#ffd27a" stroke="#c98a2a" stroke-width="3"/><circle cx="41" cy="49" r="4" fill="#3a2a1a"/><circle cx="59" cy="49" r="4" fill="#3a2a1a"/><path d="M44 58 h12 l-6 6 Z" fill="#7a4a2a"/>' +
+      '<path d="M50 64 q-6 6 -12 2 M50 64 q6 6 12 2" stroke="#7a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>'; })(),
+  autos: '<path d="M6 68 V54 Q8 44 20 44 L32 28 H66 L78 44 Q94 46 94 58 V68 Z" fill="#e8443a" stroke="#a92a22" stroke-width="4" stroke-linejoin="round"/><path d="M38 33 H50 V44 H30 Z M56 33 H64 L72 44 H56 Z" fill="#cfe9ff"/>' +
+    '<g fill="#333"><circle cx="27" cy="70" r="11"/><circle cx="73" cy="70" r="11"/></g><g fill="#ccc"><circle cx="27" cy="70" r="4"/><circle cx="73" cy="70" r="4"/></g><rect x="86" y="52" width="8" height="6" rx="2" fill="#ffd34d"/>',
+  dinos: '<path d="M8 76 Q18 66 28 62 Q28 44 44 40 L56 38 Q58 22 72 20 Q90 18 92 32 Q94 42 82 44 L70 46 Q72 58 64 66 L66 84 H56 L54 70 Q46 72 40 70 L40 84 H30 L30 70 Q18 74 8 76 Z" fill="#5cbf5c" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round"/>' +
+    '<path d="M32 46 l3 -9 l5 7 M42 41 l4 -9 l5 7" fill="#ffb347" stroke="#c9771a" stroke-width="2" stroke-linejoin="round"/><circle cx="79" cy="29" r="4" fill="#1a1a1a"/><circle cx="80" cy="28" r="1.3" fill="#fff"/>' +
+    '<path d="M80 38 Q86 40 90 37" fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round"/><path d="M62 52 l6 4 M60 57 l5 4" stroke="#2e7d32" stroke-width="3.5" stroke-linecap="round"/><g fill="#3f9a3f"><circle cx="46" cy="54" r="4"/><circle cx="36" cy="60" r="3"/></g>',
+  prinzessin: '<rect x="20" y="48" width="60" height="40" fill="#fff4f8" stroke="#d65a92" stroke-width="4"/><rect x="10" y="36" width="18" height="52" fill="#fff4f8" stroke="#d65a92" stroke-width="4"/><rect x="72" y="36" width="18" height="52" fill="#fff4f8" stroke="#d65a92" stroke-width="4"/>' +
+    '<path d="M7 38 L19 14 L31 38 Z M69 38 L81 14 L93 38 Z" fill="#ff6fae" stroke="#d63b7f" stroke-width="3" stroke-linejoin="round"/><rect x="40" y="28" width="20" height="22" fill="#fff4f8" stroke="#d65a92" stroke-width="4"/><path d="M37 30 L50 6 L63 30 Z" fill="#ff6fae" stroke="#d63b7f" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M42 88 V74 Q50 64 58 74 V88 Z" fill="#9b6bff"/><path d="M50 6 V-2 L59 2 L50 5" fill="#ffd34d" stroke="#c98a12" stroke-width="2"/>',
+  rakete: '<path d="M50 6 Q72 26 66 64 H34 Q28 26 50 6 Z" fill="#f4f4f8" stroke="#8a97a6" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="36" r="9" fill="#5aa8f0" stroke="#2a5fb0" stroke-width="3"/>' +
+    '<path d="M34 50 L20 72 L34 66 Z M66 50 L80 72 L66 66 Z" fill="#e8443a" stroke="#a92a22" stroke-width="3" stroke-linejoin="round"/><path d="M40 66 Q50 98 60 66 Z" fill="#ffb347"/>' +
+    `<path d="${STAR5(16, 20, 6)}" fill="#ffd34d"/><path d="${STAR5(86, 30, 5)}" fill="#ffd34d"/><path d="${STAR5(84, 84, 4)}" fill="#ffd34d"/>`,
+  meer: '<path d="M16 50 Q40 22 70 44 L88 30 L84 50 L88 70 L70 56 Q40 78 16 50 Z" fill="#ff8a3a" stroke="#c95a1a" stroke-width="4" stroke-linejoin="round"/><circle cx="30" cy="46" r="4.5" fill="#1a1a1a"/>' +
+    '<path d="M46 38 Q52 50 46 62" fill="none" stroke="#c95a1a" stroke-width="3"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="20" cy="22" r="5"/><circle cx="32" cy="12" r="3.5"/></g><path d="M4 88 Q16 80 28 88 T52 88 T76 88 T100 88" fill="none" stroke="#fff" stroke-width="4"/>'
+};
+const CV = {tiere: ['#5cc28a', '#2e8a56'], autos: ['#5aa0f0', '#2a5fb0'], dinos: ['#ffd27a', '#c9971a'], prinzessin: ['#ffb3d6', '#d65a92'], rakete: ['#3a3f8f', '#22265c'], meer: ['#46c6d4', '#1f8a96']};
+const COVER = k => { const [c, d] = CV[k]; return `<svg viewBox="0 0 100 120"><rect x="4" y="4" width="92" height="112" rx="8" fill="${c}" stroke="${d}" stroke-width="4"/><rect x="4" y="4" width="14" height="112" rx="4" fill="${d}" opacity=".55"/>` +
+  `<rect x="26" y="12" width="60" height="9" rx="4.5" fill="#fff" opacity=".7"/><g transform="translate(18 25) scale(.76)">${ICON[k]}</g><rect x="26" y="102" width="40" height="6" rx="3" fill="#fff" opacity=".5"/></svg>`; };
+/* полка: две наклонные полочки для книг обложками вперёд */
+const RACK = '<svg viewBox="0 0 300 300" preserveAspectRatio="none"><rect x="8" y="6" width="284" height="292" rx="10" fill="#c98a50" stroke="#8a5428" stroke-width="5"/><rect x="22" y="20" width="256" height="264" rx="6" fill="#f3dcb8"/>' +
+  '<rect x="14" y="140" width="272" height="16" rx="4" fill="#a8703c"/><rect x="14" y="270" width="272" height="20" rx="4" fill="#a8703c"/></svg>';
+/* ящик для книг с картинкой-табличкой */
+const BIN = k => `<svg viewBox="0 0 120 110"><g fill="#e8504a"><rect x="22" y="4" width="12" height="34" rx="2"/></g><rect x="36" y="10" width="12" height="30" rx="2" fill="#ffd23f"/><rect x="50" y="2" width="12" height="38" rx="2" fill="#3fc06b"/><rect x="64" y="8" width="12" height="32" rx="2" fill="#9b6bff"/><rect x="78" y="5" width="12" height="35" rx="2" fill="#ff8fc0"/>` +
+  `<path d="M8 30 H112 L104 104 H16 Z" fill="#7ab8f5" stroke="#3a78c0" stroke-width="4" stroke-linejoin="round"/><rect x="28" y="42" width="64" height="54" rx="9" fill="#fff" stroke="#3a78c0" stroke-width="3"/><g transform="translate(34 44) scale(.52)">${ICON[k]}</g></svg>`;
+const CART = '<svg viewBox="0 0 160 130"><path d="M140 20 L152 6" stroke="#5a6470" stroke-width="6" stroke-linecap="round"/><rect x="12" y="20" width="132" height="12" rx="4" fill="#8a97a6" stroke="#5a6470" stroke-width="3"/>' +
+  '<rect x="12" y="72" width="132" height="12" rx="4" fill="#8a97a6" stroke="#5a6470" stroke-width="3"/><path d="M20 32 V108 M136 32 V108" stroke="#5a6470" stroke-width="6"/>' +
+  '<g fill="#e8504a"><rect x="24" y="48" width="12" height="24" rx="2"/></g><rect x="38" y="52" width="12" height="20" rx="2" fill="#5aa0f0"/><rect x="52" y="46" width="12" height="26" rx="2" fill="#ffd23f"/><rect x="66" y="50" width="12" height="22" rx="2" fill="#3fc06b"/>' +
+  '<g fill="#333"><circle cx="24" cy="116" r="10"/><circle cx="132" cy="116" r="10"/></g><g fill="#ccc"><circle cx="24" cy="116" r="4"/><circle cx="132" cy="116" r="4"/></g></svg>';
+/* стойка выдачи, сканер, билет, штамп */
+const COUNTER = '<svg viewBox="0 0 300 130" preserveAspectRatio="none"><rect x="4" y="4" width="292" height="20" rx="6" fill="#e8b46a" stroke="#a8703c" stroke-width="4"/><rect x="12" y="22" width="276" height="104" fill="#c98a50" stroke="#a8703c" stroke-width="4"/>' +
+  '<rect x="120" y="44" width="60" height="50" rx="8" fill="#fff3da" stroke="#a8703c" stroke-width="3"/><path d="M130 82 V56 Q140 52 150 58 Q160 52 170 56 V82 Q160 78 150 84 Q140 78 130 82 Z M150 58 V84" fill="#5aa0f0" stroke="#2a5fb0" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+const SCANNER = on => `<svg viewBox="0 0 80 50"><path d="M6 44 L16 14 H64 L74 44 Z" fill="#4a4f58" stroke="#2c3036" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="18" width="36" height="12" rx="3" fill="${on ? '#5ad16e' : '#e8504a'}"/>` +
+  (on ? '<circle cx="40" cy="24" r="16" fill="#9dff8a" opacity=".35"/>' : '') + '</svg>';
+const CARD = '<svg viewBox="0 0 90 60"><rect x="3" y="3" width="84" height="54" rx="8" fill="#5aa0f0" stroke="#2a5fb0" stroke-width="3"/><rect x="10" y="10" width="26" height="22" rx="4" fill="#fff"/>' +
+  '<path d="M14 28 V15 Q19 13 23 16 Q27 13 32 15 V28 Q27 26 23 29 Q19 26 14 28 Z" fill="#ffd34d" stroke="#c98a12" stroke-width="1.5"/><g fill="#fff"><rect x="44" y="12" width="34" height="5" rx="2.5"/><rect x="44" y="22" width="24" height="5" rx="2.5"/></g>' +
+  '<g fill="#1a1a1a"><rect x="12" y="40" width="3" height="12"/><rect x="17" y="40" width="2" height="12"/><rect x="21" y="40" width="4" height="12"/><rect x="27" y="40" width="2" height="12"/><rect x="31" y="40" width="3" height="12"/><rect x="36" y="40" width="2" height="12"/><rect x="40" y="40" width="4" height="12"/><rect x="46" y="40" width="2" height="12"/></g></svg>';
+const STAMP = '<svg viewBox="0 0 50 60"><ellipse cx="25" cy="12" rx="11" ry="10" fill="#a8703c" stroke="#6e4422" stroke-width="3"/><rect x="20" y="18" width="10" height="20" fill="#a8703c" stroke="#6e4422" stroke-width="3"/><rect x="6" y="36" width="38" height="14" rx="3" fill="#6e4422"/><rect x="8" y="50" width="34" height="6" rx="2" fill="#e8504a"/></svg>';
+/* раскрытая книга: развороты с динозаврами (240×150) */
+const DINO_T = ICON.dinos;
+const DINO_S = '<path d="M8 72 Q26 34 58 38 Q80 40 88 60 L96 58 Q94 70 84 68 L80 82 H72 L70 70 Q52 74 36 70 L34 82 H26 L26 68 Q16 72 8 72 Z" fill="#7cc4e8" stroke="#2a78b0" stroke-width="4" stroke-linejoin="round"/>' +
+  '<path d="M28 44 L34 28 L42 40 L50 22 L58 38 L68 26 L72 44" fill="#ffb347" stroke="#c9771a" stroke-width="3" stroke-linejoin="round"/><circle cx="86" cy="58" r="3" fill="#1a1a1a"/>';
+const DINO_B = '<path d="M10 84 Q16 60 40 58 Q56 58 62 50 L68 18 Q70 8 80 8 Q92 8 90 18 L80 20 L76 52 Q76 68 66 72 L66 88 H58 L56 74 Q44 76 34 74 L34 88 H26 L26 72 Q16 78 10 84 Z" fill="#b48ae8" stroke="#6b3fc4" stroke-width="4" stroke-linejoin="round"/><circle cx="82" cy="14" r="3" fill="#1a1a1a"/>';
+const DINO_P = '<path d="M50 40 L8 20 Q20 44 38 50 Z M50 40 L92 20 Q80 44 62 50 Z" fill="#ff8a6a" stroke="#c94a2a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="48" rx="12" ry="9" fill="#ff8a6a" stroke="#c94a2a" stroke-width="3"/>' +
+  '<path d="M50 40 Q56 28 70 30 L58 36 Z" fill="#ff8a6a" stroke="#c94a2a" stroke-width="3"/><circle cx="56" cy="34" r="2.5" fill="#1a1a1a"/><path d="M20 80 Q40 70 60 80 T100 80" fill="none" stroke="#9fd4f5" stroke-width="4"/>';
+const EGGS = '<path d="M12 80 Q50 98 88 80 Q80 70 50 72 Q20 70 12 80 Z" fill="#b8803a" stroke="#8a5428" stroke-width="3"/><g stroke="#c9b48a" stroke-width="3"><ellipse cx="34" cy="62" rx="12" ry="16" fill="#fff6e0"/><ellipse cx="66" cy="62" rx="12" ry="16" fill="#fff6e0"/></g>' +
+  '<g fill="#7cc46c"><circle cx="30" cy="58" r="3"/><circle cx="38" cy="66" r="2.5"/><circle cx="62" cy="56" r="3"/><circle cx="70" cy="66" r="2.5"/></g>';
+const BABY = '<path d="M28 84 Q26 52 50 50 Q74 52 72 84 Z" fill="#fff6e0" stroke="#c9b48a" stroke-width="3"/><path d="M28 60 L36 66 L44 58 L52 66 L60 58 L68 66 L72 60" fill="none" stroke="#c9b48a" stroke-width="3" stroke-linejoin="round"/>' +
+  '<path d="M38 60 Q36 30 56 28 Q72 28 72 40 Q72 48 62 48 L58 48 Q58 56 54 60 Z" fill="#5cbf5c" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round"/><circle cx="64" cy="37" r="3" fill="#1a1a1a"/><path d="M64 44 q4 1 6 -1" fill="none" stroke="#2e7d32" stroke-width="2"/>';
+const SPREADS = [[DINO_T, DINO_S], [DINO_B, DINO_P], [EGGS, BABY]];
+const OPEN = (i = 0) => `<svg viewBox="0 0 240 150"><path d="M120 22 Q70 6 10 16 V140 Q70 130 120 146 Q170 130 230 140 V16 Q170 6 120 22 Z" fill="#c9971a" stroke="#8a6410" stroke-width="4" stroke-linejoin="round"/>` +
+  `<path d="M120 18 Q72 4 18 12 V132 Q72 124 120 138 Z" fill="#fffdf6" stroke="#d9c9a8" stroke-width="2"/><path d="M120 18 Q168 4 222 12 V132 Q168 124 120 138 Z" fill="#fffdf6" stroke="#d9c9a8" stroke-width="2"/>` +
+  `<path d="M120 18 V138" stroke="#d9c9a8" stroke-width="3"/><g transform="translate(24 28) scale(.9)">${SPREADS[i][0]}</g><g transform="translate(126 28) scale(.9)">${SPREADS[i][1]}</g></svg>`;
+const STICKER = `<svg viewBox="0 0 100 100"><g transform="translate(14 10) scale(.72)">${COVER('dinos').replace(/<\/?svg[^>]*>/g, '')}</g><path d="M70 64 Q76 50 90 54 Q98 62 92 76 Q84 90 70 84 Q62 76 70 64 Z" fill="#fff" stroke="#9fb4c8" stroke-width="3"/><path d="M76 68 h12 M76 74 h10 M76 80 h8" stroke="#9fb4c8" stroke-width="2.5" stroke-linecap="round"/><path d="${STAR5(86, 22, 8)}" fill="#ffd34d" stroke="#c98a12" stroke-width="2"/></svg>`;
+(() => { const css = document.createElement('style'); css.textContent = `
+  .prop.lit59{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 14px #ffd84d) !important}
+  .prop.nod59{animation:nod59 .5s ease-in-out 2}
+  @keyframes nod59{0%,100%{transform:none}50%{transform:translateY(3%) rotate(-2deg)}}
+  .prop.rattle59{animation:rattle59 .22s ease-in-out infinite}
+  @keyframes rattle59{0%,100%{transform:translateX(-7%) rotate(-5deg)}50%{transform:translateX(7%) rotate(5deg)}}`; document.head.appendChild(css); })();
+
+/* ---------- раскладка (в ростах героя hE) ---------- */
+const K = () => L.W/L.hE;
+const STEP = () => 0.36 + 0.12*Math.max(0, K() - 3.33);
+const SX = i => (0.34 + i*STEP())*L.hE;                 /* место ребёнка i: 0 Изабель, 1 Пауль, 2 Абиха, 3 Эмили */
+const HX = () => L.W - 0.36*L.hE;                        /* Хайке */
+const CX = () => (SX(3) + 0.27*L.hE + HX() - 0.33*L.hE)/2;   /* полка с книгами */
+const BW = () => Math.max(0.3, 64/L.hE);                 /* книга на полке: не меньше 64 px */
+const RW = () => 3*(BW() + 0.04) + 0.12;                 /* ширина полки */
+const ROWY = r => L.floorY - L.hE*(r ? 0.36 : 0.36 + BW()*1.2 + 0.1);   /* низ книги в ряду: 0 — верхний, 1 — нижний */
+/* ящики и тележка */
+const XW = () => Math.min(0.62, Math.max(0.46, (L.W/L.hE - 2.1)/3 - 0.06));   /* ящик: на телефоне крупнее */
+const XC = () => (1.2*L.hE + L.W - 0.75*L.hE)/2;
+const XX = i => XC() + (i - 1)*(XW() + 0.06)*L.hE;
+const CARTX = () => L.W - 0.4*L.hE;
+/* стойка выдачи */
+const TC = () => (1.8*L.hE + L.W - 0.15*L.hE)/2;
+
+/* ---------- фоны: библиотека и дом ---------- */
+function shelfWall(g, x0, x1, top, bot, hE, seed){
+  g.fillStyle = '#d9b48a'; g.fillRect(x0, top, x1 - x0, bot - top); g.fillStyle = '#c49a6a';
+  const rows = Math.max(2, Math.round((bot - top)/(hE*0.32))), rh = (bot - top)/rows, cols = ['#e8a0a0', '#a8c8e8', '#f0d890', '#a8d8b0', '#d0b0e0', '#f0b890'];
+  for (let r = 0; r < rows; r++){ const y = top + r*rh;
+    let x = x0 + hE*0.04, i = seed + r*7; while (x < x1 - hE*0.06){ const w = hE*(0.035 + ((i*37) % 5)*0.008), h = rh*(0.62 + ((i*13) % 4)*0.07); g.fillStyle = cols[i % 6]; g.fillRect(x, y + rh - h - hE*0.025, w, h); x += w + hE*0.008; i++; }
+    g.fillStyle = '#b07a48'; g.fillRect(x0, y + rh - hE*0.03, x1 - x0, hE*0.03); }
+  g.strokeStyle = '#a06a38'; g.lineWidth = hE*0.025; g.strokeRect(x0, top, x1 - x0, bot - top);
+}
+function drawScene(g, W, H, L){
+  reseat();
+  const fy = L.floorY, hE = L.hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (T.place === 'home'){
+    g.fillStyle = '#fde9d2'; g.fillRect(0, 0, W, fy);
+    g.fillStyle = 'rgba(255,170,120,.16)'; for (let x = 0; x < W; x += hE*0.22) g.fillRect(x, 0, hE*0.08, fy);
+    const wx = W*0.06; let gr = g.createLinearGradient(0, fy - hE*1.7, 0, fy - hE*1.1); gr.addColorStop(0, '#1f2a5c'); gr.addColorStop(1, '#5a4a8c'); g.fillStyle = gr; g.fillRect(wx, fy - hE*1.7, hE*0.7, hE*0.6);
+    g.fillStyle = '#fff6c8'; g.beginPath(); g.arc(wx + hE*0.52, fy - hE*1.55, hE*0.07, 0, 7); g.fill(); g.fillStyle = '#fff'; for (let i = 0; i < 6; i++){ g.beginPath(); g.arc(wx + hE*(0.08 + i*0.1), fy - hE*(1.62 - (i % 3)*0.12), hE*0.012, 0, 7); g.fill(); }
+    g.strokeStyle = '#fff'; g.lineWidth = hE*0.04; g.strokeRect(wx, fy - hE*1.7, hE*0.7, hE*0.6);
+    /* диван и торшер */
+    const sx = W/2 + 0.55*hE; g.fillStyle = '#9b6bff'; g.fillRect(sx - hE*0.2, fy - hE*0.55, hE*1.4, hE*0.35); g.fillRect(sx - hE*0.2, fy - hE*0.85, hE*1.4, hE*0.32);
+    g.fillStyle = '#8455e0'; g.fillRect(sx - hE*0.28, fy - hE*0.62, hE*0.12, hE*0.45); g.fillRect(sx + hE*1.16, fy - hE*0.62, hE*0.12, hE*0.45);
+    const lx = W/2 - 1.45*hE; g.fillStyle = '#ffd34d'; g.beginPath(); g.moveTo(lx - hE*0.12, fy - hE*1.3); g.lineTo(lx + hE*0.12, fy - hE*1.3); g.lineTo(lx + hE*0.07, fy - hE*1.55); g.lineTo(lx - hE*0.07, fy - hE*1.55); g.closePath(); g.fill();
+    g.strokeStyle = '#8a7a6a'; g.lineWidth = hE*0.025; g.beginPath(); g.moveTo(lx, fy - hE*1.3); g.lineTo(lx, fy); g.stroke();
+    g.fillStyle = '#d9a35f'; g.fillRect(0, fy - hE*0.05, W, H);
+    g.fillStyle = '#5aa8f0'; g.beginPath(); g.ellipse(W/2, fy + hE*0.03, hE*1.3, hE*0.14, 0, 0, 7); g.fill();
+    g.strokeStyle = '#ffd34d'; g.lineWidth = hE*0.02; g.setLineDash([hE*0.05, hE*0.04]); g.beginPath(); g.ellipse(W/2, fy + hE*0.03, hE*1.18, hE*0.11, 0, 0, 7); g.stroke(); g.setLineDash([]);
+    return;
+  }
+  /* библиотека: светлая стена, стеллажи с корешками, круглые лампы, ковёр */
+  let gr = g.createLinearGradient(0, 0, 0, fy); gr.addColorStop(0, '#f6f0e0'); gr.addColorStop(1, '#efe2c4'); g.fillStyle = gr; g.fillRect(0, 0, W, fy);
+  const top = Math.max(H*0.12, fy - hE*1.75), bot = fy - hE*0.06;
+  if (T.place === 'kisten'){ shelfWall(g, W*0.02, W*0.3, top, bot, hE, 3); shelfWall(g, W*0.72, W*0.98, top, bot, hE, 11); }
+  else if (T.place === 'theke'){ shelfWall(g, W*0.02, W*0.22, top, bot, hE, 5); shelfWall(g, W*0.84, W*0.98, top, bot, hE, 17);
+    /* большое окно за стойкой */
+    const wx = TC() - hE*0.55, wy = Math.max(H*0.06, fy - hE*1.8); gr = g.createLinearGradient(0, wy, 0, wy + hE*0.7); gr.addColorStop(0, '#a6d2f2'); gr.addColorStop(1, '#e6f4fc'); g.fillStyle = gr; g.fillRect(wx, wy, hE*1.1, hE*0.7);
+    g.strokeStyle = '#fff'; g.lineWidth = hE*0.04; g.strokeRect(wx, wy, hE*1.1, hE*0.7); g.beginPath(); g.moveTo(wx + hE*0.55, wy); g.lineTo(wx + hE*0.55, wy + hE*0.7); g.stroke(); }
+  else { shelfWall(g, W*0.02, Math.max(W*0.2, SX(1.2)), top, bot, hE, 1); shelfWall(g, CX() + RW()*L.hE*0.55, W*0.98, top, bot, hE, 9); }
+  /* лампы */
+  for (const x of [0.38, 0.62]){ const lx = W*x, ly = Math.max(H*0.05, top - hE*0.12); g.strokeStyle = '#b8a88a'; g.lineWidth = hE*0.01; g.beginPath(); g.moveTo(lx, 0); g.lineTo(lx, ly); g.stroke();
+    g.fillStyle = '#ffd890'; g.beginPath(); g.ellipse(lx, ly + hE*0.03, hE*0.12, hE*0.06, 0, Math.PI, 0); g.fill(); g.fillStyle = 'rgba(255,240,180,.35)'; g.beginPath(); g.ellipse(lx, ly + hE*0.05, hE*0.2, hE*0.05, 0, 0, 7); g.fill(); }
+  g.fillStyle = '#ead5ae'; g.fillRect(0, fy - hE*0.06, W, H); g.fillStyle = '#d9bd8a'; g.fillRect(0, fy - hE*0.06, W, hE*0.025);
+  g.fillStyle = '#8fd0a8'; g.beginPath(); g.ellipse(W*0.3, fy + hE*0.04, hE*1.1, hE*0.12, 0, 0, 7); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = hE*0.018; g.setLineDash([hE*0.05, hE*0.04]); g.beginPath(); g.ellipse(W*0.3, fy + hE*0.04, hE*1.0, hE*0.09, 0, 0, 7); g.stroke(); g.setLineDash([]);
+}
+
+/* ---------- герои и предметы ---------- */
+let emily, abiha, isabel, paul, heike, mark, theo, books = {}, rack, bins = {}, cart, cur, counter, librarian, scanner, card, stamp, big;
+const EP = posesOf('emily', ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'hips']);
+const AP = posesOf('abiha', ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'jump']);
+const PP = posesOf('paul', ['idle', 'blink', 'talk', 'wave', 'jump']);
+const IP = posesOf('isabel', ['idle', 'blink', 'talk', 'wave', 'jump']);
+const HP = posesOf('heike', ['idle', 'blink', 'talk', 'wave']);
+function reseat(){ if (!L.W) return; for (const h of Object.values(T.heroes)) if (h.slot){ h.x = h.slot()/L.W; h.place(); } }
+const put = (h, f) => { h.slot = f; h.x = f()/L.W; h.place(); };
+const go = (h, f, ms) => { h.slot = f; return h.walkTo(f()/L.W, ms); };
+const clear = () => { stage.querySelectorAll('.char,.prop,.fly59').forEach(e => e.remove()); T.heroes = {}; T.props = []; };
+const BOOKPOS = {rakete: [-1, 0], tiere: [0, 0], prinzessin: [1, 0], dinos: [-1, 1], meer: [0, 1], autos: [1, 1]};   /* [место слева направо, ряд: 0 — верхний, 1 — нижний] */
+function setup(){
+  clear(); T.place = ''; books = {}; bins = {}; numAt('', '');
+  rack = T.prop(RACK, {px: CX, py: () => L.floorY + L.hE*0.03, get w(){ return RW(); }, get ratio(){ return (BW()*2.4 + 0.62)/RW(); }, z: 30}); rack.el.style.pointerEvents = 'none';
+  for (const [k, [i, r]] of Object.entries(BOOKPOS)){
+    const p = T.prop(COVER(k), {px: () => CX() + i*(BW() + 0.04)*L.hE, py: () => ROWY(r), get w(){ return BW(); }, ratio: 1.2, z: 32}); p.k = k; p.el.classList.add('tight'); books[k] = p; }
+  heike = T.hero('sommer', {x: 0.9, h: 1.3, poses: HP}); put(heike, HX); heike.face(true);
+  isabel = T.hero('isabel', {x: 0.1, h: 0.95, poses: IP}); put(isabel, () => SX(0));
+  paul = T.hero('paul', {x: 0.2, h: 0.97, poses: PP}); put(paul, () => SX(1));
+  abiha = T.hero('abiha', {x: 0.3, poses: AP}); put(abiha, () => SX(2));
+  emily = T.hero('emily', {x: 0.4, outfit: 'shoes', poses: EP}); put(emily, () => SX(3)); emily.el.style.zIndex = 52;
+}
+/* ящики для вернувшихся книг: Эмили и Абиха слева, тележка справа */
+const RETURN = ['tiere', 'autos', 'dinos', 'autos', 'dinos'];
+function setupKisten(){
+  clear(); bins = {};
+  ['tiere', 'autos', 'dinos'].forEach((k, i) => { const p = T.prop(BIN(k), {px: () => XX(i), py: () => L.floorY + L.hE*0.04, get w(){ return XW(); }, ratio: 110/120, z: 34}); p.k = k; p.el.classList.add('tight'); bins[k] = p; });
+  cart = T.prop(CART, {px: CARTX, py: () => L.floorY + L.hE*0.05, w: 0.62, ratio: 130/160, z: 33}); cart.el.style.pointerEvents = 'none';
+  emily = T.hero('emily', {x: 0.1, outfit: 'shoes', poses: EP}); put(emily, () => 0.42*L.hE); emily.el.style.zIndex = 52;
+  abiha = T.hero('abiha', {x: 0.2, poses: AP}); put(abiha, () => 0.86*L.hE);
+  heike = T.hero('sommer', {x: 1.2, h: 1.3, poses: HP}); heike.face(true);
+}
+/* стойка выдачи: Хайке, Изабель и Эмили слева, за стойкой — библиотекарь (нарисована кодом, без голоса) */
+function setupTheke(){
+  clear();
+  librarian = T.prop(personSVG({skin: '#f1c7a0', hair: '#c0602a', style: 'bun', shirt: '#3fa86b', pants: '#2f4a6b'}), {px: () => TC() + 0.3*L.hE, py: () => L.floorY, w: 0.6, ratio: 130/60, z: 30}); librarian.el.style.pointerEvents = 'none';
+  counter = T.prop(COUNTER, {px: TC, py: () => L.floorY + L.hE*0.04, w: 1.5, ratio: 0.58/1.5, z: 33}); counter.el.style.pointerEvents = 'none';
+  scanner = T.prop(SCANNER(false), {px: () => TC() - 0.42*L.hE, py: () => L.floorY - L.hE*0.5, w: 0.3, ratio: 50/80, z: 35}); scanner.el.style.pointerEvents = 'none';
+  stamp = T.prop(STAMP, {px: () => TC() + 0.05*L.hE, py: () => L.floorY - L.hE*0.5, w: 0.16, ratio: 1.2, z: 35}); stamp.el.style.pointerEvents = 'none';
+  heike = T.hero('sommer', {x: 0.1, h: 1.3, poses: HP}); put(heike, () => 0.42*L.hE);
+  isabel = T.hero('isabel', {x: 0.2, h: 0.95, poses: IP}); put(isabel, () => 0.95*L.hE);
+  emily = T.hero('emily', {x: 0.3, outfit: 'shoes', poses: EP}); put(emily, () => 1.42*L.hE); emily.el.style.zIndex = 52;
+  books.dinos = T.prop(COVER('dinos'), {px: () => 0, py: () => 0, w: 0.3, ratio: 1.2, z: 60}); books.dinos.el.style.pointerEvents = 'none'; holdNow(books.dinos, emily, [68, 66], 0.8);
+}
+/* дома: Эмили, Марк и Тео; на столике раскрытая книга */
+function setupHome(){
+  clear();
+  big = T.prop(OPEN(0), {px: () => L.W/2 - 0.15*L.hE, py: () => L.floorY - L.hE*0.08, get w(){ return Math.max(1.0, 200/L.hE); }, ratio: 150/240, z: 40}); big.page = 0; big.el.classList.add('tight');
+  theo = T.hero('theo', {x: 0.9, h: 0.45, poses: ['idle', 'blink', 'happy', 'lie']}); put(theo, () => L.W/2 + 1.3*L.hE); theo.set('lie'); theo.face(true);
+  mark = T.hero('mark', {x: 0.7, h: 0.62, poses: ['idle', 'blink', 'talk', 'mouth', 'surprised']}); put(mark, () => L.W/2 + 0.65*L.hE); mark.face(true);
+  emily = T.hero('emily', {x: 0.2, poses: ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised']}); put(emily, () => L.W/2 - 1.0*L.hE); emily.el.style.zIndex = 52;
+}
+const numAt = (left, top) => Object.assign($('#count').style, {left, top});
+const pop = (p, ms = 380) => { p.el.hidden = false; return p.el.animate([{transform: 'scale(.2)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: ms, easing: 'cubic-bezier(.3,1.6,.5,1)'}).finished.catch(() => {}); };
+const gone = async p => { await p.el.animate([{transform: 'none', opacity: 1}, {transform: 'scale(.2)', opacity: 0}], {duration: 280}).finished.catch(() => {}); p.el.hidden = true; };
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const hsay = async (h, clip, pose = 'talk') => { h.set(pose); await h.say(clip); h.set('idle'); };
+const count = async i => { showNum(i); await emily.say('e_' + i); };
+async function fly(p, px, py, ms = 500){
+  const r0 = p.el.getBoundingClientRect(); p.o.px = px; p.o.py = py; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+/* предмет в руках героя: переносится внутрь героя (в body — отражается вместе с ним) и двигается вместе с ним (box — [центр x, низ y] в % рамки героя) */
+function holdNow(p, h, [cx, by], sc = 1){
+  const r0 = p.el.getBoundingClientRect(), hw = h.el.offsetWidth || 1, hh = h.el.offsetHeight || 1, w = (p.o.w*L.hE*sc)/hw*100, ht = (p.o.w*(p.o.ratio || 1)*L.hE*sc)/hh*100;
+  if (!p.place0) p.place0 = p.place; p.place = () => {}; h.body.appendChild(p.el);
+  Object.assign(p.el.style, {left: (cx - w/2) + '%', top: (by - ht) + '%', width: w + '%', height: ht + '%', zIndex: 3}); return r0;
+}
+async function hold(p, h, box, sc = 0.8){
+  const r0 = holdNow(p, h, box, sc), r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: 450, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+/* предмет из рук — обратно на сцену в точку (px, py) */
+async function release(p, px, py, z = 40){
+  const r0 = p.el.getBoundingClientRect(); stage.appendChild(p.el); p.el.style.zIndex = z; p.place = p.place0; p.o.px = px; p.o.py = py; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: 500, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+/* выбор книги на полке по картинке */
+async function pickBook(k, clip){
+  while (true){
+    const left = Object.values(books).filter(p => !p.used), el = await T.tap(left, clip, 'r59_buch'), p = left.find(x => x.el === el);
+    if (p.k === k){ sfx.ding(); p.used = true; return p; }
+    shake(el); sfx.bonk(); await play(clip);
+  }
+}
+const HAND = {abiha: [62, 68], paul: [72, 66], emily: [68, 66], isabel: [70, 66]};
+
+async function story(){
+  /* 1. в библиотеке говорят тихо */
+  await play('n59_intro');
+  heike.set(POSE.heike_quiet); await heike.say('s59_leise'); heike.set('idle');
+  emily.set(POSE.emily_quiet); await T.soft('e59_leise'); emily.set('idle');
+  [isabel, abiha, paul].forEach(h => h.hop());
+
+  /* 2. книги по картинке на обложке */
+  abiha.set('wave'); await abiha.say('b59_tiere'); abiha.set('idle');
+  emily.set(POSE.emily_reach); let b = await pickBook('tiere', 'b59_tiere'); emily.set(POSE.emily_give);
+  b.el.style.zIndex = 70; await hold(b, abiha, HAND.abiha); emily.set('idle'); sfx.pop();
+  abiha.set(POSE.abiha_happy); await play('b22_danke'); abiha.set(POSE.abiha_read); holdNow(b, abiha, [50, 72], 0.8);   /* садится читать */
+  paul.set('talk'); await paul.say('p59_autos'); paul.set('idle');
+  emily.set(POSE.emily_reach); b = await pickBook('autos', 'p59_autos'); emily.set(POSE.emily_give);
+  b.el.style.zIndex = 70; await hold(b, paul, HAND.paul); emily.set('idle'); sfx.pop();
+  paul.set('laugh'); await play('p35_danke'); paul.set('idle');
+  await play('n59_dino');
+  emily.set(POSE.emily_reach); const dino = await pickBook('dinos', 'n59_dino'); emily.set('idle');
+  dino.el.style.zIndex = 70; await hold(dino, emily, HAND.emily); sfx.pop(); emily.hop();
+  await T.bone(emily);
+
+  /* 3. Изабель хочет ту же книгу */
+  isabel.set('talk'); await go(isabel, () => SX(3) + 0.46*L.hE, 1300); isabel.face(true);
+  { const st = stage.getBoundingClientRect(), r = dino.el.getBoundingClientRect(); await release(dino, () => SX(3) + 0.23*L.hE, () => L.floorY - L.hE*0.32, 60); }
+  dino.el.classList.add('rattle59'); isabel.set(POSE.isabel_pull); emily.face(true); emily.set(POSE.emily_give); sfx.noise(400, 600, .12);
+  await play('i59_auch');
+  const cb = {bg: '#f6f0e0', ground: '#ead5ae'};
+  await T.choose([
+    {parts: [{img: 'emily_hips_shoes', x: 28, h: 66}, {svg: COVER('dinos'), x: 50, y: 36, w: 18, hh: 26}, {img: 'isabel_pull', x: 74, h: 64, flip: true}, {fx: 'zap', x: 40, y: 20}], clip: 'n59_opt_ziehen', ok: false, ...cb},
+    {parts: [{img: 'emily_sit_shoes', x: 30, h: 64}, {img: 'isabel_sit', x: 70, h: 64, flip: true}, {svg: OPEN(0), x: 50, y: 40, w: 30, hh: 22}, {fx: 'hearts', x: 50, y: 6}], clip: 'n59_opt_zusammen', ...cb}
+  ], 'n19_was', 'r19_was', 'n59_ziehen_nein');
+  dino.el.classList.remove('rattle59'); emily.set('idle'); isabel.set('idle');
+  await T.soft('e59_zusammen');
+  isabel.set(POSE.isabel_happy); isabel.hop(); await play('i59_ja'); isabel.set('idle');
+  /* садятся читать вместе */
+  emily.set(POSE.emily_read); isabel.set(POSE.isabel_read); dino.el.innerHTML = OPEN(0); dino.o.ratio = 150/240;
+  Object.defineProperty(dino.o, 'w', {value: 0.52, writable: true}); await fly(dino, () => SX(3) + 0.24*L.hE, () => L.floorY - L.hE*0.3, 400);
+  T.hearts(emily); T.hearts(isabel);
+  await T.bone(isabel);
+
+  /* 4. Пауль шумит */
+  const pb = books.autos;
+  paul.set(POSE.paul_run); sfx.noise(900, 180, .25);
+  const run = (async () => { for (const x of [SX(0) - 0.05*L.hE, SX(2) - 0.2*L.hE, SX(0), SX(1)]){ await paul.walkTo(x/L.W, 650); sfx.noise(400, 220, .2); } })();
+  await play('p59_brumm'); await run; paul.slot = () => SX(1); paul.face(false); paul.set('idle');
+  emily.set('idle'); await sleep(200);
+  emily.set(POSE.emily_quiet); await T.soft('e59_psst', {to: paul}); emily.set('idle');
+  paul.set(POSE.paul_sorry); await play('p41_oh');
+  paul.set(POSE.paul_read); holdNow(pb, paul, [50, 72], 0.8); T.hearts(paul, 2);
+  emily.set(POSE.emily_read); emily.face(true);
+  await T.bone(paul);
+
+  /* 5. раскладываем вернувшиеся книги */
+  emily.set('idle'); emily.face(false);
+  heike.set('talk'); await heike.say('s59_aufraeumen'); heike.set('idle');
+  emily.set('wave'); await T.soft('e_helfen'); emily.set('idle');
+  await T.go('kisten', setupKisten);
+  await play('n59_kiste');
+  for (let i = 0; i < RETURN.length; i++){
+    const k = RETURN[i];
+    cur = T.prop(COVER(k), {px: CARTX, py: () => L.floorY - L.hE*0.7, w: 0.32, ratio: 1.2, z: 60}); cur.el.style.pointerEvents = 'none'; cur.el.classList.add('lit59'); await pop(cur);
+    const into = async bk => { cur.el.style.zIndex = 60; await fly(cur, () => XX(['tiere', 'autos', 'dinos'].indexOf(bk)), () => L.floorY - L.hE*0.12, 550); cur.el.style.zIndex = 33; sfx.pop(); };   /* книга садится в ящик (за переднюю стенку) */
+    const miss = el => { shake(el); sfx.bonk(); cur.el.animate([{transform: 'none'}, {transform: 'scale(1.15)'}, {transform: 'none'}], {duration: 450}); };
+    if (i === 2){
+      /* Эмили торопится и кладёт книгу с динозавром к машинам */
+      emily.set(POSE.emily_give); sfx.whoosh(); await into('autos'); emily.set('idle'); cur.el.classList.remove('lit59');
+      abiha.set(POSE.abiha_point); await play('b59_falsch'); abiha.set('idle');
+      emily.set('surprised');
+      while (true){ const el = await T.tap(Object.values(bins), 'n59_kiste', 'r59_kiste'), p = Object.values(bins).find(x => x.el === el); if (p.k === k) break; miss(el); }
+      sfx.ding(); cur.el.classList.add('lit59'); await into(k); emily.set('idle');
+      await T.soft('e59_hierhin');
+    } else {
+      while (true){ const el = await T.tap(Object.values(bins), 'n59_kiste', 'r59_kiste'), p = Object.values(bins).find(x => x.el === el); if (p.k === k) break; miss(el); }
+      sfx.ding(); await into(k);
+    }
+    cur.el.classList.remove('lit59'); bins[k].el.animate([{transform: 'none'}, {transform: 'scale(1.06,.94)'}, {transform: 'none'}], {duration: 300});
+    await count(i + 1);
+  }
+  hideNum(); await praise();
+  await T.bone(emily);
+
+  /* 6. ausleihen: у стойки */
+  heike.x = 1.2; heike.place(); await go(heike, () => L.W - 0.5*L.hE, 1200); heike.face(true);
+  heike.set('talk'); await heike.say('s59_ausleihen'); heike.set('idle');
+  await T.go('theke', setupTheke);
+  emily.set(POSE.emily_give); await T.soft('e59_ausleihen'); emily.set('idle');
+  librarian.el.classList.add('nod59'); setTimeout(() => librarian.el.classList.remove('nod59'), 1200);
+  heike.set(POSE.heike_give);
+  card = T.prop(CARD, {px: () => 0.42*L.hE + 0.4*L.hE, py: () => L.floorY - L.hE*0.62, w: 0.36, ratio: 60/90, z: 60}); card.el.classList.add('tight'); await pop(card);
+  await heike.say('s59_ausweis');
+  await T.tap([card], 's59_ausweis', 'r59_ausweis');
+  heike.set('idle');
+  await fly(card, () => TC() - 0.42*L.hE, () => L.floorY - L.hE*0.62, 650); scanner.el.innerHTML = SCANNER(true); sfx.tone(1800, 1800, 160, 'square', .08); await sleep(500);
+  await gone(card); scanner.el.innerHTML = SCANNER(false);
+  /* книга — к сканеру, штамп, и обратно к Эмили */
+  { const bk = books.dinos; await release(bk, () => TC() - 0.42*L.hE, () => L.floorY - L.hE*0.5, 60); scanner.el.innerHTML = SCANNER(true); sfx.tone(1800, 1800, 160, 'square', .08); await sleep(400); scanner.el.innerHTML = SCANNER(false);
+    await fly(bk, () => TC() + 0.05*L.hE, () => L.floorY - L.hE*0.5, 400);
+    await stamp.el.animate([{transform: 'none'}, {transform: 'translateY(-60%)'}, {transform: 'translateY(10%)'}, {transform: 'none'}], {duration: 600}).finished.catch(() => {}); sfx.bonk();
+    await play('n59_piep');
+    await hold(bk, emily, HAND.emily); emily.hop(); }
+  await T.soft('e_danke_schoen');
+  librarian.el.classList.add('nod59'); T.hearts(emily);
+  await T.bone(emily);
+
+  /* 7. дома читаем с Марком */
+  await T.go('home', setupHome);
+  emily.set('wave'); await T.repeat('e59_mark'); emily.set('idle');
+  mark.hop(); await play('k19_hihi');
+  await play('n59_zuhause');
+  for (let i = 1; i < SPREADS.length + 1; i++){
+    await T.tap([big], 'n59_zuhause', 'r_tipp_licht');
+    sfx.whoosh(); await big.el.animate([{transform: 'none'}, {transform: 'scaleX(.05)'}], {duration: 220}).finished.catch(() => {});
+    big.el.innerHTML = OPEN(i % SPREADS.length); big.el.animate([{transform: 'scaleX(.05)'}, {transform: 'none'}], {duration: 220});
+    mark.set('surprised'); mark.hop(); await play('k_da'); mark.set('idle'); if (i === 2){ theo.set('happy'); setTimeout(() => theo.set('lie'), 1200); }
+    if (i === SPREADS.length) break;
+  }
+  emily.set('jump'); emily.hop(); mark.hop(); T.hearts(mark); sfx.fanfare();
+  await play('n59_ende');
+  emily.set('idle');
+}
+T.start(IMG.emily_reach_shoes[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

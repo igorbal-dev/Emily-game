@@ -1,0 +1,488 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Fasching. Уровень 57</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 57 «Fasching» — карнавал в группе (февраль): выбираем костюмы по описанию (Krone, Piratenhut, Feuerwehrhelm, Katzenohren — рисуются кодом поверх головы), «Ich bin eine Katze! Miau!»;
+     Пауль в маске монстра пугает Изабель — «Paul, Isabel hat Angst. Nimm bitte die Maske ab.»; серпантин по цветам; Пауль: «Katzen sind doof!» → шаг 2 «Das ist nicht nett. Ich finde mein Kostüm schön.»;
+     полонез — дети по порядку (die Prinzessin, die Piratin, der Feuerwehrmann); считаем Berliner до 6 и делим; танец, «Fasching ist toll!». План: docs/agents/LEVELS_TODO_2.md -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = {"emily_idle_shoes": ["assets/img/f3c638bc729d.webp", 208, 407], "emily_blink_shoes": ["assets/img/0f33b1ccf809.webp", 208, 407], "emily_mouth1_shoes": ["assets/img/3b7a1bb44669.webp", 208, 407], "emily_mouth2_shoes": ["assets/img/349db2cdaea9.webp", 208, 407], "emily_talk_shoes": ["assets/img/d3e54ca225ed.webp", 270, 413], "emily_wave_shoes": ["assets/img/2ab85334263f.webp", 252, 394], "emily_jump_shoes": ["assets/img/31f33a5548ba.webp", 279, 346], "emily_surprised_shoes": ["assets/img/b65576956668.webp", 208, 407], "emily_hips_shoes": ["assets/img/87f25023d9b7.webp", 216, 408], "emily_sad_shoes": ["assets/img/148e09d7930f.webp", 226, 408], "emily_give_shoes": ["assets/img/d74461107eea.webp", 226, 414], "emily_laugh_shoes": ["assets/img/e3f04395de90.webp", 222, 406], "abiha_idle": ["assets/img/fa848f76752c.webp", 252, 361], "abiha_blink": ["assets/img/80c0b58f8e9f.webp", 252, 361], "abiha_mouth1": ["assets/img/d3289978defd.webp", 252, 361], "abiha_mouth2": ["assets/img/3569203761d0.webp", 252, 361], "abiha_wave": ["assets/img/3d7524d2c8fa.webp", 252, 361], "abiha_peace": ["assets/img/540be744bd81.webp", 252, 361], "abiha_jump": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_laugh": ["assets/img/4cfb6296447d.webp", 252, 361], "isabel_idle": ["assets/img/7961dcd89080.svg", 240, 420], "isabel_blink": ["assets/img/c5a76f73e7d4.svg", 240, 420], "isabel_talk": ["assets/img/baef4844e6b3.svg", 240, 420], "isabel_wave": ["assets/img/288d5ba24e38.svg", 240, 420], "isabel_jump": ["assets/img/0127eade7189.svg", 240, 420], "isabel_scared": ["assets/img/b1e4e4dd0738.webp", 198, 421], "isabel_laugh": ["assets/img/87872aa55368.webp", 198, 422], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "paul_jump": ["assets/img/5d83645ea6ea.svg", 240, 420], "paul_laugh": ["assets/img/495f595694da.webp", 251, 396], "paul_sorry": ["assets/img/9a02f2e8c4a3.webp", 188, 388], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600], "sommer_give": ["assets/img/ae7ee4c97f5e.webp", 373, 602], "sommer_clap": ["assets/img/2a5efd9c1674.webp", 206, 602]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,hips,sad,give,laugh}_shoes abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh} isabel_{idle,blink,talk,wave,jump,scared,laugh} paul_{idle,blink,talk,wave,jump,laugh,sorry} sommer_{idle,blink,talk,wave,give,clap}*/
+const SND = {"a_farbe_blau": "assets/snd/fd6293667e97.mp3", "a_farbe_gelb": "assets/snd/64e05d03a61f.mp3", "a_farbe_rot": "assets/snd/d20011e6a26d.mp3", "a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "a_zaehl_mit": "assets/snd/aea84083dc35.mp3", "b22_danke": "assets/snd/9396131538db.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "e_6": "assets/snd/f1d18f32c4f6.mp3", "e_fuer_dich": "assets/snd/8573fe54c26f.mp3", "i24_danke": "assets/snd/05d1ac0a89f6.mp3", "i54_okay": "assets/snd/b643eb783a78.mp3", "i_m4_juhu": "assets/snd/700018740ee4.mp3", "n18_tanzen": "assets/snd/25ab4c4c7038.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "p35_danke": "assets/snd/472216010fdf.mp3", "p49_okay": "assets/snd/6537e7cca5d1.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3", "s45_danke": "assets/snd/57a0f369e792.mp3"};  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht a_zaehl_mit a_farbe_rot a_farbe_gelb a_farbe_blau n_lauter r_lauter e_fuer_dich i_m4_juhu b22_danke p35_danke i24_danke s45_danke i54_okay p49_okay n18_tanzen*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
+const SAY = {
+  n57_intro: 'Heute ist Fasching in der Kita! Alle Kinder verkleiden sich.',
+  s57_kiste: 'Hier ist die Verkleidungskiste! Emily, hilfst du beim Aussuchen?',
+  i57_prinzessin: 'Ich bin eine Prinzessin! Was brauche ich?',
+  b57_piratin: 'Und ich bin eine Piratin! Was brauche ich?',
+  p57_feuer: 'Ich bin ein Feuerwehrmann! Tatütata! Was brauche ich?',
+  r57_tipp: 'Что нужно для этого костюма? Найди в сундуке и нажми!',
+  s57_emily: 'Und du, Emily? Es hat spitze Ohren und macht Miau. Tipp darauf!',
+  e57_katze: 'Ich bin eine Katze! Miau!',
+  p57_monster: 'Grrr! Ich bin ein Monster! Ich fresse euch alle!',
+  i57_angst: 'Hilfe! Ich habe Angst!',
+  e57_maske: 'Paul, Isabel hat Angst. Nimm bitte die Maske ab.',
+  p57_sorry: 'Oh. Entschuldigung, Isabel! Das war nur Spaß.',
+  n57_luft: 'Jetzt hängen wir Luftschlangen auf! Hör gut zu und tipp auf die richtige Farbe.',
+  r57_farbe: 'Какой цвет назвали? Нажми на серпантин этого цвета!',
+  p57_doof: 'Haha! Eine Katze! Katzen sind doof!',
+  n57_fest: 'Oh, das tut weh. Sag es Paul mit fester Stimme!',
+  e57_nett: 'Das ist nicht nett. Ich finde mein Kostüm schön.',
+  s57_polonaise: 'Jetzt machen wir eine Polonaise! Die Katze ist vorne. Dahinter kommt die Prinzessin!',
+  n57_piratin: 'Dann kommt die Piratin!',
+  n57_feuerwehr: 'Und zum Schluss der Feuerwehrmann!',
+  r57_reihe: 'Кто встаёт в паровозик? Послушай и нажми на этого ребёнка!',
+  s57_berliner: 'Schaut mal, ich habe Berliner mitgebracht! Wie viele sind es? Zähl mit!',
+  s57_verteilen: 'Sechs Berliner! Jedes Kind bekommt einen. Emily, verteilst du sie?',
+  r57_geben: 'Нажми на друга — дай ему пончик!',
+  e57_heike: 'Und einer für dich, Heike!',
+  e57_teilen: 'Einer ist noch übrig. Den teilen wir!',
+  e57_toll: 'Fasching ist toll!',
+  n57_ende: 'Super! Emily hat Isabel geholfen und mit fester Stimme gesagt: Ich finde mein Kostüm schön. Und sie hat geteilt!'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+Object.assign(CHUNKS, {
+  e57_katze: ['Ich bin …', 'eine Katze!', 'Miau!'],
+  e57_maske: ['Paul, …', 'Isabel hat Angst.', 'Nimm bitte …', 'die Maske ab.'],
+  e57_nett: ['Das ist nicht nett.', 'Ich finde …', 'mein Kostüm schön.'],
+  e57_heike: ['Und einer …', 'für dich, Heike!'],
+  e57_teilen: ['Einer ist …', 'noch übrig.', 'Den teilen wir!'],
+  e57_toll: ['Fasching …', 'ist toll!']
+});
+/* Уровень 57 «Fasching»: группа в садике украшена к карнавалу, в середине — сундук с костюмами.
+   1. Хайке: «Hier ist die Verkleidungskiste!» Дети по очереди говорят, кем хотят быть: Изабель — Prinzessin (корона), Абиха — Piratin (пиратская шляпа),
+      Пауль — Feuerwehrmann (каска); нажимаем нужную вещь — она летит на голову. Эмили: «Es hat spitze Ohren und macht Miau» — ушки и усы: «Ich bin eine Katze! Miau!»
+   2. Пауль достаёт из сундука маску монстра и рычит на Изабель — она боится: «Hilfe! Ich habe Angst!» → «Paul, Isabel hat Angst. Nimm bitte die Maske ab.» —
+      Пауль снимает маску: «Oh. Entschuldigung, Isabel! Das war nur Spaß.» — «Ach so. Okay!»
+   3. Серпантин: ведущая называет цвет (Rot! Gelb! Blau!) — нажимаем рулон, лента повисает под потолком, считаем 1–3.
+   4. Пауль смеётся: «Haha! Eine Katze! Katzen sind doof!» — Эмили обидно — шаг 2 (громко): «Das ist nicht nett. Ich finde mein Kostüm schön.» — «Okay. Entschuldigung, Emily.»
+   5. Полонез: Эмили-кошка впереди, остальных ставим по порядку (die Prinzessin, die Piratin, der Feuerwehrmann) — паровозик идёт под музыку.
+   6. Хайке принесла Berliner: считаем 1–6; Эмили раздаёт друзьям («Das ist für dich!»), Хайке («Und einer für dich, Heike!»), последний делим на четверых: «Einer ist noch übrig. Den teilen wir!»
+   7. Танец: «Fasching ist toll!» */
+const LEVEL = 57, FRIENDS = ['abiha', 'isabel', 'paul'];
+
+/* ---------- позы героев: все в одном месте. Значение — поза, которая есть сейчас; STUB — нужной картинки пока нет (главный заменит) ---------- */
+const POSE = {
+  emily_hurt: 'sad',            /* есть: emily_sad_shoes — обидно, Пауль смеётся над костюмом */
+  emily_give: 'give',           /* есть: emily_give_shoes — даёт Berliner */
+  emily_happy: 'laugh',         /* есть: emily_laugh_shoes */
+  abiha_happy: 'laugh',
+  isabel_scared: 'scared',      /* есть: isabel_scared — боится маски */
+  isabel_happy: 'laugh',
+  paul_monster: 'jump',         /* руки вверх, как монстр (в маске) */
+  paul_mock: 'laugh',           /* есть: paul_laugh — смеётся над Эмили */
+  paul_sorry: 'sorry',          /* есть: paul_sorry */
+  paul_happy: 'laugh',
+  heike_tray: 'give',           /* есть: sommer_give — ставит поднос с Berliner */
+  heike_clap: 'clap'            /* есть: sommer_clap — хлопает под полонез */
+};
+/* шаг 2 (T.firm): общий js/firm.js сам берёт позу hips (emily_hips_shoes) — она есть в списке поз Эмили */
+const posesOf = (who, base) => [...new Set([...base, ...Object.keys(POSE).filter(k => k.startsWith(who + '_')).map(k => POSE[k])])];
+
+/* ---------- костюмы: рисунки. Каждый — группа вокруг точки (0, 0); на голове её сдвигаем в нужное место рамки героя ---------- */
+const CROWN = '<path d="M-50 4 L-56 -40 L-30 -18 L-14 -50 L0 -22 L14 -50 L30 -18 L56 -40 L50 4 Z" fill="#ffd34d" stroke="#c98a12" stroke-width="4" stroke-linejoin="round"/>' +
+  '<path d="M-44 -8 L-47 -27 M-4 -16 L0 -26 M44 -8 L47 -27" stroke="#fff3a8" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>' +
+  '<rect x="-53" y="-5" width="106" height="15" rx="6" fill="#ffc21a" stroke="#c98a12" stroke-width="4"/>' +
+  '<g fill="#fff3a8" stroke="#c98a12" stroke-width="3"><circle cx="-56" cy="-42" r="6"/><circle cx="-14" cy="-52" r="6"/><circle cx="14" cy="-52" r="6"/><circle cx="56" cy="-42" r="6"/></g>' +
+  '<circle cx="0" cy="2.5" r="5.5" fill="#e8443a" stroke="#a92a22" stroke-width="2"/><circle cx="-30" cy="2.5" r="4.5" fill="#3f86e8" stroke="#2559a8" stroke-width="2"/><circle cx="30" cy="2.5" r="4.5" fill="#3fb86b" stroke="#24834a" stroke-width="2"/>' +
+  '<path d="M0 -34 L5 -26 L0 -18 L-5 -26 Z" fill="#ff8fc0" stroke="#d65a92" stroke-width="2"/>';
+const PIRATE = '<path d="M-74 2 Q-72 -32 -42 -42 Q-24 -72 0 -72 Q24 -72 42 -42 Q72 -32 74 2 Q0 -18 -74 2 Z" fill="#2b2a33" stroke="#121117" stroke-width="4" stroke-linejoin="round"/>' +
+  '<path d="M-77 4 Q0 -20 77 4" fill="none" stroke="#ffd34d" stroke-width="6" stroke-linecap="round"/>' +
+  '<path d="M-52 -28 Q-46 -46 -30 -52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".22"/>' +
+  '<g transform="translate(0 -40)"><path d="M-16 -8 L16 14 M16 -8 L-16 14" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-5" r="11" fill="#fff"/><rect x="-6" y="2" width="12" height="7" rx="2" fill="#fff"/>' +
+  '<circle cx="-4" cy="-6" r="3" fill="#2b2a33"/><circle cx="4" cy="-6" r="3" fill="#2b2a33"/></g>';
+const HELMET = '<path d="M-90 4 Q-88 18 -60 16 H60 Q88 18 92 2 Q60 -6 0 -6 Q-60 -6 -90 4 Z" fill="#c92f28" stroke="#8a1f1a" stroke-width="4" stroke-linejoin="round"/>' +
+  '<path d="M-64 0 Q-68 -60 0 -64 Q68 -60 64 0 Z" fill="#e8443a" stroke="#a92a22" stroke-width="4" stroke-linejoin="round"/>' +
+  '<path d="M0 -63 V-4" stroke="#b5352e" stroke-width="7" stroke-linecap="round"/>' +
+  '<path d="M-15 -46 H15 V-24 Q15 -10 0 -4 Q-15 -10 -15 -24 Z" fill="#ffd34d" stroke="#c98a12" stroke-width="3" stroke-linejoin="round"/><path d="M0 -40 L5 -30 L0 -14 L-5 -30 Z" fill="#e8443a"/>' +
+  '<path d="M-48 -26 Q-44 -46 -24 -54" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>';
+/* кошачьи ушки на ободке: (0, 0) — макушка */
+const EARS = '<path d="M-56 38 Q-52 -6 0 -6 Q52 -6 56 36" fill="none" stroke="#2f2a36" stroke-width="7" stroke-linecap="round"/>' +
+  '<path d="M-50 18 L-46 -36 L-12 -6 Z M50 16 L46 -36 L12 -6 Z" fill="#2f2a36" stroke="#1d1a22" stroke-width="3" stroke-linejoin="round"/>' +
+  '<path d="M-42 8 L-40 -21 L-22 -6 Z M42 6 L40 -21 L22 -6 Z" fill="#ff9fc0"/>';
+/* усы и носик (на лице Эмили, в единицах её картинки) */
+const WHISK = '<g stroke="#3a2e2a" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M82 109 L52 103 M82 115 L50 116 M82 121 L54 129"/><path d="M130 109 L160 103 M130 115 L162 116 M130 121 L158 129"/></g>' +
+  '<ellipse cx="106" cy="107" rx="5.5" ry="4" fill="#3a2e2a"/>';
+/* маска монстра: (0, 0) — между глазами Пауля */
+const MASK = '<path d="M-62 -14 L-82 -12 M62 -14 L82 -12" stroke="#333" stroke-width="3"/>' +
+  '<path d="M-58 -26 L-50 -52 L-32 -36 L-16 -60 L0 -40 L16 -60 L32 -36 L50 -52 L58 -26 Q68 16 50 44 Q0 74 -50 44 Q-68 16 -58 -26 Z" fill="#7ac943" stroke="#4a8a22" stroke-width="4" stroke-linejoin="round"/>' +
+  '<g fill="#9b6bff" opacity=".8"><circle cx="-40" cy="22" r="7"/><circle cx="42" cy="18" r="6"/><circle cx="-30" cy="-30" r="5"/><circle cx="34" cy="-30" r="4"/></g>' +
+  '<path d="M-38 -24 L-8 -13 M38 -24 L8 -13" stroke="#2d5a12" stroke-width="6" stroke-linecap="round"/>' +
+  '<ellipse cx="-20" cy="-2" rx="13" ry="11" fill="#ffe14d" stroke="#2d5a12" stroke-width="3"/><ellipse cx="20" cy="-2" rx="13" ry="11" fill="#ffe14d" stroke="#2d5a12" stroke-width="3"/>' +
+  '<ellipse cx="-20" cy="0" rx="4" ry="7" fill="#1a1a1a"/><ellipse cx="20" cy="0" rx="4" ry="7" fill="#1a1a1a"/>' +
+  '<path d="M-36 22 Q0 52 36 22 Q0 34 -36 22 Z" fill="#5a1a2a" stroke="#2d5a12" stroke-width="3" stroke-linejoin="round"/><path d="M-24 26 L-19 38 L-14 28 Z M14 28 L19 38 L24 26 Z" fill="#fff"/>';
+const WIZARD = '<path d="M-30 0 L6 -84 L34 0 Z" fill="#4a5fd0" stroke="#2c3a94" stroke-width="4" stroke-linejoin="round"/><ellipse cx="2" cy="2" rx="56" ry="12" fill="#3c4fc0" stroke="#2c3a94" stroke-width="4"/>' +
+  '<path d="M-6 -30 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 Z" fill="#ffd34d"/><path d="M14 -58 a8 8 0 1 0 6 12 a6 6 0 1 1 -6 -12 Z" fill="#ffd34d"/><circle cx="18" cy="-14" r="3" fill="#ffd34d"/><circle cx="-14" cy="-8" r="2.5" fill="#ffd34d"/>';
+const ITEM = (g, cy, s) => `<svg viewBox="${-s/2} ${cy - s/2} ${s} ${s}">${g}</svg>`;
+const ITEMS = {krone: ITEM(CROWN, -22, 134), pirat: ITEM(PIRATE, -32, 164), helm: ITEM(HELMET, -24, 190), katze: ITEM(EARS, 2, 128), zauber: ITEM(WIZARD, -38, 126), maske: ITEM(MASK, 4, 170)};
+/* где костюм сидит на голове: [x, y] точки (0, 0) рисунка в единицах картинки героя «стоит» */
+const ON = {krone: ['isabel', 120, 24], pirat: ['abiha', 128, 58], helm: ['paul', 120, 80], katze: ['emily', 106, 9], maske: ['paul', 120, 98]};
+
+/* голова героя в позе: [x, y середины между глазами в единицах рамки «стоит», поворот головы, °]. Позы, которых нет в списке, считаются как «стоит»
+   (картинка другой высоты — голова сдвигается вместе с верхом картинки). Новая картинка позы — добавить строку сюда. */
+const HEAD = {
+  emily: {idle: [108, 92, 0], surprised: [108, 96, 0], hips: [105, 93, 3], sad: [103, 100, 3], give: [108.5, 92, 0], laugh: [114, 95, 3], talk: [103, 100, 23], wave: [111, 121, 23], jump: [102, 165, 25]},
+  isabel: {idle: [120, 95.5, 0], scared: [119.4, 99, 0], laugh: [121.5, 95.7, 0]},
+  paul: {idle: [120, 96, 0], laugh: [119.5, 97, 0], sorry: [130, 102, 12]},
+  abiha: {idle: [128, 90, 0], wave: [137, 94, -2], peace: [138, 93, -24], jump: [113, 144, 20], laugh: [113, 144, 20]}
+};
+function headAt(h){
+  const T0 = HEAD[h.name], a0 = T0.idle; if (T0[h.pose]) return T0[h.pose];
+  const [, , h0] = IMG[h.key('idle')], [, , hh] = IMG[h.key(h.pose)] || IMG[h.key('idle')]; return [a0[0], a0[1] + (h0 - hh), 0];
+}
+function fitCos(h){ if (!h.cos) return; const a0 = HEAD[h.name].idle, a = headAt(h);
+  h.cosG.setAttribute('transform', `translate(${(a[0] - a0[0]).toFixed(1)} ${(a[1] - a0[1]).toFixed(1)}) rotate(${a[2]} ${a0[0]} ${a0[1]})`); }
+/* надеть часть костюма: она рисуется поверх картинки героя и поворачивается вместе с головой в каждой позе */
+function wear(h, k, under){
+  if (!h.cos){ const [, w0, h0] = IMG[h.key('idle')], d = document.createElement('div'); d.className = 'cos';
+    d.innerHTML = `<svg viewBox="0 0 ${w0} ${h0}" preserveAspectRatio="none"><g class="cg"></g></svg>`; h.body.appendChild(d); h.cos = d; h.cosG = d.querySelector('.cg');
+    const show = h.show.bind(h); h.show = p => { show(p); fitCos(h); }; }
+  const [, x, y] = ON[k], g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.dataset.k = k;
+  g.innerHTML = `<g transform="translate(${x} ${y})">${{krone: CROWN, pirat: PIRATE, helm: HELMET, katze: EARS, maske: MASK}[k]}</g>` + (k === 'katze' ? WHISK : '');
+  const ref = under && h.cosG.querySelector(`[data-k="${under}"]`); h.cosG.insertBefore(g, ref || null); fitCos(h);
+  g.animate([{opacity: 0}, {opacity: 1}], {duration: 250}); return g;
+}
+const unwear = (h, k) => { const g = h.cos && h.cosG.querySelector(`[data-k="${k}"]`); if (g) g.remove(); };
+/* точка костюма k на экране (px): чтобы вещь прилетела прямо на голову */
+function cosPx(h, k){
+  const [, w0, h0] = IMG[h.key('idle')], a0 = HEAD[h.name].idle, a = headAt(h), [, x, y] = ON[k], r = a[2]*Math.PI/180;
+  const dx = x - a0[0], dy = y - a0[1], fx = a[0] + dx*Math.cos(r) - dy*Math.sin(r), fy = a[1] + dx*Math.sin(r) + dy*Math.cos(r);
+  const rc = h.el.getBoundingClientRect(), st = stage.getBoundingClientRect(), u = h.el.classList.contains('flip') ? 1 - fx/w0 : fx/w0;
+  return [rc.left - st.left + rc.width*u, rc.top - st.top + rc.height*fy/h0];
+}
+
+/* ---------- предметы ---------- */
+const STAR5 = (cx, cy, R, k = 0.45) => { let d = ''; for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i % 2 ? R*k : R; d += (i ? 'L' : 'M') + (cx + Math.cos(a)*r).toFixed(1) + ' ' + (cy + Math.sin(a)*r).toFixed(1); } return d + 'Z'; };
+/* сундук: открытая крышка с подкладкой (сзади вещей) и передняя стенка (перед ними, нажатия пропускает) */
+const CHEST_BACK = '<svg viewBox="0 0 220 70" preserveAspectRatio="none"><path d="M16 66 V10 Q16 2 24 2 H196 Q204 2 204 10 V66 Z" fill="#b8642a" stroke="#7a3e16" stroke-width="4"/><rect x="28" y="12" width="164" height="50" rx="8" fill="#8e4fd0" stroke="#6b3aa8" stroke-width="3"/>' +
+  '<g fill="#ffd34d" opacity=".8"><path d="' + STAR5(60, 36, 8) + '"/><path d="' + STAR5(110, 30, 7) + '"/><path d="' + STAR5(160, 38, 8) + '"/></g></svg>';
+const CHEST_FRONT = lid => `<svg viewBox="0 0 220 ${lid ? 112 : 100}" preserveAspectRatio="none"><g transform="translate(0 ${lid ? 12 : 0})"><path d="M6 6 H214 V86 Q214 96 204 96 H16 Q6 96 6 86 Z" fill="#d07a3a" stroke="#7a3e16" stroke-width="4" stroke-linejoin="round"/>` +
+  '<rect x="6" y="4" width="208" height="15" rx="4" fill="#e8964e" stroke="#7a3e16" stroke-width="4"/>' +
+  '<g fill="#f2c14e" stroke="#a87e2a" stroke-width="3"><rect x="28" y="4" width="15" height="92"/><rect x="177" y="4" width="15" height="92"/><rect x="98" y="30" width="24" height="26" rx="4"/></g><circle cx="110" cy="42" r="4" fill="#7a3e16"/>' +
+  '<g fill="#ff8fc0"><circle cx="66" cy="54" r="6"/><circle cx="154" cy="54" r="6"/></g><g fill="#5aa8f0"><circle cx="76" cy="74" r="4"/><circle cx="144" cy="74" r="4"/></g></g>' +
+  (lid ? '<path d="M4 16 Q4 2 18 2 H202 Q216 2 216 16 Z" fill="#c46c30" stroke="#7a3e16" stroke-width="4" stroke-linejoin="round"/>' : '') + '</svg>';
+/* рулон серпантина */
+const RC = {rot: ['#ff4f4f', '#b52a2a'], gelb: ['#ffd23f', '#c9971a'], blau: ['#3f86e8', '#2559a8'], gruen: ['#3fc06b', '#24834a']};
+const ROLL = c => { const [f, d] = RC[c]; return `<svg viewBox="0 0 60 80"><path d="M44 54 Q58 60 52 70 Q46 78 54 80" fill="none" stroke="${f}" stroke-width="6" stroke-linecap="round"/><path d="M8 16 V62 A22 8 0 0 0 52 62 V16 Z" fill="${f}" stroke="${d}" stroke-width="3"/>` +
+  `<path d="M8 30 A22 8 0 0 0 52 30 M8 46 A22 8 0 0 0 52 46" fill="none" stroke="${d}" stroke-width="2" opacity=".5"/><ellipse cx="30" cy="16" rx="22" ry="8" fill="${f}" stroke="${d}" stroke-width="3"/><ellipse cx="30" cy="16" rx="8" ry="3" fill="#fff" stroke="${d}" stroke-width="2"/>` +
+  `<path d="M14 24 V58" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/></svg>`; };
+/* лента серпантина под потолком: k — номер (высота и рисунок волны) */
+const STREAM = (c, k) => { const [f] = RC[c], x0 = -40 + k*37; let d = `M${x0} 4`;
+  for (let x = x0; x < 460; x += 110){ d += ` Q${x + 55} 44 ${x + 104} 6 c8 -6 14 4 6 10 c-6 4 -12 -4 -4 -10`; }
+  return `<svg viewBox="0 0 440 50" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${f}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`; };
+const BERLINER = '<svg viewBox="0 0 100 80"><ellipse cx="50" cy="72" rx="38" ry="6" fill="rgba(80,40,10,.18)"/><path d="M8 52 Q6 16 50 14 Q94 16 92 52 Q90 70 50 71 Q10 70 8 52 Z" fill="#dc8f3e" stroke="#9a5a1e" stroke-width="3"/>' +
+  '<path d="M14 58 Q50 68 86 58" fill="none" stroke="#f3d09a" stroke-width="5" stroke-linecap="round"/><ellipse cx="34" cy="42" rx="14" ry="8" fill="#eeac5c" opacity=".7"/>' +
+  '<path d="M22 31 Q26 19 39 21 Q48 13 59 19 Q71 15 77 27 Q81 35 70 35 Q62 41 52 35 Q42 41 32 37 Q19 39 22 31 Z" fill="#fff"/><g fill="#fff"><circle cx="18" cy="40" r="2"/><circle cx="82" cy="40" r="2"/><circle cx="46" cy="46" r="1.8"/><circle cx="64" cy="44" r="1.6"/></g>' +
+  '<path d="M84 46 q6 3 3 9 q-4 4 -7 -1 q-1 -5 4 -8 Z" fill="#d42a44" stroke="#8a1424" stroke-width="1.5"/></svg>';
+const PIECE = '<svg viewBox="0 0 60 60"><path d="M8 50 Q6 12 48 10 L50 52 Z" fill="#dc8f3e" stroke="#9a5a1e" stroke-width="3" stroke-linejoin="round"/><path d="M48 12 L50 50 L12 48 Q34 40 42 26 Z" fill="#f3d09a"/><ellipse cx="42" cy="38" rx="6" ry="8" fill="#d42a44"/><path d="M14 30 Q20 14 40 13" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>';
+const PLATE = '<svg viewBox="0 0 260 40" preserveAspectRatio="none"><ellipse cx="130" cy="22" rx="126" ry="16" fill="#fff" stroke="#9fb4c8" stroke-width="4"/><ellipse cx="130" cy="20" rx="100" ry="10" fill="none" stroke="#5aa8f0" stroke-width="3" stroke-dasharray="8 6"/></svg>';
+const TABLE = '<svg viewBox="0 0 200 90" preserveAspectRatio="none"><rect x="30" y="20" width="12" height="70" fill="#b8642a"/><rect x="158" y="20" width="12" height="70" fill="#b8642a"/><path d="M6 6 H194 V30 Q180 44 166 30 Q152 44 138 30 Q124 44 110 30 Q96 44 82 30 Q68 44 54 30 Q40 44 26 30 Q14 40 6 30 Z" fill="#ff8fc0" stroke="#d65a92" stroke-width="3" stroke-linejoin="round"/>' +
+  '<g fill="#fff" opacity=".8"><circle cx="30" cy="16" r="4"/><circle cx="70" cy="20" r="4"/><circle cx="110" cy="14" r="4"/><circle cx="150" cy="20" r="4"/><circle cx="182" cy="14" r="4"/></g></svg>';
+const NOTE = '<svg viewBox="0 0 40 50"><path d="M14 38 V8 L34 4 V32" fill="none" stroke="#9b6bff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9" cy="39" rx="8" ry="6" fill="#9b6bff" transform="rotate(-20 9 39)"/><ellipse cx="29" cy="33" rx="8" ry="6" fill="#9b6bff" transform="rotate(-20 29 33)"/></svg>';
+/* наклейка: карнавальная маска, серпантин и конфетти */
+const STICKER = '<svg viewBox="0 0 100 100"><path d="M14 22 Q30 6 42 20 Q50 10 58 20 Q70 6 86 22" fill="none" stroke="#3f86e8" stroke-width="4" stroke-linecap="round"/><path d="M10 34 Q30 26 44 30 L50 36 L56 30 Q70 26 90 34 Q92 58 72 62 Q58 64 50 52 Q42 64 28 62 Q8 58 10 34 Z" fill="#ff6fae" stroke="#d63b7f" stroke-width="4" stroke-linejoin="round"/>' +
+  '<ellipse cx="31" cy="44" rx="10" ry="7" fill="#fff"/><ellipse cx="69" cy="44" rx="10" ry="7" fill="#fff"/><path d="M8 34 Q2 22 10 14 M92 34 Q98 22 90 14" fill="none" stroke="#ffd34d" stroke-width="4" stroke-linecap="round"/>' +
+  '<path d="M18 78 Q30 66 40 78 T62 78 T84 78" fill="none" stroke="#3fc06b" stroke-width="5" stroke-linecap="round"/><g><rect x="20" y="86" width="7" height="7" rx="1.5" fill="#ffd34d" transform="rotate(20 23 89)"/><rect x="48" y="88" width="7" height="7" rx="1.5" fill="#3f86e8" transform="rotate(-15 51 91)"/><rect x="74" y="86" width="7" height="7" rx="1.5" fill="#ff4f4f" transform="rotate(35 77 89)"/></g>' +
+  '<path d="' + STAR5(86, 70, 7) + '" fill="#ffd34d"/></svg>';
+(() => { const css = document.createElement('style'); css.textContent = `
+  .cos{position:absolute;inset:0;pointer-events:none}
+  .cos svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .prop.lit57{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #ffd84d)}
+  .char.shiver57 .body{animation:shiver57 .18s linear infinite !important}
+  @keyframes shiver57{0%,100%{transform:translateX(-1.5%)}50%{transform:translateX(1.5%)}}
+  .char.flip.shiver57 .body{animation:shiverF57 .18s linear infinite !important}
+  @keyframes shiverF57{0%,100%{transform:scaleX(-1) translateX(-1.5%)}50%{transform:scaleX(-1) translateX(1.5%)}}
+  .char.dance57{animation:dance .5s ease-in-out infinite}
+  .prop.stream57{pointer-events:none;transform-origin:0 0}`; document.head.appendChild(css); })();
+
+/* ---------- раскладка (в ростах героя hE): слева дети, в середине сундук (потом стол), справа Хайке ---------- */
+const K = () => L.W/L.hE;
+const STEP = () => 0.36 + 0.12*Math.max(0, K() - 3.33); /* шаг между детьми: на iPad теснее */
+const SX = i => (0.34 + i*STEP())*L.hE;                 /* место ребёнка i: 0 Изабель, 1 Пауль, 2 Абиха, 3 Эмили */
+const HX = () => L.W - 0.36*L.hE;                        /* Хайке */
+const CX = () => (SX(3) + 0.27*L.hE + HX() - 0.33*L.hE)/2;   /* сундук / стол — посередине между Эмили и Хайке */
+const LX = i => HX() - (0.85 + i*0.36)*L.hE;            /* полонез: место в паровозике (0 — первая, ближе к Хайке) */
+const IW = () => Math.max(0.3, 76/L.hE);                 /* вещь в сундуке: не меньше 76 px */
+const CW = () => 3*(IW() + 0.03) + 0.08;                 /* ширина сундука */
+const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+
+/* ---------- фон: группа к карнавалу — флажки, воздушные шарики, окно со снегом, ковёр ---------- */
+function drawScene(g, W, H, L){
+  reseat();
+  const fy = L.floorY, hE = L.hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, fy); gr.addColorStop(0, '#fff0f6'); gr.addColorStop(1, '#ffe3c2'); g.fillStyle = gr; g.fillRect(0, 0, W, fy);
+  /* обои: точки-конфетти */
+  const cc = ['#ff8fc0', '#7ec8ff', '#ffd34d', '#8fe0a0', '#c9a8ff'];
+  for (let i = 0; i < 70; i++){ g.fillStyle = cc[i % 5]; g.globalAlpha = 0.45; g.beginPath(); g.arc((i*53.7 % 100)/100*W, (i*31.9 % 100)/100*(fy - hE*0.6), hE*0.012, 0, 7); g.fill(); } g.globalAlpha = 1;
+  /* окно с зимним двором */
+  { const w = hE*0.82, h = hE*0.6, x = SX(1.5) - w/2, y = Math.max(H*0.17, fy - hE*1.75);
+    gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#a6d2f2'); gr.addColorStop(1, '#e6f4fc'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x + w*0.5, y + h*1.04, w*0.8, h*0.28, 0, 0, 7); g.fill();
+    for (let i = 0; i < 14; i++){ g.beginPath(); g.arc(x + ((i*37.7) % 100)/100*w, y + ((i*61.3 + 13) % 100)/100*h*0.8, hE*(0.011 + (i % 3)*0.004), 0, 7); g.fill(); } g.restore();
+    g.strokeStyle = '#fff'; g.lineWidth = hE*0.04; g.strokeRect(x, y, w, h); g.beginPath(); g.moveTo(x + w/2, y); g.lineTo(x + w/2, y + h); g.stroke();
+    g.fillStyle = '#e8904a'; g.fillRect(x - hE*0.05, y + h, w + hE*0.1, hE*0.045); }
+  /* воздушные шарики в углу у Хайке */
+  for (const [dx, dy, c] of [[-0.55, 1.62, '#ff5a7a'], [-0.32, 1.78, '#5aa8f0'], [-0.12, 1.6, '#ffd34d']]){
+    const bx = HX() + dx*hE, by = Math.max(hE*0.18, fy - dy*hE); if (bx < CX() + hE*0.3) continue;
+    g.strokeStyle = 'rgba(120,90,60,.5)'; g.lineWidth = hE*0.006; g.beginPath(); g.moveTo(bx, by + hE*0.12); g.quadraticCurveTo(bx + hE*0.04, by + hE*0.4, bx - hE*0.02, fy - hE*0.55); g.stroke();
+    g.fillStyle = c; g.beginPath(); g.ellipse(bx, by, hE*0.09, hE*0.115, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.ellipse(bx - hE*0.03, by - hE*0.04, hE*0.02, hE*0.035, -0.4, 0, 7); g.fill(); }
+  /* панель, пол, ковёр */
+  g.fillStyle = '#ffd3a8'; g.fillRect(0, fy - hE*0.55, W, hE*0.55); g.fillStyle = '#f2b07a'; g.fillRect(0, fy - hE*0.55, W, hE*0.035);
+  gr = g.createLinearGradient(0, fy - hE*0.06, 0, H); gr.addColorStop(0, '#c98f55'); gr.addColorStop(1, '#b57c44'); g.fillStyle = gr; g.fillRect(0, fy - hE*0.06, W, H - fy + hE*0.06);
+  g.fillStyle = '#7ab8f5'; g.beginPath(); g.ellipse(SX(1.5), fy + hE*0.03, hE*1.05, hE*0.12, 0, 0, 7); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = hE*0.02; g.setLineDash([hE*0.05, hE*0.04]); g.beginPath(); g.ellipse(SX(1.5), fy + hE*0.03, hE*0.95, hE*0.09, 0, 0, 7); g.stroke(); g.setLineDash([]);
+  /* конфетти на полу */
+  for (let i = 0; i < 26; i++){ g.fillStyle = cc[i % 5]; g.save(); g.translate((i*47.3 % 100)/100*W, fy + hE*(0.02 + (i*13.7 % 10)/100)); g.rotate(i); g.fillRect(-hE*0.012, -hE*0.008, hE*0.024, hE*0.016); g.restore(); }
+  /* флажки под потолком */
+  const gy0 = H*0.02, n = Math.max(6, Math.round(W/(hE*0.32)));
+  g.strokeStyle = '#c98a5a'; g.lineWidth = hE*0.008; g.beginPath(); g.moveTo(0, gy0); g.quadraticCurveTo(W/2, gy0 + hE*0.12, W, gy0); g.stroke();
+  for (let i = 0; i < n; i++){ const t = (i + 0.5)/n, x = W*t, y = gy0 + hE*0.12*2*t*(1 - t)*1.0, w = hE*0.11;
+    g.fillStyle = ['#ff5a7a', '#ffd34d', '#5aa8f0', '#7ee08a', '#c9a8ff'][i % 5]; g.beginPath(); g.moveTo(x - w/2, y); g.lineTo(x + w/2, y); g.lineTo(x, y + w*1.2); g.closePath(); g.fill(); }
+}
+
+/* ---------- герои и предметы ---------- */
+let emily, abiha, isabel, paul, heike, items = [], chestB, chestF, rolls = [], streams = [], table, plate, buns = [];
+const EP = posesOf('emily', ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'hips']);   /* позы без картинки пропускаются */
+const AP = posesOf('abiha', ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'jump']);
+const PP = posesOf('paul', ['idle', 'blink', 'talk', 'wave', 'jump']);
+const IP = posesOf('isabel', ['idle', 'blink', 'talk', 'wave', 'jump']);
+const HP = posesOf('heike', ['idle', 'blink', 'talk', 'wave']);
+function reseat(){ if (!L.W) return; for (const h of Object.values(T.heroes)) if (h.slot){ h.x = h.slot()/L.W; h.place(); } }
+const put = (h, f) => { h.slot = f; h.x = f()/L.W; h.place(); };
+const go = (h, f, ms) => { h.slot = f; return h.walkTo(f()/L.W, ms); };
+const ITEM_POS = {zauber: [-1, 0], krone: [0, 0], pirat: [1, 0], maske: [-1, 1], katze: [0, 1], helm: [1, 1]};   /* [место слева направо, ряд: 0 — задний (выше), 1 — передний] */
+function setup(){
+  stage.querySelectorAll('.char,.prop,.fly57').forEach(e => e.remove()); T.heroes = {}; T.props = []; items = []; rolls = []; streams = []; buns = [];
+  chestB = T.prop(CHEST_BACK, {px: CX, py: () => L.floorY - L.hE*0.32, get w(){ return CW()*0.92; }, get ratio(){ return 0.42/(CW()*0.92); }, z: 33}); chestB.el.style.pointerEvents = 'none';
+  chestF = T.prop(CHEST_FRONT(false), {px: CX, py: () => L.floorY + L.hE*0.04, get w(){ return CW(); }, get ratio(){ return (chestF && chestF.lid ? 0.44 : 0.38)/CW(); }, z: 37}); chestF.el.style.pointerEvents = 'none';
+  for (const [k, [i, row]] of Object.entries(ITEM_POS)){
+    const p = T.prop(ITEMS[k], {px: () => CX() + i*(IW() + 0.03)*L.hE, py: () => L.floorY - L.hE*(row ? 0.3 : 0.3 + IW()*0.72), get w(){ return IW(); }, z: row ? 36 : 35}); p.k = k; p.el.classList.add('tight'); items.push(p); }
+  heike = T.hero('sommer', {x: 0.9, h: 1.3, poses: HP}); put(heike, HX); heike.face(true);
+  isabel = T.hero('isabel', {x: 0.1, h: 0.95, poses: IP}); put(isabel, () => SX(0));
+  paul = T.hero('paul', {x: 0.2, h: 0.97, poses: PP}); put(paul, () => SX(1));
+  abiha = T.hero('abiha', {x: 0.3, poses: AP}); put(abiha, () => SX(2));
+  emily = T.hero('emily', {x: 0.4, outfit: 'shoes', poses: EP}); put(emily, () => SX(3)); emily.el.style.zIndex = 52;
+  numAt('', '');
+}
+const numAt = (left, top) => Object.assign($('#count').style, {left, top});
+const pop = (p, ms = 380) => { p.el.hidden = false; return p.el.animate([{transform: 'scale(.2)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: ms, easing: 'cubic-bezier(.3,1.6,.5,1)'}).finished.catch(() => {}); };
+const gone = async p => { await p.el.animate([{transform: 'none', opacity: 1}, {transform: 'scale(.2)', opacity: 0}], {duration: 280}).finished.catch(() => {}); p.el.hidden = true; };
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const hsay = async (h, clip, pose = 'talk') => { h.set(pose); await h.say(clip); h.set('idle'); };
+const count = async i => { showNum(i); await emily.say('e_' + i); };
+async function fly(p, px, py, ms = 500){
+  const r0 = p.el.getBoundingClientRect(); p.o.px = px; p.o.py = py; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+/* вещь из сундука летит на голову героя и становится костюмом */
+async function dress(p, h, k){
+  p.el.style.zIndex = 70; const [tx, ty] = cosPx(h, k), r = p.el.getBoundingClientRect(), st = stage.getBoundingClientRect();
+  const dx = tx - (r.left - st.left + r.width/2), dy = ty - (r.top - st.top + r.height/2);
+  await p.el.animate([{transform: 'none'}, {transform: `translate(${dx*0.5}px,${dy*0.5 - L.hE*0.25}px) scale(1.05)`}, {transform: `translate(${dx}px,${dy}px) scale(.8)`}], {duration: 650, easing: 'ease-in-out'}).finished.catch(() => {});
+  p.el.hidden = true; p.used = true; wear(h, k); sfx.pop(); h.hop();
+}
+/* предмет в руках героя: переносится внутрь героя и двигается вместе с ним (box — [центр x, низ y] в % рамки героя) */
+async function hold(p, h, [cx, by], sc = 1){
+  const r0 = p.el.getBoundingClientRect(), hw = h.el.offsetWidth, hh = h.el.offsetHeight, w = r0.width/hw*100*sc, ht = r0.height/hh*100*sc;
+  p.place0 = p.place; p.place = () => {}; h.el.appendChild(p.el);
+  Object.assign(p.el.style, {left: (cx - w/2) + '%', top: (by - ht) + '%', width: w + '%', height: ht + '%', zIndex: 3});
+  const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: 450, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+/* ноты над героем */
+function notes(h, n = 5){
+  (async () => { const st = stage.getBoundingClientRect();
+    for (let i = 0; i < n; i++){ const r = h.el.getBoundingClientRect(), d = document.createElement('i'), w = L.hE*0.13; d.className = 'fly fly57'; d.innerHTML = NOTE;
+      Object.assign(d.style, {left: (r.left - st.left + r.width*(0.2 + Math.random()*0.6) - w/2) + 'px', top: (r.top - st.top + r.height*0.05) + 'px', width: w + 'px', height: w*1.25 + 'px'}); stage.appendChild(d);
+      d.animate([{transform: 'translate(0,0) scale(.5)', opacity: 0}, {transform: `translate(${-L.hE*0.1}px,${-L.hE*0.2}px) scale(1)`, opacity: 1, offset: .3}, {transform: `translate(${-L.hE*0.25}px,${-L.hE*0.5}px) rotate(-15deg)`, opacity: 0}], {duration: 1500, easing: 'ease-out'}).finished.then(() => d.remove()).catch(() => d.remove());
+      await sleep(420); } })();
+}
+/* весёлая музыка для полонеза: играет, пока не остановят */
+function music(){
+  let on = true; const mel = [523, 659, 784, 659, 698, 880, 784, 0, 659, 784, 880, 784, 698, 587, 523, 0];
+  (async () => { for (let i = 0; on; i++){ const f = mel[i % mel.length]; if (f) sfx.tone(f, f, 170, 'triangle', .12); await sleep(230); } })();
+  return () => on = false;
+}
+/* выбор вещи в сундуке: не та — качается, ребёнок повторяет свою просьбу */
+async function pickItem(k, clip){
+  while (true){
+    const left = items.filter(p => !p.used), el = await T.tap(left, clip, 'r57_tipp'), p = left.find(x => x.el === el);
+    if (p.k === k){ sfx.ding(); return p; }
+    shake(el); sfx.bonk(); await play(clip);
+  }
+}
+
+async function story(){
+  /* 1. костюмы из сундука */
+  await play('n57_intro');
+  heike.set('wave'); await heike.say('s57_kiste'); heike.set('idle');
+  for (const [kid, clip, k, thanks] of [[isabel, 'i57_prinzessin', 'krone', 'i_m4_juhu'], [abiha, 'b57_piratin', 'pirat', 'b22_danke'], [paul, 'p57_feuer', 'helm', 'p35_danke']]){
+    kid.set(kid === abiha ? 'wave' : 'talk'); await kid.say(clip); kid.set('idle');
+    const p = await pickItem(k, clip);
+    emily.set(POSE.emily_give); await dress(p, kid, k); emily.set('idle');
+    kid.set(POSE[kid.name + '_happy']); await play(thanks); kid.set('idle');
+  }
+  await hsay(heike, 's57_emily');
+  emily.set('surprised'); const ep = await pickItem('katze', 's57_emily'); emily.set('idle');
+  await dress(ep, emily, 'katze');
+  emily.set('wave'); await T.repeat('e57_katze'); emily.set('idle');
+  [isabel, abiha, paul].forEach(h => h.hop()); T.hearts(emily);
+  await T.bone(emily);
+
+  /* 2. маска монстра: Изабель боится */
+  const mask = items.find(p => p.k === 'maske');
+  paul.set('talk'); await go(paul, () => CX() - 0.62*L.hE, 900); paul.face(false); paul.set('idle');
+  await dress(mask, paul, 'maske');                       /* маска ложится под каску */
+  { const g = paul.cosG.querySelector('[data-k="maske"]'), hg = paul.cosG.querySelector('[data-k="helm"]'); if (g && hg) paul.cosG.insertBefore(g, hg); }
+  await go(paul, () => SX(0) + 0.5*L.hE, 1000); paul.face(true);
+  paul.set(POSE.paul_monster); sfx.noise(700, 260, .4); T.glide(paul, (SX(0) + 0.4*L.hE)/L.W, 0, 300, 'ease-out');
+  await play('p57_monster');
+  isabel.set(POSE.isabel_scared); isabel.el.classList.add('shiver57'); sfx.bonk();
+  await play('i57_angst');
+  paul.set('idle');
+  await T.repeat('e57_maske');
+  /* Пауль снимает маску */
+  { unwear(paul, 'maske'); const [mx, my] = cosPx(paul, 'maske');
+    Object.assign(mask.o, {px: () => mx, py: () => my + L.hE*0.12}); mask.place(); mask.el.hidden = false; mask.el.style.zIndex = 60;
+    await fly(mask, () => SX(0) + 0.7*L.hE, () => L.floorY + L.hE*0.06, 600); sfx.pop(); }
+  paul.set(POSE.paul_sorry); await play('p57_sorry');
+  isabel.el.classList.remove('shiver57'); isabel.set('idle'); await isabel.say('i54_okay');
+  paul.set('idle'); T.hearts(isabel);
+  await go(paul, () => SX(1), 700); paul.face(false);
+  mask.el.style.zIndex = 34; await fly(mask, () => CX() - 0.34*L.hE, () => L.floorY - L.hE*0.4, 600); mask.el.hidden = true;
+  await T.bone(isabel);
+
+  /* 3. серпантин по цветам */
+  items.forEach(p => p.el.hidden = true); chestB.el.hidden = true; chestF.lid = true; chestF.el.innerHTML = CHEST_FRONT(true); chestF.place(); sfx.whoosh();
+  const RW = () => Math.max(0.24, 56/L.hE);
+  rolls = ['gelb', 'rot', 'gruen', 'blau'].map((c, i) => { const p = T.prop(ROLL(c), {px: () => CX() + (i - 1.5)*(RW() + 0.03)*L.hE, py: () => L.floorY - L.hE*0.385, get w(){ return RW(); }, ratio: 80/60, z: 38}); p.c = c; p.el.classList.add('tight'); pop(p); return p; });
+  await play('n57_luft');
+  for (const [i, c] of ['rot', 'gelb', 'blau'].entries()){
+    const clip = 'a_farbe_' + c; await play(clip);
+    let p;
+    while (true){ const left = rolls.filter(r => !r.done), el = await T.tap(left, clip, 'r57_farbe'); p = left.find(r => r.el === el); if (p.c === c) break; shake(el); sfx.bonk(); await play(clip); }
+    p.done = true; sfx.ding(); p.el.style.zIndex = 70;
+    await fly(p, () => L.W*(0.25 + i*0.25), () => L.H*0.08 + L.hE*0.15, 550); p.el.hidden = true; sfx.whoosh();
+    const s = T.prop(STREAM(c, i), {px: () => L.W/2, py: () => L.H*0.02 + L.hE*(0.1 + i*0.05 + 0.2), get w(){ return L.W/L.hE + 0.2; }, get ratio(){ return 0.2*L.hE/(L.W + 0.2*L.hE); }, z: 26});
+    s.el.classList.add('stream57'); streams.push(s);
+    s.el.animate([{transform: 'scaleX(0)'}, {transform: 'scaleX(1)'}], {duration: 700, easing: 'ease-out'});
+    emily.hop(); await count(i + 1);
+  }
+  hideNum(); await praise();
+  rolls.forEach(r => r.el.hidden = true);
+
+  /* 4. Пауль смеётся над костюмом Эмили */
+  paul.set('talk'); await go(paul, () => SX(3) + 0.46*L.hE, 1200); paul.face(true);
+  paul.set(POSE.paul_mock); paul.hop(); await play('p57_doof');
+  emily.set(POSE.emily_hurt); await sleep(500);
+  await play('n57_fest');
+  await T.firm('e57_nett', {who: paul, step: 2, dir: 1});
+  paul.set(POSE.paul_sorry); await play('p49_okay'); paul.set('idle');
+  T.hearts(emily); abiha.set('peace'); await sleep(500); abiha.set('idle');
+  await go(paul, () => SX(1), 1100); paul.face(false);
+  await T.bone(emily);
+
+  /* 5. полонез: кошка впереди, остальные — по порядку */
+  await gone(chestF);
+  heike.set('wave'); await heike.say('s57_polonaise'); heike.set('idle');
+  await go(emily, () => LX(0), 800); emily.face(false); emily.set('wave');
+  let rest = [isabel, abiha, paul]; const order = [[isabel, 's57_polonaise'], [abiha, 'n57_piratin'], [paul, 'n57_feuerwehr']];
+  for (const [i, [kid, clip]] of order.entries()){
+    if (i) await play(clip);
+    while (true){ const el = await T.tap(rest, clip, 'r57_reihe'), h = rest.find(x => x.el === el); if (h === kid) break; shake(el); sfx.bonk(); await play(clip); }
+    sfx.ding(); rest = rest.filter(x => x !== kid);
+    await go(kid, () => LX(i + 1), 900); kid.face(false);
+  }
+  emily.set('idle');
+  const line = [emily, isabel, abiha, paul], stop = music(); heike.set(POSE.heike_clap); notes(heike, 6);
+  /* паровозик уезжает за правый край и возвращается слева */
+  const out = L.W - LX(3) + 0.45*L.hE;
+  await Promise.all(line.map((h, i) => { h.slot = null; return h.walkTo((LX(i) + out)/L.W, 2600); }));
+  line.forEach((h, i) => { h.x = -(0.45 + i*0.36)*L.hE/L.W; h.place(); });
+  await Promise.all(line.map((h, i) => go(h, () => LX(i), 2800)));
+  line.forEach(h => { h.hop(); h.face(false); }); stop(); heike.set('idle'); sfx.fanfare(); await sleep(400);
+  await praise();
+  await Promise.all([go(isabel, () => SX(0), 800), go(abiha, () => SX(2), 800), go(paul, () => SX(1), 800), go(emily, () => SX(3), 800)]);
+  line.forEach(h => h.face(false));
+
+  /* 6. Berliner: считаем и делим */
+  const BW = () => Math.max(0.3, 64/L.hE), PW = () => 3*(BW() + 0.03) + 0.1;
+  table = T.prop(TABLE, {px: CX, py: () => L.floorY + L.hE*0.03, get w(){ return PW() + 0.06; }, get ratio(){ return 0.4/(PW() + 0.06); }, z: 34}); table.el.style.pointerEvents = 'none'; pop(table);
+  heike.set(POSE.heike_tray); await go(heike, () => CX() + 0.7*L.hE, 700); heike.face(false);   /* рука с подносом — к столу */
+  plate = T.prop(PLATE, {px: CX, py: () => L.floorY - L.hE*0.32, get w(){ return PW(); }, get ratio(){ return 0.16/PW(); }, z: 35}); plate.el.style.pointerEvents = 'none'; await pop(plate);
+  buns = [0, 1, 2, 3, 4, 5].map(i => { const p = T.prop(BERLINER, {px: () => CX() + ((i % 3) - 1)*(BW() + 0.03)*L.hE, py: () => L.floorY - L.hE*(i < 3 ? 0.36 + BW()*0.7 : 0.36), get w(){ return BW(); }, ratio: 0.8, z: i < 3 ? 36 : 37}); p.el.classList.add('tight'); pop(p); return p; });
+  heike.set('idle'); await go(heike, HX, 600); heike.face(true);
+  heike.set('talk'); await heike.say('s57_berliner'); heike.set('idle');
+  for (let i = 1; i <= 6; i++){
+    const left = buns.filter(b => !b.lit), el = await T.tap(left, 'a_zaehl_mit', 'r_tipp_licht'), b = left.find(x => x.el === el);
+    b.lit = true; b.el.classList.add('lit57'); b.el.animate([{transform: 'none'}, {transform: 'translateY(-14%) scale(1.12)'}, {transform: 'none'}], {duration: 450}); await count(i);
+  }
+  hideNum(); buns.forEach(b => b.el.classList.remove('lit57'));
+  heike.set('talk'); await heike.say('s57_verteilen'); heike.set('idle');
+  /* Эмили раздаёт: нажимаем на друга — Berliner летит ему в руки */
+  const eat = [];                                         /* всё, что потом съедим */
+  const giveTo = async (h, box) => { const b = buns.shift(); b.el.style.zIndex = 70; emily.set(POSE.emily_give); await hold(b, h, box, 0.78); emily.set('idle'); sfx.pop(); eat.push(b); return b; };
+  const HAND = {isabel: [72, 66], paul: [72, 66], abiha: [62, 66], emily: [66, 64], sommer: [64, 58]};
+  let fr = [abiha, isabel, paul], first = true;
+  while (fr.length){
+    const el = await T.tap(fr, 's57_verteilen', 'r57_geben'), h = fr.find(x => x.el === el); fr = fr.filter(x => x !== h);
+    await giveTo(h, HAND[h.name]); h.hop();
+    if (first){ first = false; await T.repeat('e_fuer_dich'); }
+    h.set(POSE[h.name + '_happy'] || 'idle'); await play({abiha: 'b22_danke', isabel: 'i24_danke', paul: 'p35_danke'}[h.name]); h.set('idle');
+  }
+  await giveTo(emily, HAND.emily); emily.hop();
+  emily.set('wave'); await T.repeat('e57_heike'); emily.set('idle');
+  await giveTo(heike, HAND.sommer); heike.set(POSE.heike_clap); await heike.say('s45_danke'); heike.set('idle');
+  /* последний — на четыре кусочка, всем детям */
+  await T.repeat('e57_teilen');
+  { const b = buns.shift(); await b.el.animate([{transform: 'none'}, {transform: 'scale(1.2)'}], {duration: 250}).finished.catch(() => {}); b.el.hidden = true; T.burst(b, null, '#f6dcaa', 10); sfx.pop();
+    const st = stage.getBoundingClientRect(), r = b.el.getBoundingClientRect();
+    await Promise.all([emily, abiha, isabel, paul].map(async (h, i) => { const q = T.prop(PIECE, {px: () => r.left - st.left + r.width/2, py: () => r.bottom - st.top, w: 0.17, z: 70}); q.el.style.pointerEvents = 'none'; eat.push(q);
+      const [hx, hy] = HAND[h.name], hr = h.el.getBoundingClientRect(); await fly(q, () => hr.left - st.left + hr.width*hx/100 - L.hE*0.1, () => hr.top - st.top + hr.height*hy/100 - L.hE*0.02, 600); })); }
+  sfx.ding(); [emily, abiha, isabel, paul].forEach(h => h.hop());
+  /* все едят: Berliner пропадают, сахарная пудра */
+  await sleep(600); sfx.noise(300, 900, .08);
+  await Promise.all(eat.map(p => p.el.animate([{transform: 'none', opacity: 1}, {transform: 'scale(.2)', opacity: 0}], {duration: 600, fill: 'forwards'}).finished.catch(() => {})));
+  eat.forEach(p => p.el.hidden = true);
+  [emily, abiha, isabel, paul].forEach(h => T.hearts(h, 1));
+  await Promise.all([gone(plate), gone(table)]);
+  await T.bone(emily);
+
+  /* 7. танец: «Fasching ist toll!» */
+  await play('n18_tanzen');
+  const stop2 = music(); heike.set(POSE.heike_clap); notes(heike, 4);
+  [emily, abiha, isabel, paul].forEach(h => h.el.classList.add('dance57'));
+  await sleep(2200);
+  [emily, abiha, isabel, paul].forEach(h => h.el.classList.remove('dance57')); stop2(); heike.set('idle');
+  emily.set(POSE.emily_happy); await T.repeat('e57_toll'); emily.set('idle');
+  sfx.fanfare(); [emily, abiha, isabel, paul].forEach(h => { h.set('jump'); h.hop(); }); heike.set('wave');
+  for (const c of ['#ff5a7a', '#ffd34d', '#5aa8f0', '#7ee08a']) T.burst([L.W*(0.2 + Math.random()*0.6), L.H*0.25], null, c, 12);
+  await play('n57_ende');
+  [emily, abiha, isabel, paul, heike].forEach(h => h.set('idle'));
+}
+T.start(IMG.emily_wave_shoes[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

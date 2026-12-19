@@ -1,0 +1,408 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Vögel füttern. Уровень 55</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 55 «Vögel füttern» — сад садика зимой: насыпаем корм в кормушку (4 ложки), вешаем 3 Meisenknödel; правило «тихо и не двигаться» — шёпот «Psst! Ganz leise.»; птицы по названиям (die Meise, der Spatz, die Amsel, das Rotkehlchen) — «Ich sehe eine Meise!»; Эмили побежала — птицы улетели: «Oh, das war zu schnell. Jetzt bin ich leise.»; считаем птиц до 8; Пауль хочет кинуть снежок — «Paul, bitte nicht! Die Vögel haben Angst.» → «Nein! Lass die Vögel in Ruhe!» → «Willst du auch Futter streuen?» -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,walk,run,jump,laugh,surprised,counting,sorry,hips}_win abiha_{idle,blink,mouth1,mouth2,wave,walk,jump}_out isabel_{idle,blink,talk,wave,walk,jump,laugh,sorry}_win paul_{idle,blink,talk,wave,walk,jump,laugh,sorry,cry}_win sommer_{idle,blink,talk,wave}_win*/
+const SND = __SND__;  /*SND: e_{1..8} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht i_m4_juhu p50_nagut n46_paul n24_fester n_lauter r_lauter n_leiser r_leiser*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
+const SAY = {
+  n55_intro: 'Es ist Winter. Im Schnee finden die Vögel kein Futter.',
+  e55_hunger: 'Der Vogel hat Hunger!',
+  s55_helfen: 'Wir helfen den Vögeln. Hier ist ein Vogelhaus!',
+  e55_koerner: 'Ich streue Körner ins Vogelhaus.',
+  n55_koerner: 'Tipp auf die Tüte und zähl mit!',
+  b55_knoedel: 'Und ich habe Meisenknödel! Die hängen wir an den Baum.',
+  s55_leise: 'Gleich kommen die Vögel. Jetzt sind wir ganz leise und bewegen uns nicht.',
+  e55_psst: 'Psst! Ganz leise.',
+  n55_meise: 'Die Meise hat einen gelben Bauch. Wo ist die Meise?',
+  n55_spatz: 'Der Spatz ist klein und braun. Wo ist der Spatz?',
+  n55_amsel: 'Die Amsel ist ganz schwarz. Wo ist die Amsel?',
+  n55_rot: 'Das Rotkehlchen hat eine rote Brust. Wo ist das Rotkehlchen?',
+  r55_vogel: 'Найди птичку, которую назвали, и нажми на неё!',
+  e55_meise: 'Ich sehe eine Meise!',
+  e55_rot: 'Ich sehe ein Rotkehlchen!',
+  n55_renn: 'Emily freut sich so! Sie rennt zum Vogelhaus. Oh nein! Alle Vögel fliegen weg.',
+  e55_schnell: 'Oh, das war zu schnell. Jetzt bin ich leise.',
+  b55_wieder: 'Nicht schlimm. Die Vögel kommen bestimmt wieder.',
+  n55_zaehl: 'Psst! Die Vögel kommen zurück. Wie viele Vögel sind da? Tipp und zähl!',
+  p55_ball: 'Hihi! Ich werfe einen Schneeball auf die Vögel!',
+  e55_nicht: 'Paul, bitte nicht! Die Vögel haben Angst.',
+  p55_klein: 'Ach, nur ein kleiner Schneeball!',
+  e55_ruhe: 'Nein! Lass die Vögel in Ruhe!',
+  e55_streuen: 'Willst du auch Futter streuen?',
+  p55_ja: 'Au ja! Ganz leise.',
+  e55_appetit: 'Guten Appetit, ihr Vögel!',
+  s55_toll: 'Schaut mal, alle Vögel fressen! Ihr wart ganz leise. Toll!',
+  n55_ende: 'Super! Emily war leise, hat die Vögel beschützt und Paul zum Füttern eingeladen.'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script>
+/* кусочки трудных фраз Эмили (правила — в начале js/chunks.js) */
+Object.assign(CHUNKS, {
+  e55_hunger: ['Der Vogel …', 'hat Hunger!'],
+  e55_koerner: ['Ich streue …', 'Körner …', 'ins Vogelhaus.'],
+  e55_rot: ['Ich sehe …', 'ein Rotkehlchen!'],
+  e55_schnell: ['Oh, das war …', 'zu schnell.', 'Jetzt bin ich …', 'leise.'],
+  e55_nicht: ['Paul, bitte nicht!', 'Die Vögel …', 'haben Angst.'],
+  e55_ruhe: ['Nein!', 'Lass die Vögel in Ruhe!'],
+  e55_streuen: ['Willst du auch …', 'Futter streuen?'],
+  e55_appetit: ['Guten Appetit, …', 'ihr Vögel!']
+});
+/* Уровень 55 «Vögel füttern»: сад садика зимой. Посередине кормушка на столбе, справа большое голое дерево.
+   1. Воробей ищет корм в снегу: «Der Vogel hat Hunger!» — Хайке: «Wir helfen den Vögeln.» Эмили: «Ich streue Körner ins Vogelhaus.» —
+      нажимаем на пакет с кормом, 4 ложки, считаем 1–4. Абиха: «Und ich habe Meisenknödel!» — три шарика летят на ветку, 1–3.
+   2. Хайке: правило — тихо и не двигаться (и уходит в дом). Прилетел воробей — Изабель кричит «Juhu!», воробей пугается —
+      Эмили шёпотом (T.soft) «Psst! Ganz leise.». Птицы по описанию: Meise (шёпотом «Ich sehe eine Meise!»), Spatz, Amsel, Rotkehlchen
+      (шёпотом «Ich sehe ein Rotkehlchen!»).
+   3. Неправа Эмили: от радости побежала к кормушке — птицы улетели. «Oh, das war zu schnell. Jetzt bin ich leise.» — Абиха утешает.
+      Птицы возвращаются — считаем до 8.
+   4. Пауль хочет кинуть снежок в птиц: шаг 1 «Paul, bitte nicht! Die Vögel haben Angst.» — «Ach, nur ein kleiner Schneeball!» —
+      шаг 2 (T.firm) «Nein! Lass die Vögel in Ruhe!» — «Na gut.» — Пауль грустит — «Willst du auch Futter streuen?» — «Au ja! Ganz leise.»
+      Пауль сыплет корм из пакета на снег (3 горсти, считаем), птицы клюют.
+   5. Шёпотом «Guten Appetit, ihr Vögel!», Хайке возвращается и хвалит.
+   Координаты: u — по горизонтали от центра экрана, v — от пола (вверх минус), в «ростах» (L.hE): сцена одинаково собрана на телефоне и на iPad.
+   Позы героев — таблица OUTFIT / POSE ниже. */
+const LEVEL = 55, FRIENDS = ['abiha', 'isabel', 'paul'];
+
+/* ---------- позы героев — всё в одном месте ----------
+   OUTFIT — наряд героя: суффикс ключей картинок ('win' — emily_idle_win, зимнее из Gemini; 'out' — Абиха в куртке). Обычные позы берутся по наряду.
+   POSE — позы-эмоции: поза в этом уровне → готовая картинка из IMG (все настоящие, из Gemini 19.12; заглушек нет). */
+const OUTFIT = {emily: 'win', abiha: 'out', isabel: 'win', paul: 'win', sommer: 'win'};
+const POSE = {
+  emily: {
+    sorry: 'emily_sorry_win',      /* «Oh, das war zu schnell.» — виновато */
+    hips: 'emily_hips_win'         /* руки в боки: шаг 2 лестницы (js/firm.js сам ставит позу hips) */
+  },
+  isabel: {
+    laugh: 'isabel_laugh_win',     /* радостно кричит «Juhu!» */
+    sorry: 'isabel_sorry_win'      /* «ой, громко» — виновато */
+  },
+  paul: {
+    laugh: 'paul_laugh_win',       /* хихикает, задумал кинуть снежок */
+    sorry: 'paul_sorry_win',       /* «Na gut.» */
+    sad: 'paul_cry_win'            /* грустит (его остановили) — слёзы на картинке */
+  }
+};
+for (const [h, ps] of Object.entries(POSE)) for (const [p, k] of Object.entries(ps)) IMG[h + '_' + p + (OUTFIT[h] ? '_' + OUTFIT[h] : '')] = IMG[k];
+
+/* ---------- птицы: рисунок 60×50, клюв влево, лапки внизу ---------- */
+const BCOL = {
+  meise: {b: '#ffd23f', k: '#8fb04a', h: '#2a2a33', w: '#7d9cc0', s: '#33302a', bk: '#2a2a33'},
+  spatz: {b: '#e0d5c4', k: '#a8743f', h: '#8d8a85', w: '#8a5a2e', s: '#4a3a2a', bk: '#55504a'},
+  amsel: {b: '#34343c', k: '#2a2a30', h: '#34343c', w: '#4a4a55', s: '#141418', bk: '#ffa31f'},
+  rot: {b: '#f4eee4', k: '#927a52', h: '#927a52', w: '#7a6440', s: '#4a3a2a', bk: '#3a3030'}
+};
+function BIRDG(t){ const c = BCOL[t], big = t === 'amsel';
+  return '<path d="M26 42 L25 49 M34 42 L35 49 M21 49 H29 M31 49 H39" stroke="#c98a4a" stroke-width="2.4" stroke-linecap="round"/>' +
+    `<path d="M43 25 L${big ? 61 : 58} ${big ? 21 : 21} L${big ? 61 : 58} ${big ? 35 : 31} L44 34 Z" fill="${c.k}" stroke="${c.s}" stroke-width="2" stroke-linejoin="round"/>` +
+    `<ellipse cx="30" cy="30" rx="17" ry="13" fill="${c.b}" stroke="${c.s}" stroke-width="2"/>` +
+    `<path d="M15 25 Q29 13 46 23 Q40 29 30 27 Q21 26 15 25 Z" fill="${c.k}"/>` +
+    (t === 'rot' ? '<path d="M13 22 Q10 37 25 39 Q31 30 25 21 Z" fill="#ff7b39"/>' : '') +
+    (t === 'meise' ? '<path d="M19 30 Q23 36 25 42" stroke="#2a2a33" stroke-width="4" fill="none" stroke-linecap="round"/>' : '') +
+    `<g class="wf"><path d="M25 25 Q37 20 47 28 Q40 36 27 33 Z" fill="${c.w}" stroke="${c.s}" stroke-width="1.6" stroke-linejoin="round"/>` +
+    (t === 'meise' ? '<path d="M30 27 Q37 24 43 28" stroke="#fff" stroke-width="2" fill="none"/>' : t === 'spatz' ? '<path d="M31 26 l4 4 M37 25 l3 4 M42 27 l2 3" stroke="#5a3a1e" stroke-width="1.8" stroke-linecap="round"/>' : '') + '</g>' +
+    `<g class="wu"><path d="M27 26 Q27 4 42 -2 Q45 14 40 28 Z" fill="${c.w}" stroke="${c.s}" stroke-width="1.6" stroke-linejoin="round"/></g>` +
+    `<circle cx="16" cy="19" r="10" fill="${c.h}" stroke="${c.s}" stroke-width="2"/>` +
+    (t === 'meise' ? '<ellipse cx="17.5" cy="21.5" rx="5.5" ry="4" fill="#fff"/>' : '') +
+    (t === 'spatz' ? '<path d="M8 15 Q16 7 25 15 Q22 19 16 17 Q11 16 8 15 Z" fill="#a8743f"/><ellipse cx="17.5" cy="22" rx="5" ry="3.5" fill="#ece6dc"/><path d="M7 22 Q12 29 18 27 Q14 24 10 21 Z" fill="#3a3030"/>' : '') +
+    (t === 'rot' ? '<path d="M6.5 18 Q7 29 19 29 Q22 23 17 15 Q10 13 6.5 18 Z" fill="#ff7b39"/>' : '') +
+    (big ? '<circle cx="12.5" cy="17" r="3.6" fill="none" stroke="#ffa31f" stroke-width="1.8"/>' : '') +
+    '<circle cx="12.5" cy="17" r="2.2" fill="#111"/><circle cx="11.8" cy="16.3" r=".75" fill="#fff"/>' +
+    `<path d="M7 17 L${big ? -2 : 0} 19.5 L7 22 Z" fill="${c.bk}" stroke="${c.s}" stroke-width="1" stroke-linejoin="round"/>`;
+}
+const BW = {meise: 0.27, spatz: 0.28, amsel: 0.34, rot: 0.29};      /* ширина птицы в ростах */
+
+/* ---------- кормушка на столбе: рисунок 120×200, n — сколько ложек корма ---------- */
+const FEEDG = n => '<ellipse cx="60" cy="197" rx="24" ry="5" fill="#fff" stroke="#c9dcec" stroke-width="2"/>' +
+  '<rect x="55" y="108" width="10" height="90" rx="3" fill="#8a5a33" stroke="#5e3a1e" stroke-width="3"/>' +
+  '<rect x="13" y="50" width="7" height="52" fill="#a86f3c" stroke="#6e4422" stroke-width="2.5"/><rect x="100" y="50" width="7" height="52" fill="#a86f3c" stroke="#6e4422" stroke-width="2.5"/>' +
+  (n ? `<path d="M${46 - n*7} 101 Q60 ${100 - n*7} ${74 + n*7} 101 Z" fill="#d6a45e" stroke="#9a6a34" stroke-width="2" stroke-linejoin="round"/>` +
+    Array.from({length: n*5}, (_, i) => { const x = 60 + ((i*37) % 100 - 50)/50*(8 + n*6), y = 99 - ((i*53) % 100)/100*n*2.6; return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.4" ry="1.5" fill="${i % 3 ? '#5a3a1e' : '#f2e3c0'}" transform="rotate(${(i*47) % 180} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join('') : '') +
+  '<rect x="3" y="100" width="114" height="12" rx="3" fill="#b87a42" stroke="#6e4422" stroke-width="3"/><rect x="3" y="93" width="7" height="12" rx="2" fill="#b87a42" stroke="#6e4422" stroke-width="2.5"/><rect x="110" y="93" width="7" height="12" rx="2" fill="#b87a42" stroke="#6e4422" stroke-width="2.5"/>' +
+  '<path d="M-3 56 L60 7 L123 56 Z" fill="#c0503c" stroke="#7a2c20" stroke-width="3" stroke-linejoin="round"/>' +
+  '<path d="M60 3 L-2 51 Q8 57 17 49 Q27 56 37 44 Q49 51 60 39 Q71 51 83 44 Q93 56 103 49 Q112 57 122 51 Z" fill="#fff" stroke="#c9dcec" stroke-width="2" stroke-linejoin="round"/>';
+const FEEDER = n => `<svg viewBox="0 0 120 200">${FEEDG(n)}</svg>`;
+const STICKER = `<svg viewBox="0 0 100 100"><g transform="translate(17 -2) scale(.55)">${FEEDG(4)}</g><g transform="translate(30 32) scale(.62)">${BIRDG('meise')}</g></svg>`;
+/* пакет с кормом, мейзенкнёдель (шарик в зелёной сетке на верёвочке), корм на снегу */
+const BAG = '<svg viewBox="0 0 80 100"><path d="M10 24 L70 24 L75 96 Q40 101 5 96 Z" fill="#e2bd84" stroke="#a87c45" stroke-width="3.5" stroke-linejoin="round"/><path d="M10 24 L16 9 L64 9 L70 24" fill="#d1a66a" stroke="#a87c45" stroke-width="3.5" stroke-linejoin="round"/>' +
+  '<ellipse cx="40" cy="11" rx="21" ry="5" fill="#9a6a34"/><path d="M26 10 h3 M36 8 h3 M46 11 h3 M32 13 h3" stroke="#f2e3c0" stroke-width="2.4" stroke-linecap="round"/>' +
+  `<circle cx="40" cy="62" r="23" fill="#fff6e2" stroke="#c99a5e" stroke-width="2.5"/><g transform="translate(22 48) scale(.62)">${BIRDG('meise')}</g></svg>`;
+const KH = 0.19*72/40;                               /* высота кнёделя с верёвочкой (в ростах) */
+const KNOED = '<svg viewBox="0 0 40 72"><path d="M20 0 V30" stroke="#9a7a4a" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="49" r="18" fill="#ead49c" stroke="#b08a4a" stroke-width="2.5"/>' +
+  '<path d="M11 42 h3 M24 38 h3 M17 50 h3 M28 50 h3 M12 57 h3 M22 60 h3" stroke="#8a5a2e" stroke-width="2.6" stroke-linecap="round"/>' +
+  '<path d="M5 41 Q20 52 35 41 M3 52 Q20 63 37 52 M9 63 Q20 69 31 63 M12 33 Q8 49 13 64 M28 33 Q32 49 27 64 M20 31 V67" stroke="#2f9a4f" stroke-width="2" fill="none"/><path d="M15 29 H25 L23 34 H17 Z" fill="#2f9a4f"/></svg>';
+const SEEDS = n => '<svg viewBox="0 0 200 40">' + Array.from({length: n*16}, (_, i) => { const x = 100 + ((i*37) % 100 - 50)*1.8*(0.4 + ((i*13) % 10)/16), y = 20 + ((i*53) % 100 - 50)*0.3; return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3" ry="1.8" fill="${i % 3 ? '#6a4524' : '#e8d2a6'}" transform="rotate(${(i*47) % 180} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join('') + '</svg>';
+
+/* ---------- координаты: u — от центра экрана, v — от пола (вверх минус), в «ростах» ---------- */
+const FU = 0, FV = -0.04, FW = 0.72, FK = FW/120;    /* кормушка: центр, низ столба, ширина, одна единица рисунка */
+const TRAY = FV - 100*FK, ROOF = FV - 195*FK;        /* полочка и конёк крыши (v) */
+const TU = 1.1, TV = -0.14, TTOP = -1.6;             /* дерево: ствол, его низ и верх */
+const BR1 = [[TU, -1.18], [0.8, -1.3], [0.42, -1.46]], BR2 = [[TU, -1.36], [1.32, -1.42], [1.56, -1.62]], BR3 = [[TU, -1.0], [1.3, -1.02], [1.46, -1.16]];
+const qb = (b, t) => [0, 1].map(i => (1 - t)*(1 - t)*b[0][i] + 2*(1 - t)*t*b[1][i] + t*t*b[2][i]);
+const HANG = [0.95, 0.62, 0.28].map(t => qb(BR1, t));  /* где висят кнёдели */
+/* места птиц: низ птицы (u, v), f — смотрит вправо */
+const SL = {
+  trayL: {u: -0.2, v: TRAY, f: true}, trayR: {u: 0.2, v: TRAY}, roof: {u: 0.02, v: ROOF},
+  k1: {u: HANG[0][0] + 0.04, v: HANG[0][1] + 0.14, f: true}, k2: {u: HANG[1][0] + 0.04, v: HANG[1][1] + 0.14}, k3: {u: HANG[2][0] + 0.04, v: HANG[2][1] + 0.14, f: true},
+  gL: {u: 0.04, v: 0.13, f: true}, gR: {u: 0.36, v: 0.18}, lone: {u: 0.3, v: 0.14}
+};
+
+/* ---------- фон: сад садика зимой — дом, забор, кусты, большое дерево ---------- */
+function drawScene(g, W, H, L){
+  const fy = L.floorY, hE = L.hE, hz = H*0.5, X = u => W/2 + u*hE, Y = v => fy + v*hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, hz); gr.addColorStop(0, '#a7c3dc'); gr.addColorStop(1, '#e4eef6'); g.fillStyle = gr; g.fillRect(0, 0, W, hz);
+  g.fillStyle = 'rgba(255,255,255,.8)'; for (const [x, y, r] of [[0.62, 0.1, 0.1], [0.8, 0.2, 0.07], [0.35, 0.16, 0.06]]){ g.beginPath(); g.ellipse(W*x, H*y, hE*r*2, hE*r, 0, 0, 7); g.fill(); }
+  /* дом садика слева: стена, тёплые окна, дверь, снег на крыше */
+  const bw = X(-0.3), bt = hz - hE*0.95;
+  g.fillStyle = '#f3d6a6'; g.fillRect(0, bt, bw, hz - bt); g.fillStyle = '#b5503f'; g.fillRect(-5, bt - hE*0.08, bw + 10, hE*0.1);
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-5, bt - hE*0.05);
+  for (let x = -5; x < bw + 5; x += hE*0.3) g.quadraticCurveTo(x + hE*0.15, bt - hE*0.2, x + hE*0.3, bt - hE*0.06);
+  g.lineTo(bw + 5, bt - hE*0.02); g.lineTo(-5, bt - hE*0.02); g.closePath(); g.fill();
+  for (let wx = bw - hE*0.62; wx > -hE*0.5; wx -= hE*0.62){ const wy = hz - hE*0.78, ww = hE*0.4, wh = hE*0.32;
+    g.fillStyle = '#ffe9a0'; g.fillRect(wx, wy, ww, wh); g.strokeStyle = '#fff'; g.lineWidth = hE*0.03; g.strokeRect(wx, wy, ww, wh);
+    g.lineWidth = hE*0.02; g.beginPath(); g.moveTo(wx + ww/2, wy); g.lineTo(wx + ww/2, wy + wh); g.moveTo(wx, wy + wh/2); g.lineTo(wx + ww, wy + wh/2); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(wx - hE*0.04, wy + wh - hE*0.01, ww + hE*0.08, hE*0.07, hE*0.035); g.fill(); }
+  /* забор и кусты в снегу */
+  g.fillStyle = '#c99a66'; g.fillRect(bw, hz - hE*0.17, W - bw, hE*0.035); g.fillRect(bw, hz - hE*0.08, W - bw, hE*0.035);
+  for (let x = bw + hE*0.08; x < W; x += hE*0.17){ g.fillStyle = '#d8ab74'; g.beginPath(); g.moveTo(x - hE*0.035, hz); g.lineTo(x - hE*0.035, hz - hE*0.22); g.lineTo(x, hz - hE*0.26); g.lineTo(x + hE*0.035, hz - hE*0.22); g.lineTo(x + hE*0.035, hz); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, hz - hE*0.245, hE*0.04, hE*0.018, 0, 0, 7); g.fill(); }
+  for (const [x, r] of [[0.2, 0.2], [0.55, 0.26], [0.85, 0.2], [1.7, 0.24], [2.0, 0.2]]){ g.fillStyle = '#3f7d52'; g.beginPath(); g.ellipse(X(x), hz - hE*0.05, hE*r, hE*r*0.6, 0, Math.PI, 0); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.ellipse(X(x), hz - hE*0.05 - hE*r*0.5, hE*r*0.8, hE*r*0.16, 0, 0, 7); g.fill(); }
+  /* снег на земле */
+  gr = g.createLinearGradient(0, hz, 0, H); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#dbe8f3'); g.fillStyle = gr; g.fillRect(0, hz, W, H - hz);
+  g.fillStyle = 'rgba(160,190,215,.28)'; for (let i = 0; i < 9; i++){ const x = (i*41.3 % 100)/100*W, y = hz + hE*0.12 + (i*29.7 % 100)/100*(H - hz - hE*0.2); g.beginPath(); g.ellipse(x, y, hE*(0.22 + (i % 3)*0.08), hE*0.025, 0, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(160,190,215,.35)'; g.beginPath(); g.ellipse(W*0.5, fy + hE*0.05, W*0.46, hE*0.06, 0, 0, 7); g.fill();
+  /* большое голое дерево справа: ствол, ветки, снег на ветках */
+  g.fillStyle = 'rgba(160,190,215,.45)'; g.beginPath(); g.ellipse(X(TU), Y(TV), hE*0.26, hE*0.05, 0, 0, 7); g.fill();
+  g.fillStyle = '#7a5a44'; g.beginPath(); g.moveTo(X(TU - 0.09), Y(TV)); g.quadraticCurveTo(X(TU - 0.04), Y(TV - 0.5), X(TU - 0.035), Y(TTOP));
+  g.lineTo(X(TU + 0.035), Y(TTOP)); g.quadraticCurveTo(X(TU + 0.04), Y(TV - 0.5), X(TU + 0.09), Y(TV)); g.closePath(); g.fill();
+  const br = (b, w0, w1, snow) => { for (let i = 0; i < 10; i++){ const a = qb(b, i/10), c = qb(b, (i + 1)/10);
+    g.strokeStyle = '#7a5a44'; g.lineWidth = hE*(w0 + (w1 - w0)*i/10); g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(c[0]), Y(c[1])); g.stroke();
+    if (snow && i > 0){ g.strokeStyle = '#fff'; g.lineWidth = hE*(w0 + (w1 - w0)*i/10)*0.55; g.beginPath(); g.moveTo(X(a[0]), Y(a[1]) - hE*(w0 + (w1 - w0)*i/10)*0.5); g.lineTo(X(c[0]), Y(c[1]) - hE*(w0 + (w1 - w0)*i/10)*0.5); g.stroke(); } } };
+  br(BR1, 0.055, 0.018, true); br(BR2, 0.045, 0.015, true); br(BR3, 0.04, 0.014, true);
+  br([[TU, TTOP + 0.02], [TU - 0.05, TTOP - 0.12], [TU - 0.16, TTOP - 0.2]], 0.03, 0.012, true);
+  for (const [b, t, dx, dy] of [[BR1, 0.45, -0.06, -0.16], [BR1, 0.75, 0.02, -0.14], [BR2, 0.5, 0.04, -0.15], [BR3, 0.6, 0.08, 0.08]]){ const p = qb(b, t);
+    g.strokeStyle = '#7a5a44'; g.lineWidth = hE*0.014; g.beginPath(); g.moveTo(X(p[0]), Y(p[1])); g.lineTo(X(p[0] + dx), Y(p[1] + dy)); g.stroke(); }
+  g.fillStyle = '#fff'; g.beginPath(); g.ellipse(X(TU), Y(TV) - hE*0.01, hE*0.13, hE*0.035, 0, 0, 7); g.fill();
+}
+
+/* ---------- сцена: всё в «ростах» ---------- */
+const cx = u => L.W/2 + u*L.hE, gy = v => L.floorY + v*L.hE, U = u => 0.5 + u*L.hE/L.W, half = () => L.W/2/L.hE;
+const P = (svg, u, v, w, o = {}) => { const q = {u, v}, p = T.prop(svg, Object.assign({px: () => cx(q.u), py: () => gy(q.v), w}, o)); Object.defineProperties(p, {u: {get: () => q.u, set: x => q.u = x}, v: {get: () => q.v, set: x => q.v = x}}); return p; };
+/* предмет летит дугой в (u, v) */
+async function arc(p, u, v, ms = 600, up = 0.3){ const r0 = p.el.getBoundingClientRect(); p.u = u; p.v = v; p.place(); const r1 = p.el.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top;
+  await p.el.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: `translate(${dx/2}px,${dy/2 - up*L.hE}px)`}, {transform: 'none'}], {duration: ms, easing: 'ease-in-out'}).finished.catch(() => {}); }
+const popIn = p => { p.el.hidden = false; return p.el.animate([{opacity: 0, transform: 'scale(.4)'}, {opacity: 1, transform: 'none'}], {duration: 350, easing: 'cubic-bezier(.3,1.5,.5,1)'}).finished.catch(() => {}); };
+const drop = p => { p.el.remove(); const i = T.props.indexOf(p); if (i >= 0) T.props.splice(i, 1); };
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const glow = p => p.el.animate([{filter: 'none'}, {filter: 'drop-shadow(0 0 10px #ffd84d)'}, {filter: 'none'}], {duration: 700});
+const hu = (h, u) => { h.u = u; h.x = U(u); h.place(); };
+const walkU = async (h, u, ms) => { h.u = u; const b = h.base; if (h.imgs.walk) h.set('walk'); await h.walkTo(U(u), ms); if (h.base === 'walk') h.set(b === 'walk' ? 'idle' : b); };
+const syncU = h => h.u = (h.x - 0.5)*L.W/L.hE;      /* после T.firm / T.soft герой стоит в другом месте */
+const numAt = u => Object.assign($('#count').style, u == null ? {left: '', top: ''} : {left: (U(u)*100).toFixed(1) + '%', top: '22%'});
+const far = () => half() + 0.6;
+addEventListener('resize', () => setTimeout(() => Object.values(T.heroes).forEach(h => { if (h.u != null){ h.x = U(h.u); h.place(); } }), 0));
+
+const css55 = document.createElement('style');
+css55.textContent = `.bird55 .bw{width:100%;height:100%;transform-origin:50% 100%}
+.bird55 svg{transform-origin:45% 100%}
+.bird55 .wu{display:none}
+.bird55.flying .wu{display:inline;animation:flap55 .16s ease-in-out infinite alternate;transform-origin:38px 27px}
+.bird55.flying .wf{display:none}
+@keyframes flap55{from{transform:none}to{transform:scaleY(-.75)}}
+.bird55.peck svg{animation:peck55 1.2s ease-in-out infinite}
+.bird55.peck:nth-of-type(2n) svg{animation-delay:-.5s}
+@keyframes peck55{0%,50%,100%{transform:none}65%{transform:rotate(-22deg)}80%{transform:none}}
+.sb55{position:absolute;left:-16%;top:6%;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 55%,#d5e3ef);box-shadow:0 0 0 2px #a3bdd3}
+.swing55{animation:swing55 1.2s ease-in-out 2;transform-origin:50% 0}
+@keyframes swing55{0%,100%{transform:rotate(0)}30%{transform:rotate(12deg)}70%{transform:rotate(-10deg)}}`;
+document.head.appendChild(css55);
+
+/* птица: невидимая, пока не прилетит */
+function bird(t){ const p = P(`<div class="bw"><svg viewBox="0 0 60 50">${BIRDG(t)}</svg></div>`, 0, -3, BW[t], {ratio: 50/60, z: 38});
+  p.t = t; p.bw = p.el.firstChild; p.el.classList.add('bird55'); p.el.hidden = true; return p; }
+const look = (b, right) => b.bw.style.transform = right ? 'scaleX(-1)' : '';
+/* прилетает справа сверху и садится на место s */
+async function flyIn(b, s, ms = 900){ b.u = half() + 0.4; b.v = s.v - 1.1; b.place(); b.el.hidden = false; look(b, false); b.el.classList.add('flying');
+  sfx.tone(2400, 3200, 90, 'sine', .05); await arc(b, s.u, s.v, ms, 0.25); b.el.classList.remove('flying'); look(b, s.f); b.s = s; b.el.style.zIndex = s.v > 0 ? 56 : 38; }
+/* улетает вправо вверх */
+async function flyAway(b, ms = 800){ b.el.classList.remove('peck'); look(b, true); b.el.classList.add('flying'); sfx.tone(2600, 3600, 80, 'sine', .05);
+  await arc(b, half() + 0.5, -2.6, ms, 0.2); b.el.classList.remove('flying'); b.el.hidden = true; }
+/* вспорхнула от шума и снова села */
+const flutter = b => { b.el.classList.add('flying'); b.el.animate([{transform: 'none'}, {transform: `translateY(${-L.hE*0.18}px)`}, {transform: 'none'}], {duration: 600, easing: 'ease-out'}).finished.catch(() => {}).then(() => b.el.classList.remove('flying')); };
+/* найти птицу по описанию: верная — динь, неверная вспорхнёт */
+async function pickBird(list, right, clip){
+  await play(clip);
+  while (true){ const el = await T.tap(list, clip, 'r55_vogel'); if (el === right.el) break; const w = list.find(b => b.el === el); if (w) flutter(w); sfx.bonk(); await play(clip); }
+  sfx.ding(); glow(right);
+}
+
+let emily, abiha, isabel, paul, heike, feeder, bag, seeds, birds = [];
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'walk', 'run', 'jump', 'laugh', 'surprised', 'counting', 'sorry', 'hips'];
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'walk', 'jump'];
+const IP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'laugh', 'sorry'];
+const PP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'laugh', 'sorry', 'sad'];
+function setup(){
+  stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; birds = []; numAt(null);
+  feeder = P(FEEDER(0), FU, FV, FW, {ratio: 200/120, z: 34});
+  bag = P(BAG, -0.17, 0.17, 0.3, {ratio: 100/80, z: 56}); bag.el.hidden = true;
+  seeds = P(SEEDS(1), 0.2, 0.22, 0.75, {ratio: 0.2, z: 52}); seeds.el.hidden = true; seeds.el.style.pointerEvents = 'none';
+  heike = T.hero('sommer', {h: 1.35, d: 0.45, outfit: OUTFIT.sommer, poses: ['idle', 'blink', 'talk', 'wave']}); hu(heike, 1.42);
+  abiha = T.hero('abiha', {outfit: OUTFIT.abiha, poses: AP}); hu(abiha, -1.45);
+  isabel = T.hero('isabel', {h: 0.93, outfit: OUTFIT.isabel, poses: IP}); hu(isabel, -1.02);
+  paul = T.hero('paul', {h: 0.95, outfit: OUTFIT.paul, poses: PP}); hu(paul, far());
+  emily = T.hero('emily', {outfit: OUTFIT.emily, poses: EP}); hu(emily, -0.52);
+}
+const count = async n => { showNum(n); await emily.say('e_' + n); };
+
+async function story(){
+  /* 1. зима: воробей ищет корм в снегу */
+  const lone = bird('spatz'); await flyIn(lone, SL.lone); lone.el.classList.add('peck');
+  await play('n55_intro');
+  emily.set('wave'); await T.repeat('e55_hunger'); emily.set('idle');
+  await flyAway(lone); drop(lone);
+  heike.set('talk'); glow(feeder); await heike.say('s55_helfen'); heike.set('idle');
+  /* корм в кормушку: 4 ложки */
+  popIn(bag); sfx.pop();
+  emily.set('wave'); await T.repeat('e55_koerner'); emily.set('idle');
+  await play('n55_koerner');
+  numAt(-0.95);
+  for (let i = 1; i <= 4; i++){
+    await T.tap([bag], 'n55_koerner', 'r_tipp_licht'); emily.set('wave');
+    bag.el.animate([{transform: 'none'}, {transform: 'rotate(18deg)'}, {transform: 'none'}], {duration: 500, easing: 'ease-in-out'});
+    sfx.noise(260, 2600, .14); await T.burst([cx(-0.12), gy(-0.08)], [cx(FU), gy(TRAY - 0.04)], '#b8864a', 10);
+    feeder.el.innerHTML = FEEDER(i); sfx.pop(); emily.set('counting'); await count(i); emily.set('idle');
+  }
+  await sleep(250); hideNum(); numAt(null);
+  bag.el.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}).finished.then(() => drop(bag)).catch(() => drop(bag));
+  await T.bone(feeder);
+
+  /* Абиха: мейзенкнёдели на дерево, 1–3 */
+  const kn = [0.36, 0.6, 0.84].map(u => { const k = P(KNOED, u, 0.18, 0.19, {ratio: 72/40, z: 55}); popIn(k); return k; });
+  abiha.set('wave'); await abiha.say('b55_knoedel'); abiha.set('idle');
+  numAt(-0.95);
+  let left = [...kn];
+  for (let i = 1; i <= 3; i++){
+    const el = await T.tap(left, 'b55_knoedel', 'r_tipp_licht'), k = left.find(x => x.el === el); left = left.filter(x => x !== k);
+    const [hu0, hv0] = HANG[i - 1]; k.el.style.zIndex = 36; k.el.style.transformOrigin = '50% 0';
+    await arc(k, hu0, hv0 + KH, 650, 0.3); sfx.ding(); k.el.classList.add('swing55');
+    abiha.set('jump'); abiha.hop(); await count(i); abiha.set('idle');
+  }
+  await sleep(250); hideNum(); numAt(null);
+
+  /* 2. правило Хайке: тихо и не двигаться; Хайке уходит в дом */
+  heike.set('talk'); await heike.say('s55_leise'); heike.set('wave');
+  await walkU(heike, far() + 0.4, 1500); heike.set('idle');
+  /* прилетел воробей — Изабель кричит, Эмили шепчет ей */
+  const sp = bird('spatz'); birds.push(sp); await flyIn(sp, SL.trayR);
+  isabel.set('laugh'); isabel.hop(); await play('i_m4_juhu'); flutter(sp); await sleep(500); isabel.set('idle');
+  await T.soft('e55_psst', {to: isabel}); syncU(emily);
+  isabel.set('sorry'); isabel.el.animate([{transform: 'none'}, {transform: 'translateY(3%)'}, {transform: 'none'}], {duration: 600}); await sleep(600); isabel.set('idle');
+  /* ещё птицы: синица на кнёделе, дрозд на снегу */
+  const me = bird('meise'), am = bird('amsel'); birds.push(me, am);
+  await Promise.all([flyIn(me, SL.k1), sleep(450).then(() => flyIn(am, SL.gR))]);
+  am.el.classList.add('peck');
+  /* найти птицу по описанию */
+  await pickBird(birds, me, 'n55_meise');
+  await T.soft('e55_meise');
+  await pickBird(birds, sp, 'n55_spatz');
+  await pickBird(birds, am, 'n55_amsel');
+  await T.bone(am);
+  const rk = bird('rot'); birds.push(rk); await flyIn(rk, SL.roof);
+  await pickBird(birds, rk, 'n55_rot');
+  await T.soft('e55_rot');
+
+  /* 3. неправа Эмили: побежала — птицы улетели */
+  const pr = play('n55_renn');
+  emily.set('jump'); emily.hop(); await sleep(700);
+  emily.set('run'); await emily.walkTo(U(-0.36), 500); emily.u = -0.36;
+  await Promise.all(birds.map((b, i) => sleep(i*120).then(() => flyAway(b, 700))));
+  birds.forEach(drop); birds = [];
+  emily.set('surprised'); await pr;
+  emily.set('sorry'); await T.repeat('e55_schnell'); emily.set('idle');
+  await walkU(emily, -0.52, 700);
+  abiha.set('wave'); await abiha.say('b55_wieder'); abiha.set('idle');
+  /* птицы возвращаются — считаем до 8 */
+  const R2 = [['meise', 'k1'], ['spatz', 'trayL'], ['meise', 'k2'], ['rot', 'trayR'], ['amsel', 'gR'], ['meise', 'k3'], ['spatz', 'roof'], ['spatz', 'gL']];
+  birds = R2.map(([t]) => bird(t));
+  const pz = play('n55_zaehl');
+  await Promise.all(birds.map((b, i) => sleep(i*380).then(() => flyIn(b, SL[R2[i][1]], 800))));
+  await pz;
+  numAt(-0.95); emily.set('counting'); left = [...birds];
+  for (let i = 1; i <= 8; i++){
+    const el = await T.tap(left, 'n55_zaehl', 'r_tipp_licht'), b = left.find(x => x.el === el); left = left.filter(x => x !== b);
+    glow(b); b.el.animate([{transform: 'none'}, {transform: `translateY(${-L.hE*0.06}px)`}, {transform: 'none'}], {duration: 350}); sfx.tone(2200, 2800, 90, 'sine', .06);
+    await count(i);
+  }
+  await sleep(250); hideNum(); numAt(null); emily.set('idle');
+  await T.bone(emily);
+
+  /* 4. Пауль хочет кинуть снежок в птиц */
+  paul.set('laugh'); await walkU(paul, 1.38, 1300);
+  const sb = document.createElement('i'); sb.className = 'sb55'; paul.body.appendChild(sb); sfx.pop();
+  paul.set('wave'); await paul.say('p55_ball');
+  await T.repeat('e55_nicht');
+  paul.set('laugh'); await paul.say('p55_klein'); paul.set('wave');
+  await play('n24_fester');
+  { const shiver = T.loudness(v => birds.forEach(b => b.el.style.translate = v > 1.6 ? `0 ${(-Math.random()*L.hE*0.02).toFixed(1)}px` : ''));
+    await T.firm('e55_ruhe', {who: paul, step: 2}); shiver(); birds.forEach(b => b.el.style.translate = ''); }
+  syncU(paul); if (paul.u > half() - 0.3) await walkU(paul, half() - 0.3, 350);   /* не уходит за край экрана (iPad) */
+  /* снежок падает в снег */
+  sb.remove(); T.burst([cx(paul.u - 0.2), gy(-0.05)], null, '#ffffff', 8); sfx.bonk();
+  paul.set('sorry'); await paul.say('p50_nagut');
+  paul.set('sad');
+  await play('n46_paul');
+  emily.set('wave'); await T.repeat('e55_streuen'); emily.set('idle');
+  paul.set('jump'); paul.hop(); await paul.say('p55_ja'); paul.set('idle');
+  /* Пауль сыплет корм на снег из пакета: 3 горсти, считаем */
+  await walkU(paul, 0.72, 900);
+  const pb = P(BAG, 0.48, -0.26, 0.24, {ratio: 100/80, z: 57}); popIn(pb); sfx.pop();
+  numAt(-0.95);
+  for (let i = 1; i <= 3; i++){
+    await T.tap([pb], 'n55_koerner', 'r_tipp_licht'); paul.set('wave');
+    pb.el.animate([{transform: 'none'}, {transform: 'rotate(-35deg)'}, {transform: 'none'}], {duration: 500});
+    sfx.noise(260, 2600, .14); await T.burst([cx(0.46), gy(-0.42)], [cx(0.22), gy(0.17)], '#b8864a', 10);
+    seeds.el.innerHTML = SEEDS(i); seeds.el.hidden = false; paul.set('idle');
+    if (i === 1) birds.filter(b => b.s.v > 0).forEach(b => b.el.classList.add('peck'));
+    await count(i);
+  }
+  await sleep(250); hideNum(); numAt(null);
+  pb.el.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}).finished.then(() => drop(pb)).catch(() => drop(pb));
+  T.hearts(paul); await T.bone(paul);
+
+  /* 5. птицы едят; Хайке возвращается и хвалит */
+  birds.forEach(b => b.el.classList.add('peck'));
+  await T.soft('e55_appetit'); syncU(emily);
+  heike.set('wave'); await walkU(heike, 1.45, 1500); heike.set('talk'); await heike.say('s55_toll'); heike.set('idle');
+  [emily, abiha, isabel, paul].forEach(h => { h.set('jump'); h.hop(); }); T.hearts(emily); T.hearts(isabel);
+  await sleep(800);
+  emily.set('laugh'); [abiha, isabel, paul].forEach(h => h.set('idle')); await play('n55_ende');
+  [emily, heike].forEach(h => h.set('idle'));
+}
+T.start(IMG.emily_wave_win[0], setup);   /* картинка на кнопке «играть» */
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>
