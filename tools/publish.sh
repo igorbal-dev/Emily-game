@@ -30,7 +30,7 @@ echo "$(date +%F)|$DESC" > $TMP/version.txt
   echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Версии игры</title>'
   echo '<style>body{font:18px/1.5 system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;background:#fffaf0;color:#3b2a1f}a{color:#2f80ed;font-weight:700}li{margin:10px 0}small{color:#8a7a6a}</style>'
   echo '<h1>Версии игры</h1><p><a href="./">Актуальная версия</a> <small>'"$(cut -d'|' -f1 $TMP/version.txt)"'</small><br>'"$(cut -d'|' -f2- $TMP/version.txt | esc)"'</p><h2>Прошлые версии</h2><ul>'
-  tac $TMP/versions.txt | while IFS='|' read -r v d t; do echo "<li><a href=\"$v/\">$v</a> <small>$d</small><br>$(echo "$t" | esc)</li>"; done
+  (tac $TMP/versions.txt 2>/dev/null || tail -r $TMP/versions.txt) | while IFS='|' read -r v d t; do echo "<li><a href=\"$v/\">$v</a> <small>$d</small><br>$(echo "$t" | esc)</li>"; done
   echo '</ul>'
 } > $TMP/versions.html
 
