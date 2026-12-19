@@ -1,36 +1,6 @@
 [
   {
-    "file": "s45_backen__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Heute backen wir Plätzchen! Wir stechen sie mit Formen aus.",
-    "audio_sec": 3.76,
-    "gen_sec": 51.2
-  },
-  {
-    "file": "p45_nein__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nein! Ich brauche alle!",
-    "audio_sec": 3.16,
-    "gen_sec": 36.7
-  },
-  {
-    "file": "n45_opt_warten__A__narr.wav",
+    "file": "n45_herz__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -40,12 +10,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Emily wartet, bis die Plätzchen kalt sind.",
-    "audio_sec": 3.56,
-    "gen_sec": 39.7
+    "text": "Das Herz!",
+    "audio_sec": 0.96,
+    "gen_sec": 19.8
   },
   {
-    "file": "n45_teilen__A__narr.wav",
+    "file": "n51_was__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,57 +25,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Jetzt teilen wir. Jedes Kind bekommt zwei Plätzchen. Tipp auf die Plätzchen!",
-    "audio_sec": 5.6,
-    "gen_sec": 54.7
+    "text": "Was braucht Emily im Regen? Tipp darauf!",
+    "audio_sec": 3.0,
+    "gen_sec": 17.9
   },
   {
-    "file": "r48_kugel__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Найди шарик нужного цвета и нажми на него!",
-    "audio_sec": 4.08,
-    "gen_sec": 43.9
-  },
-  {
-    "file": "n48_opt_schimpfen__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Emily schimpft auch mit Paul.",
-    "audio_sec": 1.84,
-    "gen_sec": 26.8
-  },
-  {
-    "file": "s48_fegen__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Danke, Emily! Ich fege die Scherben weg.",
-    "audio_sec": 5.48,
-    "gen_sec": 53.4
-  },
-  {
-    "file": "e48_frohe__A__emily2.wav",
+    "file": "e51_komm__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -115,8 +40,83 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Frohe Weihnachten!",
+    "text": "Komm unter meinen Schirm!",
     "audio_sec": 1.72,
-    "gen_sec": 26.5
+    "gen_sec": 13.5
+  },
+  {
+    "file": "n51_blatt__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf das Blatt und dann auf das Gras!",
+    "audio_sec": 2.24,
+    "gen_sec": 15.1
+  },
+  {
+    "file": "r51_farbe__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Нажми на капельку нужного цвета!",
+    "audio_sec": 4.44,
+    "gen_sec": 22.5
+  },
+  {
+    "file": "s52_abiha__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das kleine grüne Geschenk ist für Abiha. Das ist von dir, Emily!",
+    "audio_sec": 5.32,
+    "gen_sec": 25.3
+  },
+  {
+    "file": "e52_klein__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Klein ist auch schön. Schau mal rein!",
+    "audio_sec": 2.84,
+    "gen_sec": 17.7
+  },
+  {
+    "file": "n52_baeh_nein__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Bäh sagen wir nicht, das macht traurig. Für ein Geschenk sagen wir Danke!",
+    "audio_sec": 4.84,
+    "gen_sec": 24.6
   }
 ]
