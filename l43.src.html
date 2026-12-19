@@ -106,8 +106,8 @@ const MITTEN = flip => `<svg viewBox="0 0 60 70"><g${flip ? ' transform="transla
 const E_OV = `<svg viewBox="0 0 220 407" style="overflow:visible"><g data-k="boots" hidden><g transform="translate(56 326)">${BOOTG}</g><g transform="translate(164 326) scale(-1 1)">${BOOTG}</g></g>` +
   `<g data-k="scarf" hidden><path d="M86 146 L80 198 L98 201 L103 150 Z" fill="#ffd34d" stroke="#d6921e" stroke-width="2.5" stroke-linejoin="round"/><path d="M84 164 L101 166 M82 181 L99 183" stroke="#f08a24" stroke-width="4"/><path d="M82 199 v7 M88 200 v7 M94 201 v7" stroke="#d6921e" stroke-width="2.5" stroke-linecap="round"/>` +
   `<path d="M70 132 Q110 152 150 132 Q156 142 152 152 Q110 172 68 152 Q64 142 70 132 Z" fill="#ffd34d" stroke="#d6921e" stroke-width="2.5" stroke-linejoin="round"/><path d="M90 143 L88 161 M110 147 V165 M130 143 L132 161" stroke="#f08a24" stroke-width="4"/></g>` +
-  `<g data-k="hat" hidden transform="translate(50 -6)">${HATG(PINK[0], PINK[1], SIGN_HEART)}</g>` +
-  `<g data-k="mitL" hidden transform="translate(70 304) scale(-1 -1)">${MITG}</g><g data-k="mitR" hidden transform="translate(148 304) scale(1 -1)">${MITG}</g></svg>`;
+  `<g data-k="hat" hidden><g transform="translate(41 -22) scale(1.15)">${HATG(PINK[0], PINK[1], SIGN_HEART)}</g></g>` +
+  `<g data-k="mitL" hidden><g transform="translate(61.6 295.5) scale(-0.72 -0.72)">${MITG}</g></g><g data-k="mitR" hidden><g transform="translate(156.4 295.5) scale(0.72 -0.72)">${MITG}</g></g></svg>`;
 /* зимняя одежда Пауля поверх его картинки (240×420): куртка, штаны, сапоги, варежки; шапка — розовая (чужая) или синяя (своя) */
 const P_OV = `<svg viewBox="0 0 240 420" style="overflow:visible"><rect x="92" y="284" width="24" height="98" rx="8" fill="#3d4d7c" stroke="#27335a" stroke-width="3"/><rect x="124" y="284" width="24" height="98" rx="8" fill="#3d4d7c" stroke="#27335a" stroke-width="3"/>` +
   `<g fill="#8a5a33" stroke="#5e3a1e" stroke-width="3"><rect x="90" y="364" width="28" height="30" rx="6"/><rect x="122" y="364" width="28" height="30" rx="6"/><ellipse cx="99" cy="400" rx="24" ry="13"/><ellipse cx="141" cy="400" rx="24" ry="13"/></g>` +
@@ -127,8 +127,9 @@ const ZIP = t => { const ys = 240 - t*30; return `<svg viewBox="0 0 141 375" sty
 let doorOpen = false;
 const HS = 0.88;                                         /* рост детей в этой сцене (доля обычного) */
 const zone = () => L.W*0.36 - L.hE*HS*0.28 - 4;          /* ширина уголка с вещами Эмили — слева от неё */
-const RAILY = () => L.floorY - L.hE*1.0, BENCHY = () => L.floorY - L.hE*0.3;
+const RAILY = () => L.floorY - L.hE*1.06, BENCHY = () => L.floorY - L.hE*0.27;
 const DOORX = () => [L.W - L.hE*0.5, L.W - L.hE*0.06];
+const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };   /* скруглённый прямоугольник (g.roundRect есть не на всех планшетах) */
 function drawScene(g, W, H, L){
   const fy = L.floorY, hE = L.hE; g.lineCap = 'round'; g.lineJoin = 'round';
   g.fillStyle = '#fdf1d8'; g.fillRect(0, 0, W, fy);
@@ -159,7 +160,7 @@ function drawScene(g, W, H, L){
   }
   /* вешалка: доска с крючками */
   const rx0 = W*0.02, rx1 = dx0 - hE*0.14, ry = RAILY();
-  g.fillStyle = '#d9a366'; g.strokeStyle = '#a8703c'; g.lineWidth = hE*0.014; g.beginPath(); g.roundRect(rx0, ry - hE*0.07, rx1 - rx0, hE*0.09, hE*0.03); g.fill(); g.stroke();
+  g.fillStyle = '#d9a366'; g.strokeStyle = '#a8703c'; g.lineWidth = hE*0.014; rr(g, rx0, ry - hE*0.07, rx1 - rx0, hE*0.09, hE*0.03); g.fill(); g.stroke();
   const pegs = [zone()*0.3, zone()*0.75, zone()*1.12]; for (let x = W*0.5; x < rx1 - hE*0.1; x += hE*0.36) pegs.push(x);
   for (const x of pegs){ if (x < rx0 + hE*0.05 || x > rx1 - hE*0.05) continue; g.strokeStyle = '#8a5a1e'; g.lineWidth = hE*0.028; g.beginPath(); g.moveTo(x, ry - hE*0.03); g.lineTo(x, ry + hE*0.03); g.quadraticCurveTo(x, ry + hE*0.07, x + hE*0.04, ry + hE*0.05); g.stroke(); }
   /* скамейка с полкой для обуви */
@@ -170,7 +171,7 @@ function drawScene(g, W, H, L){
   /* тапочки на полке */
   const slip = ['#ff8fa8', '#6fc3a2', '#f3b63f', '#7aa8f0', '#c69bf5'];
   for (let i = 0, x = Math.max(W*0.46, zone() + hE*0.7); x < rx1 - hE*0.2; i++, x += hE*0.4){ g.fillStyle = slip[i % slip.length]; for (const d of [0, hE*0.13]){ g.beginPath(); g.ellipse(x + d, fy - hE*0.135, hE*0.055, hE*0.03, 0, 0, 7); g.fill(); } }
-  g.fillStyle = '#e8b97f'; g.strokeStyle = '#a8703c'; g.lineWidth = hE*0.014; g.beginPath(); g.roundRect(rx0, by - hE*0.03, rx1 - rx0, hE*0.07, hE*0.025); g.fill(); g.stroke();
+  g.fillStyle = '#e8b97f'; g.strokeStyle = '#a8703c'; g.lineWidth = hE*0.014; rr(g, rx0, by - hE*0.03, rx1 - rx0, hE*0.07, hE*0.025); g.fill(); g.stroke();
 }
 
 let emily, abiha, paul, heike, jacket, scarf, boots = [], gloves = [], items = [], blueHat, signs = {}, eov, pov, zov;
@@ -189,10 +190,12 @@ function setup(){
   boots = [T.prop(BOOT(false), {px: zx(0.42), py: () => L.floorY + L.hE*0.05, w: 0.27, ratio: 1.3, z: 32}), T.prop(BOOT(true), {px: zx(0.8), py: () => L.floorY + L.hE*0.05, w: 0.27, ratio: 1.3, z: 32})];
   items = [jacket, scarf, ...gloves, ...boots];
   blueHat = T.prop(HAT(BLUE, SIGN_STAR), {x: 0.69, py: () => BENCHY() - L.hE*0.015, w: 0.34, ratio: 0.75, z: 31});
+  [...items, blueHat, ...Object.values(signs)].forEach(p => p.el.classList.add('tight'));   /* вещи рядом друг с другом — нажатие только по самой вещи */
   heike = T.hero('sommer', {x: 0.9, h: 1.3, poses: ['idle', 'blink', 'talk', 'wave']}); heike.face(true); ovl(heike, S_OV);
   abiha = T.hero('abiha', {x: 0.58, h: HS, outfit: 'out', poses: EP}); abiha.face(true); zov = ovl(abiha, ZIP(0));
   paul = T.hero('paul', {x: 1.25, h: HS*0.97, poses: ['idle', 'blink', 'talk']}); pov = ovl(paul, P_OV);
   emily = T.hero('emily', {x: 0.36, h: HS, outfit: 'shoes', poses: EP}); emily.el.style.zIndex = 52; eov = null;
+  Object.assign($('#count').style, {left: '36%', top: '24%'});   /* число счёта — над Эмили, не поверх табличек */
 }
 const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
 /* вещь летит к герою (fy — к какой части тела, доля роста сверху) и исчезает: дальше её рисует одежда поверх картинки */
@@ -298,6 +301,7 @@ async function story(){
   await T.repeat('e43_fertig');
   sfx.fanfare(); [emily, abiha, paul].forEach(h => h.hop());
   await play('n43_ende'); heike.set('idle');
+  Object.assign($('#count').style, {left: '', top: ''});
 }
 T.start(IMG.emily_idle_out[0], setup);
 setup();
