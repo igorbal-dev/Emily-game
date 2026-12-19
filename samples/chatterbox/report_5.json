@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "file": "e48_lichter__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich hänge den Stern auf, und du machst die Lichter an. Okay?",
+    "audio_sec": 4.08,
+    "gen_sec": 56.7
+  }
+]
