@@ -1,21 +1,6 @@
 [
   {
-    "file": "n58_fieber__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Mama misst Fieber. Tipp auf das Thermometer und zähl bis zehn!",
-    "audio_sec": 4.52,
-    "gen_sec": 60.0
-  },
-  {
-    "file": "e58_niese__A__emily2.wav",
+    "file": "e55_koerner__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -25,27 +10,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich niese in den Ellenbogen.",
-    "audio_sec": 3.12,
-    "gen_sec": 105.0
+    "text": "Ich streue Körner ins Vogelhaus.",
+    "audio_sec": 2.24,
+    "gen_sec": 45.0
   },
   {
-    "file": "n58_mark__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Mark will kuscheln und spielen. Aber Emily ist krank!",
-    "audio_sec": 4.28,
-    "gen_sec": 45.3
-  },
-  {
-    "file": "e58_jetzt__A__emily2.wav",
+    "file": "e55_meise__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,12 +25,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Komm, Mark! Jetzt spielen wir!",
-    "audio_sec": 2.52,
-    "gen_sec": 33.1
+    "text": "Ich sehe eine Meise!",
+    "audio_sec": 2.6,
+    "gen_sec": 35.2
   },
   {
-    "file": "p60_erster__A__paul.wav",
+    "file": "p55_ja__A__paul.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -70,27 +40,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich will als Erster rein!",
-    "audio_sec": 3.68,
-    "gen_sec": 40.5
+    "text": "Au ja! Ganz leise.",
+    "audio_sec": 2.6,
+    "gen_sec": 124.9
   },
   {
-    "file": "e60_setzen__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Möchten Sie sich setzen?",
-    "audio_sec": 1.88,
-    "gen_sec": 28.6
-  },
-  {
-    "file": "s60_lob__A__heike.wav",
+    "file": "s56_pinguin__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -100,27 +55,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Toll gemacht, Kinder! Und Emily hat der Oma geholfen.",
-    "audio_sec": 5.16,
-    "gen_sec": 50.3
+    "text": "Schaut mal, ein Pinguin! Der hilft beim Fahren.",
+    "audio_sec": 3.8,
+    "gen_sec": 45.1
   },
   {
-    "file": "s55_leise__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Gleich kommen die Vögel. Jetzt sind wir ganz leise und bewegen uns nicht.",
-    "audio_sec": 5.08,
-    "gen_sec": 51.0
-  },
-  {
-    "file": "e55_rot__A__emily2.wav",
+    "file": "e56_langsam__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -130,83 +70,113 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich sehe ein Rotkehlchen!",
-    "audio_sec": 2.44,
-    "gen_sec": 32.7
-  },
-  {
-    "file": "e55_ruhe__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nein! Lass die Vögel in Ruhe!",
+    "text": "Paul, fahr bitte langsam!",
     "audio_sec": 2.72,
+    "gen_sec": 37.4
+  },
+  {
+    "file": "n57_intro__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Heute ist Fasching in der Kita! Alle Kinder verkleiden sich.",
+    "audio_sec": 4.28,
+    "gen_sec": 49.2
+  },
+  {
+    "file": "p57_monster__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Grrr! Ich bin ein Monster! Ich fresse euch alle!",
+    "audio_sec": 4.8,
+    "gen_sec": 52.7
+  },
+  {
+    "file": "e57_nett__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das ist nicht nett. Ich finde mein Kostüm schön.",
+    "audio_sec": 3.76,
+    "gen_sec": 44.4
+  },
+  {
+    "file": "e57_heike__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Und einer für dich, Heike!",
+    "audio_sec": 2.08,
+    "gen_sec": 32.5
+  },
+  {
+    "file": "p59_autos__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Und ich will ein Buch mit Autos!",
+    "audio_sec": 2.2,
     "gen_sec": 34.0
   },
   {
-    "file": "r56_rosa__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Коньки Эмили — розовые. Нажми на них!",
-    "audio_sec": 4.72,
-    "gen_sec": 47.8
-  },
-  {
-    "file": "n56_opt_weg__A__narr.wav",
+    "file": "i59_ja__A__isabel.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "narr",
+    "voice": "isabel",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Emily nimmt Isabel den Pinguin weg.",
-    "audio_sec": 3.36,
-    "gen_sec": 38.8
+    "text": "Ja! Zusammen ist es schöner.",
+    "audio_sec": 3.88,
+    "gen_sec": 46.8
   },
   {
-    "file": "e56_kinder__A__emily2.wav",
+    "file": "s59_ausleihen__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "emily2",
+    "voice": "heike",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Langsam! Hier sind kleine Kinder.",
-    "audio_sec": 3.28,
-    "gen_sec": 38.0
-  },
-  {
-    "file": "n56_ende__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Super! Emily hat um Hilfe gebeten, sich mit Isabel abgewechselt, Abiha geholfen und sich entschuldigt.",
-    "audio_sec": 6.6,
-    "gen_sec": 61.8
+    "text": "Das Dino-Buch nehmen wir mit nach Hause. Kommt, wir gehen zur Ausleihe!",
+    "audio_sec": 4.84,
+    "gen_sec": 54.7
   }
 ]
