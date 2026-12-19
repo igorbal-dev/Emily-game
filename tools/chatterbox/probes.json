@@ -10507,6 +10507,566 @@
    ],
    "voice": "narr",
    "text": "Super! Emily hat um Hilfe gebeten, sich mit Isabel abgewechselt, Abiha geholfen und sich entschuldigt."
+  },
+  {
+   "id": "n57_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Heute ist Fasching in der Kita! Alle Kinder verkleiden sich."
+  },
+  {
+   "id": "s57_kiste",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Hier ist die Verkleidungskiste! Emily, hilfst du beim Aussuchen?"
+  },
+  {
+   "id": "i57_prinzessin",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Ich bin eine Prinzessin! Was brauche ich?"
+  },
+  {
+   "id": "b57_piratin",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Und ich bin eine Piratin! Was brauche ich?"
+  },
+  {
+   "id": "p57_feuer",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Ich bin ein Feuerwehrmann! Tatütata! Was brauche ich?"
+  },
+  {
+   "id": "r57_tipp",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Что нужно для этого костюма? Найди в сундуке и нажми!"
+  },
+  {
+   "id": "s57_emily",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Und du, Emily? Dein Tier hat spitze Ohren und macht Miau. Tipp darauf!"
+  },
+  {
+   "id": "e57_katze",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich bin eine Katze! Miau!"
+  },
+  {
+   "id": "p57_monster",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Grrr! Ich bin ein Monster! Ich fresse euch alle!"
+  },
+  {
+   "id": "i57_angst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Hilfe! Ich habe Angst!"
+  },
+  {
+   "id": "e57_maske",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, Isabel hat Angst. Nimm bitte die Maske ab."
+  },
+  {
+   "id": "p57_sorry",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Oh. Entschuldigung, Isabel! Das war nur Spaß."
+  },
+  {
+   "id": "n57_luft",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt hängen wir Luftschlangen auf! Hör gut zu und tipp auf die richtige Farbe."
+  },
+  {
+   "id": "r57_farbe",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Какой цвет назвали? Нажми на серпантин этого цвета!"
+  },
+  {
+   "id": "p57_doof",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Haha! Eine Katze! Katzen sind doof!"
+  },
+  {
+   "id": "n57_fest",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Oh, das tut weh. Sag es Paul mit fester Stimme!"
+  },
+  {
+   "id": "e57_nett",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Das ist nicht nett. Ich finde mein Kostüm schön."
+  },
+  {
+   "id": "s57_polonaise",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Jetzt machen wir eine Polonaise! Die Katze ist vorne. Dahinter kommt die Prinzessin!"
+  },
+  {
+   "id": "n57_piratin",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Dann kommt die Piratin!"
+  },
+  {
+   "id": "n57_feuerwehr",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und zum Schluss der Feuerwehrmann!"
+  },
+  {
+   "id": "r57_reihe",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Кто встаёт в паровозик? Послушай и нажми на этого ребёнка!"
+  },
+  {
+   "id": "s57_berliner",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Schaut mal, ich habe Pfannkuchen mitgebracht! Emily, zählst du sie?"
+  },
+  {
+   "id": "s57_verteilen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Sechs Pfannkuchen! Jedes Kind bekommt einen. Emily, verteilst du sie?"
+  },
+  {
+   "id": "r57_geben",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажми на друга — дай ему пончик!"
+  },
+  {
+   "id": "e57_heike",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Und einer für dich, Heike!"
+  },
+  {
+   "id": "e57_teilen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Einer ist noch übrig. Den teilen wir!"
+  },
+  {
+   "id": "e57_toll",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Fasching ist toll!"
+  },
+  {
+   "id": "n57_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat Isabel geholfen und mit fester Stimme gesagt: Ich finde mein Kostüm schön. Und sie hat geteilt!"
+  },
+  {
+   "id": "n59_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Heute geht die Kita in die Bücherei. Hier gibt es ganz viele Bücher!"
+  },
+  {
+   "id": "s59_leise",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Psst! In der Bücherei sprechen wir leise. Sagt es mal ganz leise!"
+  },
+  {
+   "id": "e59_leise",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Hier sprechen wir leise."
+  },
+  {
+   "id": "b59_tiere",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Ich mag Tiere. Wo ist ein Buch mit Tieren?"
+  },
+  {
+   "id": "p59_autos",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Und ich will ein Buch mit Autos!"
+  },
+  {
+   "id": "r59_buch",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Найди книгу с такой картинкой на обложке и нажми!"
+  },
+  {
+   "id": "n59_dino",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und Emily? Sie mag Dinos. Wo ist das Dino-Buch?"
+  },
+  {
+   "id": "i59_auch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Das Dino-Buch will ich auch!"
+  },
+  {
+   "id": "n59_opt_ziehen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily zieht fester am Buch."
+  },
+  {
+   "id": "n59_opt_zusammen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily fragt: Wollen wir zusammen lesen?"
+  },
+  {
+   "id": "n59_ziehen_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Oh nein! So geht das Buch kaputt. Noch mal!"
+  },
+  {
+   "id": "e59_zusammen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Wollen wir das Buch zusammen anschauen?"
+  },
+  {
+   "id": "i59_ja",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Ja! Zusammen ist es schöner."
+  },
+  {
+   "id": "p59_brumm",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Brumm, brumm! Ich bin ein Rennauto! Juhu!"
+  },
+  {
+   "id": "e59_psst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Psst, Paul! Hier ist es leise."
+  },
+  {
+   "id": "s59_aufraeumen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Hier sind Bücher zurückgekommen. Wer hilft beim Einräumen?"
+  },
+  {
+   "id": "n59_kiste",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jedes Buch kommt in die Kiste mit dem gleichen Bild. Tipp auf die richtige Kiste!"
+  },
+  {
+   "id": "r59_kiste",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Посмотри на картинку на книжке и нажми на ящик с такой же картинкой!"
+  },
+  {
+   "id": "b59_falsch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Emily, das ist ein Dino-Buch. Das gehört nicht zu den Autos!"
+  },
+  {
+   "id": "e59_hierhin",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Oh, das gehört hierhin."
+  },
+  {
+   "id": "s59_ausleihen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Das Dino-Buch nehmen wir mit nach Hause. Kommt, wir gehen zur Ausleihe!"
+  },
+  {
+   "id": "e59_ausleihen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich möchte das Buch ausleihen, bitte."
+  },
+  {
+   "id": "s59_ausweis",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Hier ist unser Büchereiausweis. Tipp darauf!"
+  },
+  {
+   "id": "r59_ausweis",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажми на читательский билет — его приложат к сканеру!"
+  },
+  {
+   "id": "n59_piep",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Piep! Das Buch ist ausgeliehen. In drei Wochen bringen wir es zurück."
+  },
+  {
+   "id": "e59_mark",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Komm, Mark! Wir lesen zusammen."
+  },
+  {
+   "id": "n59_zuhause",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Mark will die Dinos sehen. Tipp auf das Buch und blättere um!"
+  },
+  {
+   "id": "n59_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat leise gesprochen, das Buch mit Isabel geteilt und es selbst ausgeliehen."
   }
  ]
 }
