@@ -36,7 +36,7 @@ echo "$(date +%F)|$DESC" > $TMP/version.txt
 
 # новый сайт: рабочая ветка + все прошлые версии + список
 git read-tree HEAD
-git rm -r -q --cached --ignore-unmatch art_source >/dev/null   # исходные листы героев (art_source/) на сайт не нужны
+git rm -r -q --cached --ignore-unmatch art_source for_gemini for_chatgpt >/dev/null   # исходные листы героев и задания для картинок на сайт не нужны
 for d in $DIRS; do git read-tree --prefix="$d/" "$G:$d"; done
 # просмотрщик персонажей (puppets/, публикует tools/publish_viewer.sh из ветки claude/emily-godot-rig) остаётся как есть, один экземпляр
 git cat-file -e "$G:puppets" 2>/dev/null && git read-tree --prefix="puppets/" "$G:puppets"

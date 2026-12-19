@@ -1,0 +1,271 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Adventskalender. Уровень 44</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 44 «Adventskalender» — адвент-календарь в группе: находим числа (5, 10, 18), «Ich bin dran!»; Пауль: «Ich will aufmachen!» → «Paul, heute bin ich dran.» → шаг 2 «Nein, Paul! Du warst gestern dran. Heute bin ich dran.»; делимся печеньем («Eins für mich, eins für dich.»), утешаем Изабель («Morgen bist du dran, Isabel!»), считаем закрытые мешочки (6), зажигаем 4 свечи, стишок «Advent, Advent». План: LEVELS_PLAN.md -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = {"emily_idle_shoes": ["assets/img/f3c638bc729d.webp", 208, 407], "emily_blink_shoes": ["assets/img/0f33b1ccf809.webp", 208, 407], "emily_mouth1_shoes": ["assets/img/3b7a1bb44669.webp", 208, 407], "emily_mouth2_shoes": ["assets/img/349db2cdaea9.webp", 208, 407], "emily_talk_shoes": ["assets/img/d3e54ca225ed.webp", 270, 413], "emily_wave_shoes": ["assets/img/2ab85334263f.webp", 252, 394], "emily_jump_shoes": ["assets/img/31f33a5548ba.webp", 279, 346], "emily_surprised_shoes": ["assets/img/b65576956668.webp", 208, 407], "emily_laugh": ["assets/img/919bf61cad53.webp", 232, 399], "abiha_idle": ["assets/img/fa848f76752c.webp", 252, 361], "abiha_blink": ["assets/img/80c0b58f8e9f.webp", 252, 361], "abiha_mouth1": ["assets/img/d3289978defd.webp", 252, 361], "abiha_mouth2": ["assets/img/3569203761d0.webp", 252, 361], "abiha_wave": ["assets/img/3d7524d2c8fa.webp", 252, 361], "abiha_peace": ["assets/img/540be744bd81.webp", 252, 361], "abiha_jump": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_laugh": ["assets/img/4cfb6296447d.webp", 252, 361], "isabel_idle": ["assets/img/7961dcd89080.svg", 240, 420], "isabel_blink": ["assets/img/c5a76f73e7d4.svg", 240, 420], "isabel_talk": ["assets/img/baef4844e6b3.svg", 240, 420], "isabel_wave": ["assets/img/288d5ba24e38.svg", 240, 420], "isabel_jump": ["assets/img/0127eade7189.svg", 240, 420], "isabel_cry": ["assets/img/571ae7952a74.webp", 206, 417], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "paul_jump": ["assets/img/5d83645ea6ea.svg", 240, 420], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised}_shoes emily_laugh abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh} isabel_{idle,blink,talk,wave,jump,cry} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "e28_ich_dran": "assets/snd/b514fac0da76.mp3", "e44_advent": "assets/snd/f6383a4c5a10.mp3", "e44_gestern": "assets/snd/37bb808a84e7.mp3", "e44_heute": "assets/snd/cf3bfd3e14d5.mp3", "e44_morgen": "assets/snd/4ec3f1d6e845.mp3", "e44_teilen": "assets/snd/91989a62de7b.mp3", "e44_zwei": "assets/snd/4974855ce9e0.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_10": "assets/snd/46a8ffbe7b43.mp3", "e_18": "assets/snd/d96da37b4c68.mp3", "e_19": "assets/snd/bf49ac088cdc.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "e_6": "assets/snd/f1d18f32c4f6.mp3", "i40_juhu": "assets/snd/7dd8462d568a.mp3", "i44_wann": "assets/snd/177203cfedb3.mp3", "n19_was": "assets/snd/a410e8e1a1bc.mp3", "n24_fester": "assets/snd/62af96e91cb6.mp3", "n44_achtzehn": "assets/snd/bb8daed3efc7.mp3", "n44_auf": "assets/snd/83f9b2d04ee0.mp3", "n44_ende": "assets/snd/9437ead65fce.mp3", "n44_fuenf": "assets/snd/867484f8f4e7.mp3", "n44_intro": "assets/snd/22f16538a44f.mp3", "n44_kerzen": "assets/snd/b70f562dde4d.mp3", "n44_lachen_nein": "assets/snd/0ebe702ed31a.mp3", "n44_neunzehn": "assets/snd/c9963b2f05fe.mp3", "n44_noch": "assets/snd/e3a16e9af9d1.mp3", "n44_opt_lachen": "assets/snd/a647fc17d391.mp3", "n44_opt_troesten": "assets/snd/e6a832f04d69.mp3", "n44_sechs": "assets/snd/4d4d4d901a2e.mp3", "n44_zehn": "assets/snd/0f49c2394451.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "p35_danke": "assets/snd/472216010fdf.mp3", "p44_aber": "assets/snd/eb8963a48737.mp3", "p44_gut": "assets/snd/1f0d9e18d7e3.mp3", "p44_will": "assets/snd/bd1246d59692.mp3", "r19_was": "assets/snd/b08bdfeafaf6.mp3", "r44_zahl": "assets/snd/21207392b93d.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3", "s44_gedicht": "assets/snd/790d0588501c.mp3", "s44_kalender": "assets/snd/974873878707.mp3", "s44_kranz": "assets/snd/11bf1079df73.mp3"};  /*SND: e_{1..6} e_10 e_18 e_19 a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n24_fester e28_ich_dran p35_danke i40_juhu n_lauter r_lauter*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, i — Изабель, p — Пауль, s — Хайке) */
+const SAY = {
+  n44_intro: 'Es ist Dezember. In der Kita hängt ein Adventskalender.',
+  n44_fuenf: 'Wo ist die Fünf? Tipp auf die Fünf!',
+  n44_zehn: 'Und wo ist die Zehn?',
+  r44_zahl: 'Найди это число на мешочке и нажми!',
+  s44_kalender: 'Jeden Tag macht ein Kind ein Säckchen auf. Heute ist der Achtzehnte. Wer ist dran?',
+  n44_achtzehn: 'Wo ist die Achtzehn? Tipp auf die Achtzehn!',
+  p44_will: 'Ich will aufmachen!',
+  e44_heute: 'Paul, heute bin ich dran.',
+  p44_aber: 'Ich will aber!',
+  e44_gestern: 'Nein, Paul! Du warst gestern dran. Heute bin ich dran.',
+  p44_gut: 'Na gut.',
+  n44_auf: 'Jetzt mach das Säckchen auf! Tipp auf die Achtzehn!',
+  e44_zwei: 'Oh! Zwei Plätzchen!',
+  e44_teilen: 'Eins für mich, eins für dich.',
+  i44_wann: 'Und ich? Wann bin ich dran?',
+  n44_opt_lachen: 'Emily lacht Isabel aus.',
+  n44_opt_troesten: 'Emily tröstet Isabel.',
+  n44_lachen_nein: 'Auslachen tut weh. Das macht Emily nicht.',
+  n44_neunzehn: 'Morgen ist der Neunzehnte. Zeig Isabel die Neunzehn!',
+  e44_morgen: 'Morgen bist du dran, Isabel!',
+  n44_noch: 'Wie viele Säckchen sind noch zu? Tipp und zähl!',
+  n44_sechs: 'Noch sechs Tage bis Weihnachten!',
+  s44_kranz: 'Kommt zum Adventskranz! Wir zünden die Kerzen an.',
+  n44_kerzen: 'Tipp auf die Kerzen und zähl mit!',
+  e44_advent: 'Advent, Advent, ein Lichtlein brennt!',
+  s44_gedicht: 'Advent, Advent, ein Lichtlein brennt. Erst eins, dann zwei, dann drei, dann vier, dann steht das Christkind vor der Tür.',
+  n44_ende: 'Super! Emily hat gesagt: Heute bin ich dran. Dann hat sie geteilt und Isabel getröstet.'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+/* Уровень 44 «Adventskalender»: в группе висит адвент-календарь — 24 мешочка с числами, 1–17 уже открыты.
+   Разминка: находим 5 и 10. Хайке: «Heute ist der Achtzehnte. Wer ist dran?» — «Ich bin dran!» — находим 18.
+   Пауль: «Ich will aufmachen!» — шаг 1 «Paul, heute bin ich dran.» — «Ich will aber!» — шаг 2 твёрдо «Nein, Paul! Du warst gestern dran. Heute bin ich dran.» — «Na gut.»
+   Открываем 18: два печенья-звёздочки (1, 2), «Oh! Zwei Plätzchen!» — Эмили делится сама: «Eins für mich, eins für dich.»
+   Изабель грустит: «Und ich? Wann bin ich dran?» — карточки (посмеяться / утешить) — показываем ей 19 — «Morgen bist du dran, Isabel!»
+   Считаем закрытые мешочки (6) — «Noch sechs Tage bis Weihnachten!». У венка зажигаем 4 свечи (1–4), стишок «Advent, Advent, ein Lichtlein brennt». */
+Object.assign(CHUNKS, {
+  e44_heute: ['Paul, heute …', 'bin ich dran.'],
+  e44_gestern: ['Nein, Paul!', 'Du warst gestern dran.', 'Heute bin ich dran.'],
+  e44_teilen: ['Eins für mich, …', 'eins für dich.'],
+  e44_morgen: ['Morgen bist du dran, …', 'Isabel!'],
+  e44_advent: ['Advent, Advent, …', 'ein Lichtlein brennt!']
+});
+const LEVEL = 44, FRIENDS = ['paul', 'isabel', 'abiha'];
+const TODAY = 18, HS = 0.8;                              /* сегодня 18-е; рост детей в этой сцене (доля обычного) — календарь висит над головами */
+const STARP = (cx, cy, R, k = 0.45) => { let d = ''; for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i % 2 ? R*k : R; d += (i ? 'L' : 'M') + (cx + Math.cos(a)*r).toFixed(1) + ' ' + (cy + Math.sin(a)*r).toFixed(1); } return d + 'Z'; };
+const COOKIE = `<svg viewBox="0 0 60 60"><path d="${STARP(30, 32, 27, 0.5)}" fill="#f0b455" stroke="#b9772a" stroke-width="3.5" stroke-linejoin="round"/><path d="${STARP(30, 32, 12, 0.55)}" fill="#fffaf0" stroke-linejoin="round"/><circle cx="30" cy="32" r="2.4" fill="#e8504a"/></svg>`;
+const FLAME = '<g class="flame"><circle cx="20" cy="18" r="17" fill="#ffe27a" opacity=".45"/><path d="M20 1 Q32 17 20 31 Q8 17 20 1 Z" fill="#ffab2e" stroke="#f07c1c" stroke-width="1.5"/><path d="M20 12 Q26 21 20 29 Q14 21 20 12 Z" fill="#fff6b8"/></g>';
+const CANDLE = lit => `<svg viewBox="0 0 40 96"><path d="M20 38 V30" stroke="#5a3a1a" stroke-width="2.5" stroke-linecap="round"/>${lit ? FLAME : ''}<rect x="9" y="38" width="22" height="56" rx="5" fill="#e8504a" stroke="#b5342f" stroke-width="3"/><path d="M11 44 Q20 50 29 44" fill="none" stroke="#ff8f86" stroke-width="3" stroke-linecap="round"/><rect x="13" y="50" width="4" height="36" rx="2" fill="#fff" opacity=".28"/></svg>`;
+const STICKER = `<svg viewBox="0 0 100 100"><g transform="translate(26 4) scale(1.2 0.98)">${FLAME}<path d="M20 38 V30" stroke="#5a3a1a" stroke-width="2.5" stroke-linecap="round"/><rect x="9" y="38" width="22" height="56" rx="5" fill="#e8504a" stroke="#b5342f" stroke-width="3"/></g><path d="${STARP(22, 66, 15)}" fill="#ffd34d" stroke="#c98a12" stroke-width="3" stroke-linejoin="round"/><path d="${STARP(80, 60, 12)}" fill="#ffd34d" stroke="#c98a12" stroke-width="3" stroke-linejoin="round"/></svg>`;
+/* мешочек календаря: n — число, open — уже открыт (пустой, бледный) */
+const BAGC = [['#e8504a', '#a92f2a'], ['#3f9c6b', '#27724b'], ['#f3b63f', '#b87a12'], ['#e97aa8', '#b8477a']];
+const BAG = (n, open) => { const [c, d] = BAGC[(n - 1 + Math.floor((n - 1)/8)) % 4];
+  return `<svg viewBox="0 0 60 64"><path d="M30 0 V${open ? 14 : 9}" stroke="#f3e2bf" stroke-width="2.2" stroke-linecap="round"/>` +
+    (open ? `<g opacity=".62"><path d="M14 22 Q5 58 30 60 Q55 58 46 22 Z" fill="${c}" stroke="${d}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="30" cy="22" rx="16" ry="6" fill="#3a2a2a" stroke="${d}" stroke-width="2.5"/></g>`
+      : `<path d="M19 23 L13 8 Q21.5 14 30 8 Q38.5 14 47 8 L41 23 Z" fill="${c}" stroke="${d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 26 Q3 58 30 60 Q57 58 46 26 Q38 20 30 22 Q22 20 14 26 Z" fill="${c}" stroke="${d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 23.5 H43" stroke="#fff3c4" stroke-width="4.5" stroke-linecap="round"/><path d="M30 24 l-8 7 M30 24 l8 7" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/>`) +
+    `<circle cx="30" cy="42" r="14.5" fill="${open ? '#efe6d6' : '#fffdf6'}" stroke="${d}" stroke-width="${open ? 1.2 : 1.8}"/><text x="30" y="49" text-anchor="middle" font-size="${n > 9 ? 19 : 21}" font-weight="800" font-family="Trebuchet MS,Verdana,system-ui,sans-serif" fill="${open ? '#8a7458' : '#4a2e14'}">${n}</text></svg>`; };
+const TABLE = '<svg viewBox="0 0 200 70" preserveAspectRatio="none"><rect x="14" y="12" width="12" height="58" fill="#b8642a"/><rect x="174" y="12" width="12" height="58" fill="#b8642a"/><rect x="2" y="2" width="196" height="16" rx="6" fill="#e8904a" stroke="#b8642a" stroke-width="3"/></svg>';
+const WREATH = (() => { let s = '<svg viewBox="0 0 300 84"><ellipse cx="150" cy="46" rx="142" ry="34" fill="#2f8a4e" stroke="#1f6a39" stroke-width="4"/><ellipse cx="150" cy="42" rx="92" ry="13" fill="#c9793a" stroke="#1f6a39" stroke-width="3"/>';
+  for (let i = 0; i < 26; i++){ const a = i/26*Math.PI*2, x = 150 + Math.cos(a)*118, y = 46 + Math.sin(a)*25; s += `<path d="M${(x - 9).toFixed(1)} ${(y - 3).toFixed(1)} q9 -7 18 0 M${(x - 7).toFixed(1)} ${(y + 4).toFixed(1)} q7 -6 14 0" fill="none" stroke="${i % 2 ? '#56b06e' : '#1f6a39'}" stroke-width="2.4" stroke-linecap="round"/>`; }
+  for (const [x, y, c] of [[40, 60, '#e8504a'], [96, 72, '#ffd34d'], [150, 74, '#e8504a'], [204, 72, '#ffd34d'], [260, 60, '#e8504a'], [22, 40, '#ffd34d'], [278, 40, '#ffd34d']]) s += `<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="rgba(60,30,10,.35)" stroke-width="2"/><circle cx="${x - 2}" cy="${y - 2}" r="2" fill="#fff" opacity=".7"/>`;
+  return s + '</svg>'; })();
+(() => { const css = document.createElement('style'); css.textContent = `
+  .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+  @keyframes flick{0%{transform:scale(1,1) rotate(-3deg)}100%{transform:scale(.9,1.12) rotate(3deg)}}
+  .prop.today:not(.tapme){animation:todayp 1.1s ease-in-out infinite}
+  @keyframes todayp{0%,100%{filter:drop-shadow(0 0 3px #fff36b);transform:scale(1)}50%{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #ffd84d);transform:scale(1.08)}}
+  .prop.dim{opacity:.35;transition:opacity .3s}
+  .prop.counted{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffd84d)}`; document.head.appendChild(css); })();
+
+/* ---------- раскладка: календарь над головами детей; венок на низком столе ---------- */
+const CAL = () => { const top = L.H*0.02, head = L.floorY - L.hE*HS, C = Math.min(L.W*0.68/8, (head - top - L.H*0.03)/3.2); return {C, top, x0: L.W/2 - 4*C, h: 3.2*C}; };
+const KW = () => Math.min(L.hE*1.5, L.W*0.38);          /* ширина венка */
+const TABLEY = () => L.floorY - L.hE*0.3;
+const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };   /* скруглённый прямоугольник (g.roundRect есть не на всех планшетах) */
+function drawScene(g, W, H, L){
+  const fy = L.floorY, hE = L.hE, kranz = T.place === 'kranz'; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.fillStyle = '#fff1c9'; g.fillRect(0, 0, W, fy);
+  g.fillStyle = '#ffe2a0'; g.fillRect(0, fy - hE*0.55, W, hE*0.5);
+  g.fillStyle = '#c98f55'; g.fillRect(0, fy - hE*0.06, W, H - fy + hE*0.06);
+  g.fillStyle = '#7ab8f5'; g.beginPath(); g.ellipse(W*0.5, fy + hE*0.02, hE*1.15, hE*0.13, 0, 0, 7); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = hE*0.02; g.setLineDash([hE*0.05, hE*0.04]); g.beginPath(); g.ellipse(W*0.5, fy + hE*0.02, hE*1.04, hE*0.1, 0, 0, 7); g.stroke(); g.setLineDash([]);
+  if (kranz){
+    /* окна: за ними снег */
+    for (const cx of [0.2, 0.8]){ const w = hE*0.72, h = hE*0.6, x = W*cx - w/2, y = fy - hE*1.62;
+      let gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#8fc4ee'); gr.addColorStop(1, '#dff0fb'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+      g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x + w*0.4, y + h*1.02, w*0.8, h*0.26, 0, 0, 7); g.fill();
+      for (let i = 0; i < 16; i++){ g.beginPath(); g.arc(x + ((i*37.7) % 100)/100*w, y + ((i*61.3 + 13) % 100)/100*h*0.8, hE*(0.012 + (i % 3)*0.004), 0, 7); g.fill(); } g.restore();
+      g.strokeStyle = '#fff'; g.lineWidth = hE*0.04; g.strokeRect(x, y, w, h); g.beginPath(); g.moveTo(x + w/2, y); g.lineTo(x + w/2, y + h); g.stroke(); }
+    /* еловая гирлянда с огоньками */
+    const n = Math.max(4, Math.round(W/(hE*0.9))), gy = Math.max(H*0.035, fy - hE*1.86), cols = ['#e8504a', '#ffd34d', '#5a8fd8', '#ff8fc8'];
+    for (let i = 0; i < n; i++){ const x0 = W*i/n, x1 = W*(i + 1)/n;
+      g.strokeStyle = '#2f8a4e'; g.lineWidth = hE*0.07; g.beginPath(); g.moveTo(x0, gy); g.quadraticCurveTo((x0 + x1)/2, gy + hE*0.16, x1, gy); g.stroke();
+      g.strokeStyle = '#56b06e'; g.lineWidth = hE*0.02; g.beginPath(); g.moveTo(x0, gy - hE*0.012); g.quadraticCurveTo((x0 + x1)/2, gy + hE*0.145, x1, gy - hE*0.012); g.stroke();
+      for (let k = 0; k < 3; k++){ const t = (k + 0.5)/3, bx = x0 + (x1 - x0)*t, by = gy + hE*0.16*2*t*(1 - t) + hE*0.045; g.fillStyle = cols[(i*3 + k) % 4]; g.beginPath(); g.arc(bx, by, hE*0.032, 0, 7); g.fill(); }
+      g.fillStyle = '#e8504a'; g.beginPath(); g.arc(x0, gy, hE*0.05, 0, 7); g.fill(); }
+    g.fillStyle = '#e8504a'; g.beginPath(); g.arc(W, gy, hE*0.05, 0, 7); g.fill();
+  } else {
+    /* доска календаря: ночное небо со звёздами, три шнура с мешочками */
+    const c = CAL(), bx = c.x0 - c.C*0.22, bw = 8*c.C + c.C*0.44, by = c.top, bh = c.h;
+    g.fillStyle = '#a8703c'; rr(g, bx - c.C*0.07, by - c.C*0.07, bw + c.C*0.14, bh + c.C*0.14, c.C*0.16); g.fill();
+    let gr = g.createLinearGradient(0, by, 0, by + bh); gr.addColorStop(0, '#22386f'); gr.addColorStop(1, '#3a5aa0'); g.fillStyle = gr; rr(g, bx, by, bw, bh, c.C*0.1); g.fill();
+    g.fillStyle = '#ffe9a0'; for (let i = 0; i < 34; i++){ g.globalAlpha = 0.35 + (i % 3)*0.2; g.beginPath(); g.arc(bx + ((i*41.3 + 7) % 100)/100*bw, by + ((i*67.9 + 11) % 100)/100*bh, c.C*(0.012 + (i % 4)*0.006), 0, 7); g.fill(); } g.globalAlpha = 1;
+    g.strokeStyle = '#f3e2bf'; g.lineWidth = Math.max(1.5, c.C*0.035);
+    for (let r = 0; r < 3; r++){ const y = by + c.C*0.1 + r*c.C; g.beginPath(); g.moveTo(bx + c.C*0.08, y); g.quadraticCurveTo(bx + bw/2, y + c.C*0.05, bx + bw - c.C*0.08, y); g.stroke(); }
+  }
+}
+
+let emily, abiha, paul, isabel, heike, bags = [], cookies = [], candles = [], table, wreath;
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised'];
+const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'jump', 'laugh'];
+/* предмет, у которого место и размер считаются своей функцией f() → {x — центр, b — низ, w, h} в пикселях */
+const boxProp = (svg, z, f) => { const p = T.prop(svg, {x: 0.5, y: 0.5, w: 0.1, z}); p.place = () => { const r = f(), s = p.el.style; s.left = (r.x - r.w/2) + 'px'; s.top = (r.b - r.h) + 'px'; s.width = r.w + 'px'; s.height = r.h + 'px'; }; p.place(); p.el.classList.add('tight'); return p; };
+const numAt = (left, top) => Object.assign($('#count').style, {left, top});
+function setup(){
+  stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; T.place = ''; cookies = []; candles = []; numAt('', '');
+  bags = []; for (let n = 1; n <= 24; n++){ const i = n - 1;
+    const p = boxProp(BAG(n, n < TODAY), 25, () => { const c = CAL(); return {x: c.x0 + ((i % 8) + 0.5)*c.C, b: c.top + c.C*0.1 + (Math.floor(i/8) + 1)*c.C - c.C*0.02, w: c.C*0.9, h: c.C*0.96}; });
+    p.n = n; p.open = n < TODAY; p.el.style.transformOrigin = '50% 0'; bags.push(p); }
+  heike = T.hero('sommer', {x: 0.93, h: 1.1, poses: ['idle', 'blink', 'talk', 'wave']}); heike.face(true);
+  abiha = T.hero('abiha', {x: 0.09, h: HS, poses: AP});
+  isabel = T.hero('isabel', {x: 0.79, h: HS*0.95, poses: [...KP, 'cry']}); isabel.face(true);
+  paul = T.hero('paul', {x: 0.65, h: HS*0.97, poses: KP}); paul.face(true);
+  emily = T.hero('emily', {x: 0.23, h: HS, outfit: 'shoes', poses: EP}); emily.el.style.zIndex = 52;
+}
+/* сцена у венка: низкий стол, венок, четыре свечи; Хайке стоит за столом */
+function toKranz(){
+  bags.forEach(b => b.el.hidden = true);
+  table = boxProp(TABLE, 46, () => ({x: L.W/2, b: L.floorY + L.hE*0.03, w: KW()*1.12, h: L.hE*0.33}));
+  wreath = boxProp(WREATH, 47, () => ({x: L.W/2, b: TABLEY() + KW()*0.035, w: KW(), h: KW()*84/300}));
+  candles = [0, 1, 2, 3].map(i => { const p = boxProp(CANDLE(false), 48, () => ({x: L.W/2 + (i - 1.5)*KW()*0.24, b: TABLEY() + KW()*0.035 - KW()*84/300*(i === 0 || i === 3 ? 0.36 : 0.2), w: Math.min(L.hE*0.3, KW()*0.23), h: L.hE*0.5})); p.el.firstChild.setAttribute('preserveAspectRatio', 'xMidYMax meet'); return p; });
+  heike.x = 0.5; heike.d = 0.5; heike.el.style.zIndex = 44; heike.face(false);
+  emily.x = 0.1; abiha.x = 0.225; paul.x = 0.78; isabel.x = 0.91; [emily, abiha].forEach(h => h.face(false)); [paul, isabel].forEach(h => h.face(true));
+  [emily, abiha, paul, isabel, heike].forEach(h => { h.set('idle'); h.place(); });
+}
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const swing = p => p.el.animate([{transform: 'rotate(0)'}, {transform: 'rotate(-14deg)'}, {transform: 'rotate(11deg)'}, {transform: 'rotate(-6deg)'}, {transform: 'rotate(0)'}], {duration: 700, easing: 'ease-out'});
+const count = async i => { showNum(i); await emily.say('e_' + i); };
+/* ищем число среди мешочков. Ошиблась два раза — остаётся только нужный ряд, четыре раза — только соседи. */
+async function findNum(n, clip, quiet){
+  if (!quiet) await play(clip);
+  let wrong = 0, set = bags;
+  while (true){
+    bags.forEach(b => b.el.classList.toggle('dim', !set.includes(b)));
+    const el = await T.tap(set, clip, 'r44_zahl'), b = bags.find(x => x.el === el);
+    if (b.n === n){ bags.forEach(x => x.el.classList.remove('dim')); sfx.ding(); swing(b); return b; }
+    shake(el); sfx.bonk(); wrong++;
+    if (wrong >= 4) set = bags.filter(x => Math.abs(x.n - n) <= 1 && Math.floor((x.n - 1)/8) === Math.floor((n - 1)/8));
+    else if (wrong >= 2) set = bags.filter(x => Math.floor((x.n - 1)/8) === Math.floor((n - 1)/8));
+    await play(clip);
+  }
+}
+const pop = (p, ms = 400) => p.el.animate([{transform: 'scale(.2)'}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,1.6,.5,1)'}).finished.catch(() => {});
+const gone = async p => { await p.el.animate([{transform: 'none', opacity: 1}, {transform: 'scale(.1)', opacity: 0}], {duration: 350}).finished.catch(() => {}); p.el.remove(); T.props.splice(T.props.indexOf(p), 1); };
+
+async function story(){
+  /* 1. разминка: находим числа на календаре */
+  await play('n44_intro');
+  await findNum(5, 'n44_fuenf'); await emily.say('e_5');
+  await findNum(10, 'n44_zehn'); await emily.say('e_10');
+  heike.set('talk'); await heike.say('s44_kalender'); heike.set('idle');
+  emily.set('wave'); await T.repeat('e28_ich_dran'); emily.set('idle');
+  const b18 = await findNum(TODAY, 'n44_achtzehn'); b18.el.classList.add('today'); await emily.say('e_18');
+  await T.bone(emily);
+
+  /* 2. Пауль хочет открыть сам */
+  paul.set('talk'); await paul.walkTo(0.39, 900); paul.face(true); paul.hop(); await paul.say('p44_will'); paul.set('idle');
+  await T.repeat('e44_heute');
+  paul.set('talk'); paul.hop(); await paul.say('p44_aber'); paul.set('idle');
+  await play('n24_fester');
+  await T.firm('e44_gestern', {who: paul, step: 2, dir: 1});
+  paul.set('talk'); await paul.say('p44_gut'); paul.set('idle');
+  await paul.walkTo(0.46, 400); paul.face(true);
+  await T.bone(emily);
+
+  /* 3. открываем 18-й мешочек: две звёздочки — делимся */
+  await play('n44_auf');
+  await T.tap([b18], 'n44_auf', 'r_tipp_licht');
+  b18.el.classList.remove('today'); b18.open = true; b18.el.innerHTML = BAG(TODAY, true); swing(b18); sfx.ding(); T.burst(b18, null, '#ffd84d', 16);
+  numAt('63%', '70%');
+  const br = b18.el.getBoundingClientRect(), st = stage.getBoundingClientRect(), hy = (L.floorY - L.hE*HS*0.42)/L.H;
+  for (let i = 0; i < 2; i++){
+    const c = T.prop(COOKIE, {x: (br.left - st.left + br.width/2)/L.W, y: (br.bottom - st.top)/L.H, w: 0.27, z: 60}); cookies.push(c);
+    await pop(c, 300); await T.move(c, emily.x + 0.045 + i*0.075, hy, 650); sfx.pop(); await count(i + 1);
+  }
+  hideNum(); numAt('50%', '70%'); emily.set('surprised'); await T.repeat('e44_zwei'); emily.set('idle');
+  await T.repeat('e44_teilen');
+  await T.move(cookies[1], paul.x - 0.02, hy, 600); sfx.ding(); paul.set('jump'); paul.hop(); await paul.say('p35_danke'); paul.set('idle'); T.hearts(paul);
+  await Promise.all(cookies.map(gone)); cookies = []; sfx.pop();
+  await paul.walkTo(0.65, 700); paul.face(true);
+  await T.bone(paul);
+
+  /* 4. Изабель грустит: её день ещё не пришёл */
+  isabel.set('talk'); await isabel.walkTo(0.42, 900); isabel.face(true); isabel.set('cry'); await play('i44_wann');
+  const cards = () => [
+    {parts: [{img: 'emily_laugh', x: 30, h: 68}, {img: 'isabel_cry', x: 72, h: 66}], clip: 'n44_opt_lachen', ok: false, bg: '#fff1c9', ground: '#c98f55'},
+    {parts: [{img: 'emily_wave_shoes', x: 32, h: 70}, {img: 'isabel_wave', x: 70, h: 66}, {fx: 'hearts', x: 50, y: 16}], clip: 'n44_opt_troesten', bg: '#fff1c9', ground: '#c98f55'}];
+  await T.choose(cards(), 'n19_was', 'r19_was', 'n44_lachen_nein');
+  const b19 = await findNum(TODAY + 1, 'n44_neunzehn'); b19.el.classList.add('today'); await emily.say('e_19');
+  emily.set('wave'); await T.repeat('e44_morgen'); emily.set('idle');
+  isabel.set('jump'); isabel.hop(); await isabel.say('i40_juhu'); isabel.set('idle'); T.hearts(isabel);
+  b19.el.classList.remove('today');
+  await isabel.walkTo(0.79, 800); isabel.face(true);
+  await T.bone(isabel);
+
+  /* 5. сколько мешочков ещё закрыто — столько дней до Рождества */
+  await play('n44_noch');
+  const closed = bags.filter(b => !b.open); bags.forEach(b => b.el.classList.toggle('dim', b.open));
+  for (let i = 1; i <= closed.length; i++){
+    const el = await T.tap(closed.filter(b => !b.done), 'n44_noch', 'r_tipp_licht'), b = closed.find(x => x.el === el);
+    b.done = true; b.el.classList.add('counted'); swing(b); await count(i);
+  }
+  hideNum(); numAt('', '');
+  [emily, abiha, paul, isabel].forEach(h => h.hop()); await play('n44_sechs');
+  closed.forEach(b => { b.done = false; b.el.classList.remove('counted'); }); bags.forEach(b => b.el.classList.remove('dim'));
+  await T.bone(emily);
+
+  /* 6. адвентский венок: зажигаем свечи и говорим стишок */
+  heike.set('talk'); await heike.say('s44_kranz'); heike.set('idle');
+  await T.go('kranz', toKranz);
+  await play('n44_kerzen'); numAt('27%', '30%');
+  for (let i = 1; i <= 4; i++){
+    const el = await T.tap(candles.filter(c => !c.lit), 'n44_kerzen', 'r_tipp_licht'), c = candles.find(x => x.el === el);
+    c.lit = true; c.el.innerHTML = CANDLE(true); c.el.firstChild.setAttribute('preserveAspectRatio', 'xMidYMax meet'); sfx.ding(); await count(i);
+  }
+  hideNum(); numAt('', '');
+  await T.bone(wreath);
+  await T.repeat('e44_advent');
+  heike.set('talk'); const poem = heike.say('s44_gedicht');
+  (async () => { for (const h of [emily, abiha, paul, isabel, emily, abiha, paul, isabel]){ await sleep(900); h.hop(); } })();
+  await poem; heike.set('idle');
+  sfx.fanfare(); [emily, abiha, paul, isabel].forEach(h => h.set('jump')); await play('n44_ende');
+  [emily, abiha, paul, isabel].forEach(h => h.set('idle'));
+}
+T.start(IMG.isabel_wave[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

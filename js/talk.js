@@ -87,6 +87,9 @@ function tLayout(){
 }
 
 /* ---------- герой: картинки поз, говорит (рот двигается), ходит, прыгает ---------- */
+/* позы Эмили, которые есть только в куртке (картинки без суффикса = в куртке): в помещении вместо них — похожая поза или «стоит» */
+T.JACKET_ONLY = ['emily_laugh', 'emily_walk', 'emily_crouch'];
+T.POSE_ALT = {laugh: 'talk'};
 class THero {
   constructor(name, o){
     this.name = name; this.k = o.h || 1; this.x = o.x ?? 0.5; this.d = o.d || 0; this.lift = o.lift || 0; this.outfit = o.outfit || '';
@@ -94,19 +97,24 @@ class THero {
     this.el = document.createElement('div'); this.el.className = 'char'; this.el.dataset.name = name;
     this.el.innerHTML = '<div class="body"><div class="shadow"></div></div>'; this.body = this.el.firstChild;
     this.imgs = {};
-    for (const p of this.poses){ const key = this.key(p); if (!IMG[key]) continue; const im = new Image(); im.src = IMG[key][0]; im.alt = ''; im.hidden = p !== 'idle'; this.imgs[p] = im; this.body.appendChild(im); }
+    for (const p of this.poses){ const key = this.key(p); if (!IMG[key] || (this.outfit && this.outfit !== 'out' && T.JACKET_ONLY.includes(key))) continue;   /* в садике не «надеваем» куртку */ const im = new Image(); im.src = IMG[key][0]; im.alt = ''; im.hidden = p !== 'idle'; this.imgs[p] = im; this.body.appendChild(im); }
+    /* позы нарисованы в одном масштабе, но картинки разной ширины/высоты: широкая поза (машет, прыгает) не сжимается в рамке «стоит» */
+    if (o.fit !== false){ const [, w0, h0] = IMG[this.key('idle')] || []; if (w0) for (const [p, im] of Object.entries(this.imgs)){ const [, w, hh] = IMG[this.key(p)]; if (Math.abs(w/w0 - 1) < 0.03 && Math.abs(hh/h0 - 1) < 0.03) continue;
+      Object.assign(im.style, {width: (w/w0*100) + '%', height: (hh/h0*100) + '%', left: ((1 - w/w0)*50) + '%'}); } }
     this.el.style.zIndex = 40 + Math.round((1 - this.d)*10);
     stage.appendChild(this.el); this.place(); this.blink();
     this.el.addEventListener('pointerdown', e => { if (T.onTap(this.el)) e.preventDefault(); });
   }
-  key(p){ const k = `${this.name}_${p}${this.outfit ? '_' + this.outfit : ''}`; return IMG[k] ? k : `${this.name}_${p}`; }
+  /* 'win' — зимний наряд (шапка, шарф; картинки из Gemini, tools/gemini_game.py): позы, которой нет зимой, — «стоит» зимой, не в другой одежде */
+  key(p){ const k = `${this.name}_${p}${this.outfit ? '_' + this.outfit : ''}`; if (IMG[k]) return k;
+    if (this.outfit === 'win' && IMG[`${this.name}_idle_win`]) return `${this.name}_idle_win`; return `${this.name}_${p}`; }
   size(){ const [, w, h] = IMG[this.key('idle')]; const hh = L.hE*this.k*(1 - this.d*0.25); return {w: hh*w/h, h: hh}; }
   place(){ const s = this.size(), base = L.floorY - (L.floorY - L.H*0.55)*this.d - L.hE*this.lift;
     Object.assign(this.el.style, {left: (L.W*this.x - s.w/2) + 'px', top: (base - s.h) + 'px', width: s.w + 'px', height: s.h + 'px'}); }
-  show(p){ if (!this.imgs[p]) p = 'idle'; if (p === this.pose) return; this.imgs[this.pose].hidden = true; this.imgs[p].hidden = false; this.pose = p; }
+  show(p){ if (!this.imgs[p]) p = this.imgs[T.POSE_ALT[p]] ? T.POSE_ALT[p] : 'idle'; if (p === this.pose) return; this.imgs[this.pose].hidden = true; this.imgs[p].hidden = false; this.pose = p; }
   set(p){ this.base = p; if (!this.talking) this.show(p); }
   face(left){ this.el.classList.toggle('flip', !!left); }
-  async blink(){ while (true){ await sleep(2400 + Math.random()*3000); if (this.pose === 'idle' && !this.talking && this.imgs.blink){ this.show('blink'); await sleep(140); if (this.pose === 'blink') this.show('idle'); } } }
+  async blink(){ while (true){ await sleep(2400 + Math.random()*3000); if (!this.el.isConnected) return; if (this.pose === 'idle' && !this.talking && this.imgs.blink){ this.show('blink'); await sleep(140); if (this.pose === 'blink') this.show('idle'); } } }
   /* говорит запись: рот открывается и закрывается, пока она звучит (p — уже начатое воспроизведение, например медленное из js/repeat.js) */
   async say(clip, p = play(clip)){
     this.talking = true; let done = false; p.finally(() => done = true);
@@ -146,7 +154,7 @@ T.tap = (els, hintDe, hintRu) => {
   els = els.map(e => e.el || e); tapSet = els; els.forEach(e => { e.classList.add('tapme'); e.classList.add('tap'); });
   const p = new Promise(r => tapR = r); let done = false;
   p.then(() => { done = true; els.forEach(e => { e.classList.remove('tapme', 'glow', 'tap'); }); });
-  (async () => { let k = 0; while (!done){ await sleep(7000); if (done) break; k++;
+  (async () => { let k = 0; while (!done){ await sleep(k < 6 ? 7000 : 30000); if (done) break; k++;   /* ребёнок ушёл — подсказки реже */
     els.forEach(e => e.classList.add('glow')); setTimeout(() => els.forEach(e => e.classList.remove('glow')), 2500);
     const de = Array.isArray(hintDe) ? hintDe[(k - 1) % hintDe.length] : hintDe;
     if (!speaking) await play(k % 3 === 0 ? hintRu : de); } })();
@@ -209,7 +217,7 @@ T.choose = async (opts, askClip, ruAsk, wrongClip) => {
     cards.forEach((c, i) => c.addEventListener('click', () => { if (picked === null){ picked = i; res(i); } }));
     const narrate = async () => { for (let i = 0; i < opts.length && picked === null; i++){ cards[i].classList.add('lit'); await play(opts[i].clip); cards[i].classList.remove('lit'); await sleep(200); } };
     (async () => { await narrate(); if (picked === null) await play(askClip); let k = 0;
-      while (picked === null){ await sleep(9000); if (picked !== null) break; k++; if (k % 3 === 2) await play(ruAsk); else { await narrate(); if (picked === null) await play(askClip); } } })();
+      while (picked === null){ await sleep(k < 6 ? 9000 : 30000); if (picked !== null) break; k++; if (k % 3 === 2) await play(ruAsk); else { await narrate(); if (picked === null) await play(askClip); } } })();
     const i = await p;
     if (opts[i].ok !== false){ cards[i].classList.add('lit'); sfx.ding(); await sleep(500); box.hidden = true; return i; }
     cards[i].classList.add('no'); sfx.bonk(); await sleep(400); box.hidden = true; await play(wrongClip); await sleep(300);
@@ -302,5 +310,5 @@ T.finish = async () => {
 T.start = (goImg, reset) => {
   addEventListener('resize', tLayout); addEventListener('orientationchange', () => setTimeout(tLayout, 200));
   tLayout();
-  miniStart(goImg, async () => { T.bones = 0; T.stars = 0; $('#purse').hidden = true; if (reset) reset(); tLayout(); await sleep(300); await story(); await T.finish(); });
+  miniStart(goImg, async () => { T.bones = 0; T.stars = 0; $('#purse').hidden = true; if (reset) reset(); tLayout(); await sleep(300); try { await story(); } catch(e){ console.error(e); } await T.finish(); });
 };

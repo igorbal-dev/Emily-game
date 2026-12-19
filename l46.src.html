@@ -1,0 +1,345 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Schneemann. Уровень 46</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 46 «Schneemann» — двор садика в снегу: катаем три шара и ставим groß–mittel–klein («Die große Kugel kommt nach unten.»), пуговицы-камушки (5); Изабель кидает снежок в лицо — «Isabel, nicht ins Gesicht!» → шаг 3 «Stopp! Hör auf! Das tut weh.» и правило «Schneebälle nur auf die Beine, okay?»; Пауля не позвали, он хочет сломать — «Nein, Paul! Wir haben ihn zusammen gebaut.» → «Willst du die Nase machen?»; Эмили нечаянно сбила шляпу — «Entschuldigung! Ich helfe dir.» -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,walk,jump,laugh,surprised,stopp}_win abiha_{idle,blink,mouth1,mouth2,wave,walk,jump,push}_out isabel_{idle,blink,talk,wave,walk,jump}_win paul_{idle,blink,talk,wave,walk,jump}_win sommer_{idle,blink,talk,wave}_win*/
+const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_stopp_tipp r19_stopp i_hihi p_hihi b22_spass n_lauter r_lauter*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
+const SAY = {
+  n46_intro: 'Es schneit! Der Hof der Kita ist ganz weiß.',
+  e46_bauen: 'Wollen wir einen Schneemann bauen?',
+  b46_ja: 'Au ja! Wir brauchen drei Kugeln.',
+  n46_roll: 'Tipp auf die Kugeln! Sie rollen durch den Schnee und werden größer.',
+  n46_unten: 'Welche Kugel kommt nach unten? Tipp darauf!',
+  r46_kugel: 'Внизу — самый большой шар, потом средний. Нажми на нужный шар!',
+  e46_gross: 'Die große Kugel kommt nach unten.',
+  n46_mitte: 'Und welche Kugel kommt in die Mitte?',
+  n46_steine: 'Der Schneemann braucht Knöpfe. Tipp auf die Steine und zähl mit!',
+  n46_ball: 'Platsch! Isabel wirft Emily einen Schneeball ins Gesicht.',
+  e46_nicht: 'Isabel, nicht ins Gesicht!',
+  e46_stopp: 'Stopp! Hör auf! Das tut weh.',
+  i46_sorry: 'Entschuldigung. Ich wollte nur Spaß machen.',
+  e46_regel: 'Schneebälle nur auf die Beine, okay?',
+  i46_okay: 'Okay! Nur auf die Beine.',
+  p46_kaputt: 'Ihr habt mich nicht gefragt! Dann mache ich euren Schneemann kaputt!',
+  e46_nein: 'Nein, Paul! Wir haben ihn zusammen gebaut.',
+  n46_paul: 'Paul ist traurig. Er möchte auch mitspielen.',
+  e46_nase: 'Willst du die Nase machen?',
+  p46_ja: 'Au ja! Wo ist die Möhre?',
+  r46_karotte: 'Где морковка? Нажми на неё!',
+  b46_hut: 'Und ich habe einen Hut für ihn!',
+  n46_ups: 'Ups! Emily stößt gegen den Schneemann. Der Hut fällt runter.',
+  e46_hilfe: 'Entschuldigung! Ich helfe dir.',
+  b46_danke: 'Nicht schlimm! Setz ihm den Hut wieder auf!',
+  e46_fertig: 'Unser Schneemann ist fertig!',
+  s46_toll: 'Oh! Was für ein schöner Schneemann!',
+  n46_ende: 'Super! Emily hat Stopp gesagt, Paul mitspielen lassen und sich entschuldigt.'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script>
+Object.assign(CHUNKS, {
+  e46_bauen: ['Wollen wir …', 'einen Schneemann …', 'bauen?'],
+  e46_gross: ['Die große Kugel …', 'kommt nach unten.'],
+  e46_nicht: ['Isabel, …', 'nicht ins Gesicht!'],
+  e46_stopp: ['Stopp! Hör auf!', 'Das tut weh.'],
+  e46_regel: ['Schneebälle …', 'nur auf die Beine, …', 'okay?'],
+  e46_nein: ['Nein, Paul!', 'Wir haben ihn …', 'zusammen gebaut.'],
+  e46_nase: ['Willst du …', 'die Nase machen?'],
+  e46_hilfe: ['Entschuldigung!', 'Ich helfe dir.'],
+  e46_fertig: ['Unser Schneemann …', 'ist fertig!']
+});
+/* Уровень 46 «Schneemann»: двор садика в снегу, идёт снег. Эмили сама предлагает: «Wollen wir einen Schneemann bauen?»
+   1. Катаем три шара (нажимаем — шар катится и растёт), считаем шары 1–3. Ставим по размеру: «Welche Kugel kommt nach unten?» —
+      большой («Die große Kugel kommt nach unten.»), потом средний в середину, маленький сверху. Пять камушков-пуговиц — считаем 1–5.
+   2. Изабель кидает снежок Эмили в лицо: шаг 1 «Isabel, nicht ins Gesicht!» — она хихикает и замахивается снова — шаг 3 (ладонь)
+      «Stopp! Hör auf! Das tut weh.» — «Entschuldigung. Ich wollte nur Spaß machen.» — правило «Schneebälle nur auf die Beine, okay?».
+   3. Пауль (его не позвали): «Ihr habt mich nicht gefragt! Dann mache ich euren Schneemann kaputt!» — Эмили закрывает снеговика,
+      шаг 2 «Nein, Paul! Wir haben ihn zusammen gebaut.» — Пауль грустит — Эмили зовёт его в игру: «Willst du die Nase machen?» —
+      ищем морковку в сугробах, Пауль ставит нос.
+   4. Абиха надевает снеговику шляпу; Эмили нечаянно толкает снеговика, шляпа падает: «Entschuldigung! Ich helfe dir.» — надеваем шляпу.
+   5. Пуговицы светятся по одной (Эмили считает), «Unser Schneemann ist fertig!», Хайке хвалит.
+   Позы героев — таблица OUTFIT / POSE ниже (зимний наряд 'win' — картинки из Gemini, Абиха зимой — 'out'). */
+const LEVEL = 46, FRIENDS = ['abiha', 'isabel', 'paul'];
+const snowC = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#d5e3ef"/><circle cx="${x - r*0.09}" cy="${y - r*0.11}" r="${r*0.85}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#a3bdd3" stroke-width="2.5"/>`;
+const STICKER = `<svg viewBox="0 0 100 100"><g transform="translate(22 6) scale(.47)">${snowC(60, 140, 46)}${snowC(60, 76, 35)}${snowC(60, 30, 26)}<circle cx="51" cy="24" r="4.5" fill="#2a2a33"/><circle cx="69" cy="24" r="4.5" fill="#2a2a33"/><path d="M60 30 L90 36 L60 40 Z" fill="#ff8a2a" stroke="#d9661a" stroke-width="2"/><circle cx="60" cy="66" r="5" fill="#4a4a55"/><circle cx="60" cy="88" r="5" fill="#4a4a55"/><circle cx="60" cy="126" r="5" fill="#4a4a55"/><rect x="38" y="-18" width="44" height="26" rx="4" fill="#3c4a6b"/><rect x="28" y="4" width="64" height="9" rx="4.5" fill="#3c4a6b"/><rect x="38" y="-4" width="44" height="8" fill="#e2483a"/></g></svg>`;
+
+/* ---------- позы героев — всё в одном месте ----------
+   OUTFIT — наряд героя: суффикс ключей картинок ('win' — emily_idle_win, зимнее из Gemini; 'out' — Абиха в куртке). Обычные позы (idle, blink, talk, wave, jump…) берутся по наряду.
+   POSE — позы-эмоции, которых нет: поза в этом уровне → готовая картинка из IMG.
+   STUB — заглушка: нужной картинки ещё нет, стоит похожая. Появится настоящая — вписать её ключ сюда (и в список IMG вверху). */
+const OUTFIT = {emily: 'win', abiha: 'out', isabel: 'win', paul: 'win', sommer: 'win'};
+const POSE = {
+  emily: {
+    hurt: 'emily_surprised_win',   /*STUB: emily_hurt_win — Эмили в зимнем: снежок попал в лицо, зажмурилась, морщится от боли*/
+    sorry: 'emily_idle_win'        /*STUB: emily_sorry_win — Эмили в зимнем извиняется: виноватое лицо, ладошки у груди*/
+  },
+  isabel: {
+    throw: 'isabel_wave_win',      /*STUB: isabel_throw_win — Изабель в зимнем замахивается снежком*/
+    laugh: 'isabel_talk_win',      /*STUB: isabel_laugh_win — Изабель в зимнем хохочет, дразнится*/
+    sorry: 'isabel_idle_win'       /*STUB: isabel_sorry_win — Изабель в зимнем извиняется, виновато опустила голову*/
+  },
+  paul: {
+    angry: 'paul_talk_win',        /*STUB: paul_angry_win — Пауль в зимнем злится, топает ногой (хочет сломать снеговика)*/
+    sad: 'paul_idle_win'           /*STUB: paul_cry_win — Пауль в зимнем грустит, плачет (его не позвали играть); слёзы пока кодом — T.tears*/
+  }
+};
+for (const [h, ps] of Object.entries(POSE)) for (const [p, k] of Object.entries(ps)) IMG[h + '_' + p + (OUTFIT[h] ? '_' + OUTFIT[h] : '')] = IMG[k];
+
+/* ---------- фон: двор садика в снегу ---------- */
+function drawScene(g, W, H, L){
+  const fy = L.floorY, hE = L.hE, hz = H*0.5; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, hz); gr.addColorStop(0, '#a7c3dc'); gr.addColorStop(1, '#e4eef6'); g.fillStyle = gr; g.fillRect(0, 0, W, hz);
+  /* здание садика: стена, тёплые окна, дверь, снег на крыше и подоконниках */
+  const bw = W*0.62, bt = hz - hE*1.0;
+  g.fillStyle = '#f3d6a6'; g.fillRect(0, bt, bw, hE*1.0); g.fillStyle = '#b5503f'; g.fillRect(-5, bt - hE*0.08, bw + 10, hE*0.1);
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-5, bt - hE*0.05);
+  for (let x = -5; x < bw + 5; x += hE*0.3) g.quadraticCurveTo(x + hE*0.15, bt - hE*0.2, x + hE*0.3, bt - hE*0.06);
+  g.lineTo(bw + 5, bt - hE*0.02); g.lineTo(-5, bt - hE*0.02); g.closePath(); g.fill();
+  for (const x of [0.06, 0.2, 0.44]){ const wx = W*x, wy = hz - hE*0.8, ww = hE*0.42, wh = hE*0.34;
+    g.fillStyle = '#ffe9a0'; g.fillRect(wx, wy, ww, wh); g.strokeStyle = '#fff'; g.lineWidth = hE*0.03; g.strokeRect(wx, wy, ww, wh);
+    g.lineWidth = hE*0.02; g.beginPath(); g.moveTo(wx + ww/2, wy); g.lineTo(wx + ww/2, wy + wh); g.moveTo(wx, wy + wh/2); g.lineTo(wx + ww, wy + wh/2); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(wx - hE*0.04, wy + wh - hE*0.01, ww + hE*0.08, hE*0.07, hE*0.035); g.fill(); }
+  const dx = W*0.33; g.fillStyle = '#5a9be0'; g.fillRect(dx, hz - hE*0.62, hE*0.3, hE*0.62); g.fillStyle = '#ffe9a0'; g.fillRect(dx + hE*0.07, hz - hE*0.54, hE*0.16, hE*0.16);
+  g.fillStyle = '#fff'; g.beginPath(); g.roundRect(dx - hE*0.04, hz - hE*0.69, hE*0.38, hE*0.08, hE*0.04); g.fill();
+  /* деревья справа: ёлки в снегу и голое дерево */
+  const fir = (x, s) => { g.fillStyle = '#7a5230'; g.fillRect(x - hE*0.03*s, hz - hE*0.12*s, hE*0.06*s, hE*0.14*s);
+    for (const [k, w] of [[0.1, 0.3], [0.32, 0.24], [0.52, 0.17]]){ g.fillStyle = '#2f7a4a'; g.beginPath(); g.moveTo(x, hz - hE*(k + 0.34)*s); g.lineTo(x - hE*w*s, hz - hE*k*s); g.lineTo(x + hE*w*s, hz - hE*k*s); g.closePath(); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x, hz - hE*(k + 0.36)*s); g.lineTo(x - hE*w*0.45*s, hz - hE*(k + 0.17)*s); g.quadraticCurveTo(x, hz - hE*(k + 0.1)*s, x + hE*w*0.45*s, hz - hE*(k + 0.17)*s); g.closePath(); g.fill(); } };
+  const bare = x => { g.strokeStyle = '#7a5a44'; g.lineWidth = hE*0.05; g.beginPath(); g.moveTo(x, hz); g.lineTo(x, hz - hE*0.5); g.stroke(); g.lineWidth = hE*0.03;
+    for (const [a, l, y] of [[-2.3, 0.26, 0.3], [-0.8, 0.28, 0.36], [-2.0, 0.2, 0.48], [-1.1, 0.2, 0.5]]){ const x1 = x + Math.cos(a)*hE*l, y1 = hz - hE*y + Math.sin(a)*hE*l;
+      g.strokeStyle = '#7a5a44'; g.beginPath(); g.moveTo(x, hz - hE*y); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(x + (x1 - x)*0.3, hz - hE*y + (y1 - hz + hE*y)*0.3 - hE*0.025); g.lineTo(x1, y1 - hE*0.025); g.stroke(); } };
+  fir(W*0.7, 1.1); bare(W*0.8); fir(W*0.9, 1.3); fir(W*0.985, 0.9);
+  /* снег на земле */
+  gr = g.createLinearGradient(0, hz, 0, H); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#dbe8f3'); g.fillStyle = gr; g.fillRect(0, hz, W, H - hz);
+  g.fillStyle = '#fff'; for (let i = 0; i < 8; i++){ g.beginPath(); g.ellipse(W*(i/7), hz + hE*0.01, hE*(0.5 + (i % 3)*0.12), hE*(0.05 + (i % 2)*0.03), 0, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(160,190,215,.28)'; for (let i = 0; i < 9; i++){ const x = (i*41.3 % 100)/100*W, y = hz + hE*0.12 + (i*29.7 % 100)/100*(H - hz - hE*0.2); g.beginPath(); g.ellipse(x, y, hE*(0.22 + (i % 3)*0.08), hE*0.025, 0, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(160,190,215,.35)'; g.beginPath(); g.ellipse(W*0.5, fy + hE*0.05, W*0.46, hE*0.06, 0, 0, 7); g.fill();
+}
+
+/* ---------- предметы ---------- */
+const BALL = `<svg viewBox="0 0 100 100">${snowC(50, 50, 46)}<path d="M24 40 q6 -14 20 -18 M62 78 q12 -2 18 -14 M26 66 q4 10 14 14" fill="none" stroke="#c9dbe9" stroke-width="4" stroke-linecap="round"/></svg>`;
+const BY = [74, 98, 128, 150, 172];                /* пуговицы снеговика (по вертикали, в единицах рисунка) */
+const MAN = o => '<svg viewBox="0 0 100 200">' + (o.arms ? '<path d="M20 86 L-14 60 M-4 68 L-8 52 M2 72 L-14 76 M80 86 L114 60 M104 68 L108 52 M98 72 L114 76" stroke="#7a5230" stroke-width="5" stroke-linecap="round" fill="none"/>' : '') +
+  snowC(50, 152, 46) + snowC(50, 88, 35) + snowC(50, 36, 26) +
+  (o.face ? '<circle cx="41" cy="29" r="4.2" fill="#2a2a33"/><circle cx="59" cy="29" r="4.2" fill="#2a2a33"/>' + [[37, 45], [43, 49.5], [50, 51], [57, 49.5], [63, 45]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.1" fill="#2a2a33"/>`).join('') : '') +
+  BY.slice(0, o.buttons || 0).map((y, k) => k === o.hi ? `<circle cx="50" cy="${y}" r="10" fill="#ffd84d"/><circle cx="50" cy="${y}" r="7" fill="#4a4a55" stroke="#2a2a33" stroke-width="1.5"/>` : `<circle cx="50" cy="${y}" r="5.5" fill="#4a4a55" stroke="#2a2a33" stroke-width="1.5"/>`).join('') +
+  (o.nose ? '<path d="M50 33 L80 39 L50 43.5 Z" fill="#ff8a2a" stroke="#d9661a" stroke-width="2" stroke-linejoin="round"/>' : '') + '</svg>';
+const HAT = '<svg viewBox="0 0 100 70"><rect x="20" y="4" width="60" height="56" rx="7" fill="#3c4a6b" stroke="#22293d" stroke-width="4"/><rect x="20" y="38" width="60" height="13" fill="#e2483a"/><rect x="3" y="54" width="94" height="14" rx="7" fill="#3c4a6b" stroke="#22293d" stroke-width="4"/><path d="M30 12 V30" stroke="#6b7aa0" stroke-width="5" stroke-linecap="round"/></svg>';
+const STONE = '<svg viewBox="0 0 100 75"><path d="M14 52 Q8 24 34 14 Q62 4 84 24 Q98 44 82 62 Q54 74 26 68 Q16 64 14 52 Z" fill="#6b6b78" stroke="#44444f" stroke-width="5"/><path d="M30 30 Q44 20 58 24" stroke="#9a9aa8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+const POKE = {
+  karotte: '<g class="poke"><path d="M48 6 q-10 -16 -4 -24 M52 6 q0 -20 6 -26 M55 6 q12 -12 18 -14" stroke="#3aa655" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M40 30 Q40 4 52 4 Q64 4 64 30 Z" fill="#ff8a2a" stroke="#d9661a" stroke-width="3"/></g>',
+  stock: '<g class="poke"><path d="M46 30 L58 -16 M54 2 L68 -6 M51 12 L40 2" stroke="#7a5230" stroke-width="6" stroke-linecap="round" fill="none"/></g>',
+  handschuh: '<g class="poke"><path d="M38 30 V4 Q38 -10 51 -10 Q64 -10 64 4 V30 Z" fill="#4a8ff0" stroke="#2a5fb0" stroke-width="3"/><path d="M64 8 q12 -6 13 5 q0 8 -13 7 Z" fill="#4a8ff0" stroke="#2a5fb0" stroke-width="3"/></g>'
+};
+const HEAP = k => `<svg viewBox="0 0 100 60">${POKE[k]}<path d="M2 58 Q8 34 28 30 Q48 12 70 28 Q92 32 98 58 Z" fill="#fff" stroke="#a3bdd3" stroke-width="3" stroke-linejoin="round"/><path d="M20 50 Q50 40 82 50" stroke="#d5e3ef" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+const CARROT = '<svg viewBox="0 0 100 40"><path d="M22 14 q-14 -12 -20 -8 M20 20 h-18 M22 26 q-14 12 -20 8" stroke="#3aa655" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M22 8 Q32 2 97 20 Q32 38 22 32 Q14 20 22 8 Z" fill="#ff8a2a" stroke="#d9661a" stroke-width="3" stroke-linejoin="round"/><path d="M40 11 v7 M56 15 v6 M70 18 v4" stroke="#d9661a" stroke-width="2.5" stroke-linecap="round"/></svg>';
+
+const css46 = document.createElement('style');
+css46.textContent = `.flake46{position:absolute;top:0;border-radius:50%;background:#fff;box-shadow:0 0 3px #9fc8e8;pointer-events:none;z-index:66}
+.splat46{position:absolute;left:31%;top:21%;width:38%;height:12%;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #c9dcec,-9px 7px 0 -3px #fff,11px 9px 0 -4px #fff;transition:opacity .7s}
+.poke{transition:transform .25s}.up46 .poke{transform:translateY(-16px)}`;
+document.head.appendChild(css46);
+/* снег идёт всё время */
+function flake(){ const s = document.createElement('i'), w = 4 + Math.random()*7; s.className = 'flake46'; Object.assign(s.style, {left: Math.random()*L.W + 'px', width: w + 'px', height: w + 'px'}); stage.appendChild(s);
+  s.animate([{transform: 'translate(0,-20px)'}, {transform: `translate(${(Math.random() - .5)*90}px,${L.H + 30}px)`}], {duration: 5000 + Math.random()*4000, easing: 'linear'}).finished.then(() => s.remove()).catch(() => s.remove()); }
+(async () => { while (true){ await sleep(230); if (!document.hidden && L.W && stage.querySelectorAll('.flake46').length < 55) flake(); } })();
+
+/* координаты в «ростах» от центра экрана (u) и от пола (v, вниз +): сцена одинаково собрана на телефоне и на iPad */
+const cx = u => L.W/2 + u*L.hE, gy = v => L.floorY + v*L.hE, U = u => 0.5 + u*L.hE/L.W, half = () => L.W/2/L.hE;
+const P = (svg, u, v, w, o = {}) => { const q = {u, v}, p = T.prop(svg, Object.assign({px: () => cx(q.u), py: () => gy(q.v), w}, o)); Object.defineProperties(p, {u: {get: () => q.u, set: x => q.u = x}, v: {get: () => q.v, set: x => q.v = x}}); return p; };
+async function fly(p, u, v, ms = 450){ const r0 = p.el.getBoundingClientRect(); p.u = u; p.v = v; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {}); }
+const popIn = p => { p.el.hidden = false; return p.el.animate([{opacity: 0, transform: 'scale(.4)'}, {opacity: 1, transform: 'none'}], {duration: 350, easing: 'cubic-bezier(.3,1.5,.5,1)'}).finished.catch(() => {}); };
+const drop = p => { p.el.remove(); const i = T.props.indexOf(p); if (i >= 0) T.props.splice(i, 1); };
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const hu = (h, u) => { h.u = u; h.x = U(u); h.place(); };
+const walkU = async (h, u, ms) => { h.u = u; const b = h.base; if (h.imgs.walk) h.set('walk'); await h.walkTo(U(u), ms); if (h.base === 'walk') h.set(b === 'walk' ? 'idle' : b); };   /* идёт — поза «шаг», если есть */
+const numAt = u => Object.assign($('#count').style, u == null ? {left: '', top: ''} : {left: (U(u)*100).toFixed(1) + '%', top: '22%'});   /* число счёта — слева от снеговика, не на шляпе */
+addEventListener('resize', () => setTimeout(() => Object.values(T.heroes).forEach(h => { if (h.u != null){ h.x = U(h.u); h.place(); } }), 0));
+
+/* снеговик: центр MU, низ MV (в ростах), ширина рисунка MW; K — одна единица рисунка (100×200) в ростах */
+const MU = 0.12, MV = 0.04, MW = 0.64, K = MW/100;
+/* шары: рисунок шара BALL — круг диаметром 92% ширины, низ круга на 4% выше низа рисунка. R — радиус шара в снеговике, Y — его низ (в единицах рисунка) */
+const BALLS = {gross: {r: 46, y: 198, u: MU}, mittel: {r: 35, y: 123, u: -0.5}, klein: {r: 26, y: 62, u: 0.72}};
+const WFIN = k => 2*BALLS[k].r*K/0.92;
+const SIZE = {gross: [0.32, 0.42, 0.53, WFIN('gross')], mittel: [0.32, 0.4, WFIN('mittel')], klein: [0.3, WFIN('klein')]};   /* сколько раз нажать — столько шагов */
+const SEAT = k => MV - (200 - BALLS[k].y)*K + 0.04*WFIN(k);   /* низ рисунка шара, когда шар стоит в снеговике */
+const HATV = MV - 186*K;                                       /* низ шляпы — на макушке */
+let emily, abiha, isabel, paul, heike, man, manS, hatP, balls = {}, stones = [];
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'walk', 'jump', 'surprised', 'laugh', 'stopp', 'hurt', 'sorry'];   /* stopp — шаг 3 в js/firm.js */
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'walk', 'jump', 'push'];
+const IP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'throw', 'laugh', 'sorry'];
+const PP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'angry', 'sad'];
+const far = () => half() + 0.6;                            /* за краем экрана */
+function setup(){
+  stage.querySelectorAll('.char,.prop,.splat46').forEach(e => e.remove()); T.heroes = {}; T.props = []; balls = {}; stones = []; hatP = null; numAt(null);
+  manS = {buttons: 0}; man = P(MAN(manS), MU, MV, MW, {ratio: 2, z: 35}); man.el.hidden = true;
+  for (const k of ['mittel', 'gross', 'klein']){ const b = P(BALL, BALLS[k].u, MV, SIZE[k][0], {z: 36}); b.k = k; b.n = 0; b.el.hidden = true; balls[k] = b; }
+  heike = T.hero('sommer', {h: 1.35, d: 0.5, outfit: OUTFIT.sommer, poses: ['idle', 'blink', 'talk', 'wave']}); hu(heike, -far() - 0.3);
+  isabel = T.hero('isabel', {h: 0.93, outfit: OUTFIT.isabel, poses: IP}); hu(isabel, far());
+  paul = T.hero('paul', {h: 0.95, outfit: OUTFIT.paul, poses: PP}); hu(paul, -far());
+  abiha = T.hero('abiha', {outfit: OUTFIT.abiha, poses: AP}); hu(abiha, 1.12); abiha.face(true);
+  emily = T.hero('emily', {outfit: OUTFIT.emily, poses: EP}); hu(emily, -1.0);
+}
+const draw = () => man.el.innerHTML = MAN(manS);
+const count = async n => { showNum(n); await emily.say('e_' + n); };
+const glow = p => p.el.animate([{filter: 'none'}, {filter: 'drop-shadow(0 0 10px #ffd84d)'}, {filter: 'none'}], {duration: 700});
+/* точка на снеговике (единицы рисунка) → место на экране */
+const manXY = (x, y) => { const r = man.el.getBoundingClientRect(), st = stage.getBoundingClientRect(); return [r.left - st.left + x/100*r.width, r.top - st.top + y/200*r.height]; };
+/* предмет улетает в точку на снеговике, уменьшаясь, и исчезает */
+async function toMan(p, x, y, k = 0.3, ms = 450){ const [tx, ty] = manXY(x, y), r = p.el.getBoundingClientRect(), st = stage.getBoundingClientRect();
+  p.el.style.transformOrigin = '50% 50%';
+  await p.el.animate([{transform: 'none'}, {transform: `translate(${tx - (r.left - st.left + r.width/2)}px,${ty - (r.top - st.top + r.height/2)}px) scale(${k})`}], {duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {}); drop(p); }
+/* снежок летит дугой из (u0, v0) в (u1, v1) */
+async function snowball(u0, v0, u1, v1, ms = 600){ const b = P(BALL, u1, v1, 0.15, {z: 62}), dx = cx(u0) - cx(u1), dy = gy(v0) - gy(v1); sfx.whoosh();
+  await b.el.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: `translate(${dx/2}px,${dy/2 - L.hE*0.45}px)`}, {transform: 'none'}], {duration: ms, easing: 'linear'}).finished.catch(() => {}); drop(b); }
+const wobble = (on) => [man, hatP].forEach(p => p && p.el.classList.toggle('wobble', on));
+/* выбрать шар: верный — самый большой (потом средний) из оставшихся */
+async function pickBall(list, right, clip){
+  await play(clip);
+  while (true){ const el = await T.tap(list, clip, 'r46_kugel'); if (el === right.el) break; shake(el); sfx.bonk(); await play(clip); }
+  sfx.ding(); right.el.style.zIndex = 37;
+  if (right.u === MU){ right.v = SEAT(right.k); right.place(); await right.el.animate([{transform: 'none'}, {transform: 'translateY(-14%)'}, {transform: 'none'}], {duration: 450, easing: 'ease-in-out'}).finished.catch(() => {}); }   /* большой шар уже лежит на месте снеговика */
+  else await fly(right, MU, SEAT(right.k), 600);
+  sfx.bonk();
+}
+
+async function story(){
+  /* 1. идёт снег — Эмили сама предлагает игру */
+  await play('n46_intro');
+  emily.set('wave'); await T.repeat('e46_bauen'); emily.set('idle');
+  abiha.set('jump'); abiha.hop(); await abiha.say('b46_ja'); abiha.set('idle');
+  /* катаем три шара: нажимаем — шар катится и растёт */
+  Object.values(balls).forEach(popIn); sfx.pop();
+  await play('n46_roll');
+  const rolling = () => Object.values(balls).filter(b => b.n < SIZE[b.k].length - 1);
+  while (rolling().length){
+    const el = await T.tap(rolling(), 'n46_roll', 'r_tipp_licht'), b = Object.values(balls).find(x => x.el === el);
+    const w0 = SIZE[b.k][b.n]; b.n++; b.o.w = SIZE[b.k][b.n]; b.place(); T.burst([cx(b.u), gy(MV - 0.05)], null, '#fff', 6); sfx.noise(260, 700, .25);
+    if (b.k === 'klein') abiha.set('push');                  /* маленький шар рядом с Абихой — она катит его */
+    await b.el.animate([{transform: `scale(${w0/b.o.w}) rotate(0)`}, {transform: 'scale(1) rotate(360deg)'}], {duration: 450, easing: 'ease-out'}).finished.catch(() => {});
+    abiha.set('idle');
+  }
+  numAt(-0.45);
+  for (const [i, k] of [[1, 'mittel'], [2, 'gross'], [3, 'klein']]){ glow(balls[k]); await count(i); }
+  await sleep(250); hideNum();
+  /* ставим по размеру: большой вниз, средний в середину, маленький наверх */
+  await pickBall(Object.values(balls), balls.gross, 'n46_unten');
+  emily.set('wave'); await T.repeat('e46_gross'); emily.set('idle');
+  await pickBall([balls.mittel, balls.klein], balls.mittel, 'n46_mitte');
+  balls.klein.el.style.zIndex = 38; await fly(balls.klein, MU, SEAT('klein'), 600); sfx.ding();
+  Object.values(balls).forEach(b => b.el.hidden = true); man.el.hidden = false;
+  abiha.set('jump'); abiha.hop(); await sleep(350); manS.face = true; draw(); sfx.pop(); await sleep(500); abiha.set('idle');
+  await T.bone(man);
+  /* пуговицы: пять камушков, считаем */
+  stones = [-1.35, -0.64, -0.3, 0.58, 0.9].map((u, i) => { const p = P(STONE, u, 0.16 - (i % 2)*0.025, 0.3, {ratio: 0.75, z: 60}); p.el.classList.add('tight'); popIn(p); return p; });
+  await play('n46_steine');
+  let left = [...stones];
+  for (let i = 1; i <= 5; i++){
+    const el = await T.tap(left, 'n46_steine', 'r_tipp_licht'), p = left.find(x => x.el === el); left = left.filter(x => x !== p);
+    await toMan(p, 50, BY[i - 1], 0.28); manS.buttons = i; draw(); sfx.clink(); await count(i);
+  }
+  await sleep(250); hideNum();
+  await Promise.all([walkU(emily, -0.62, 600), walkU(abiha, 0.8, 500).then(() => abiha.face(true))]);
+
+  /* 2. Изабель кидает снежок в лицо */
+  isabel.set('throw'); await walkU(isabel, 1.36, 900); isabel.face(true);
+  await snowball(1.18, -0.68, emily.u, -0.74);
+  T.burst([cx(emily.u), gy(-0.78)], null, '#fff', 16); sfx.snort();
+  const splat = document.createElement('i'); splat.className = 'splat46'; emily.body.appendChild(splat);
+  emily.set('hurt'); isabel.set('laugh'); await play('n46_ball');
+  splat.style.opacity = 0; setTimeout(() => splat.remove(), 800);
+  emily.set('idle'); isabel.set('idle'); await T.repeat('e46_nicht');
+  /* хихикает и замахивается снова — шаг 3: ладонь вперёд, громко «Stopp!» */
+  isabel.set('laugh'); isabel.hop(); await play('i_hihi'); isabel.set('throw');
+  const next = P(BALL, 1.18, -0.66, 0.15, {z: 62}); popIn(next);
+  await play('n19_stopp_tipp'); await play('r19_stopp');
+  await T.firm('e46_stopp', {who: isabel, step: 3});
+  isabel.set('idle'); fly(next, isabel.u - 0.2, 0.12, 400).then(() => { T.burst(next, null, '#fff', 6); drop(next); });
+  await walkU(isabel, 1.36, 500); isabel.face(true);
+  isabel.set('sorry'); await isabel.say('i46_sorry');
+  emily.set('wave'); await T.repeat('e46_regel'); emily.set('idle');
+  isabel.set('talk'); await isabel.say('i46_okay'); isabel.set('idle'); isabel.hop(); T.hearts(isabel);
+  await T.bone(emily);
+
+  /* 3. Пауль: его не позвали — хочет сломать снеговика. Эмили встаёт между ним и снеговиком */
+  paul.set('angry'); await walkU(paul, -1.3, 900); emily.face(true);
+  paul.hop(); sfx.bonk(); await paul.say('p46_kaputt'); paul.hop(); sfx.bonk();
+  { const stop = T.loudness(v => { paul.el.style.translate = `${(-v*L.hE*0.08).toFixed(1)}px 0`; });
+    await T.firm('e46_nein', {step: 2}); stop(); paul.el.style.translate = ''; }
+  sfx.whoosh(); paul.u = -1.38; await T.glide(paul, U(-1.38), 0, 400, 'ease-out');
+  paul.set('sad'); T.tears(paul, true);
+  await play('n46_paul');
+  emily.set('wave'); await T.repeat('e46_nase'); emily.set('idle');
+  T.tears(paul, false); paul.set('jump'); paul.hop(); await paul.say('p46_ja'); paul.set('idle'); emily.face(false);
+  /* ищем морковку в сугробах */
+  const heaps = [['stock', -0.96], ['handschuh', 0.5], ['karotte', 1.08]].map(([k, u]) => { const p = P(HEAP(k), u, 0.18, 0.4, {ratio: 0.6, z: 60}); p.k = k; p.el.classList.add('tight'); popIn(p); return p; });
+  while (true){
+    const el = await T.tap(heaps, 'p46_ja', 'r46_karotte'), p = heaps.find(x => x.el === el);
+    if (p.k === 'karotte') break;
+    p.el.classList.add('up46'); shake(el); sfx.bonk(); await sleep(700); p.el.classList.remove('up46');
+  }
+  sfx.ding(); const car = P(CARROT, 1.08, 0.0, 0.3, {ratio: 0.4, z: 61}); popIn(car);
+  heaps.forEach(p => p.el.animate([{opacity: 1}, {opacity: 0}], {duration: 500, fill: 'forwards'}).finished.then(() => drop(p)).catch(() => drop(p)));
+  paul.set('wave'); await fly(car, -1.1, -0.5, 700);
+  /* Пауль несёт морковку к снеговику, Эмили пропускает его */
+  await Promise.all([walkU(emily, -1.24, 800), walkU(paul, -0.5, 800), fly(car, -0.28, -0.5, 800)]);
+  await toMan(car, 62, 38, 0.55, 400); manS.nose = true; draw(); sfx.ding();
+  paul.set('jump'); paul.hop(); await Promise.all([play('p_hihi'), T.hearts(paul)]); paul.set('idle');
+  await Promise.all([walkU(paul, -1.3, 800), walkU(emily, -0.62, 800)]); paul.face(false);
+  await T.bone(paul);
+
+  /* 4. шляпа Абихи; Эмили нечаянно толкает снеговика */
+  abiha.set('wave'); hatP = P(HAT, 0.8, -1.02, 0.34, {ratio: 0.7, z: 37}); popIn(hatP);
+  await abiha.say('b46_hut'); abiha.set('idle');
+  await fly(hatP, MU, HATV, 600); manS.arms = true; draw(); sfx.pop(); await sleep(500);
+  const pn = play('n46_ups'); emily.set('jump'); emily.hop(); await walkU(emily, -0.42, 350);
+  wobble(true); sfx.bonk(); await sleep(350); wobble(false);
+  hatP.el.style.transition = 'transform .5s'; hatP.el.style.transform = 'rotate(24deg)'; await fly(hatP, 0.5, 0.09, 500); sfx.bonk();
+  emily.set('surprised'); await walkU(emily, -0.62, 400); await pn;
+  emily.set('sorry'); await T.repeat('e46_hilfe'); emily.set('idle');
+  abiha.set('talk'); await abiha.say('b46_danke'); abiha.set('idle');
+  await T.tap([hatP], 'b46_danke', 'r_tipp_licht');
+  hatP.el.style.transform = ''; await fly(hatP, MU, HATV, 600); hatP.el.style.transition = ''; sfx.ding();
+  abiha.set('jump'); abiha.hop(); T.hearts(abiha); await sleep(600); abiha.set('idle');
+  await T.bone(abiha);
+
+  /* 5. пуговицы светятся по одной — Эмили считает; снеговик готов */
+  numAt(-0.45);
+  for (let i = 1; i <= 5; i++){ manS.hi = i - 1; draw(); await count(i); }
+  await sleep(250); hideNum(); manS.hi = -1; draw(); numAt(null);
+  emily.set('wave'); await T.repeat('e46_fertig'); emily.set('idle');
+  heike.set('wave'); await walkU(heike, -0.96, 1300);
+  heike.set('talk'); await heike.say('s46_toll'); heike.set('idle');
+  sfx.fanfare(); [emily, abiha, isabel, paul].forEach(h => { h.set('jump'); h.hop(); }); heike.set('wave');
+  await Promise.all([play('b22_spass'), play('i_hihi'), play('p_hihi')]);
+  emily.set('laugh'); await play('n46_ende');
+  [emily, abiha, isabel, paul, heike].forEach(h => h.set('idle'));
+}
+T.start(IMG.emily_wave_win[0], setup);   /* картинка на кнопке «играть» */
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

@@ -8,10 +8,11 @@ window.Game = (function(){
   const G = {
     KEY,
     /* награда за уровень: короткие 4, средние 5, длинные 6 (считает Эмили, максимум 10) */
-    LEVEL_BONES: {0: 4, 1: 6, 2: 6, 3: 4, 4: 6, 5: 6, 6: 6, 7: 5, 8: 4, 9: 5, 10: 4, 11: 6, 12: 5, 13: 5, 14: 6, 15: 5, 16: 5, 17: 6, 18: 6, 19: 6, 20: 6, 21: 6, 22: 6, 23: 6, 24: 6, 25: 6, 26: 6, 27: 6, 28: 6, 29: 6, 30: 6, 31: 6, 32: 6, 33: 6, 34: 6, 35: 6, 36: 6, 37: 6, 38: 6, 39: 6, 40: 6, 41: 6, 42: 6, 43: 6, 44: 6, 45: 6, 46: 6, 47: 6, 48: 6, 49: 6, 50: 6},
+    LEVEL_BONES: {0: 4, 1: 6, 2: 6, 3: 4, 4: 6, 5: 6, 6: 6, 7: 5, 8: 4, 9: 5, 10: 4, 11: 6, 12: 5, 13: 5, 14: 6, 15: 5, 16: 5, 17: 6, 18: 6, 19: 6, 20: 6, 21: 6, 22: 6, 23: 6, 24: 6, 25: 6, 26: 6, 27: 6, 28: 6, 29: 6, 30: 6, 31: 6, 32: 6, 33: 6, 34: 6, 35: 6, 36: 6, 37: 6, 38: 6, 39: 6, 40: 6, 41: 6, 42: 6, 43: 6, 44: 6, 45: 6, 46: 6, 47: 6, 48: 6, 49: 6, 50: 6, 51: 6, 52: 6, 53: 6, 54: 6, 55: 6, 56: 6, 57: 6, 58: 6, 59: 6, 60: 6},
     /* мини-игры: ключ, страница, максимум награды, цена (в полтора раза выше максимума — один выигрыш не окупает следующую игру) */
     MINIS: {race: {page: 1, max: 10, price: 15}, theo: {page: 2, max: 10, price: 15}, fangen: {page: 3, max: 3, price: 5},
-            schaukel: {page: 4, max: 5, price: 7}, fussball: {page: 5, max: 8, price: 10}},   /* качели и футбол: цена чуть выше максимума награды */
+            schaukel: {page: 4, max: 5, price: 7}, fussball: {page: 5, max: 8, price: 10}, memory: {page: 6, max: 6, price: 8},   /* качели и футбол: цена чуть выше максимума награды */
+            review: {page: 7, max: 5, price: 0}},   /* «Theos Post» — повторение пройденного: бесплатно (цена 0 = вход без оплаты, см. miniFree) */
     HAIR_PRICE: [0, 8, 10, 12, 15, 18, 20, 25],            /* причёска 0 — своя, всегда есть */
     load(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ return {}; } },
     save(d){ try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){} },
@@ -19,7 +20,7 @@ window.Game = (function(){
     own(kind, id){ const o = (G.load().own || {})[kind] || {}; return !!o[id]; },
     setOwn(kind, id, on){ const d = G.load(); d.own = d.own || {}; d.own[kind] = d.own[kind] || {}; if (on) d.own[kind][id] = 1; else delete d.own[kind][id]; G.save(d); },
     levelOpen(i){ const d = G.load(); return i === 0 || !!(d.done || {})[i - 1] || !!((d.own || {}).lvl || {})[i]; },
-    miniFree(key){ return G.dev() || G.own('mini', key); },
+    miniFree(key){ return G.dev() || G.own('mini', key) || !(G.MINIS[key] || {}).price; },
     reset(){ try { localStorage.removeItem(KEY); localStorage.removeItem('emily-hair'); } catch(e){} }
   };
   const path = location.pathname, lv = path.match(/\/l(\d+)\.html$/), mn = path.match(/\/m(\d+)\.html$/);
@@ -108,6 +109,31 @@ window.Game = (function(){
       if (busy) V.voicedAt = Math.min(V.voicedAt, now - 300);   /* во время звука игры паузу считаем паузой */
     }
   }
+  /* один «зависший» звук не должен держать старт уровня: ждём загрузку не дольше 12 с, остальное догружается в фоне
+     (пока записи нет — фразу скажет голос браузера) */
+  if (typeof window.loadSounds === 'function'){
+    const ls = window.loadSounds;
+    window.loadSounds = () => Promise.race([ls(), new Promise(r => setTimeout(r, 12000))]);
+  }
+  /* игра свернута или экран погас — сценарий ждёт; вернулись, а звук не включается (iPhone после звонка/блокировки) — большая кнопка «продолжить» */
+  const awake = async () => {
+    if (!document.hidden && (typeof actx === 'undefined' || !actx || actx.state === 'running')) return;
+    while (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, {once: true}));
+    if (typeof actx === 'undefined' || !actx || actx.state === 'running') return;
+    try { await Promise.race([actx.resume(), new Promise(r => setTimeout(r, 800))]); } catch(e){}
+    if (actx.state === 'running') return;
+    const stg = document.getElementById('stage'); if (!stg || document.getElementById('wakeup')) return;
+    await new Promise(r => { const b = document.createElement('button'); b.id = 'wakeup'; b.setAttribute('aria-label', 'Продолжить');
+      b.style.cssText = 'position:absolute;inset:0;z-index:99;border:0;background:rgba(205,238,255,.85);display:grid;place-items:center;cursor:pointer';
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="120" height="120"><circle cx="12" cy="12" r="11" fill="#ff7a59"/><path d="M9 7l9 5-9 5z" fill="#fff"/></svg>';
+      const go = () => { try { actx.resume(); } catch(e){} b.remove(); r(); };
+      b.addEventListener('pointerup', go); b.addEventListener('click', go); setTimeout(go, 60000);
+      stg.appendChild(b); });
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !V.started) return;
+    try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch(e){}   /* экран снова не гаснет */
+  });
   if (typeof window.setupMic === 'function'){
     const orig = window.setupMic;
     window.setupMic = async function(){
@@ -167,7 +193,7 @@ window.Game = (function(){
           V.lastClip = name;
         } catch(e){}
         /* реплики по очереди: следующая начинается, только когда закончилась предыдущая */
-        const self = this, args = arguments, run = () => origPlay.apply(self, args);
+        const self = this, args = arguments, run = () => awake().then(() => origPlay.apply(self, args));
         const p = V.chain.then(run, run);
         V.chain = p.catch(() => {});
         return p;
@@ -208,11 +234,25 @@ window.Game = (function(){
     .tapme:not(.char)::after{content:"";position:absolute;inset:-45%;border-radius:50%}`;
     document.head.appendChild(css); }
 
+  /* ---------- «домой» во время игры — со второго касания (первое — кнопка подпрыгивает), чтобы случайно не потерять уровень ---------- */
+  for (const h of document.querySelectorAll('#home,#tomap')){
+    let armed = 0;
+    h.addEventListener('click', e => {
+      const st = document.getElementById('start'), ag = document.getElementById('again');
+      if (!st || !st.hidden || (ag && !ag.hidden)) return;        /* до старта и после конца — сразу */
+      const dt = Date.now() - armed; if (dt > 350 && dt < 3000) return;
+      e.preventDefault(); armed = Date.now();
+      try { h.animate([{transform: 'scale(1)'}, {transform: 'scale(1.5)'}, {transform: 'scale(1)'}], {duration: 500}); } catch(err){}
+    });
+  }
+  /* режим разработчика включён — маленькая шестерёнка в углу (чтобы не забыть: в нём прогресс Эмили не записывается) */
+  if (Game.dev() && (Game.level >= 0 || Game.miniKey)){ const b = document.createElement('div'); b.textContent = '⚙'; b.style.cssText = 'position:fixed;right:4px;bottom:2px;z-index:99;font-size:18px;opacity:.55;pointer-events:none'; document.body.appendChild(b); }
+
   /* ---------- кнопка «дальше» в конце уровня ---------- */
   const again = document.getElementById('again'), stage = document.getElementById('stage');
   const m = location.pathname.match(/l(\d+)\.html$/);
   if (again && stage && m){
-    const n = +m[1], LAST = 23, href = n < LAST ? `l${n + 1}.html` : 'index.html';
+    const n = +m[1], LAST = 1e9, href = `l${n + 1}.html`;   /* следующего уровня нет (проверка ниже) — кнопка ведёт на карту */
     const css = document.createElement('style');
     css.textContent = `
     #next{position:absolute;left:auto;top:auto;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:97;width:min(26vw,30vh,170px);height:min(26vw,30vh,170px);border-radius:50%;
@@ -233,6 +273,8 @@ window.Game = (function(){
       ? '<svg viewBox="0 0 24 24"><path d="M5 4l9 8-9 8z" fill="#fff"/><path d="M13 4l9 8-9 8z" fill="#fff" opacity=".85"/></svg>'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>';
     a.addEventListener('click', () => { try { if (typeof sfx !== 'undefined') sfx.pop(); } catch(e){} });
+    try { fetch(href, {method: 'HEAD'}).then(r => { if (!r.ok){ a.href = 'index.html'; a.setAttribute('aria-label', 'На карту');
+      a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>'; } }).catch(() => {}); } catch(e){}
     stage.appendChild(a);
     const sync = () => { a.hidden = again.hidden; };
     new MutationObserver(sync).observe(again, {attributes: true, attributeFilter: ['hidden']});
@@ -306,6 +348,11 @@ window.Game = (function(){
     const from = o.from || [...document.querySelectorAll('.bone')];
     if (n === undefined) n = from.length;
     n = Math.min(10, n || 0);
+    /* косточки и «уровень пройден» записываем сразу, до подсчёта: если Эмили во время счёта выйдет на карту, ничего не пропадёт */
+    if (!Game.dev()){
+      if (n) Wallet.add(n);
+      if (Game.level >= 0){ const d = Game.load(); d.done = d.done || {}; d.done[Game.level] = d.done[Game.level] || 1; Game.save(d); }
+    }
     if (!n) return;
     await ensure();
     const st = stage.getBoundingClientRect(), W = st.width, H = st.height;
@@ -358,7 +405,6 @@ window.Game = (function(){
       await wait(Math.max(90, 700/n));
     }
     await wait(600); await talk;
-    if (!Game.dev()) Wallet.add(n);                                          /* свободная игра косточек не даёт */
     await chest.animate([{transform: 'none', opacity: 1}, {transform: 'scale(.3)', opacity: 0}], {duration: 350, fill: 'forwards'}).finished.catch(() => {});
     box.remove();
   };

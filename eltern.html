@@ -1,0 +1,154 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<title>Для родителей — что учит Эмили</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700&display=swap">
+<style>
+/* Страница для родителей: по уровням — фразы, которые Эмили учится говорить (немецкий, перевод, запись). Стиль карты (index.html).
+   Данные — js/review_data.js (собирает tools/build_review.py), переводы — art/phrases_ru.json. */
+:root{
+  --sky:#cdeeff; --grass:#9fdc6c; --ink:#3b2a1f; --muted:#7d6a5b; --card:#fffaf2; --accent:#ff7a59; --gold:#ffd84d; --shadow:#d9b77a; --ok:#32b67a;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:linear-gradient(var(--sky) 0 220px, var(--grass) 220px);color:var(--ink);font-family:var(--body);font-weight:600;min-height:100vh;line-height:1.4}
+.wrap{max-width:980px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-right,0px)) 48px max(14px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;gap:12px}
+.back{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 0 var(--shadow);display:grid;place-items:center}
+.back svg{width:30px;height:30px}
+.back:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(24px,5vw,38px);margin:0;line-height:1.05}
+header p{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:15px}
+.box{background:var(--card);border:4px solid #fff;border-radius:24px;box-shadow:0 7px 0 var(--shadow);padding:16px 18px}
+.intro p{margin:0 0 8px;max-width:70ch;text-wrap:pretty}
+.intro p:last-child{margin:0}
+.intro b{color:#b8452a}
+.stat{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stat span{background:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;color:#8a5a1e;box-shadow:0 3px 0 #ecd9b8;font-variant-numeric:tabular-nums}
+.stat span.ok{color:#1f7a50;background:#e6f6ee;box-shadow:0 3px 0 #bfe6d2}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools button{font:700 15px/1 var(--body);color:var(--ink);background:#fff;border:3px solid #fff;border-radius:99px;padding:9px 16px;box-shadow:0 4px 0 var(--shadow);cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--gold);border-color:#fff2b3}
+.tools button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+section.lv{padding:0;overflow:hidden}
+.lv > summary, .lv > .head{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;list-style:none}
+.lv > summary::-webkit-details-marker{display:none}
+.lv .stk{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;border:4px solid #e5dccd;display:grid;place-items:center;padding:7px}
+.lv .stk svg,.lv .stk img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.lv.done .stk{border-color:var(--gold)}
+.lv .ttl{flex:1;min-width:0}
+.lv .ttl b{display:block;font:800 21px/1.1 var(--display)}
+.lv .ttl b i{font-style:normal;color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.lv .ttl > span{display:block;color:var(--muted);font-size:13.5px;line-height:1.25;margin-top:2px}
+.lv .mark{flex:none;display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--muted);white-space:nowrap}
+.lv .mark svg{width:30px;height:30px}
+.lv.done .mark{color:#1f7a50}
+.lv .cnt{background:#ffeccc;color:#8a5a1e;border-radius:99px;padding:2px 10px;font-variant-numeric:tabular-nums}
+details.lv > summary::after{content:"";flex:none;width:12px;height:12px;border-right:4px solid var(--shadow);border-bottom:4px solid var(--shadow);transform:rotate(45deg);margin:0 6px 6px 2px;transition:transform .15s}
+details.lv[open] > summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+ul.ph{list-style:none;margin:0;padding:0 12px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+ul.ph li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 12px 8px 8px;min-width:0}
+ul.ph .t{min-width:0}
+ul.ph .de{font-weight:700;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+ul.ph .ru{color:var(--muted);font-size:14px;line-height:1.25;margin-top:1px;overflow-wrap:anywhere}
+.playb{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);box-shadow:0 4px 0 #d65a3b;display:grid;place-items:center;cursor:pointer;padding:0}
+.playb svg{width:20px;height:20px;margin-left:3px}
+.playb:active{transform:translateY(3px);box-shadow:0 1px 0 #d65a3b}
+.playb.on{background:var(--ok);box-shadow:0 4px 0 #1f8a5a}
+.playb.on svg{margin-left:0}
+.playb:focus-visible,.tools button:focus-visible,.back:focus-visible,summary:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+.empty{color:var(--muted);padding:0 16px 14px;font-size:14px}
+footer{color:#2f5a1e;font-size:13px;font-weight:700;text-align:center}
+@media (max-width:520px){
+  .box{padding:14px;border-radius:20px}
+  .lv > summary{padding:10px 12px;gap:10px}
+  .lv .stk{width:48px;height:48px;padding:6px}
+  .lv .ttl b{font-size:19px}
+  .lv .mark .w{display:none}
+  ul.ph{grid-template-columns:1fr;padding:0 8px 10px}
+}
+@media (max-height:480px) and (orientation:landscape){ body{background:linear-gradient(var(--sky) 0 150px, var(--grass) 150px)} .wrap{gap:12px;padding-top:10px} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html" aria-label="Назад на карту"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+    <div><h1>Что учит Эмили</h1><p>Страница для родителей</p></div>
+  </header>
+  <div class="box intro">
+    <p>В каждом уровне Эмили слышит фразу голосом «мультяшной Эмили» и <b>повторяет её вслух</b> в микрофон: образец, ещё раз образец, потом «Sag es nach!» и, если нужно, русская подсказка. В настройке «Лёгкий» длинные фразы сначала собираются по кусочкам.</p>
+    <p>В уровнях про ссоры работает <b>«лестница настойчивости»</b>: сначала вежливо попросить, потом сказать громче и твёрже («Nein! Das ist meins!»), потом «Stopp!», и только после этого позвать воспитательницу («Heike, …»). Эмили никогда не дерётся и не обзывается.</p>
+    <p><b>Говорите эти фразы с Эмили дома</b> — в игре, за столом, на площадке. Нажмите ▶, чтобы услышать, как фраза звучит. Мини-игра «Theos Post» каждый день возвращает по пять фраз из пройденных уровней.</p>
+    <div class="stat" id="stat"></div>
+  </div>
+  <div class="tools" role="group" aria-label="Показать">
+    <button type="button" id="fAll" aria-pressed="true">Все уровни</button>
+    <button type="button" id="fDone" aria-pressed="false">Только пройденные</button>
+    <button type="button" id="fOpen">Раскрыть все</button>
+  </div>
+  <div id="list" style="display:flex;flex-direction:column;gap:14px"></div>
+  <footer>Переводы — по смыслу, как сказал бы ребёнок по-русски.</footer>
+</div>
+<script src="js/review_data.js"></script>
+<script>
+(function(){
+  let done = {};
+  try { done = (JSON.parse(localStorage.getItem('emily-game') || '{}') || {}).done || {}; } catch(e){}
+  const CHECK = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#32b67a"/><path d="M8.5 15.5l4.5 4.5 8.5-9.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg>', STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#fff"/></svg>';
+  const list = document.getElementById('list');
+  const byLevel = {};
+  for (const r of REVIEW) (byLevel[r.l] = byLevel[r.l] || []).push(r);
+  const nLevels = REVIEW_LEVELS.length || Math.max(0, ...Object.keys(byLevel).map(n => +n + 1));   /* только уровни, которые уже есть на карте */
+
+  /* одна запись за раз: повторное нажатие останавливает */
+  let audio = null, cur = null;
+  function stop(){ if (audio){ audio.pause(); audio = null; } if (cur){ cur.classList.remove('on'); cur.innerHTML = PLAY; cur = null; } }
+  function playOne(btn, src){
+    const same = cur === btn; stop(); if (same) return;
+    audio = new Audio(src); cur = btn; btn.classList.add('on'); btn.innerHTML = STOP;
+    audio.onended = audio.onerror = () => { if (cur === btn) stop(); };
+    audio.play().catch(() => { if (cur === btn) stop(); });
+  }
+
+  let nDone = 0, phDone = 0;
+  const firstOpen = (() => { for (let i = 0; i < nLevels; i++) if (!done[i]) return Math.max(0, i - 1); return nLevels - 1; })();
+  for (let i = 0; i < nLevels; i++){
+    const L = REVIEW_LEVELS[i] || {de: 'Level ' + i, ru: '', pic: ''}, rows = byLevel[i] || [], isDone = !!done[i];
+    if (isDone){ nDone++; phDone += rows.length; }
+    const d = document.createElement('details'); d.className = 'box lv' + (isDone ? ' done' : ''); d.dataset.done = isDone ? '1' : '';
+    if (i === firstOpen) d.open = true;
+    const s = document.createElement('summary');
+    s.innerHTML = `<span class="stk">${L.pic}</span><span class="ttl"><b><i>${i}</i><span class="n"></span></b><span class="r"></span></span>` +
+      `<span class="mark">${isDone ? CHECK + '<span class="w">пройден</span>' : ''}<span class="cnt" title="Фраз для повторения">${rows.length}</span></span>`;
+    s.querySelector('.n').textContent = L.de; s.querySelector('.r').textContent = L.ru;
+    d.appendChild(s);
+    if (rows.length){
+      const ul = document.createElement('ul'); ul.className = 'ph';
+      for (const r of rows){
+        const li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button'; b.className = 'playb'; b.innerHTML = PLAY; b.setAttribute('aria-label', 'Послушать: ' + r.de);
+        b.addEventListener('click', () => playOne(b, r.snd));
+        const t = document.createElement('div'); t.className = 't'; t.lang = 'de';
+        const de = document.createElement('div'); de.className = 'de'; de.textContent = r.de; t.appendChild(de);
+        if (r.ru){ const ru = document.createElement('div'); ru.className = 'ru'; ru.lang = 'ru'; ru.textContent = r.ru; t.appendChild(ru); }
+        li.append(b, t); ul.appendChild(li);
+      }
+      d.appendChild(ul);
+    } else { const e = document.createElement('div'); e.className = 'empty'; e.textContent = 'В этом уровне пока нет записанных фраз для повторения.'; d.appendChild(e); }
+    list.appendChild(d);
+  }
+  const uniq = new Set(REVIEW.filter(r => r.l < nLevels).map(r => r.de.toLowerCase())).size;
+  document.getElementById('stat').innerHTML = `<span>Уровней: ${nLevels}</span><span>Фраз: ${uniq}</span><span class="ok">Пройдено уровней: ${nDone}</span>` + (nDone ? `<span class="ok">Фраз в пройденных: ${phDone}</span>` : '');
+
+  const fAll = document.getElementById('fAll'), fDone = document.getElementById('fDone'), fOpen = document.getElementById('fOpen');
+  function filter(onlyDone){
+    fAll.setAttribute('aria-pressed', String(!onlyDone)); fDone.setAttribute('aria-pressed', String(onlyDone));
+    for (const d of list.children) d.hidden = onlyDone && !d.dataset.done;
+  }
+  fAll.addEventListener('click', () => filter(false)); fDone.addEventListener('click', () => filter(true));
+  let allOpen = false;
+  fOpen.addEventListener('click', () => { allOpen = !allOpen; for (const d of list.children) d.open = allOpen; fOpen.textContent = allOpen ? 'Свернуть все' : 'Раскрыть все'; });
+})();
+</script>
+</body></html>

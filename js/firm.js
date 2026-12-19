@@ -12,7 +12,7 @@ T.firm = async (model, o = {}) => {
   const x0 = who ? who.x : 0;
   let max = 0;
   for (let k = 0; k < 4; k++){
-    hero.set(o.step === 3 ? 'wave' : (o.pose || 'idle'));
+    hero.set(o.pose || (o.step === 3 ? (hero.imgs.stopp ? 'stopp' : 'wave') : (hero.imgs.hips ? 'hips' : 'idle')));   /* stopp/hips — позы из Gemini, если уровень их подключил */
     const stop = T.loudness(v => { if (who) who.el.style.translate = `${((o.dir || 1)*v*L.hE*0.08).toFixed(1)}px 0`; });
     const ok = await T.repeat(model);
     max = Math.max(max, stop()); if (who) who.el.style.translate = '';

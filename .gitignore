@@ -1,2 +1,4 @@
 .env*
 node_modules/
+.scratch/
+art_source/gemini/cut/

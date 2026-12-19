@@ -1,0 +1,356 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Schlittenfahren. Уровень 47</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 47 «Schlittenfahren» — снежная горка, одни санки на двоих с Абихой: тащим в гору (6 шагов), «Du zuerst, dann ich.», громко «Bahn frei!» (Пауль отходит), считаем спуски; Изабель садится на чужие санки → «Isabel, das ist unser Schlitten.» → шаг 2 «Dann frag bitte! Nicht einfach nehmen.» → едем вместе; забыли крикнуть — «Entschuldigung, Paul! Hast du dir wehgetan?», «Nächstes Mal rufe ich: Bahn frei!»; чай из термоса (4 чашки). -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,walk,jump,surprised,stopp,sit}_win abiha_{idle,blink,mouth1,mouth2,wave,walk,jump,sit}_out isabel_{idle,blink,talk,wave,walk,jump}_win paul_{idle,blink,talk,wave,walk,jump}_win theo_{idle,blink,happy,bark} theo_run{1..3}*/
+const SND = __SND__;  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht t_bark b22_spass e22_danke n24_fester b22_danke n_lauter r_lauter*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль) */
+const SAY = {
+  n47_intro: 'Es hat geschneit! Emily und Abiha gehen im Park Schlitten fahren.',
+  e47_ziehen: 'Komm, wir ziehen zusammen!',
+  n47_zieh: 'Der Schlitten muss den Berg hoch. Tipp auf den Schlitten und zähl die Schritte!',
+  r47_zieh: 'Тяни санки в гору! Нажимай на санки и считай шаги!',
+  b47_wer: 'Wir sind oben! Wer fährt zuerst?',
+  e47_zuerst: 'Du zuerst, dann ich.',
+  n47_paul: 'Halt! Unten steht Paul. Ruf ganz laut: Bahn frei!',
+  e47_bahn: 'Bahn frei!',
+  p47_seite: 'Oh! Ich gehe zur Seite!',
+  n47_los: 'Los geht’s! Tipp auf den Schlitten!',
+  b47_du: 'Jetzt bist du dran, Emily!',
+  i47_ich: 'Ein Schlitten! Jetzt fahre ich!',
+  e47_unser: 'Isabel, das ist unser Schlitten.',
+  i47_will: 'Ich will aber auch fahren!',
+  e47_frag: 'Dann frag bitte! Nicht einfach nehmen.',
+  i47_darf: 'Okay. Darf ich auch mal fahren?',
+  e47_zusammen: 'Ja! Komm, wir fahren zusammen!',
+  n47_vergessen: 'Oh nein! Emily hat vergessen zu rufen. Und da steht Paul!',
+  p47_hey: 'Hey! Pass doch auf!',
+  e47_entsch: 'Entschuldigung, Paul! Hast du dir wehgetan?',
+  p47_gut: 'Nein, alles gut.',
+  e47_naechstes: 'Nächstes Mal rufe ich: Bahn frei!',
+  b47_kalt: 'Brr! Mir ist kalt.',
+  e47_tee: 'Möchtest du Tee?',
+  b47_bitte: 'Ja, bitte!',
+  n47_becher: 'Tipp auf die Thermoskanne! Jedes Kind bekommt einen Becher Tee.',
+  n47_ende: 'Super! Emily hat laut „Bahn frei!“ gerufen, den Schlitten geteilt und sich entschuldigt.'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+/* кусочки трудных фраз Эмили (правила — в начале js/chunks.js) */
+Object.assign(CHUNKS, {
+  e47_ziehen: ['Komm, …', 'wir ziehen zusammen!'],
+  e47_zuerst: ['Du zuerst, …', 'dann ich.'],
+  e47_unser: ['Isabel, …', 'das ist …', 'unser Schlitten.'],
+  e47_frag: ['Dann frag bitte!', 'Nicht einfach nehmen.'],
+  e47_zusammen: ['Ja! Komm, …', 'wir fahren …', 'zusammen!'],
+  e47_entsch: ['Entschuldigung, Paul!', 'Hast du dir …', 'wehgetan?'],
+  e47_naechstes: ['Nächstes Mal …', 'rufe ich: …', 'Bahn frei!']
+});
+/* Уровень 47 «Schlittenfahren»: снежная горка в парке, одни санки на двоих с Абихой.
+   1. Тащим санки в гору: 6 нажатий — 6 шагов, считаем («Komm, wir ziehen zusammen!»).
+   2. Наверху: «Du zuerst, dann ich.» — Эмили уступает подруге. Внизу на дороге стоит Пауль: громко «Bahn frei!» (T.firm — он отходит).
+      Спуск Абихи (считаем спуски: 1), Абиха привозит санки, спуск Эмили (2) — снова «Bahn frei!».
+   3. Изабель садится на чужие санки: шаг 1 «Isabel, das ist unser Schlitten.» — «Ich will aber auch fahren!» — шаг 2 (T.firm)
+      «Dann frag bitte! Nicht einfach nehmen.» → «Okay. Darf ich auch mal fahren?» — «Ja! Komm, wir fahren zusammen!»
+   4. Неправа Эмили: едут вдвоём (3) и забыли крикнуть — наехали на Пауля → «Entschuldigung, Paul! Hast du dir wehgetan?» —
+      «Nein, alles gut.» — «Nächstes Mal rufe ich: Bahn frei!»
+   5. Замёрзли: «Brr! Mir ist kalt.» — «Möchtest du Tee?» — «Ja, bitte!»; из термоса 4 чашки — считаем.
+   Горка — профиль hl(x) (высота в ростах), общий для фона и героев; санки с седоками — «связка» S, едет по профилю и наклоняется.
+   Седоки: у кого есть поза «сидит» (Эмили, Абиха) — сидят по-настоящему; Изабель пока стоит в санках, обрезана по пояс (STUB). */
+const LEVEL = 47, FRIENDS = ['abiha', 'paul', 'isabel'];
+const STICKER = '<svg viewBox="0 0 100 100"><path d="M0 44 Q40 46 100 84 V100 H0 Z" fill="#eaf3fd" stroke="#bcd3ee" stroke-width="3"/><g transform="rotate(22 50 56)"><path d="M22 62 H70 Q84 62 82 48 Q81 42 75 41" fill="none" stroke="#8a5a1e" stroke-width="5" stroke-linecap="round"/><path d="M34 46 V60 M62 46 V60" stroke="#b07b3c" stroke-width="5" stroke-linecap="round"/><rect x="24" y="39" width="48" height="9" rx="4.5" fill="#e8a55a" stroke="#b07b3c" stroke-width="2.5"/></g><g stroke="#7fb4ea" stroke-width="3" stroke-linecap="round"><path d="M72 12 v16 M64 20 h16 M66 14 l12 12 M78 14 l-12 12"/><path d="M22 14 v10 M17 19 h10"/></g></svg>';
+
+/* ---------- позы героев — всё в одном месте ----------
+   OUTFIT — наряд героя: суффикс ключей картинок ('win' — emily_idle_win, зимнее из Gemini; 'out' — Абиха в куртке).
+   Обычные позы (idle, blink, talk, wave, walk, jump, sit…) берутся по наряду; позы, которой нет в 'win', js/talk.js показывает как «стоит».
+   POSE — позы-эмоции, которых нет: поза в этом уровне → готовая картинка из IMG.
+   STUB — заглушка: нужной картинки ещё нет, стоит похожая. Появится настоящая — вписать её ключ сюда (и в список IMG вверху). */
+const OUTFIT = {emily: 'win', abiha: 'out', isabel: 'win', paul: 'win'};
+const POSE = {
+  emily: {
+    sorry: 'emily_idle_win'        /*STUB: emily_sorry_win — Эмили в зимнем извиняется: виноватое лицо, ладошки у груди*/
+  },
+  abiha: {
+    cold: 'abiha_idle_out'         /*STUB: abiha_cold_out — Абиха в куртке дрожит от холода, обхватила себя руками («Brr!»); дрожь пока кодом — wobble*/
+  },
+  isabel: {
+    angry: 'isabel_talk_win',      /*STUB: isabel_angry_win — Изабель в зимнем упрямится «Ich will aber auch fahren!» (руки скрещены)*/
+    ask: 'isabel_idle_win'         /*STUB: isabel_sorry_win — Изабель в зимнем виновато просит «Darf ich auch mal fahren?»*/
+    /*STUB: isabel_sit_win — Изабель сидит на санках (как emily_sit_win). Пока её нет, Изабель стоит в санках, обрезана по пояс (sit() ниже)*/
+  },
+  paul: {
+    angry: 'paul_talk_win'         /*STUB: paul_angry_win — Пауль в зимнем сердится «Hey! Pass doch auf!» (его задели санками)*/
+  }
+};
+for (const [h, ps] of Object.entries(POSE)) for (const [p, k] of Object.entries(ps)) IMG[h + '_' + p + (OUTFIT[h] ? '_' + OUTFIT[h] : '')] = IMG[k];
+
+/* ---------- горка ---------- */
+const TOP = 0.5, X0 = 0.25, X1 = 0.57;            /* высота вершины (в ростах), конец площадки и конец склона (доли ширины) */
+const hl = x => x <= X0 ? TOP : x >= X1 ? 0 : TOP*(1 + Math.cos(Math.PI*(x - X0)/(X1 - X0)))/2;
+const hy = x => L.floorY - L.hE*hl(x);
+const ang = x => Math.atan2(hy(x + 0.01) - hy(x - 0.01), 0.02*L.W);
+const U = () => L.hE/L.W;                           /* один «рост» в долях ширины */
+function fir(g, x, y, h){
+  g.fillStyle = '#8a5a1e'; g.fillRect(x - h*0.04, y - h*0.12, h*0.08, h*0.12);
+  for (let k = 0; k < 3; k++){ const by = y - h*(0.1 + k*0.26), w = h*(0.3 - k*0.065), th = h*0.42;
+    g.fillStyle = k % 2 ? '#3f9160' : '#2f7d52'; g.beginPath(); g.moveTo(x - w, by); g.lineTo(x, by - th); g.lineTo(x + w, by); g.closePath(); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - w*0.5, by - th*0.5); g.lineTo(x, by - th); g.lineTo(x + w*0.5, by - th*0.5);
+    g.quadraticCurveTo(x + w*0.25, by - th*0.38, x, by - th*0.5); g.quadraticCurveTo(x - w*0.25, by - th*0.38, x - w*0.5, by - th*0.5); g.fill(); }
+}
+function drawScene(g, W, H, L){
+  const fy = L.floorY, hE = L.hE, hz = fy - hE*0.62; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, hz); gr.addColorStop(0, '#9cc8ef'); gr.addColorStop(1, '#edf6fe'); g.fillStyle = gr; g.fillRect(0, 0, W, hz);
+  g.fillStyle = 'rgba(255,248,214,.95)'; g.beginPath(); g.arc(W*0.72, H*0.13, hE*0.12, 0, 7); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.85)'; for (const [cx, cy, r] of [[0.3, 0.1, 0.09], [0.52, 0.17, 0.06], [0.9, 0.2, 0.07]]){ g.beginPath(); g.ellipse(W*cx, H*cy, hE*r*2, hE*r, 0, 0, 7); g.fill(); }
+  /* дома Берлина вдали, крыши в снегу */
+  const cols = ['#eccdb6', '#cfdcec', '#ece0b4', '#e2c3c3', '#d5e2cd'];
+  for (let i = 0, x = -10; x < W; i++){ const w = hE*(0.5 + (i % 3)*0.12), h = hE*(0.34 + ((i*7) % 4)*0.1);
+    g.fillStyle = cols[i % cols.length]; g.fillRect(x, hz - h, w, h); g.fillStyle = 'rgba(90,120,160,.3)';
+    for (let wy = hz - h + hE*0.1; wy < hz - hE*0.12; wy += hE*0.16) for (let wx = x + w*0.15; wx < x + w*0.8; wx += w*0.3) g.fillRect(wx, wy, w*0.16, hE*0.08);
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(x - hE*0.02, hz - h - hE*0.035, w + hE*0.04, hE*0.07, hE*0.035); g.fill();
+    x += w + 2; }
+  /* снежное поле */
+  gr = g.createLinearGradient(0, hz, 0, H); gr.addColorStop(0, '#f1f7fe'); gr.addColorStop(1, '#d9e7f7'); g.fillStyle = gr; g.fillRect(0, hz, W, H - hz);
+  /* ёлки в снегу */
+  for (const [x, dy, h] of [[0.03, 0.02, 0.7], [0.14, 0.03, 0.5], [0.3, 0.02, 0.62], [0.41, 0.05, 0.8], [0.5, 0.03, 0.5], [0.63, 0.06, 0.66], [0.8, 0.04, 0.56], [0.995, 0.08, 0.84]]) fir(g, W*x, hz + hE*dy, hE*h);
+  /* снеговик вдали */
+  { const x = W*0.925, y = hz + hE*0.2, r = hE*0.075; g.fillStyle = '#fff'; g.strokeStyle = '#bcd3ee'; g.lineWidth = hE*0.012;
+    for (const [dy, k] of [[0, 1], [1.45, 0.75], [2.5, 0.55]]){ g.beginPath(); g.arc(x, y - r - dy*r, r*k, 0, 7); g.fill(); g.stroke(); }
+    g.fillStyle = '#ff8a3c'; g.beginPath(); g.moveTo(x, y - r*3.5); g.lineTo(x + r*0.6, y - r*3.4); g.lineTo(x, y - r*3.3); g.fill();
+    g.fillStyle = '#333'; for (const dx of [-0.2, 0.2]){ g.beginPath(); g.arc(x + dx*r, y - r*3.65, r*0.07, 0, 7); g.fill(); }
+    g.fillStyle = '#e0483c'; g.fillRect(x - r*0.45, y - r*4.5, r*0.9, r*0.5); g.fillRect(x - r*0.65, y - r*4.05, r*1.3, r*0.12); }
+  /* горка: вершина слева, склон вправо */
+  const e = hE*0.05;
+  g.beginPath(); g.moveTo(0, H); for (let i = 0; i <= 80; i++){ const x = i/80; g.lineTo(W*x, fy - hE*hl(x) - e); } g.lineTo(W, H); g.closePath();
+  gr = g.createLinearGradient(0, fy - hE*0.55, 0, H); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#e6effb'); g.fillStyle = gr; g.fill();
+  g.beginPath(); for (let i = 0; i <= 80; i++){ const x = i/80, y = fy - hE*hl(x) - e; i ? g.lineTo(W*x, y) : g.moveTo(W*x, y); }
+  g.strokeStyle = '#bcd3ee'; g.lineWidth = hE*0.018; g.stroke();
+  /* сугробы-тени на склоне */
+  g.strokeStyle = 'rgba(170,198,232,.55)'; g.lineWidth = hE*0.014;
+  for (const [x, dy, w] of [[0.1, 0.22, 0.2], [0.2, 0.42, 0.26], [0.36, 0.3, 0.18], [0.07, 0.6, 0.16], [0.47, 0.16, 0.14], [0.7, 0.13, 0.2], [0.9, 0.17, 0.14]]){
+    const y = Math.min(H - 6, fy - hE*hl(x) + hE*dy*(0.4 + hl(x))); g.beginPath(); g.moveTo(W*x - hE*w/2, y); g.quadraticCurveTo(W*x, y - hE*0.05, W*x + hE*w/2, y); g.stroke(); }
+}
+
+/* ---------- предметы ---------- */
+const SW = 0.85, SVH = 67;                          /* санки: ширина в ростах, высота рисунка */
+const SLED = rope => `<svg viewBox="0 0 200 ${SVH}">${rope ? '<path d="M186 20 Q214 22 238 -14" fill="none" stroke="#c9a25e" stroke-width="3.5" stroke-linecap="round"/>' : ''}` +
+  '<path d="M10 63 H166 Q196 63 193 34 Q191 18 178 15" fill="none" stroke="#8a5a1e" stroke-width="7" stroke-linecap="round"/>' +
+  '<path d="M36 26 V60 M96 26 V60 M150 26 V60 M150 22 Q170 21 180 16" fill="none" stroke="#b07b3c" stroke-width="7" stroke-linecap="round"/>' +
+  '<rect x="14" y="12" width="150" height="15" rx="7.5" fill="#e8a55a" stroke="#b07b3c" stroke-width="3"/><path d="M24 19.5 H154" stroke="#f6cf96" stroke-width="3.5" stroke-linecap="round"/></svg>';
+const THERMOS = '<svg viewBox="0 0 60 130"><rect x="14" y="4" width="32" height="22" rx="6" fill="#f3f6fa" stroke="#9aa9bd" stroke-width="4"/><rect x="8" y="24" width="44" height="102" rx="12" fill="#e0483c" stroke="#a82e25" stroke-width="4"/><rect x="8" y="44" width="44" height="12" fill="#f3f6fa" stroke="#a82e25" stroke-width="3"/><path d="M18 66 V112" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M52 60 q14 14 0 34" fill="none" stroke="#a82e25" stroke-width="5" stroke-linecap="round"/></svg>';
+const CUP = '<svg viewBox="0 0 60 70"><path d="M20 26 q-8 -8 0 -14 q6 -6 0 -12 M34 26 q-8 -8 0 -14 q6 -6 0 -12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M44 40 q16 2 12 14 q-3 9 -14 8" fill="none" stroke="#2a8fd6" stroke-width="5"/><path d="M8 32 H46 L42 62 Q41 68 35 68 H19 Q13 68 12 62 Z" fill="#4ab3f0" stroke="#2a8fd6" stroke-width="4" stroke-linejoin="round"/><ellipse cx="27" cy="33" rx="17" ry="4" fill="#c9833a"/></svg>';
+const SEAT = (SVH - 12)/200*SW;                    /* высота сиденья над снегом (в ростах) */
+const CUT = 0.36;                                   /* седок без позы «сидит»: какая доля роста спрятана за санками */
+
+let emily, abiha, paul, isabel, theo, sled, thermos, cups = [];
+const S = {x: 0.62, flip: true, riders: []};       /* связка: где санки, куда смотрят, кто сидит */
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'walk', 'jump', 'surprised', 'stopp', 'sit', 'sorry'];
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'walk', 'jump', 'sit', 'cold'];
+const IP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'angry', 'ask'];
+const PP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'angry'];
+const BOT = 0.62, CT = 0.35, TX = 0.2, WX = 0.075, RX = 0.74;   /* санки внизу, конец подъёма, старт наверху, место ожидания, конец спуска */
+const tween = (ms, f) => new Promise(res => { const t0 = performance.now(); const step = () => { const u = Math.min(1, (performance.now() - t0)/ms); f(u); if (u < 1) requestAnimationFrame(step); else res(); }; step(); });
+const hasSit = h => !!IMG[`${h.name}_sit${h.outfit ? '_' + h.outfit : ''}`];
+/* санки и седоки встают по профилю горки и наклоняются вместе (поворот вокруг точки опоры санок) */
+function rig(){
+  if (!sled) return; const a = ang(S.x);
+  sled.place(); sled.el.style.rotate = a + 'rad'; sled.el.style.scale = S.flip ? '-1 1' : '';
+  for (const h of S.riders){ h.x = S.x + h.seat*U(); h.lift = hl(S.x) + SEAT - (h.sits ? 0.04 : 0.035 + CUT*h.k); h.place();
+    h.el.style.transformOrigin = `${L.W*S.x - parseFloat(h.el.style.left)}px ${hy(S.x) - parseFloat(h.el.style.top)}px`; h.el.style.rotate = a + 'rad'; }
+}
+/* сесть в санки (off — место на санках, в ростах от середины). Есть поза «сидит» — сидит, и рот при речи не двигается
+   (рот нарисован только у стоящих поз); нет позы — стоит в санках, обрезан по пояс. Кто сидит впереди — поверх заднего. */
+function sit(h, off = 0){
+  if (!S.riders.includes(h)) S.riders.push(h); h.seat = off; h.face(false); h.el.classList.remove('walking');
+  h.sits = hasSit(h); h.el.style.zIndex = 50 + Math.round(off*10);
+  if (h.sits){ h.set('sit'); h.say = (clip, p = play(clip)) => p; }
+  else h.el.style.clipPath = `inset(-40% -60% ${CUT*100}% -60%)`;
+  rig(); sfx.pop();
+}
+function unsit(h, x){ S.riders = S.riders.filter(r => r !== h); delete h.say; if (h.sits) h.set('idle'); h.sits = false;
+  Object.assign(h.el.style, {clipPath: '', transformOrigin: '', rotate: '', zIndex: 50}); h.x = x; h.lift = hl(x); h.place(); }
+function turnSled(flip){ S.flip = flip; sled.el.innerHTML = SLED(flip); rig(); }
+/* идёт — поза «шаг», если есть; потом прежняя поза */
+const step0 = h => { const b = h.base; if (h.imgs.walk) h.set('walk'); return () => { if (h.base === 'walk') h.set(b === 'walk' ? 'idle' : b); }; };
+/* герой идёт по снегу (и по склону тоже) */
+async function hike(h, x, ms = 700){
+  const x0 = h.x; if (Math.abs(x - x0) < 0.003){ h.lift = hl(x); h.place(); return; }
+  h.face(x < x0); h.el.classList.add('walking'); const back = step0(h);
+  await tween(ms, u => { h.x = x0 + (x - x0)*u; h.lift = hl(h.x); h.place(); });
+  h.el.classList.remove('walking'); h.face(false); back();
+}
+/* по ровному низу горки */
+async function walkP(h, x, ms){ const back = step0(h); await h.walkTo(x, ms); back(); }
+/* Тео бегает по снегу позади: за санками */
+const theoRun = on => { theo.running = on; if (!on){ theo.show('idle'); theo.set('idle'); theo.face(false); } };
+function theoFollow(){ if (!theo.running) return; const tx = Math.max(0.62, Math.min(0.82, S.x + 0.12)), dx = tx - theo.x;
+  if (Math.abs(dx) > 0.004){ theo.face(dx < 0); theo.x += Math.sign(dx)*Math.min(Math.abs(dx), 0.012); theo.place(); theo.show('run' + (1 + Math.floor(performance.now()/90) % 3)); } else theo.show('idle'); }
+/* Тео сам бежит в сторону (чтобы не стоять в толпе за детьми) */
+async function theoTo(x, ms = 700){ const x0 = theo.x; theo.face(x < x0);
+  await tween(ms, u => { theo.x = x0 + (x - x0)*u; theo.place(); theo.show('run' + (1 + Math.floor(performance.now()/90) % 3)); });
+  theo.show('idle'); theo.set('idle'); theo.face(false); }
+const crunch = () => sfx.noise(110, 700, .28);
+/* подъём: санки на верёвке едут в гору до to, впереди идут те, кто тянет: [{h, off}] (off — в ростах от санок) */
+async function climb(to, ms, pull){
+  const from = S.x; const backs = pull.map(p => { p.h.face(true); p.h.el.classList.add('walking'); return step0(p.h); }); theoRun(true); let last = -1;
+  await tween(ms, u => { S.x = from + (to - from)*u; rig(); theoFollow();
+    for (const p of pull){ p.h.x = S.x + p.off*U(); p.h.lift = hl(p.h.x); p.h.place(); }
+    const k = Math.floor(u*ms/260); if (k !== last){ last = k; crunch(); } });
+  pull.forEach(p => p.h.el.classList.remove('walking')); backs.forEach(b => b()); theoRun(false);
+}
+/* спуск: разгон по склону, внизу тормозим; за санками летит снежная пыль */
+async function ride(to, ms){
+  const from = S.x; sfx.whoosh(); theoRun(true); let last = -1;
+  await tween(ms, u => { const e = u*u*(3 - 2*u); S.x = from + (to - from)*e; rig(); theoFollow();
+    const k = Math.floor(u*ms/170); if (k !== last){ last = k; const px = L.W*S.x, py = hy(S.x);
+      T.burst([px - L.hE*0.3, py - L.hE*0.04], [px - L.hE*0.75, py - L.hE*0.2], '#ffffff', 3); if (k % 2 === 0) sfx.noise(220, 1100, .16); } });
+  T.burst([L.W*S.x + L.hE*0.35, hy(S.x) - L.hE*0.05], null, '#ffffff', 10); theoRun(false);
+}
+/* наверху: санки разворачиваются носом к склону и встают на старт */
+async function toStart(){ turnSled(false); const from = S.x; await tween(350, u => { S.x = from + (TX - from)*u; rig(); }); }
+/* «поехали»: нажать на санки, Эмили считает спуски */
+async function launch(i){ await play('n47_los'); await T.tap([sled], 'n47_los', 'r_tipp_licht'); showNum(i); await emily.say('e_' + i); hideNum(); }
+/* чашка у рук: сидит — на коленях, стоит в санках — над сиденьем, стоит на снегу — в руке со стороны, куда смотрит */
+const cupAt = h => {
+  if (h.sits) return [L.W*h.x + L.hE*0.08, L.floorY - L.hE*(h.lift + 0.2)];
+  if (S.riders.includes(h)) return [L.W*h.x + L.hE*0.13, L.floorY - L.hE*(h.lift + h.k*0.5)];
+  return [L.W*h.x + (h.el.classList.contains('flip') ? -1 : 1)*L.hE*0.14, L.floorY - L.hE*(h.lift + h.k*0.3)];
+};
+
+function setup(){
+  stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; cups = [];
+  Object.assign(S, {x: BOT, flip: true, riders: []});
+  if (!document.getElementById('snow')){                                  /* снег идёт всё время */
+    const css = document.createElement('style');
+    css.textContent = '#snow{position:absolute;inset:0;z-index:58;pointer-events:none;overflow:hidden}#snow i{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:.9;animation:snowfall linear infinite}' +
+      '@keyframes snowfall{0%{transform:translate(0,0)}50%{transform:translate(2.5vw,55vh)}100%{transform:translate(-1vw,112vh)}}';
+    document.head.appendChild(css);
+    const box = document.createElement('div'); box.id = 'snow';
+    for (let i = 0; i < 34; i++){ const f = document.createElement('i'), w = 4 + (i*7 % 6); Object.assign(f.style, {left: (i*29.7 % 100) + '%', width: w + 'px', height: w + 'px', animationDuration: (6 + (i*13 % 7)) + 's', animationDelay: -(i*1.9 % 12) + 's'}); box.appendChild(f); }
+    stage.appendChild(box);
+  }
+  sled = T.prop(SLED(true), {px: () => L.W*S.x, py: () => hy(S.x), w: SW, ratio: SVH/200, z: 55});
+  thermos = T.prop(THERMOS, {x: 0.76, py: () => L.floorY + L.hE*0.07, w: 0.24, ratio: 130/60, z: 56}); thermos.el.hidden = true;
+  theo = T.hero('theo', {x: 0.8, h: 0.36, d: 0.5, poses: ['idle', 'blink', 'happy', 'bark', 'run1', 'run2', 'run3']});
+  abiha = T.hero('abiha', {x: BOT - 0.6*U(), h: 0.7, outfit: OUTFIT.abiha, poses: AP});
+  paul = T.hero('paul', {x: 1.15, h: 0.68, outfit: OUTFIT.paul, poses: PP});
+  isabel = T.hero('isabel', {x: 1.3, h: 0.66, outfit: OUTFIT.isabel, poses: IP});
+  emily = T.hero('emily', {x: BOT - 0.95*U(), h: 0.7, outfit: OUTFIT.emily, poses: EP});
+  [emily, abiha].forEach(h => { h.lift = hl(h.x); h.place(); });
+  rig();
+}
+addEventListener('resize', () => setTimeout(rig, 50));
+
+async function story(){
+  await play('n47_intro');
+  /* 1. тащим санки в гору: 6 шагов */
+  emily.set('wave'); await T.repeat('e47_ziehen'); emily.set('idle'); abiha.hop();
+  await play('n47_zieh');
+  const pull2 = [{h: abiha, off: -0.6}, {h: emily, off: -0.95}];
+  for (let i = 1; i <= 6; i++){ await T.tap([sled], 'n47_zieh', 'r47_zieh'); await climb(BOT + (CT - BOT)*i/6, 420, pull2); showNum(i); await emily.say('e_' + i); }
+  hideNum(); emily.face(false); abiha.face(false); await T.bone(sled);
+
+  /* 2. наверху: кто первый? Эмили уступает */
+  await toStart(); await hike(emily, WX, 350); await hike(abiha, TX, 300);
+  walkP(paul, 0.7, 1400);
+  abiha.face(true); await abiha.say('b47_wer');
+  await T.repeat('e47_zuerst');
+  await abiha.say('b22_danke'); T.hearts(abiha); sit(abiha, 0.06);
+  /* внизу стоит Пауль: громко «Bahn frei!» — он отходит в сторону */
+  await play('n47_paul');
+  await T.firm('e47_bahn', {who: paul, dir: 1, pose: 'wave'});
+  paul.set('talk'); await paul.say('p47_seite'); paul.set('idle'); await walkP(paul, 0.93, 500); paul.face(true);
+  await T.bone(emily);
+  await launch(1);
+  await ride(RX, 2300);
+  unsit(abiha, S.x - 0.55*U()); abiha.set('jump'); abiha.hop(); await abiha.say('b22_spass'); abiha.set('idle');
+  /* Абиха привозит санки наверх — очередь Эмили */
+  turnSled(true);
+  await climb(CT, 2300, [{h: abiha, off: -0.6}]);
+  await toStart(); abiha.face(true); await abiha.say('b47_du');
+  await hike(emily, TX, 400); sit(emily, 0.06); await hike(abiha, WX, 450);
+  await T.repeat('e47_bahn');
+  paul.set('wave'); await launch(2); paul.set('idle');
+  await ride(RX, 2300);
+  unsit(emily, S.x - 0.6*U()); emily.set('jump'); emily.hop(); await emily.say('e22_danke'); emily.set('idle');
+
+  /* 3. Изабель садится на чужие санки */
+  walkP(paul, 1.16, 900);
+  isabel.set('talk'); await hike(isabel, RX + 0.05, 1300); sit(isabel, 0.12);
+  await isabel.say('i47_ich'); isabel.set('idle');
+  emily.set('surprised'); await sleep(350); emily.set('idle');
+  await T.repeat('e47_unser');
+  isabel.set('angry'); await isabel.say('i47_will');
+  await play('n24_fester');
+  { const stop = T.loudness(v => { isabel.el.style.translate = `${(v*L.hE*0.06).toFixed(1)}px 0`; });
+    await T.firm('e47_frag', {step: 2}); stop(); isabel.el.style.translate = ''; }
+  isabel.set('idle'); sfx.whoosh(); unsit(isabel, S.x + 0.62*U()); isabel.hop(); isabel.face(true);
+  isabel.set('ask'); await isabel.say('i47_darf'); isabel.set('idle');
+  emily.set('wave'); await T.repeat('e47_zusammen'); emily.set('idle');
+  isabel.set('jump'); isabel.hop(); T.hearts(isabel); await sleep(500); isabel.set('idle');
+  await T.bone(isabel);
+  /* вдвоём тащим санки наверх; Абиха спускается вниз, Пауль снова выходит на дорогу */
+  turnSled(true); await Promise.all([hike(emily, S.x - 0.95*U(), 400), hike(isabel, S.x - 0.6*U(), 600)]);
+  await Promise.all([climb(CT, 2600, [{h: isabel, off: -0.6}, {h: emily, off: -0.95}]), hike(abiha, 0.93, 2600),
+    (async () => { await sleep(700); await walkP(paul, 0.74, 1300); })()]);
+  await toStart(); sit(emily, -0.12); sit(isabel, 0.2);
+
+  /* 4. неправа Эмили: забыла крикнуть «Bahn frei!» */
+  await launch(3);
+  isabel.set('jump');
+  await Promise.all([play('n47_vergessen'), ride(0.6, 2100)]);
+  isabel.set('idle'); paul.set('jump'); paul.hop(); sfx.bonk(); T.burst(paul, null, '#ffffff', 12); theoTo(0.42, 900);
+  await T.glide(paul, 0.85, 0, 400, 'ease-out'); paul.face(true);
+  paul.set('angry'); await paul.say('p47_hey'); paul.set('idle');
+  unsit(emily, S.x - 0.12*U()); emily.set('surprised'); await hike(emily, 0.75, 450); emily.face(false);
+  emily.set('sorry'); await T.repeat('e47_entsch'); emily.set('idle');
+  paul.set('talk'); await paul.say('p47_gut'); paul.set('idle');
+  emily.set('wave'); await T.repeat('e47_naechstes'); emily.set('idle');
+  paul.set('wave'); T.hearts(paul); await sleep(500); paul.set('idle');
+  await T.bone(paul);
+  await hike(emily, S.x - 0.12*U(), 450); sit(emily, -0.12);
+
+  /* 5. замёрзли: тёплый чай из термоса, 4 чашки */
+  abiha.face(true); abiha.set('cold'); abiha.el.classList.add('wobble'); await abiha.say('b47_kalt'); abiha.el.classList.remove('wobble'); abiha.set('idle');
+  thermos.el.hidden = false; sfx.pop(); thermos.el.animate([{transform: 'scale(.3)'}, {transform: 'none'}], {duration: 350});
+  await T.repeat('e47_tee');
+  abiha.set('jump'); await abiha.say('b47_bitte'); abiha.set('idle');
+  await play('n47_becher');
+  const who = [abiha, paul, isabel, emily];
+  for (let i = 1; i <= 4; i++){ await T.tap([thermos], 'n47_becher', 'r_tipp_licht'); const h = who[i - 1];
+    const c = T.prop(CUP, {px: () => cupAt(h)[0], py: () => cupAt(h)[1], w: 0.15, ratio: 70/60, z: 57});
+    cups.push(c); c.el.style.pointerEvents = 'none'; c.el.animate([{transform: 'scale(.2)'}, {transform: 'none'}], {duration: 300}); sfx.clink(); if (!S.riders.includes(h)) h.hop();
+    showNum(i); await emily.say('e_' + i); }
+  hideNum(); T.hearts(abiha); await T.bone(thermos);
+  theo.set('happy'); play('t_bark');
+  [abiha, paul, isabel].forEach(h => h.set('jump')); await play('n47_ende');
+  [abiha, paul, isabel].forEach(h => h.set('idle')); theo.set('idle');
+}
+T.start(IMG.emily_jump_win[0], setup);   /* картинка на кнопке «играть» */
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

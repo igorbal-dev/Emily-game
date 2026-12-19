@@ -4,7 +4,8 @@
      const SND = __SND__;  /*SND: ключ ...*/        — записи: все play('…') из кода + перечисленные тут
    Записи берутся из art/voice_new.json и всех уровней. Нет записи — сборка останавливается.
    Запуск: python3 tools/build_minigames.py"""
-import json, re, glob
+import json, re, glob, sys
+ONLY = set(sys.argv[1:])   # python3 tools/build_minigames.py l43 m6 — собрать только эти (без аргументов — все)
 lv_img, lv_size, snd = {}, {}, {}
 for f in sorted(glob.glob('l*.html'), key=lambda f: (f.endswith('src.html'), f)):
     if f.endswith('.src.html') or int(f[1:-5]) > 12: continue
@@ -23,6 +24,7 @@ def expand(words):
         out += expand([f'{m.group(1)}{a}{m.group(3)}' for a in m.group(2).split(',')]) if m else [w]
     return out
 for src_f in sorted(glob.glob('m*.src.html')) + sorted(glob.glob('l*.src.html')):
+    if ONLY and src_f.replace('.src.html', '') not in ONLY: continue
     src = open(src_f).read()
     ik = expand(re.search(r'/\*IMG:(.*?)\*/', src, re.S).group(1).split())
     img = {}

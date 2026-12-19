@@ -1,10 +1,11 @@
 /* Автопроверка: открывает уровни в браузере, ускоряет время, сам «говорит» в фальшивый микрофон
    и тыкает по нажимаемым предметам, пока уровень не дойдёт до кнопки «ещё раз».
-   Запуск: node tools/autoplay.js [номера уровней]  (нужен сервер: python3 -m http.server 8765) */
+   Запуск: node tools/autoplay.js [номера уровней или m6 m7]  (нужен сервер: python3 -m http.server 8765) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const levels = process.argv.slice(2).length ? process.argv.slice(2) : ['0','1','2','3','4','5','6','7','8','9','10','11','12'];
 const SPEED = +(process.env.SPEED || 6), LIMIT = +(process.env.LIMIT || 300000);
+const FAKEMIC = process.env.FAKEMIC ? process.env.FAKEMIC !== '0' : process.platform === 'darwin';
 
 const INIT = `(() => {
   const F = ${SPEED};
@@ -23,6 +24,13 @@ const INIT = `(() => {
   st.textContent = '*{animation-duration:.05s!important;transition-duration:.01s!important}';
   addEventListener('DOMContentLoaded', () => document.head.appendChild(st));
   window.__errors = []; window.__tts = {};
+  /* Mac: настоящий getUserMedia в безголовом Chromium виснет — «микрофон» из генератора: тон 0,6 с, тишина 1,2 с (FAKEMIC=0 — отключить) */
+  if (${FAKEMIC} && navigator.mediaDevices) navigator.mediaDevices.getUserMedia = async () => {
+    const ac = new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), d = ac.createMediaStreamDestination();
+    g.gain.value = 0; o.frequency.value = 300; o.connect(g); g.connect(d); o.start();
+    const t0 = ac.currentTime + 0.3; for (let i = 0; i < 3000; i++){ g.gain.setValueAtTime(0.6, t0 + i*1.8); g.gain.setValueAtTime(0, t0 + i*1.8 + 0.6); }
+    return d.stream;
+  };
   addEventListener('load', () => { const o = window.play; if (typeof o !== 'function') return; window.play = function(n){ try { if (!SND[n] && typeof TEXT !== 'undefined' && TEXT[n]) window.__tts[n] = TEXT[n][0]; } catch(e){} return o.apply(this, arguments); }; });
   addEventListener('error', e => window.__errors.push(String(e.message)));
   addEventListener('unhandledrejection', e => window.__errors.push('rej: ' + String(e.reason && (e.reason.stack || e.reason))));
@@ -68,12 +76,12 @@ async function dragTry(page){
     const page = await ctx.newPage();
     const errs = [];
     page.on('pageerror', e => errs.push(String(e.message)));
-    page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-    page.on('requestfailed', r => errs.push('404/failed: ' + r.url()));
-    page.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
+    page.on('console', m => { if (m.type() === 'error' && !/status of 404/.test(m.text())) errs.push('console: ' + m.text()); });
+    page.on('requestfailed', r => { if (r.method() !== 'HEAD') errs.push('404/failed: ' + r.url()); });
+    page.on('response', r => { if (r.status() >= 400 && r.request().method() !== 'HEAD') errs.push(r.status() + ' ' + r.url()); });   /* HEAD — проверка «есть ли следующий уровень» (js/common.js) */
     await page.addInitScript(INIT);
     if (process.env.DEV) await page.addInitScript(() => localStorage.setItem('emily-dev', '1'));   /* DEV=1 — режим разработчика: закрытые уровни открыты */
-    await page.goto(BASE + 'l' + lv + '.html');
+    await page.goto(BASE + (/^m\d/.test(lv) ? lv : 'l' + lv) + '.html');   /* m6, m7 — мини-игры */
     await page.waitForTimeout(500);
     await page.click('#go', {force:true});
     let nextHref = null;

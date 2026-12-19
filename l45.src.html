@@ -1,0 +1,359 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Plätzchen backen. Уровень 45</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 45 «Plätzchen backen» — печём рождественское печенье в садике: формочки (Herz, Stern, Tannenbaum, Mond), считаем печенье (7); Пауль забрал все формочки — «Paul, darf ich bitte den Stern haben?» → шаг 2 «Das ist nicht fair! Wir teilen.»; горячий противень — «Wir müssen warten.» (считаем до 10); посыпка по цветам; Эмили нечаянно рассыпала — «Entschuldigung, Abiha! Das war keine Absicht.»; делим поровну — «Jeder bekommt zwei. Das ist fair!», последнее — «Das ist für dich, Heike!». План: docs/agents/LEVELS_TODO.md -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised}_shoes abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh} paul_{idle,blink,talk,wave,jump,pull,angry,give} emily_{hips,sorry}_shoes sommer_{idle,blink,talk,wave}*/
+const SND = __SND__;  /*SND: e_{1..10} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was e_danke n35_falsch*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, p — Пауль, s — Хайке) */
+const SAY = {
+  s45_backen: 'Heute backen wir Plätzchen! Wir stechen sie mit Formen aus.',
+  n45_form: 'Welche Form nimmt Emily? Hör gut zu und tipp auf die Form!',
+  r45_hoer: 'Послушай и нажми на то, что назвали!',
+  n45_herz: 'Das Herz!',
+  n45_stern: 'Der Stern!',
+  n45_baum: 'Der Tannenbaum!',
+  n45_paul: 'Oh! Paul nimmt alle Formen. Aber Emily braucht den Stern.',
+  e45_darf: 'Paul, darf ich bitte den Stern haben?',
+  p45_nein: 'Nein! Ich brauche alle!',
+  n24_fester: 'Das hat nicht geklappt. Sag es noch einmal, mit fester Stimme!',
+  e45_teilen: 'Das ist nicht fair! Wir teilen.',
+  p45_okay: 'Okay. Hier, der Stern.',
+  e45_stern: 'Ich nehme den Stern.',
+  n45_mehr: 'Das Blech ist noch nicht voll. Tipp auf die Formen und zähl mit!',
+  s45_ofen: 'Sieben Plätzchen! Das Blech ist voll. Ab in den Ofen!',
+  s45_heiss: 'Vorsicht, heiß! Noch nicht anfassen!',
+  n45_opt_sofort: 'Emily nimmt sofort ein Plätzchen.',
+  n45_opt_warten: 'Emily wartet, bis die Plätzchen kalt sind.',
+  e45_warten: 'Wir müssen warten.',
+  n45_uhr: 'Tipp auf die Uhr und zähl bis zehn!',
+  n45_rot: 'Jetzt kommen Streusel drauf. Zuerst die roten Streusel!',
+  n45_gruen: 'Und jetzt die grünen Streusel!',
+  n45_ups: 'Emily will Abiha die gelben Streusel geben. Ups! Die Dose fällt um!',
+  e45_absicht: 'Entschuldigung, Abiha! Das war keine Absicht.',
+  b45_schlimm: 'Nicht schlimm! Hilfst du mir?',
+  n45_teilen: 'Jetzt teilen wir. Jedes Kind bekommt zwei Plätzchen. Tipp auf die Plätzchen!',
+  e45_fair: 'Jeder bekommt zwei. Das ist fair!',
+  n45_eins: 'Ein Plätzchen ist noch übrig. Für wen ist es?',
+  e45_heike: 'Das ist für dich, Heike!',
+  s45_danke: 'Oh, danke schön! Mmm, lecker!',
+  n45_ende: 'Super! Emily hat geteilt, gewartet und sich entschuldigt.',
+  n_lauter: 'Lauter! Sag es mit fester Stimme!',
+  r_lauter: 'Громче! Скажи твёрдо и громко!'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script>
+Object.assign(CHUNKS, {
+  e45_darf: ['Paul, …', 'darf ich bitte …', 'den Stern haben?'],
+  e45_teilen: ['Das ist nicht fair!', 'Wir teilen.'],
+  e45_stern: ['Ich nehme …', 'den Stern.'],
+  e45_absicht: ['Entschuldigung, Abiha!', 'Das war keine Absicht.'],
+  e45_fair: ['Jeder bekommt zwei.', 'Das ist fair!']
+});
+/* Уровень 45: кухня садика перед Рождеством, большой стол (дети стоят за столом), противень, духовка.
+   1. Формочки: ведущая называет (Herz, Stern, Tannenbaum) — нажимаем нужную, печенье ложится на противень, считаем (до 7).
+   2. Пауль сгрёб все формочки: шаг 1 «Paul, darf ich bitte den Stern haben?» — «Nein! Ich brauche alle!» — шаг 2 (T.firm) «Das ist nicht fair! Wir teilen.» — «Okay. Hier, der Stern.» — «Danke!».
+   3. Противень из духовки горячий: карточки (схватить сразу / подождать), «Wir müssen warten.», нажимаем на таймер — считаем до 10.
+   4. Посыпка: красная, зелёная (нажать баночку нужного цвета). Эмили нечаянно опрокинула жёлтую: «Entschuldigung, Abiha! Das war keine Absicht.» — помогаем собрать.
+   5. Делим поровну: по два каждому («Jeder bekommt zwei. Das ist fair!»), седьмое — Хайке: «Das ist für dich, Heike!». */
+const LEVEL = 45, FRIENDS = ['paul', 'abiha'];
+/* Позы героев в одном месте. Где картинки эмоции ещё нет — заглушка (STUB): стоит обычная поза.
+   Когда появится картинка: добавить ключ в список IMG вверху (например abiha_sad) и вписать позу сюда ('sad').
+   Шаг 2 лестницы (T.firm) сам ставит Эмили позу 'hips' (руки в боки) — она подключена в EP. */
+const POSE = {
+  paul_grab: 'pull',      /* Пауль тянет все формочки к себе */
+  paul_no: 'angry',       /* «Nein! Ich brauche alle!» */
+  paul_give: 'give',      /* протягивает Эмили звезду */
+  emily_sorry: 'sorry',   /* «Entschuldigung, Abiha! Das war keine Absicht.» */
+  abiha_sad: 'idle',      /*STUB: Абиха огорчена — её посыпка рассыпалась (уголки рта вниз, руки опущены)*/
+  heike_warn: 'talk',     /*STUB: Хайке предупреждает «Vorsicht, heiß!» — поднятый указательный палец*/
+  emily_grab: 'wave'      /*STUB (только на карточке): Эмили тянет руку к горячему печенью*/
+};
+const STARP = (() => { let d = ''; for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i % 2 ? 21 : 46; d += (i ? 'L' : 'M') + (50 + Math.cos(a)*r).toFixed(1) + ' ' + (54 + Math.sin(a)*r).toFixed(1); } return d + 'Z'; })();
+const SHAPE = {
+  stern: STARP,
+  herz: 'M50 90 C10 62 4 32 27 19 C40 12 50 23 50 32 C50 23 60 12 73 19 C96 32 90 62 50 90 Z',
+  mond: 'M60 6 A45 45 0 1 0 95 64 A37 37 0 1 1 60 6 Z',
+  baum: 'M50 5 L72 35 H62 L80 61 H67 L88 87 H58 V96 H42 V87 H12 L33 61 H20 L38 35 H28 Z'
+};
+const SPC = {rot: '#e2483a', gruen: '#2fae5e', gelb: '#ffc93c'};
+const SPOT = {stern: [50, 56], herz: [50, 50], mond: [30, 58], baum: [50, 62]};
+/* печенье: сырое (светлое) или испечённое (золотое), spr — цвета посыпки */
+const COOKIE = (s, baked, spr = []) => { const [mx, my] = SPOT[s];
+  return `<svg viewBox="-4 -4 108 108"><path d="${SHAPE[s]}" fill="${baked ? '#e6ac5a' : '#f8e6b8'}" stroke="${baked ? '#b06f2a' : '#d6b473'}" stroke-width="6" stroke-linejoin="round"/>` +
+    (baked ? `<path d="${SHAPE[s]}" fill="none" stroke="#f4c987" stroke-width="3" stroke-linejoin="round" transform="translate(50 54) scale(.72) translate(-50 -54)" opacity=".7"/>` : '') +
+    spr.map((c, k) => [[-9, -7, 20], [8, 2, -40], [-3, 10, 70], [10, -10, 10]].map(([dx, dy, r], j) => { const x = mx + (s === 'mond' ? dx*0.6 : dx) + (k - 1)*3, y = my + dy + (k - 1)*5; return `<rect x="${x - 6.5}" y="${y - 3}" width="13" height="6" rx="3" fill="${SPC[c]}" transform="rotate(${r + k*50} ${x} ${y})"/>`; }).join('')).join('') + '</svg>'; };
+const CUTC = {stern: ['#ffcf4a', '#d99a1e'], herz: ['#ff6b7d', '#cf3d55'], mond: ['#5aa8f0', '#2f6fc0'], baum: ['#4cc27a', '#2a8f52']};
+const CUTTER = s => `<svg viewBox="-10 -10 120 120"><path d="${SHAPE[s]}" fill="rgba(255,255,255,.55)" stroke="${CUTC[s][1]}" stroke-width="15" stroke-linejoin="round"/><path d="${SHAPE[s]}" fill="none" stroke="${CUTC[s][0]}" stroke-width="9" stroke-linejoin="round"/></svg>`;
+const STICKER = `<svg viewBox="0 0 100 100"><path d="${STARP}" fill="#e6ac5a" stroke="#b06f2a" stroke-width="5" stroke-linejoin="round"/><g><rect x="38" y="44" width="11" height="5" rx="2.5" fill="#e2483a" transform="rotate(20 43 46)"/><rect x="54" y="52" width="11" height="5" rx="2.5" fill="#2fae5e" transform="rotate(-40 59 54)"/><rect x="44" y="62" width="11" height="5" rx="2.5" fill="#ffc93c" transform="rotate(70 49 64)"/><rect x="56" y="38" width="11" height="5" rx="2.5" fill="#fff" transform="rotate(10 61 40)"/><rect x="34" y="58" width="11" height="5" rx="2.5" fill="#fff" transform="rotate(-20 39 60)"/></g></svg>`;
+
+/* ---------- фон: кухня садика, за окном снег ---------- */
+function drawScene(g, W, H, L){
+  const fy = L.floorY, hE = L.hE, cx = W/2; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, fy); gr.addColorStop(0, '#fff6dd'); gr.addColorStop(1, '#ffe8bb'); g.fillStyle = gr; g.fillRect(0, 0, W, fy);
+  /* кафель по низу стены */
+  g.fillStyle = '#fbdca6'; g.fillRect(0, fy - hE*0.95, W, hE*0.95); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = hE*0.012;
+  for (let x = (cx % (hE*0.32)) - hE*0.32; x < W; x += hE*0.32){ g.beginPath(); g.moveTo(x, fy - hE*0.95); g.lineTo(x, fy); g.stroke(); }
+  for (let y = fy - hE*0.95; y < fy; y += hE*0.32){ g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.fillStyle = '#e9b979'; g.fillRect(0, fy - hE*0.99, W, hE*0.05);
+  g.fillStyle = '#c98f55'; g.fillRect(0, fy - hE*0.02, W, H - fy + hE*0.02);
+  /* окно: зима */
+  const wx = cx - hE*1.18, wy = fy - hE*1.86, ww = hE*0.95, wh = hE*0.72;
+  gr = g.createLinearGradient(0, wy, 0, wy + wh); gr.addColorStop(0, '#9cc9ea'); gr.addColorStop(1, '#dff0fa'); g.fillStyle = gr; g.fillRect(wx, wy, ww, wh);
+  g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip();
+  g.fillStyle = '#fff'; g.beginPath(); g.ellipse(wx + ww*0.3, wy + wh*1.02, ww*0.6, wh*0.24, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(wx + ww*0.85, wy + wh*1.0, ww*0.5, wh*0.3, 0, 0, 7); g.fill();
+  const tx = wx + ww*0.74, ty = wy + wh*0.86;
+  g.fillStyle = '#2f7a4a'; for (const [k, s] of [[0, 1], [0.2, 0.8], [0.4, 0.58]]){ g.beginPath(); g.moveTo(tx, ty - wh*(0.34 + k)); g.lineTo(tx - ww*0.17*s, ty - wh*k*0.9); g.lineTo(tx + ww*0.17*s, ty - wh*k*0.9); g.closePath(); g.fill(); }
+  g.fillStyle = '#fff'; for (let i = 0; i < 26; i++){ g.beginPath(); g.arc(wx + (i*37.3 % 100)/100*ww, wy + (i*53.9 % 100)/100*wh, hE*(0.012 + (i % 3)*0.004), 0, 7); g.fill(); }
+  g.restore();
+  g.strokeStyle = '#fff'; g.lineWidth = hE*0.05; g.strokeRect(wx, wy, ww, wh); g.lineWidth = hE*0.03; g.beginPath(); g.moveTo(wx + ww/2, wy); g.lineTo(wx + ww/2, wy + wh); g.stroke();
+  g.fillStyle = '#fff'; g.fillRect(wx - hE*0.06, wy + wh, ww + hE*0.12, hE*0.06);
+  /* бумажные звёзды в окне */
+  const star = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, rr = i % 2 ? r*0.45 : r; g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a)*rr, y + Math.sin(a)*rr); } g.closePath(); g.fill(); };
+  g.strokeStyle = '#d9a925'; g.lineWidth = hE*0.008;
+  for (const [dx, dy, r] of [[0.24, 0.3, 0.085], [0.7, 0.2, 0.06]]){ g.beginPath(); g.moveTo(wx + ww*dx, wy); g.lineTo(wx + ww*dx, wy + wh*dy); g.stroke(); star(wx + ww*dx, wy + wh*dy + hE*r*0.8, hE*r, '#ffcf4a'); }
+  /* полка с банками */
+  const sx = cx + hE*0.12, sy = fy - hE*1.3, sw = hE*1.0;
+  g.fillStyle = '#d9925a'; g.fillRect(sx, sy, sw, hE*0.055); g.fillStyle = '#b8743e'; g.fillRect(sx + hE*0.06, sy + hE*0.055, hE*0.04, hE*0.1); g.fillRect(sx + sw - hE*0.1, sy + hE*0.055, hE*0.04, hE*0.1);
+  [['#fff', '#e2483a', 0.1, 0.26], ['#f6e2b0', '#4a8ff0', 0.36, 0.2], ['#f3c9a6', '#32b67a', 0.58, 0.3]].forEach(([c, lid, dx, hh]) => { const x = sx + sw*dx, w = hE*0.17, h = hE*hh;
+    g.fillStyle = 'rgba(255,255,255,.75)'; g.strokeStyle = '#c9b89a'; g.lineWidth = hE*0.012; g.beginPath(); g.roundRect(x, sy - h, w, h, hE*0.03); g.fill(); g.stroke();
+    g.fillStyle = c; g.beginPath(); g.roundRect(x + w*0.1, sy - h*0.7, w*0.8, h*0.66, hE*0.02); g.fill(); g.fillStyle = lid; g.beginPath(); g.roundRect(x - w*0.04, sy - h - hE*0.035, w*1.08, hE*0.05, hE*0.015); g.fill(); });
+  /* еловая веточка с шариками на полке */
+  const bx = sx + sw*0.86, by = sy; g.strokeStyle = '#2f8a55'; g.lineWidth = hE*0.022;
+  for (const a of [-2.3, -1.9, -1.57, -1.25, -0.85]){ g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + Math.cos(a)*hE*0.2, by + Math.sin(a)*hE*0.2); g.stroke(); }
+  for (const [a, c] of [[-2.3, '#e2483a'], [-1.57, '#ffcf4a'], [-0.85, '#e2483a']]){ g.fillStyle = c; g.beginPath(); g.arc(bx + Math.cos(a)*hE*0.21, by + Math.sin(a)*hE*0.21, hE*0.03, 0, 7); g.fill(); }
+  /* гирлянда под потолком (видна на высоком экране) */
+  const gy0 = fy - hE*2.0; g.strokeStyle = '#2f8a55'; g.lineWidth = hE*0.03; g.beginPath();
+  for (let i = 0; i <= 6; i++){ const x0 = W*i/6; if (!i) g.moveTo(x0, gy0); else g.quadraticCurveTo(x0 - W/12, gy0 + hE*0.14, x0, gy0); } g.stroke();
+  for (let i = 0; i < 12; i++){ const x0 = W*(i + 0.5)/12, y0 = gy0 + hE*(i % 2 ? 0.075 : 0.07); if (i % 2) star(x0, y0 + hE*0.03, hE*0.05, '#ffcf4a'); else { g.fillStyle = '#e2483a'; g.beginPath(); g.arc(x0, y0 + hE*0.03, hE*0.04, 0, 7); g.fill(); } }
+}
+
+/* ---------- предметы ---------- */
+const TABLE = '<svg viewBox="0 0 270 72"><path d="M10 2 H260 L270 62 H0 Z" fill="#f4cd98" stroke="#b9783c" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 62 H270 V110 H0 Z" fill="#d99a5c" stroke="#b9783c" stroke-width="2.5"/><path d="M30 14 H120 M150 24 H245 M22 46 H90 M190 50 H252" stroke="#e8bb82" stroke-width="2" stroke-linecap="round"/></svg>';
+const SHEET = dough => '<svg viewBox="0 0 136 50"><rect x="1.5" y="1.5" width="133" height="47" rx="7" fill="#aab4bf" stroke="#5f6b78" stroke-width="2.5"/><rect x="6" y="5" width="124" height="40" rx="4" fill="#fbf5e8" stroke="#d8cfbd" stroke-width="1"/>' +
+  (dough ? '<path d="M14 9 Q30 5 52 8 Q80 5 104 8 Q122 6 125 14 Q128 26 124 36 Q120 43 100 41 Q70 44 44 41 Q18 44 12 36 Q8 22 14 9 Z" fill="#f8e6b8" stroke="#d6b473" stroke-width="1.6"/>' : '') + '</svg>';
+const OVEN = on => `<svg viewBox="0 0 60 90"><rect x="2" y="6" width="56" height="82" rx="5" fill="#f4f1ea" stroke="#9a948a" stroke-width="2.5"/><rect x="0" y="2" width="60" height="8" rx="3" fill="#5a5f66"/><rect x="7" y="32" width="46" height="46" rx="4" fill="#dcd7cc" stroke="#9a948a" stroke-width="2"/><rect x="12" y="40" width="36" height="28" rx="3" fill="${on ? '#ffb347' : '#4a3d36'}" stroke="#3a302a" stroke-width="2"/>${on ? '<rect x="15" y="57" width="30" height="4" rx="2" fill="#8a5a2e"/><path d="M20 55 q3 -6 0 -10 M30 55 q3 -6 0 -10 M40 55 q3 -6 0 -10" stroke="#fff3c4" stroke-width="2" fill="none" stroke-linecap="round"/>' : '<path d="M16 46 L26 44" stroke="#8a7d74" stroke-width="2" stroke-linecap="round"/>'}<rect x="14" y="34" width="32" height="3.5" rx="1.75" fill="#8a8f96"/><circle cx="16" cy="20" r="5" fill="#fff" stroke="#9a948a" stroke-width="2"/><circle cx="30" cy="20" r="5" fill="#fff" stroke="#9a948a" stroke-width="2"/><circle cx="44" cy="20" r="5" fill="${on ? '#ff5a4a' : '#fff'}" stroke="#9a948a" stroke-width="2"/><path d="M16 20 v-4 M30 20 v-4 M44 20 ${on ? 'h4' : 'v-4'}" stroke="#5a5f66" stroke-width="2" stroke-linecap="round"/></svg>`;
+const TIMER = k => `<svg viewBox="0 0 100 106"><path d="M22 96 H78 L72 84 H28 Z" fill="#c93d31"/><circle cx="50" cy="50" r="44" fill="#fff" stroke="#e2483a" stroke-width="8"/>${Array.from({length: 10}, (_, i) => { const a = -Math.PI/2 + i*Math.PI/5; return `<path d="M${50 + Math.cos(a)*30} ${50 + Math.sin(a)*30} L${50 + Math.cos(a)*36} ${50 + Math.sin(a)*36}" stroke="${i < k ? '#32b67a' : '#b9b2a6'}" stroke-width="5" stroke-linecap="round"/>`; }).join('')}<path d="M50 50 L50 24" stroke="#3b2a1f" stroke-width="6" stroke-linecap="round" transform="rotate(${k*36} 50 50)"/><circle cx="50" cy="50" r="6" fill="#3b2a1f"/></svg>`;
+const JAR = c => `<svg viewBox="0 0 60 84"><rect x="6" y="18" width="48" height="64" rx="10" fill="rgba(255,255,255,.8)" stroke="#9fb3c4" stroke-width="3"/><path d="M9 44 H51 V72 Q51 79 44 79 H16 Q9 79 9 72 Z" fill="${SPC[c]}" opacity=".9"/>${[[16, 40, 20], [28, 36, -30], [40, 41, 60], [22, 52, 80], [36, 54, 10], [44, 62, -50], [18, 66, 30], [30, 68, -10]].map(([x, y, r]) => `<rect x="${x}" y="${y}" width="9" height="4" rx="2" fill="#fff" opacity=".55" transform="rotate(${r} ${x + 4} ${y + 2})"/>`).join('')}<rect x="3" y="4" width="54" height="16" rx="5" fill="${SPC[c]}" stroke="rgba(60,30,10,.35)" stroke-width="3"/><path d="M14 26 V40" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>`;
+const SPILL = '<svg viewBox="0 0 100 50">' + Array.from({length: 16}, (_, i) => { const x = 50 + Math.cos(i*2.4)*(8 + (i % 5)*8), y = 30 + Math.sin(i*2.4)*(4 + (i % 4)*4); return `<rect x="${(x - 7).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="14" height="6" rx="3" fill="${i % 4 ? '#ffc93c' : '#ffdf80'}" stroke="#d99a1e" stroke-width="1" transform="rotate(${(i*47) % 180} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join('') + '</svg>';
+const PLATE = '<svg viewBox="0 0 100 30"><ellipse cx="50" cy="15" rx="48" ry="13" fill="#fff" stroke="#8fb7e0" stroke-width="3"/><ellipse cx="50" cy="14" rx="34" ry="8" fill="#f3f8fd" stroke="#cfe0f0" stroke-width="2"/></svg>';
+const STEAM = '<svg viewBox="0 0 100 40"><path d="M22 38 q-8 -9 0 -18 q8 -9 0 -18 M50 38 q-8 -9 0 -18 q8 -9 0 -18 M78 38 q-8 -9 0 -18 q8 -9 0 -18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/></svg>';
+const CARDTRAY = steam => `<svg viewBox="0 0 136 70">${steam ? '<path d="M40 22 q-6 -6 0 -12 q6 -6 0 -10 M68 22 q-6 -6 0 -12 q6 -6 0 -10 M96 22 q-6 -6 0 -12 q6 -6 0 -10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' : ''}<rect x="2" y="26" width="132" height="42" rx="7" fill="#aab4bf" stroke="#5f6b78" stroke-width="2.5"/><rect x="7" y="30" width="122" height="34" rx="4" fill="#fbf5e8"/>${[['stern', 12], ['herz', 52], ['baum', 92]].map(([s, x]) => `<g transform="translate(${x} 31) scale(.32)"><path d="${SHAPE[s]}" fill="#e6ac5a" stroke="#b06f2a" stroke-width="7" stroke-linejoin="round"/></g>`).join('')}</svg>`;
+
+const css45 = document.createElement('style');
+css45.textContent = `.ck{position:absolute;width:17%;height:46%;transform-origin:50% 60%}.ck svg{width:100%;height:100%;display:block;overflow:visible}.ck.tap{cursor:pointer}.ck::after{content:"";position:absolute;inset:-12%}
+.steam45{position:absolute;left:14%;width:72%;bottom:94%;height:46%;pointer-events:none;animation:steam45 1.6s ease-in-out infinite;transition:opacity .5s}.steam45 svg{width:100%;height:100%}
+@keyframes steam45{0%,100%{transform:translateY(6%) scaleX(1);opacity:.55}50%{transform:translateY(-8%) scaleX(1.06);opacity:1}}`;
+document.head.appendChild(css45);
+
+/* координаты в «ростах» от центра экрана (u) и от пола (v, вниз +): так сцена одинаково собрана на телефоне и на iPad */
+const cx = u => L.W/2 + u*L.hE, gy = v => L.floorY + v*L.hE, U = u => 0.5 + u*L.hE/L.W, half = () => L.W/2/L.hE;
+const P = (svg, u, v, w, o = {}) => { const q = {u, v}, p = T.prop(svg, Object.assign({px: () => cx(q.u), py: () => gy(q.v), w}, o)); Object.defineProperties(p, {u: {get: () => q.u, set: x => q.u = x}, v: {get: () => q.v, set: x => q.v = x}}); return p; };
+async function fly(p, u, v, ms = 450){ const r0 = p.el.getBoundingClientRect(); p.u = u; p.v = v; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {}); }
+const popIn = p => { p.el.hidden = false; return p.el.animate([{opacity: 0, transform: 'scale(.4)'}, {opacity: 1, transform: 'none'}], {duration: 350, easing: 'cubic-bezier(.3,1.5,.5,1)'}).finished.catch(() => {}); };
+const popOut = async p => { await p.el.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'scale(.4)'}], {duration: 250}).finished.catch(() => {}); p.el.hidden = true; };
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const hu = (h, u) => { h.u = u; h.x = U(u); h.place(); };
+const walkU = (h, u, ms) => { h.u = u; return h.walkTo(U(u), ms); };
+addEventListener('resize', () => setTimeout(() => Object.values(T.heroes).forEach(h => { if (h.u != null){ h.x = U(h.u); h.place(); } }), 0));
+
+const SW = 1.36, SH = 0.5, SV = 0.1;                       /* противень: ширина, высота, низ */
+const SLOT = [[15, 30], [38.3, 30], [61.7, 30], [85, 30], [26.7, 70], [50, 70], [73.3, 70]];   /* места печенья на противне, % */
+const HOME = {stern: -1.16, herz: -0.86, mond: 0.86, baum: 1.16}, TOOLV = -0.04;
+const KID = {emily: -0.72, abiha: 0.05, paul: 0.78}, LIFT = 0.13;   /* дети стоят за столом на приступке — чтобы были видны плечи и руки */
+const sideU = () => Math.min(half() - 0.33, 1.75);
+let emily, abiha, paul, heike, table, sheet, oven, timer, steam, cutters = {}, jars = {}, cookies = [], plates = {};
+const poses = (base, ...extra) => [...new Set([...base, ...extra])];
+const EP = poses(['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'hips'], POSE.emily_grab, POSE.emily_sorry);
+const AP = poses(['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'jump', 'laugh'], POSE.abiha_sad);
+const KP = poses(['idle', 'blink', 'talk', 'wave', 'jump'], POSE.paul_grab, POSE.paul_no, POSE.paul_give);
+const HP = poses(['idle', 'blink', 'talk', 'wave'], POSE.heike_warn);
+function setup(){
+  stage.querySelectorAll('.char,.prop,.fly45').forEach(e => e.remove()); T.heroes = {}; T.props = []; cutters = {}; jars = {}; cookies = []; plates = {}; steam = null;
+  oven = T.prop(OVEN(false), {px: () => cx(sideU()), py: () => gy(0), w: 0.58, ratio: 1.5, z: 30});
+  heike = T.hero('sommer', {h: 1.4, poses: HP}); hu(heike, -sideU() + 0.02);
+  emily = T.hero('emily', {outfit: 'shoes', poses: EP, lift: LIFT}); hu(emily, KID.emily);
+  abiha = T.hero('abiha', {poses: AP, lift: LIFT}); hu(abiha, KID.abiha);
+  paul = T.hero('paul', {h: 0.97, poses: KP, lift: LIFT}); hu(paul, KID.paul); paul.face(true);
+  table = P(TABLE, 0, 0.2, 2.7, {ratio: 72/270, z: 52});
+  sheet = P(SHEET(true), 0, SV, SW, {ratio: SH/SW, z: 54});
+  Object.keys(HOME).forEach(s => { cutters[s] = P(CUTTER(s), HOME[s], TOOLV, 0.29, {z: 57}); cutters[s].s = s; });
+  timer = P(TIMER(0), 1.0, -0.02, 0.4, {ratio: 1.06, z: 57}); timer.el.hidden = true;
+  [['rot', -1.16], ['gelb', -0.86], ['gruen', 1.0]].forEach(([c, u]) => { jars[c] = P(JAR(c), u, -0.02, 0.27, {ratio: 1.4, z: 57}); jars[c].c = c; jars[c].home = u; jars[c].el.hidden = true; });
+  Object.entries(KID).forEach(([k, u]) => { plates[k] = P(PLATE, u, -0.4, 0.46, {ratio: 0.3, z: 53}); plates[k].el.hidden = true; });
+  $('#count').style.top = '20%';   /* число счёта — выше головы Абихи */
+}
+/* печенье на противне — дочерний элемент противня (едет в духовку вместе с ним) */
+function addCookie(s){
+  const [x, y] = SLOT[cookies.length], el = document.createElement('div'); el.className = 'ck'; el.style.left = (x - 8.5) + '%'; el.style.top = (y - 23) + '%';
+  const c = {el, s, baked: false, spr: []}; el.innerHTML = COOKIE(s, false); sheet.el.appendChild(el); cookies.push(c);
+  el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); T.onTap(el); });
+  el.animate([{transform: 'scale(1.5)', opacity: .3}, {transform: 'none', opacity: 1}], {duration: 300, easing: 'cubic-bezier(.3,1.5,.5,1)'});
+  return c;
+}
+const redraw = () => cookies.forEach(c => c.el.innerHTML = COOKIE(c.s, c.baked, c.spr));
+const count = async n => { showNum(n); await emily.say('e_' + n); await sleep(250); hideNum(); };
+/* формочка летит на противень, вырезает печенье и возвращается на место */
+async function cut(c){
+  const [x, y] = SLOT[cookies.length], u0 = c.u, v0 = c.v;
+  c.el.style.zIndex = 59; await fly(c, (x - 50)/100*SW, SV - SH + y/100*SH + 0.145, 380);
+  await c.el.animate([{transform: 'none'}, {transform: 'scale(.82)'}, {transform: 'none'}], {duration: 260}).finished.catch(() => {}); sfx.pop();
+  addCookie(c.s); await fly(c, u0, v0, 380); c.el.style.zIndex = 57;
+}
+/* ведущая называет форму — нажимаем нужную формочку */
+async function ask(s){
+  await play('n45_' + s);
+  while (true){
+    const el = await T.tap(Object.values(cutters), 'n45_' + s, 'r45_hoer');
+    if (el === cutters[s].el) break;
+    shake(el); sfx.bonk(); await play('n45_' + s);
+  }
+  sfx.ding();
+}
+/* баночка летит к противню и сыплет посыпку на все печенья */
+async function sprinkle(j){
+  j.el.style.zIndex = 59; await fly(j, -0.2, SV - SH - 0.02, 420);
+  j.el.animate([{transform: 'rotate(0)'}, {transform: 'rotate(115deg)'}, {transform: 'rotate(100deg)'}, {transform: 'rotate(115deg)'}, {transform: 'rotate(0)'}], {duration: 1100});
+  await sleep(250);
+  for (let k = 0; k < 3; k++){ T.burst([cx(-0.1 + k*0.2), gy(SV - SH - 0.2)], [cx(-0.4 + k*0.4), gy(SV - SH/2)], SPC[j.c], 9); sfx.clink(); await sleep(200); }
+  cookies.forEach(c => c.spr.push(j.c)); redraw(); await sleep(350);
+  await fly(j, j.home, -0.02, 420); j.el.style.zIndex = 57;
+}
+async function pickJar(c, clip){
+  await play(clip);
+  while (true){
+    const el = await T.tap(Object.values(jars), clip, 'r45_hoer');
+    if (el === jars[c].el) break;
+    shake(el); sfx.bonk(); await play('n35_falsch');
+  }
+  sfx.ding(); await sprinkle(jars[c]);
+}
+/* печенье с противня летит на место (u, v — низ) и остаётся там отдельным предметом */
+async function give(c, u, v, w = 0.19){
+  const r0 = c.el.getBoundingClientRect(); c.el.remove();
+  const p = P(COOKIE(c.s, true, c.spr), u, v, w, {z: 58}), r1 = p.el.getBoundingClientRect(); p.el.classList.add('fly45');
+  await p.el.animate([{transform: `translate(${r0.left + r0.width/2 - r1.left - r1.width/2}px,${r0.bottom - r1.bottom}px) scale(${r0.width/r1.width})`}, {transform: 'none'}], {duration: 500, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+  sfx.clink(); return p;
+}
+
+async function story(){
+  /* 1. формочки */
+  heike.set('wave'); await heike.say('s45_backen'); heike.set('idle');
+  await play('n45_form');
+  await ask('herz'); await cut(cutters.herz); await count(1);
+  /* 2. Пауль забрал все формочки */
+  sfx.whoosh(); paul.set(POSE.paul_grab);
+  await Promise.all(Object.values(cutters).map((c, i) => fly(c, KID.paul + (i - 1.5)*0.21, -0.37 + (i % 2)*0.06, 500)));
+  paul.set('idle'); emily.set('surprised'); await play('n45_paul'); emily.set('idle');
+  await T.repeat('e45_darf');
+  paul.set(POSE.paul_no); await paul.say('p45_nein'); paul.hop();   /* сердится, пока Эмили не скажет твёрдо */
+  await play('n24_fester');
+  /* T.firm в конце ставит обидчика на пол (lift = 0) и отодвигает — Пауль остаётся на приступке и за столом (не дальше края стола) */
+  await T.firm('e45_teilen', {who: {el: paul.el, get x(){ return paul.x; }, set x(v){ paul.x = Math.min(v, U(KID.paul + 0.22)); }, get lift(){ return paul.lift; }, set lift(v){}, place: () => paul.place()}, step: 2});
+  paul.set(POSE.paul_give); await paul.say('p45_okay'); paul.set('idle');
+  sfx.pop(); await Promise.all([walkU(paul, KID.paul, 500).then(() => paul.face(true)), ...Object.values(cutters).map(c => fly(c, HOME[c.s], TOOLV, 500))]);
+  await T.repeat('e_danke'); T.hearts(paul);
+  await T.bone(emily);
+  await ask('stern'); await cut(cutters.stern);
+  await T.repeat('e45_stern'); await count(2);
+  await ask('baum'); await cut(cutters.baum); await count(3);
+  /* ещё четыре — любые */
+  await play('n45_mehr');
+  for (let n = 4; n <= 7; n++){ const el = await T.tap(Object.values(cutters), 'n45_mehr', 'r_tipp_licht'); await cut(Object.values(cutters).find(c => c.el === el)); await count(n); }
+  /* 3. в духовку */
+  heike.set('talk'); await heike.say('s45_ofen'); heike.set('idle');
+  Object.values(cutters).forEach(popOut);
+  sheet.el.querySelector('svg').outerHTML = SHEET(false); sfx.pop(); await sleep(400);
+  const to = () => { const a = sheet.el.getBoundingClientRect(), b = oven.el.getBoundingClientRect(); return `translate(${b.left + b.width/2 - a.left - a.width/2}px,${b.top + b.height*0.62 - a.bottom}px) scale(.3)`; };
+  sfx.whoosh(); await sheet.el.animate([{transform: 'none', opacity: 1}, {transform: to(), opacity: 1, offset: .85}, {transform: to(), opacity: 0}], {duration: 800, easing: 'ease-in'}).finished.catch(() => {});
+  sheet.el.hidden = true; oven.el.innerHTML = OVEN(true); sfx.clink();
+  for (let k = 0; k < 4; k++){ oven.el.animate([{filter: 'none'}, {filter: 'drop-shadow(0 0 10px #ffb347)'}, {filter: 'none'}], {duration: 600}); sfx.tone(700, 700, 60, 'square', .05); await sleep(600); }
+  sfx.ding(); cookies.forEach(c => c.baked = true); redraw();
+  steam = document.createElement('div'); steam.className = 'steam45'; steam.innerHTML = STEAM; sheet.el.appendChild(steam);
+  sheet.el.hidden = false; await sheet.el.animate([{transform: to(), opacity: 0}, {transform: to(), opacity: 1, offset: .15}, {transform: 'none', opacity: 1}], {duration: 800, easing: 'ease-out'}).finished.catch(() => {});
+  oven.el.innerHTML = OVEN(false);
+  heike.set(POSE.heike_warn); await heike.say('s45_heiss'); heike.set('idle');
+  const card = (parts, clip, ok) => ({parts, clip, ok, bg: '#fff1c9', ground: '#f4cd98'});
+  await T.choose([
+    card([{img: `emily_${POSE.emily_grab}_shoes`, x: 26, h: 72}, {svg: CARDTRAY(true), x: 68, y: 44, w: 52, hh: 36}, {fx: 'zap', x: 40, y: 44}], 'n45_opt_sofort', false),
+    card([{img: 'emily_idle_shoes', x: 26, h: 72}, {svg: CARDTRAY(true), x: 68, y: 44, w: 52, hh: 36}, {svg: TIMER(3), x: 70, y: 6, w: 24, hh: 34}], 'n45_opt_warten')], 'n19_was', 'r19_was', 's45_heiss');
+  await T.repeat('e45_warten');
+  await popIn(timer); await play('n45_uhr');
+  for (let i = 1; i <= 10; i++){
+    await T.tap([timer], 'n45_uhr', 'r_tipp_licht'); timer.el.innerHTML = TIMER(i); sfx.tone(1200, 900, 70, 'square', .08);
+    steam.style.opacity = 1 - i/10; showNum(i); await emily.say('e_' + i);
+  }
+  await sleep(300); hideNum(); steam.remove(); sfx.ding(); timer.el.animate([{transform: 'rotate(-8deg)'}, {transform: 'rotate(8deg)'}], {duration: 90, iterations: 8, direction: 'alternate'}); await sleep(700);
+  await popOut(timer); await T.bone(sheet);
+  /* 4. посыпка */
+  Object.values(jars).forEach(popIn); await sleep(400);
+  await pickJar('rot', 'n45_rot');
+  await pickJar('gruen', 'n45_gruen');
+  /* Эмили нечаянно опрокидывает жёлтую баночку */
+  const yj = jars.gelb; emily.set('wave');
+  const pn = play('n45_ups'); await sleep(1700);
+  yj.el.style.zIndex = 59; await fly(yj, -0.5, SV - SH + 0.1, 500);
+  yj.el.style.transition = 'transform .25s ease-in'; yj.el.style.transform = 'rotate(96deg)'; sfx.bonk(); await sleep(250);
+  T.burst([cx(-0.3), gy(SV - SH)], [cx(0.1), gy(SV - SH + 0.02)], SPC.gelb, 18); sfx.clink();
+  const piles = [-0.14, 0.2, 0.54].map((u, i) => { const p = P(SPILL, u, SV - SH + 0.09 + (i % 2)*0.05, 0.36, {ratio: 0.5, z: 58}); popIn(p); return p; });
+  emily.set('surprised'); abiha.set(POSE.abiha_sad); await pn; await sleep(300);
+  emily.set(POSE.emily_sorry); await T.repeat('e45_absicht'); emily.set('idle');
+  abiha.set('idle'); await abiha.say('b45_schlimm');
+  let left = [...piles];
+  while (left.length){ const el = await T.tap(left, 'b45_schlimm', 'r_tipp_licht'); const p = left.find(x => x.el === el); left = left.filter(x => x !== p);
+    await fly(p, -0.44, SV - SH + 0.06, 350); p.el.remove(); sfx.clink(); }
+  yj.el.style.transform = ''; sfx.ding(); await sleep(350); yj.el.style.transition = '';
+  abiha.set('jump'); abiha.hop(); T.hearts(abiha); await sprinkle(yj); abiha.set('idle');
+  await T.bone(abiha);
+  Object.values(jars).forEach(popOut);
+  /* 5. делим поровну */
+  Object.values(plates).forEach(popIn);
+  await play('n45_teilen');
+  const who = {paul, abiha, emily}; let k = 0;
+  for (const name of ['paul', 'abiha', 'emily']) for (let n = 1; n <= 2; n++, k++){
+    const el = await T.tap(cookies.filter(c => c.el.isConnected).map(c => c.el), 'n45_teilen', 'r_tipp_licht'), c = cookies.find(x => x.el === el);
+    await give(c, KID[name] + (n === 1 ? -0.1 : 0.1), -0.45); showNum(n); await emily.say('e_' + n);
+    if (n === 2){ who[name].hop(); await sleep(350); hideNum(); }
+  }
+  await T.repeat('e45_fair');
+  paul.set('jump'); abiha.set('jump'); paul.hop(); abiha.hop(); sfx.fanfare(); await sleep(700); paul.set('idle'); abiha.set('idle');
+  await T.bone(emily);
+  /* последнее — Хайке */
+  await play('n45_eins');
+  await T.tap([heike], 'n45_eins', 'r_tipp_licht');
+  const last = cookies.find(c => c.el.isConnected); emily.set('wave');
+  await give(last, heike.u + 0.24, -0.6, 0.2); emily.set('idle');
+  await T.repeat('e45_heike');
+  heike.set('talk'); await heike.say('s45_danke'); heike.set('wave'); T.hearts(heike);
+  await T.bone(heike);
+  [emily, abiha, paul].forEach(h => h.set('jump')); await play('n45_ende');
+  [emily, abiha, paul].forEach(h => h.set('idle')); heike.set('idle');
+  $('#count').style.top = '';
+}
+T.start(IMG.emily_wave_shoes[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>
