@@ -87,6 +87,9 @@ function tLayout(){
 }
 
 /* ---------- герой: картинки поз, говорит (рот двигается), ходит, прыгает ---------- */
+/* позы Эмили, которые есть только в куртке (картинки без суффикса = в куртке): в помещении вместо них — похожая поза или «стоит» */
+T.JACKET_ONLY = ['emily_laugh', 'emily_walk', 'emily_crouch'];
+T.POSE_ALT = {laugh: 'talk'};
 class THero {
   constructor(name, o){
     this.name = name; this.k = o.h || 1; this.x = o.x ?? 0.5; this.d = o.d || 0; this.lift = o.lift || 0; this.outfit = o.outfit || '';
@@ -94,7 +97,7 @@ class THero {
     this.el = document.createElement('div'); this.el.className = 'char'; this.el.dataset.name = name;
     this.el.innerHTML = '<div class="body"><div class="shadow"></div></div>'; this.body = this.el.firstChild;
     this.imgs = {};
-    for (const p of this.poses){ const key = this.key(p); if (!IMG[key]) continue; const im = new Image(); im.src = IMG[key][0]; im.alt = ''; im.hidden = p !== 'idle'; this.imgs[p] = im; this.body.appendChild(im); }
+    for (const p of this.poses){ const key = this.key(p); if (!IMG[key] || (this.outfit && this.outfit !== 'out' && T.JACKET_ONLY.includes(key))) continue;   /* в садике не «надеваем» куртку */ const im = new Image(); im.src = IMG[key][0]; im.alt = ''; im.hidden = p !== 'idle'; this.imgs[p] = im; this.body.appendChild(im); }
     /* позы нарисованы в одном масштабе, но картинки разной ширины/высоты: широкая поза (машет, прыгает) не сжимается в рамке «стоит» */
     if (o.fit !== false){ const [, w0, h0] = IMG[this.key('idle')] || []; if (w0) for (const [p, im] of Object.entries(this.imgs)){ const [, w, hh] = IMG[this.key(p)]; if (Math.abs(w/w0 - 1) < 0.03 && Math.abs(hh/h0 - 1) < 0.03) continue;
       Object.assign(im.style, {width: (w/w0*100) + '%', height: (hh/h0*100) + '%', left: ((1 - w/w0)*50) + '%'}); } }
@@ -106,7 +109,7 @@ class THero {
   size(){ const [, w, h] = IMG[this.key('idle')]; const hh = L.hE*this.k*(1 - this.d*0.25); return {w: hh*w/h, h: hh}; }
   place(){ const s = this.size(), base = L.floorY - (L.floorY - L.H*0.55)*this.d - L.hE*this.lift;
     Object.assign(this.el.style, {left: (L.W*this.x - s.w/2) + 'px', top: (base - s.h) + 'px', width: s.w + 'px', height: s.h + 'px'}); }
-  show(p){ if (!this.imgs[p]) p = 'idle'; if (p === this.pose) return; this.imgs[this.pose].hidden = true; this.imgs[p].hidden = false; this.pose = p; }
+  show(p){ if (!this.imgs[p]) p = this.imgs[T.POSE_ALT[p]] ? T.POSE_ALT[p] : 'idle'; if (p === this.pose) return; this.imgs[this.pose].hidden = true; this.imgs[p].hidden = false; this.pose = p; }
   set(p){ this.base = p; if (!this.talking) this.show(p); }
   face(left){ this.el.classList.toggle('flip', !!left); }
   async blink(){ while (true){ await sleep(2400 + Math.random()*3000); if (!this.el.isConnected) return; if (this.pose === 'idle' && !this.talking && this.imgs.blink){ this.show('blink'); await sleep(140); if (this.pose === 'blink') this.show('idle'); } } }

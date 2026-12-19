@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,laugh,walk} abiha_{idle,blink,mouth1,mouth2,wave,cross,peace,walk,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised} abiha_{idle,blink,mouth1,mouth2,wave,cross,peace,walk,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
 const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n35_falsch e20_wuetend b39_ja*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, s — Хайке) */
 const SAY = {
@@ -117,7 +117,7 @@ const S = {sun: 0, scribble: false, rainbow: 0, star: false};
 const RB = ['#e2483a', '#ff9a3c', '#ffd34d', '#4cc26b', '#4a8ff0', '#9b6bff'];
 const SCR = (() => { let d = ''; for (let k = 0; k <= 16; k++){ const a = Math.PI*(1.08 + 0.84*k/16), r = k % 2 ? 111 : 96; d += (k ? ' L' : 'M') + (150 + r*Math.cos(a)).toFixed(1) + ' ' + (154 + r*Math.sin(a)).toFixed(1); } return d; })();
 const STAR = (x, y, r, c = '#ffd34d', d = '#d6a21e') => { let p = ''; for (let k = 0; k < 10; k++){ const a = -Math.PI/2 + k*Math.PI/5, q = k % 2 ? r*0.45 : r; p += (k ? 'L' : 'M') + (x + q*Math.cos(a)).toFixed(1) + ' ' + (y + q*Math.sin(a)).toFixed(1); } return `<path d="${p}Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/>`; };
-function PIC(){
+function PAINT(){
   let s = '<svg viewBox="0 0 300 230"><path d="M58 186 L38 226 M242 186 L262 226 M150 190 V224" stroke="#b8803a" stroke-width="9" stroke-linecap="round"/>' +
     '<rect x="4" y="2" width="292" height="190" rx="9" fill="#eeb672" stroke="#b8803a" stroke-width="4"/><rect x="14" y="10" width="272" height="172" rx="3" fill="#fffdf6" stroke="#e6dccd" stroke-width="2"/>' +
     '<clipPath id="pp"><rect x="14" y="10" width="272" height="172" rx="3"/></clipPath><g clip-path="url(#pp)">' +
@@ -169,18 +169,22 @@ const xf = f => (FX() + f()*L.hE)/L.W;                    /* место геро
 const P = {left: () => -(BW()/2 + 0.35), right: () => BW()/2 + 0.35, tugL: () => -0.36, tugR: () => 0.36, sulk: () => BW()/2 + 0.64,
   near: () => BW()/2 + 0.18, hand: () => BW()/2 + 0.26, out: () => -(L.W/L.hE/2 + 0.6)};
 let emily, abiha, isabel, heike, board, gold, halfL, halfR, mended, balloon, wut, hands, pens = [], flowers = [];
-const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'laugh', 'walk'];
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised'];   /* emily_laugh и emily_walk — в куртке, в группе не подходят */
 const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'cross', 'peace', 'walk', 'jump', 'laugh', 'think'];
 const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
+/* широкие позы (руки в стороны, прыжок) движок вписывает в рамку позы «стоит» и герой сжимается — здесь каждая поза рисуется в своём размере */
+function fitPoses(h){ const [, w0, h0] = IMG[h.key('idle')];
+  for (const [p, im] of Object.entries(h.imgs)){ const [, w, hh] = IMG[h.key(p)]; if (w === w0 && hh === h0) continue;
+    Object.assign(im.style, {width: (w/w0*100) + '%', height: (hh/h0*100) + '%', left: ((1 - w/w0)*50) + '%'}); } }
 function reseat(){ if (!L.W) return; for (const h of [emily, abiha, isabel]) if (h && h.off) h.x = xf(h.off); }
 const put = (h, f) => { h.off = f; h.x = xf(f); h.place(); };
 const go = (h, f, ms) => { h.off = f; return h.walkTo(xf(f), ms); };
-const hx = h => h.x*L.W;
-const draw = () => { board.el.innerHTML = PIC(); };
+const hx = h => h ? h.x*L.W : 0;
+const draw = () => { board.el.innerHTML = PAINT(); };
 function setup(){
   stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; pens = []; flowers = [];
   Object.assign(S, {sun: 0, scribble: false, rainbow: 0, star: false});
-  board = T.prop(PIC(), {px: FX, py: up(-0.02), get w(){ return BW(); }, ratio: 230/300, z: 30});
+  board = T.prop(PAINT(), {px: FX, py: up(-0.02), get w(){ return BW(); }, ratio: 230/300, z: 30});
   FC.forEach(([c, d], i) => { const f = T.prop(FLOWER(c, d), {px: () => bx(44 + i*53), py: () => bY(181), get w(){ return BW()*52/300; }, ratio: 70/52, z: 31}); f.el.hidden = true; flowers.push(f); });
   Object.keys(PC).forEach((c, i) => { const p = T.prop(PENCIL(...PC[c]), {px: () => FX() + (i - 1.5)*L.hE*0.36, py: up(0.0), w: 0.32, ratio: 110/60, z: 58}); p.c = c; p.el.hidden = true; pens.push(p); });
   gold = T.prop(GOLD, {px: FX, py: up(0.44), w: 0.72, ratio: 30/140, z: 58}); gold.el.hidden = true; gold.el.style.pointerEvents = 'none';
@@ -188,12 +192,13 @@ function setup(){
   mended = T.prop(GOLD_OK, {px: FX, py: up(0.44), w: 0.72, ratio: 30/140, z: 58});
   balloon = T.prop(BALLOON, {px: () => FX() + L.hE*0.3, py: up(0.42), w: 0.62, ratio: 1.3, z: 58}); balloon.el.style.transform = 'scale(.62)';
   wut = T.prop(WUT, {px: () => hx(emily) + L.hE*0.3, py: up(0.86), w: 0.4, ratio: 0.7, z: 59});
-  hands = T.prop(HANDS, {px: () => (hx(emily) + hx(abiha))/2, py: up(0.3), w: 0.3, ratio: 0.5, z: 59});
+  hands = T.prop(HANDS, {px: () => (hx(emily) + hx(abiha))/2, py: up(0.33), w: 0.36, ratio: 0.5, z: 59});
   [halfL, halfR, mended, balloon, wut, hands].forEach(p => { p.el.hidden = true; }); [halfL, halfR, mended, wut, hands].forEach(p => p.el.style.pointerEvents = 'none');
-  heike = T.hero('sommer', {x: 0.5, h: 1.5, lift: -0.7, poses: ['idle', 'blink', 'talk', 'wave']}); heike.el.style.zIndex = 20; heike.el.hidden = true;
+  heike = T.hero('sommer', {x: 0.5, h: 1.5, lift: 0.24, poses: ['idle', 'blink', 'talk', 'wave']}); heike.el.style.zIndex = 20; heike.el.hidden = true;
   isabel = T.hero('isabel', {x: -0.3, h: 0.95, poses: KP}); put(isabel, P.out);
   abiha = T.hero('abiha', {x: 0.8, poses: AP}); put(abiha, P.right);
   emily = T.hero('emily', {x: 0.2, poses: EP}); put(emily, P.left);
+  [emily, abiha, isabel, heike].forEach(fitPoses);
 }
 async function fly(p, px, py, ms = 450){
   const r0 = p.el.getBoundingClientRect(); p.o.px = px; p.o.py = py; p.place(); const r1 = p.el.getBoundingClientRect();
@@ -214,7 +219,7 @@ async function story(){
   pens.forEach(p => { if (p !== yel) p.el.hidden = true; });
   await fly(yel, () => hx(emily) + L.hE*0.26, up(0.18), 450);
   await play('n54_bild');
-  for (let i = 1; i <= 3; i++){ await T.tap([board], 'n54_bild', 'r_tipp_licht'); S.sun = i; draw(); if (i === 3){ sfx.ding(); emily.set('laugh'); } }
+  for (let i = 1; i <= 3; i++){ await T.tap([board], 'n54_bild', 'r_tipp_licht'); S.sun = i; draw(); if (i === 3){ sfx.ding(); emily.set('jump'); } }
   await sleep(500); yel.el.hidden = true; emily.set('idle');
   abiha.set('peace');
   for (const f of flowers){ f.el.hidden = false; sfx.pop(); await pop(f); await sleep(120); }
@@ -227,7 +232,7 @@ async function story(){
 
   /* 2. один блестящий карандаш — и ссора */
   gold.el.hidden = false; sfx.ding(); T.burst(gold, null, '#ffe27a', 14); await pop(gold);
-  emily.set('walk'); await go(emily, P.tugL, 600); emily.set('idle'); await emily.say('e54_will');
+  await go(emily, P.tugL, 600); emily.set('idle'); await emily.say('e54_will');
   abiha.set('walk'); await go(abiha, P.tugR, 600); abiha.face(true); abiha.set('idle'); await abiha.say('b54_will');
   emily.el.classList.add('wobble'); abiha.el.classList.add('wobble');
   for (let k = 0; k < 6; k++){ sfx.whoosh(); await gold.el.animate([{transform: 'none'}, {transform: `translateX(${(k % 2 ? 1 : -1)*L.hE*0.1}px) rotate(${k % 2 ? 4 : -4}deg)`}, {transform: 'none'}], {duration: 330, easing: 'ease-in-out'}).finished.catch(() => {}); }
@@ -243,12 +248,12 @@ async function story(){
   /* 3. чувства — словами; злость выдыхаем */
   const cb = {bg: '#fff6e2', ground: '#8fd0c0'};
   await T.choose([
-    {parts: [{img: 'emily_talk', x: 28, h: 66}, {svg: MAD_BUBBLE, x: 51, y: 6, w: 30, hh: 32}, {img: 'abiha_cross', x: 76, h: 66}, {fx: 'tears', x: 76, y: 36}], clip: 'n54_opt_bloed', ok: false, ...cb},
+    {parts: [{img: 'emily_surprised', x: 28, h: 66}, {svg: MAD_BUBBLE, x: 51, y: 6, w: 30, hh: 32}, {img: 'abiha_cross', x: 76, h: 66}, {fx: 'tears', x: 76, y: 36}], clip: 'n54_opt_bloed', ok: false, ...cb},
     {parts: [{img: 'emily_idle', x: 28, h: 66}, {fx: 'tears', x: 28, y: 36}, {svg: SAD_BUBBLE, x: 52, y: 6, w: 30, hh: 32}, {img: 'abiha_think', x: 76, h: 50}], clip: 'n54_opt_sagen', ...cb},
-    {parts: [{img: 'emily_walk', x: 34, h: 66}, {fx: 'zap', x: 46, y: 36}, {img: 'abiha_idle', x: 76, h: 66, rot: 20}], clip: 'n54_opt_schubsen', ok: false, ...cb}
+    {parts: [{img: 'emily_talk', x: 34, h: 66}, {fx: 'zap', x: 46, y: 36}, {img: 'abiha_idle', x: 76, h: 66, rot: 20}], clip: 'n54_opt_schubsen', ok: false, ...cb}
   ], 'n19_was', 'r19_was', 'n54_nein');
   await T.repeat('e54_traurig');
-  wut.el.hidden = false; sfx.bonk(); await pop(wut);
+  wut.place(); wut.el.hidden = false; sfx.bonk(); await pop(wut);
   await T.repeat('e20_wuetend');
   balloon.el.hidden = false; sfx.pop();
   await play('n54_atmen');
@@ -272,7 +277,7 @@ async function story(){
   await hsay(isabel, 'i54_okay'); isabel.set('wave'); await go(isabel, P.out, 1000); isabel.set('idle');
 
   /* 5. мириться: первый шаг делает Эмили */
-  emily.set('walk'); await go(emily, P.near, 900); emily.set('idle');
+  await go(emily, P.near, 900); emily.set('idle');
   await T.repeat('e54_leid');
   abiha.set('idle'); abiha.face(true); await sleep(400);
   await abiha.say('b54_auch');
@@ -283,13 +288,13 @@ async function story(){
   await go(emily, P.hand, 300); hands.place(); hands.el.hidden = false; pop(hands); sfx.fanfare();
   T.hearts(emily); T.hearts(abiha); emily.hop(); abiha.hop();
   await T.repeat('e54_friede');
-  hands.el.hidden = true; emily.set('laugh'); abiha.set('laugh'); emily.hop(); abiha.hop(); await sleep(900); emily.set('idle'); abiha.set('idle');
+  hands.el.hidden = true; emily.set('jump'); abiha.set('laugh'); emily.hop(); abiha.hop(); await sleep(900); emily.set('idle'); abiha.set('idle');
   await T.bone(abiha);
 
   /* 6. как делить один карандаш? чиним и рисуем по очереди радугу */
   await T.choose([
     {parts: [{img: 'emily_idle', x: 28, h: 66}, {svg: GOLD, x: 30, y: 52, w: 40, hh: 11.5}, {img: 'abiha_cross', x: 76, h: 66}, {fx: 'tears', x: 76, y: 36}], clip: 'n54_opt_allein', ok: false, ...cb},
-    {parts: [{img: 'emily_laugh', x: 26, h: 66}, {img: 'abiha_peace', x: 78, h: 66}, {svg: SWAP, x: 52, y: 20, w: 26, hh: 21}, {svg: GOLD, x: 52, y: 54, w: 40, hh: 11.5}], clip: 'n54_opt_abwechseln', ...cb}
+    {parts: [{img: 'emily_jump', x: 26, h: 66}, {img: 'abiha_peace', x: 78, h: 66}, {svg: SWAP, x: 52, y: 20, w: 26, hh: 21}, {svg: GOLD, x: 52, y: 54, w: 40, hh: 11.5}], clip: 'n54_opt_abwechseln', ...cb}
   ], 'n19_was', 'r19_was', 'n54_nein');
   await T.repeat('e54_abwechseln');
   const nar = play('n54_kleben');
@@ -301,13 +306,14 @@ async function story(){
     const h = b % 2 ? abiha : emily;
     await fly(mended, () => hx(h) - L.hE*0.1, up(0.36), 400);
     if (b % 2){ abiha.hop(); await sleep(350); }
-    else { if (b === 2) await play('n54_bild'); await T.tap([board], 'n54_bild', 'r_tipp_licht'); emily.hop(); }
+    else { if (b === 2) await play('n54_bild'); await T.tap([board, ...flowers], 'n54_bild', 'r_tipp_licht'); emily.hop(); }   /* цветы — часть картины: нажатие на них тоже считается */
     S.rainbow = b; draw(); sfx.tone(520 + b*90, 700 + b*90, 220, 'triangle', .18);
   }
-  await sleep(300); sfx.fanfare(); T.burst(board, null, '#ffe27a', 18); emily.set('laugh'); abiha.set('laugh');
+  await sleep(300); sfx.fanfare(); T.burst(board, null, '#ffe27a', 18); emily.set('jump'); abiha.set('laugh');
   await fly(mended, FX, () => bY(191), 500);
   /* Хайке всё видела — выглядывает из-за мольберта */
-  heike.el.hidden = false; await T.glide(heike, 0.5, 0.12, 600, 'ease-out');
+  heike.el.hidden = false;   /* поднимается из-за мольберта; низ обрезаем, чтобы ноги не мелькали под доской */
+  await heike.el.animate([{transform: `translateY(${L.hE*0.75}px)`, clipPath: 'inset(0 0 50% 0)'}, {transform: 'none', clipPath: 'inset(0 0 0 0)'}], {duration: 700, easing: 'ease-out'}).finished.catch(() => {});
   emily.set('idle'); abiha.set('idle');
   await hsay(heike, 's54_toll');
   S.star = true; draw(); sfx.ding(); await T.bone(heike);

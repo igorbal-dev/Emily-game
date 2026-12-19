@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = {"emily_idle": ["assets/img/c64929b2d467.webp", 208, 407], "emily_blink": ["assets/img/bb16d273f7a0.webp", 208, 407], "emily_mouth1": ["assets/img/b6fea28bbe9b.webp", 208, 407], "emily_mouth2": ["assets/img/159e6b3f3df4.webp", 208, 407], "emily_talk": ["assets/img/d36ef0e49481.webp", 270, 413], "emily_wave": ["assets/img/1fdaea62d38d.webp", 252, 394], "emily_jump": ["assets/img/7b1a90a6eb6d.webp", 279, 346], "emily_surprised": ["assets/img/080d300a6733.webp", 208, 407], "emily_laugh": ["assets/img/919bf61cad53.webp", 232, 399], "abiha_idle": ["assets/img/fa848f76752c.webp", 252, 361], "abiha_blink": ["assets/img/80c0b58f8e9f.webp", 252, 361], "abiha_mouth1": ["assets/img/d3289978defd.webp", 252, 361], "abiha_mouth2": ["assets/img/3569203761d0.webp", 252, 361], "abiha_wave": ["assets/img/3d7524d2c8fa.webp", 252, 361], "abiha_peace": ["assets/img/540be744bd81.webp", 252, 361], "abiha_jump": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_laugh": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_think": ["assets/img/fe368e6c3218.webp", 252, 361], "isabel_idle": ["assets/img/7961dcd89080.svg", 240, 420], "isabel_blink": ["assets/img/c5a76f73e7d4.svg", 240, 420], "isabel_talk": ["assets/img/baef4844e6b3.svg", 240, 420], "isabel_wave": ["assets/img/288d5ba24e38.svg", 240, 420], "isabel_jump": ["assets/img/0127eade7189.svg", 240, 420], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "paul_jump": ["assets/img/5d83645ea6ea.svg", 240, 420], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,laugh} abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = {"emily_idle": ["assets/img/c64929b2d467.webp", 208, 407], "emily_blink": ["assets/img/bb16d273f7a0.webp", 208, 407], "emily_mouth1": ["assets/img/b6fea28bbe9b.webp", 208, 407], "emily_mouth2": ["assets/img/159e6b3f3df4.webp", 208, 407], "emily_talk": ["assets/img/d36ef0e49481.webp", 270, 413], "emily_wave": ["assets/img/1fdaea62d38d.webp", 252, 394], "emily_jump": ["assets/img/7b1a90a6eb6d.webp", 279, 346], "emily_surprised": ["assets/img/080d300a6733.webp", 208, 407], "abiha_idle": ["assets/img/fa848f76752c.webp", 252, 361], "abiha_blink": ["assets/img/80c0b58f8e9f.webp", 252, 361], "abiha_mouth1": ["assets/img/d3289978defd.webp", 252, 361], "abiha_mouth2": ["assets/img/3569203761d0.webp", 252, 361], "abiha_wave": ["assets/img/3d7524d2c8fa.webp", 252, 361], "abiha_peace": ["assets/img/540be744bd81.webp", 252, 361], "abiha_jump": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_laugh": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_think": ["assets/img/fe368e6c3218.webp", 252, 361], "isabel_idle": ["assets/img/7961dcd89080.svg", 240, 420], "isabel_blink": ["assets/img/c5a76f73e7d4.svg", 240, 420], "isabel_talk": ["assets/img/baef4844e6b3.svg", 240, 420], "isabel_wave": ["assets/img/288d5ba24e38.svg", 240, 420], "isabel_jump": ["assets/img/0127eade7189.svg", 240, 420], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "paul_jump": ["assets/img/5d83645ea6ea.svg", 240, 420], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised} abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
 const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "e34_appetit": "assets/snd/8177b0713b9b.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "n19_was": "assets/snd/a410e8e1a1bc.mp3", "n24_fester": "assets/snd/62af96e91cb6.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "r19_was": "assets/snd/b08bdfeafaf6.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3"};  /*SND: e_{1..4} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was e34_appetit*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, p — Пауль, s — Хайке) */
 const SAY = {
@@ -115,13 +115,14 @@ const CAKES = '<svg viewBox="0 0 100 80"><ellipse cx="50" cy="68" rx="46" ry="10
 const FLORET = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0 V12 H3 V0 Z" fill="#8bc34a" stroke="#2e7d32" stroke-width="2" stroke-linejoin="round"/><circle cx="-7" cy="-2" r="7" fill="#4cae4f" stroke="#2e7d32" stroke-width="2"/><circle cx="7" cy="-2" r="7" fill="#4cae4f" stroke="#2e7d32" stroke-width="2"/><circle cx="0" cy="-8" r="8" fill="#5cbf5f" stroke="#2e7d32" stroke-width="2"/></g>`;
 const BROK = `<svg viewBox="0 0 60 60">${FLORET(30, 36, 1.9)}</svg>`;
 const PROBIER = `<svg viewBox="0 0 60 60"><ellipse cx="24" cy="30" rx="16" ry="11" fill="#dfe6ee" stroke="#8fa0b5" stroke-width="3"/><path d="M38 34 L58 46" stroke="#8fa0b5" stroke-width="6" stroke-linecap="round"/>${FLORET(24, 24, 0.75)}</svg>`;
+const IGITT = '<svg viewBox="0 0 100 80"><path d="M12 6 H88 a8 8 0 0 1 8 8 V50 a8 8 0 0 1 -8 8 H40 L22 76 L26 58 H12 a8 8 0 0 1 -8 -8 V14 a8 8 0 0 1 8 -8 Z" fill="#fff" stroke="#e2483a" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="32" r="20" fill="#cfe58a" stroke="#8aa83a" stroke-width="3"/><path d="M38 24 l8 4 l-8 4 M62 24 l-8 4 l8 4" fill="none" stroke="#4a5a1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 40 Q50 36 60 40" fill="none" stroke="#4a5a1e" stroke-width="3" stroke-linecap="round"/><path d="M46 40 v6 a4.5 4.5 0 0 0 9 0 v-6 Z" fill="#ff8fa8" stroke="#d6476a" stroke-width="2"/></svg>';
 const CAKE_G = '<g><rect x="33" y="37" width="34" height="14" rx="3" fill="#f6dba6" stroke="#c9934e" stroke-width="2"/><path d="M34 44 H66" stroke="#fff" stroke-width="3"/><path d="M31 38 q5 -9 9.5 -1 q5 -9 9.5 0 q5 -9 9.5 0 q4 -8 8.5 1 v3 h-37 Z" fill="#ff9fbf" stroke="#d6476a" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="27" r="5" fill="#e2483a" stroke="#a82a20" stroke-width="2"/></g>';
 const CAKE = `<svg viewBox="24 18 52 38">${CAKE_G}</svg>`;
 /* тарелка: n — лапша 0…3, b — брокколи (1 — маленький кусочек), c — пирог */
 function PLATE(o = {}){
   let s = '<svg viewBox="0 0 100 70"><ellipse cx="50" cy="52" rx="46" ry="16" fill="#fff" stroke="#b9c6d8" stroke-width="2.5"/><ellipse cx="50" cy="51" rx="31" ry="9.5" fill="#eef3f9"/>';
   if (o.n) s += `<g transform="translate(50 52) scale(${(0.6 + 0.2*o.n).toFixed(2)}) translate(-50 -52)"><ellipse cx="50" cy="44" rx="27" ry="11" fill="#ffd869" stroke="#d9a520" stroke-width="2.5"/><path d="M29 45 q4.5 -8 9 0 t9 0 t9 0 t9 0 M34 39 q4.5 -7 9 0 t9 0 t9 0 M35 50 q4 -5 8 0 t8 0 t8 0" fill="none" stroke="#e0a81e" stroke-width="2.4" stroke-linecap="round"/></g>`;
-  if (o.b) s += FLORET(74, 44, 0.62);
+  if (o.b) s += FLORET(76, 42, 0.85);
   if (o.c) s += `<g transform="translate(50 51) scale(1.3) translate(-50 -51)">${CAKE_G}</g>`;
   return s + '</svg>';
 }
@@ -140,11 +141,15 @@ const seatX = i => X0() + (i - 1.5)*L.hE*0.54;           /* четыре мес�
 const WX = () => X0() + L.hE*1.62;                       /* тележка и Хайке */
 const up = k => () => L.floorY - L.hE*k;
 let emily, abiha, isabel, paul, heike, table, wagen, stack, jar, pot, cakes, puddle, lappen, brok, plates = [], spoons = [], cups = [], food = [];
-const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'laugh'];
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised'];   /* emily_laugh и emily_walk — в куртке, в группе не подходят */
 const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'jump', 'laugh', 'think'];
 const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
 const kids = () => [isabel, abiha, emily, paul];
-function reseat(){ if (!paul || !L.W) return; kids().forEach((h, i) => { h.x = seatX(i)/L.W; }); heike.x = WX()/L.W; }
+/* широкие позы (руки в стороны, прыжок) движок вписывает в рамку позы «стоит» и герой сжимается — здесь каждая поза рисуется в своём размере */
+function fitPoses(h){ const [, w0, h0] = IMG[h.key('idle')];
+  for (const [p, im] of Object.entries(h.imgs)){ const [, w, hh] = IMG[h.key(p)]; if (w === w0 && hh === h0) continue;
+    Object.assign(im.style, {width: (w/w0*100) + '%', height: (hh/h0*100) + '%', left: ((1 - w/w0)*50) + '%'}); } }
+function reseat(){ if (!paul || !L.W) return; kids().forEach((h, i) => { if (!h.away) h.x = seatX(i)/L.W; }); heike.x = WX()/L.W; }
 function setup(){
   stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; plates = []; spoons = []; cups = []; food = [{}, {}, {}, {}];
   heike = T.hero('sommer', {x: 0.8, h: 1.45, poses: ['idle', 'blink', 'talk', 'wave']});
@@ -152,7 +157,7 @@ function setup(){
   abiha = T.hero('abiha', {x: 0.35, poses: AP});
   emily = T.hero('emily', {x: 0.5, poses: EP});
   paul = T.hero('paul', {x: 0.65, h: 0.97, poses: KP});
-  reseat(); [heike, ...kids()].forEach(h => h.place());
+  reseat(); [heike, ...kids()].forEach(h => { h.place(); fitPoses(h); });
   table = T.prop(TABLE, {px: X0, py: up(-0.03), w: 2.4, ratio: 53/240, z: 55});
   wagen = T.prop(WAGEN, {px: WX, py: up(-0.03), w: 0.74, ratio: 0.9, z: 55});
   pot = T.prop(POT, {px: WX, py: up(0.425), w: 0.46, ratio: 0.8, z: 56}); pot.el.hidden = true;
@@ -166,7 +171,7 @@ function setup(){
   stack = T.prop(STACK(4), {px: sx, py: up(0.425), w: 0.4, ratio: 0.7, z: 58});
   jar = T.prop(JAR(4), {px: jx, py: up(0.425), w: 0.27, ratio: 1.5, z: 58});
   puddle = T.prop(PUDDLE, {px: () => seatX(2) - L.hE*0.3, py: up(0.225), w: 0.66, ratio: 0.5, z: 58}); puddle.el.hidden = true;
-  lappen = T.prop(LAPPEN, {px: () => seatX(2) - L.hE*0.3, py: up(0.27), w: 0.3, ratio: 40/60, z: 59}); lappen.el.hidden = true; lappen.el.style.pointerEvents = 'none';
+  lappen = T.prop(LAPPEN, {px: () => seatX(2) - L.hE*0.1, py: up(0.245), w: 0.24, ratio: 40/60, z: 61}); lappen.el.hidden = true; lappen.el.style.pointerEvents = 'none';
   brok = T.prop(BROK, {px: () => WX() - L.hE*0.5, py: up(0.72), w: 0.34, z: 59}); brok.el.hidden = true; brok.el.style.pointerEvents = 'none';
 }
 /* предмет летит в новую точку (px, py — функции) */
@@ -180,6 +185,9 @@ const hsay = async (h, clip, pose = 'talk') => { h.set(pose); await h.say(clip);
 /* Хайке накладывает: горсть летит из кастрюли (или с блюда) на тарелку */
 async function serve(i, o, from = pot, color = '#ffd869'){ await T.burst(from, plates[i], color, 9); dish(i, o); sfx.pop(); plates[i].el.animate([{transform: 'scale(1.12)'}, {transform: 'none'}], {duration: 250}); }
 const count = async i => { showNum(i); await emily.say('e_' + i); };
+/* радость за столом: в позе «прыжок» Эмили и Абиха ниже ростом — приподнимаем, чтобы не прятались за стол */
+const joy = (h, pose = 'jump') => { h.set(pose); h.lift = h === emily ? 0.2 : h === abiha ? 0.16 : 0; h.place(); h.hop(); };
+const calm = h => { h.set('idle'); h.lift = 0; h.place(); };
 
 async function story(){
   await play('n53_intro');
@@ -206,25 +214,25 @@ async function story(){
   await T.repeat('e53_piep');
   kids().forEach(h => h.el.classList.remove('dance'));
   await T.repeat('e34_appetit');
-  kids().forEach(h => { h.set('jump'); h.hop(); }); sfx.ding(); await sleep(700); kids().forEach(h => h.set('idle'));
+  kids().forEach(h => joy(h)); sfx.ding(); await sleep(800); kids().forEach(calm);
   /* 3. Хайке накладывает */
   await serve(0, {n: 3}); await serve(1, {n: 3});
   await hsay(heike, 's53_nudeln');
   await T.repeat('e53_ja');
-  await serve(2, {n: 3}); emily.set('laugh'); await sleep(500); emily.set('idle');
+  await serve(2, {n: 3}); joy(emily); await sleep(700); calm(emily);
   await serve(3, {n: 3});
   brok.el.hidden = false; sfx.pop(); await pop(brok);
   await hsay(heike, 's53_brokkoli');
   const card = {bg: '#fff1c9', ground: '#f0c088'};
   const pick = await T.choose([
-    {parts: [{img: 'emily_surprised', x: 30, h: 70}, {fx: 'zap', x: 45, y: 30}, {svg: BROK, x: 76, y: 34, w: 32, hh: 43}], clip: 'n53_opt_igitt', ok: false, ...card},
+    {parts: [{img: 'emily_surprised', x: 26, h: 70}, {svg: IGITT, x: 50, y: 6, w: 28, hh: 30}, {svg: BROK, x: 78, y: 40, w: 30, hh: 40}], clip: 'n53_opt_igitt', ok: false, ...card},
     {parts: [{img: 'emily_wave', x: 32, h: 70}, {svg: BROK, x: 78, y: 46, w: 22, hh: 30}], clip: 'n53_opt_danke', ...card},
-    {parts: [{img: 'emily_laugh', x: 30, h: 70}, {svg: PROBIER, x: 74, y: 36, w: 36, hh: 48}, {fx: 'hearts', x: 62, y: 24}], clip: 'n53_opt_bisschen', ...card}
+    {parts: [{img: 'emily_talk', x: 30, h: 70}, {svg: PROBIER, x: 74, y: 36, w: 36, hh: 48}, {fx: 'hearts', x: 62, y: 24}], clip: 'n53_opt_bisschen', ...card}
   ], 'n19_was', 'r19_was', 'n53_igitt_nein');
   if (pick === 1){
     emily.set('wave'); await T.repeat('e53_nein_danke'); emily.set('idle');
     /* брокколи достаётся Абихе — она его любит */
-    await fly(brok, () => seatX(1) + L.hE*0.1, up(0.34), 500); brok.el.hidden = true; dish(1, {b: 1}); sfx.pop(); abiha.set('laugh'); abiha.hop(); await sleep(600); abiha.set('idle');
+    await fly(brok, () => seatX(1) + L.hE*0.1, up(0.34), 500); brok.el.hidden = true; dish(1, {b: 1}); sfx.pop(); joy(abiha, 'laugh'); await sleep(700); calm(abiha);
   } else {
     await T.repeat('e53_bisschen');
     await hsay(heike, 's53_gern');
@@ -235,12 +243,12 @@ async function story(){
   for (let i = 1; i <= 3; i++){
     await T.tap([plates[2]], 'n53_tipp', 'r_tipp_licht');
     for (let k = 0; k < 4; k++) dish(k, {n: 3 - i, b: 0});
-    emily.set('laugh'); if (i === 1 && pick === 2) T.hearts(emily, 2); await count(i); emily.set('idle');
+    sfx.pop(); if (i === 1 && pick === 2) T.hearts(emily, 2); await count(i);
   }
   hideNum();
   await T.repeat('e53_mehr');
   await hsay(heike, 's53_gern');
-  await serve(2, {n: 2}); emily.set('laugh'); emily.hop(); T.hearts(emily, 2); await sleep(900); emily.set('idle');
+  await serve(2, {n: 2}); joy(emily); T.hearts(emily, 2); await sleep(900); calm(emily);
   await T.bone(emily);
   dish(2, {n: 1}); sfx.pop(); await sleep(450); dish(2, {n: 0}); sfx.pop(); await sleep(400);
   /* 4. десерт: Пауль берёт пирог Эмили */
@@ -254,17 +262,19 @@ async function story(){
   await T.repeat('e53_mein');
   await hsay(paul, 'p53_hunger'); paul.hop();
   await play('n24_fester');
-  await T.firm('e53_frag', {who: paul, step: 2, dir: 1, pose: 'surprised'});
+  await T.firm('e53_frag', {who: paul, step: 2, dir: 1});
   sfx.pop(); await fly(cake, () => seatX(2), up(0.33), 450); cake.el.remove(); dish(2, {c: 1}); emily.set('idle');
-  await T.glide(paul, seatX(3)/L.W, 0, 400, 'ease-out');
+  /* Пауль идёт к Хайке и спрашивает — так добавку получить можно */
+  paul.away = true; await T.glide(paul, (X0() + L.hE*1.13)/L.W, 0, 400, 'ease-out');
   await hsay(paul, 'p53_frage');
   await hsay(heike, 's53_fragst');
-  await serve(3, {c: 1}, cakes, '#ff9fbf'); paul.set('jump'); paul.hop(); T.hearts(paul, 2); await sleep(800); paul.set('idle');
+  await serve(3, {c: 1}, cakes, '#ff9fbf');
+  paul.away = false; await T.glide(paul, seatX(3)/L.W, 0, 450, 'ease-out'); paul.set('jump'); paul.hop(); T.hearts(paul, 2); await sleep(800); paul.set('idle');
   await T.bone(paul);
   for (const i of [0, 1, 3, 2]){ dish(i, {c: 0}); sfx.pop(); await sleep(260); }
-  emily.set('laugh'); await sleep(500); emily.set('idle');
+  joy(emily); await sleep(700); calm(emily);
   /* 5. Эмили опрокинула стакан */
-  const cup = cups[2].el; cup.style.transformOrigin = '15% 100%'; cup.style.transition = 'transform .3s ease-in'; cup.style.transform = 'rotate(-86deg)';
+  const cup = cups[2].el; cup.style.zIndex = 59; cup.style.transformOrigin = '15% 100%'; cup.style.transition = 'transform .3s ease-in'; cup.style.transform = 'rotate(-86deg)';
   sfx.bonk(); await sleep(300); sfx.noise(500, 900, .3);
   puddle.el.hidden = false; puddle.el.animate([{transform: 'scale(.15)'}, {transform: 'none'}], {duration: 900, easing: 'ease-out'});
   emily.set('surprised'); abiha.hop(); await play('n53_ups');
@@ -275,9 +285,9 @@ async function story(){
   for (let i = 1; i <= 3; i++){
     await T.tap([puddle], 'n53_wisch', 'r53_wisch');
     sfx.whoosh(); water.style.transform = `scale(${[0.68, 0.36, 0][i - 1]})`;
-    await lappen.el.animate([{transform: 'translateX(0)'}, {transform: `translateX(${-L.hE*0.2}px) rotate(-8deg)`}, {transform: `translateX(${L.hE*0.2}px) rotate(8deg)`}, {transform: 'translateX(0)'}], {duration: 600, easing: 'ease-in-out'}).finished.catch(() => {});
+    await lappen.el.animate([{transform: 'translateX(0)'}, {transform: `translateX(${-L.hE*0.42}px) rotate(-10deg)`}, {transform: `translateX(${-L.hE*0.1}px) rotate(6deg)`}, {transform: `translateX(${-L.hE*0.36}px) rotate(-8deg)`}, {transform: 'translateX(0)'}], {duration: 800, easing: 'ease-in-out'}).finished.catch(() => {});
   }
-  puddle.el.hidden = true; lappen.el.hidden = true; cup.style.transform = ''; sfx.ding();
+  puddle.el.hidden = true; lappen.el.hidden = true; cup.style.transform = ''; cup.style.zIndex = 56; sfx.ding();
   await hsay(abiha, 'b53_nicht_schlimm', 'peace'); T.hearts(abiha, 2);
   await T.bone(abiha);
   /* 6. сыты — убираем тарелки на тележку */
@@ -290,8 +300,8 @@ async function story(){
   for (const i of [1, 0, 3]){ spoons[i].el.hidden = true; await away(i); }
   await T.repeat('e53_lecker');
   await T.bone(emily);
-  kids().forEach(h => h.set('jump')); heike.set('wave'); await play('n53_ende');
-  kids().forEach(h => h.set('idle')); heike.set('idle');
+  kids().forEach(h => joy(h)); heike.set('wave'); await play('n53_ende');
+  kids().forEach(calm); heike.set('idle');
 }
 T.start(IMG.emily_wave[0], setup);
 setup();
