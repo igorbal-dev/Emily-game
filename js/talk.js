@@ -95,6 +95,9 @@ class THero {
     this.el.innerHTML = '<div class="body"><div class="shadow"></div></div>'; this.body = this.el.firstChild;
     this.imgs = {};
     for (const p of this.poses){ const key = this.key(p); if (!IMG[key]) continue; const im = new Image(); im.src = IMG[key][0]; im.alt = ''; im.hidden = p !== 'idle'; this.imgs[p] = im; this.body.appendChild(im); }
+    /* позы нарисованы в одном масштабе, но картинки разной ширины/высоты: широкая поза (машет, прыгает) не сжимается в рамке «стоит» */
+    if (o.fit !== false){ const [, w0, h0] = IMG[this.key('idle')] || []; if (w0) for (const [p, im] of Object.entries(this.imgs)){ const [, w, hh] = IMG[this.key(p)]; if (Math.abs(w/w0 - 1) < 0.03 && Math.abs(hh/h0 - 1) < 0.03) continue;
+      Object.assign(im.style, {width: (w/w0*100) + '%', height: (hh/h0*100) + '%', left: ((1 - w/w0)*50) + '%'}); } }
     this.el.style.zIndex = 40 + Math.round((1 - this.d)*10);
     stage.appendChild(this.el); this.place(); this.blink();
     this.el.addEventListener('pointerdown', e => { if (T.onTap(this.el)) e.preventDefault(); });
