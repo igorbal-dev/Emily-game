@@ -1,96 +1,6 @@
 [
   {
-    "file": "e45_stern__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich nehme den Stern.",
-    "audio_sec": 2.6,
-    "gen_sec": 42.2
-  },
-  {
-    "file": "r51_was__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Что нужно Эмили в дождь? Нажми!",
-    "audio_sec": 4.24,
-    "gen_sec": 44.2
-  },
-  {
-    "file": "e51_hoer__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Isabel, hör bitte auf. Ich werde nass!",
-    "audio_sec": 2.68,
-    "gen_sec": 33.0
-  },
-  {
-    "file": "r51_wurm__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Нажми на листик, а потом на траву!",
-    "audio_sec": 4.04,
-    "gen_sec": 43.5
-  },
-  {
-    "file": "e51_regenbogen__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Schau mal, ein Regenbogen!",
-    "audio_sec": 2.64,
-    "gen_sec": 32.7
-  },
-  {
-    "file": "s52_emily__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Und das große grüne Geschenk ist für dich, Emily!",
-    "audio_sec": 3.6,
-    "gen_sec": 39.5
-  },
-  {
-    "file": "n52_raten__A__narr.wav",
+    "file": "n51_was__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -100,12 +10,87 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Was ist wohl in Pauls Geschenk? Es ist rund. Tipp auf das richtige Bild!",
-    "audio_sec": 4.72,
-    "gen_sec": 48.4
+    "text": "Was braucht Emily im Regen? Tipp darauf!",
+    "audio_sec": 3.0,
+    "gen_sec": 39.7
   },
   {
-    "file": "b52_gefaellt__A__abiha2.wav",
+    "file": "e51_komm__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Komm unter meinen Schirm!",
+    "audio_sec": 1.72,
+    "gen_sec": 21.4
+  },
+  {
+    "file": "n51_blatt__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf das Blatt und dann auf das Gras!",
+    "audio_sec": 2.24,
+    "gen_sec": 23.6
+  },
+  {
+    "file": "r51_farbe__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Нажми на капельку нужного цвета!",
+    "audio_sec": 4.44,
+    "gen_sec": 34.8
+  },
+  {
+    "file": "s52_abiha__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das kleine grüne Geschenk ist für Abiha. Das ist von dir, Emily!",
+    "audio_sec": 5.32,
+    "gen_sec": 38.3
+  },
+  {
+    "file": "e52_klein__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Klein ist auch schön. Schau mal rein!",
+    "audio_sec": 2.84,
+    "gen_sec": 26.2
+  },
+  {
+    "file": "n52_baeh_nein__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -115,8 +100,113 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Oh, eine Schneekugel! Das gefällt mir!",
-    "audio_sec": 4.08,
-    "gen_sec": 43.2
+    "text": "Bäh sagen wir nicht, das macht traurig. Für ein Geschenk sagen wir Danke!",
+    "audio_sec": 4.84,
+    "gen_sec": 36.8
+  },
+  {
+    "file": "e46_bauen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wollen wir einen Schneemann bauen?",
+    "audio_sec": 3.04,
+    "gen_sec": 27.6
+  },
+  {
+    "file": "n46_ball__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Platsch! Isabel wirft Emily einen Schneeball ins Gesicht.",
+    "audio_sec": 4.4,
+    "gen_sec": 33.9
+  },
+  {
+    "file": "n46_paul__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Paul ist traurig. Er möchte auch mitspielen.",
+    "audio_sec": 3.8,
+    "gen_sec": 30.6
+  },
+  {
+    "file": "e46_fertig__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Unser Schneemann ist fertig!",
+    "audio_sec": 3.04,
+    "gen_sec": 26.8
+  },
+  {
+    "file": "e47_zuerst__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Du zuerst, dann ich.",
+    "audio_sec": 1.76,
+    "gen_sec": 21.1
+  },
+  {
+    "file": "i47_will__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich will aber auch fahren!",
+    "audio_sec": 2.24,
+    "gen_sec": 22.7
+  },
+  {
+    "file": "e47_naechstes__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nächstes Mal rufe ich: Bahn frei!",
+    "audio_sec": 3.36,
+    "gen_sec": 28.8
   }
 ]
