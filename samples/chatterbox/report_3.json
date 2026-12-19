@@ -12,7 +12,7 @@
     },
     "text": "Мама меряет температуру. Нажимай на градусник и считай до десяти!",
     "audio_sec": 5.76,
-    "gen_sec": 69.1
+    "gen_sec": 35.8
   },
   {
     "file": "n58_tuch__A__narr.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Und jetzt die Nase putzen! Tipp auf die Taschentücher!",
     "audio_sec": 3.64,
-    "gen_sec": 41.1
+    "gen_sec": 19.8
   },
   {
     "file": "e58_nah__A__emily2.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Mark, nicht so nah. Ich bin krank.",
     "audio_sec": 2.96,
-    "gen_sec": 35.9
+    "gen_sec": 17.7
   },
   {
     "file": "n58_ende__A__narr.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Super! Emily hat gesagt, was ihr wehtut. Sie hat in den Ellenbogen geniest und Mark nicht angesteckt.",
     "audio_sec": 5.96,
-    "gen_sec": 57.8
+    "gen_sec": 28.3
   },
   {
     "file": "e60_draengeln__A__emily2.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Paul, nicht drängeln!",
     "audio_sec": 2.72,
-    "gen_sec": 34.8
+    "gen_sec": 17.1
   },
   {
     "file": "n60_oma_danke__A__narr.wav",
@@ -87,7 +87,7 @@
     },
     "text": "Danke, wie nett!",
     "audio_sec": 2.0,
-    "gen_sec": 29.3
+    "gen_sec": 14.0
   },
   {
     "file": "n60_ende__A__narr.wav",
@@ -102,6 +102,96 @@
     },
     "text": "Super! Emily hat gesagt: Erst aussteigen lassen! Sie hat der Oma ihren Platz gegeben und sich gut festgehalten.",
     "audio_sec": 6.52,
-    "gen_sec": 62.7
+    "gen_sec": 30.5
+  },
+  {
+    "file": "e55_psst__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Psst! Ganz leise.",
+    "audio_sec": 2.28,
+    "gen_sec": 35.0
+  },
+  {
+    "file": "n55_renn__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily freut sich so! Sie rennt zum Vogelhaus. Oh nein! Alle Vögel fliegen weg.",
+    "audio_sec": 6.32,
+    "gen_sec": 28.5
+  },
+  {
+    "file": "e55_streuen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Willst du auch Futter streuen?",
+    "audio_sec": 2.48,
+    "gen_sec": 15.9
+  },
+  {
+    "file": "n56_offen__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Oh! Die Schlittschuhe sind noch offen. Das schafft Emily nicht allein.",
+    "audio_sec": 4.72,
+    "gen_sec": 23.2
+  },
+  {
+    "file": "e56_erst__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Erst du, dann ich. Eine Runde!",
+    "audio_sec": 2.6,
+    "gen_sec": 16.0
+  },
+  {
+    "file": "p56_okay__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Okay, okay. Ich fahre langsam.",
+    "audio_sec": 4.68,
+    "gen_sec": 23.1
   }
 ]
