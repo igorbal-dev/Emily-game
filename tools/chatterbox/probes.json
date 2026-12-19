@@ -7747,6 +7747,586 @@
    ],
    "voice": "narr",
    "text": "Super! Emily hat gesagt, wie es ihr geht, und sich entschuldigt. Ein Streit geht vorbei. Freundinnen bleiben Freundinnen!"
+  },
+  {
+   "id": "s45_backen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Heute backen wir Plätzchen! Wir stechen sie mit Formen aus."
+  },
+  {
+   "id": "n45_form",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Welche Form nimmt Emily? Hör gut zu und tipp auf die Form!"
+  },
+  {
+   "id": "r45_hoer",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Послушай и нажми на то, что назвали!"
+  },
+  {
+   "id": "n45_herz",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Das Herz!"
+  },
+  {
+   "id": "n45_stern",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Der Stern!"
+  },
+  {
+   "id": "n45_baum",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Der Tannenbaum!"
+  },
+  {
+   "id": "n45_paul",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Oh! Paul nimmt alle Formen. Aber Emily braucht den Stern."
+  },
+  {
+   "id": "e45_darf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, darf ich bitte den Stern haben?"
+  },
+  {
+   "id": "p45_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Nein! Ich brauche alle!"
+  },
+  {
+   "id": "e45_teilen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Das ist nicht fair! Wir teilen."
+  },
+  {
+   "id": "p45_okay",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Okay. Hier, der Stern."
+  },
+  {
+   "id": "e45_stern",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich nehme den Stern."
+  },
+  {
+   "id": "n45_mehr",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Das Blech ist noch nicht voll. Tipp auf die Formen und zähl mit!"
+  },
+  {
+   "id": "s45_ofen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Sieben Plätzchen! Das Blech ist voll. Ab in den Ofen!"
+  },
+  {
+   "id": "s45_heiss",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Vorsicht, heiß! Noch nicht anfassen!"
+  },
+  {
+   "id": "n45_opt_sofort",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily nimmt sofort ein Plätzchen."
+  },
+  {
+   "id": "n45_opt_warten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily wartet, bis die Plätzchen kalt sind."
+  },
+  {
+   "id": "e45_warten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Wir müssen warten."
+  },
+  {
+   "id": "n45_uhr",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf die Uhr und zähl bis zehn!"
+  },
+  {
+   "id": "n45_rot",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt kommen Streusel drauf. Zuerst die roten Streusel!"
+  },
+  {
+   "id": "n45_gruen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und jetzt die grünen Streusel!"
+  },
+  {
+   "id": "n45_ups",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily will Abiha die gelben Streusel geben. Ups! Die Dose fällt um!"
+  },
+  {
+   "id": "e45_absicht",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Entschuldigung, Abiha! Das war keine Absicht."
+  },
+  {
+   "id": "b45_schlimm",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Nicht schlimm! Hilfst du mir?"
+  },
+  {
+   "id": "n45_teilen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt teilen wir. Jedes Kind bekommt zwei Plätzchen. Tipp auf die Plätzchen!"
+  },
+  {
+   "id": "e45_fair",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Jeder bekommt zwei. Das ist fair!"
+  },
+  {
+   "id": "n45_eins",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Ein Plätzchen ist noch übrig. Für wen ist es?"
+  },
+  {
+   "id": "e45_heike",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Das ist für dich, Heike!"
+  },
+  {
+   "id": "s45_danke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Oh, danke schön! Mmm, lecker!"
+  },
+  {
+   "id": "n45_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat geteilt, gewartet und sich entschuldigt."
+  },
+  {
+   "id": "s48_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Heute schmücken wir den Weihnachtsbaum! Hier sind die Kugeln."
+  },
+  {
+   "id": "n48_rot",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Eine rote Kugel! Tipp auf die rote Kugel!"
+  },
+  {
+   "id": "r48_kugel",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Найди шарик нужного цвета и нажми на него!"
+  },
+  {
+   "id": "n48_oben",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Die Kugel kommt nach oben. Tipp oben auf den Baum!"
+  },
+  {
+   "id": "r48_wo",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Куда вешаем шарик? Послушай и нажми на это место на ёлке!"
+  },
+  {
+   "id": "e48_oben",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Die Kugel kommt nach oben."
+  },
+  {
+   "id": "n48_blau",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt eine blaue Kugel! Die kommt nach unten."
+  },
+  {
+   "id": "n48_gelb",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und eine gelbe Kugel! Die kommt in die Mitte."
+  },
+  {
+   "id": "p48_kaputt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Oh nein! Die Kugel ist kaputt! Das wollte ich nicht!"
+  },
+  {
+   "id": "i48_immer",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Paul macht immer alles kaputt!"
+  },
+  {
+   "id": "n48_opt_schimpfen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily schimpft auch mit Paul."
+  },
+  {
+   "id": "n48_opt_troesten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily tröstet Paul."
+  },
+  {
+   "id": "n48_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Paul ist schon traurig. Das war keine Absicht. Noch mal!"
+  },
+  {
+   "id": "e48_absicht",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Isabel, das war keine Absicht."
+  },
+  {
+   "id": "e48_schlimm",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nicht schlimm, Paul. Das kann passieren."
+  },
+  {
+   "id": "n48_scherben",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Vorsicht, Scherben! Nicht anfassen! Wir rufen Heike. Tipp auf Heike!"
+  },
+  {
+   "id": "r48_heike",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Осколки руками не трогаем! Позови Хайке — нажми на неё!"
+  },
+  {
+   "id": "e48_heike",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Heike, eine Kugel ist kaputt!"
+  },
+  {
+   "id": "s48_fegen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Danke, Emily! Ich fege die Scherben weg."
+  },
+  {
+   "id": "n48_zaehl",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Wie viele Kugeln hängen am Baum? Tipp auf die Kugeln und zähl mit!"
+  },
+  {
+   "id": "e48_hochheben",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Heike, kannst du mich bitte hochheben?"
+  },
+  {
+   "id": "i48_stern",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Ich will auch den Stern aufhängen!"
+  },
+  {
+   "id": "e48_vorschlag",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich hänge den Stern auf, und du machst das Licht an. Okay?"
+  },
+  {
+   "id": "i48_okay",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Okay! Abgemacht!"
+  },
+  {
+   "id": "s48_hopp",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Na klar! Hopp! Jetzt häng den Stern auf!"
+  },
+  {
+   "id": "s48_lied",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "O Tannenbaum, o Tannenbaum, wie grün sind deine Blätter!"
+  },
+  {
+   "id": "e48_frohe",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Frohe Weihnachten!"
+  },
+  {
+   "id": "n48_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat Paul getröstet und Heike gerufen. Und mit Isabel hat sie eine gute Lösung gefunden."
   }
  ]
 }
