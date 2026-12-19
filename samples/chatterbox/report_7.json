@@ -12,7 +12,7 @@
     },
     "text": "Tipp auf die Decke! Dann wird Emily schön warm.",
     "audio_sec": 3.92,
-    "gen_sec": 32.8
+    "gen_sec": 57.0
   },
   {
     "file": "e58_do__A__emily2.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Donnerstag!",
     "audio_sec": 0.84,
-    "gen_sec": 12.7
+    "gen_sec": 22.1
   },
   {
     "file": "n58_theo__A__narr.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Theo bringt Emily seine Spielsachen. Tipp auf Theo und zähl!",
     "audio_sec": 4.64,
-    "gen_sec": 27.2
+    "gen_sec": 48.5
   },
   {
     "file": "r60_bus__A__narr_ru.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Нажми на автобус! Какой у него номер?",
     "audio_sec": 3.96,
-    "gen_sec": 24.2
+    "gen_sec": 43.7
   },
   {
     "file": "n60_halt__A__narr.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Der Bus hält. Tipp auf das Schild und zähl!",
     "audio_sec": 3.48,
-    "gen_sec": 22.2
+    "gen_sec": 40.0
   },
   {
     "file": "s60_knopf__A__heike.wav",
@@ -87,6 +87,111 @@
     },
     "text": "Die nächste Haltestelle ist unsere. Emily, drück bitte auf den Stopp-Knopf!",
     "audio_sec": 4.64,
-    "gen_sec": 27.5
+    "gen_sec": 48.0
+  },
+  {
+    "file": "e55_koerner__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich streue Körner ins Vogelhaus.",
+    "audio_sec": 2.24,
+    "gen_sec": 31.3
+  },
+  {
+    "file": "n55_rot__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das Rotkehlchen hat eine rote Brust. Wo ist das Rotkehlchen?",
+    "audio_sec": 4.88,
+    "gen_sec": 50.2
+  },
+  {
+    "file": "p55_ball__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Hihi! Ich werfe einen Schneeball nach den Vögeln!",
+    "audio_sec": 5.32,
+    "gen_sec": 53.9
+  },
+  {
+    "file": "n55_ende__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily war leise, hat die Vögel beschützt und Paul zum Füttern eingeladen.",
+    "audio_sec": 5.52,
+    "gen_sec": 54.7
+  },
+  {
+    "file": "s56_pinguin__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Schaut mal, ein Pinguin! Der hilft beim Fahren.",
+    "audio_sec": 3.8,
+    "gen_sec": 41.7
+  },
+  {
+    "file": "n56_hoch__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf Abiha und hilf ihr hoch!",
+    "audio_sec": 2.24,
+    "gen_sec": 31.4
+  },
+  {
+    "file": "e56_allein__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich kann schon allein fahren!",
+    "audio_sec": 3.0,
+    "gen_sec": 114.9
   }
 ]
