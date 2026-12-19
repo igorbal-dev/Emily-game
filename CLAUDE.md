@@ -101,7 +101,10 @@
   - Эмоции: `paul_/isabel_{angry,cry,pull,give,sorry,laugh,back,freeze}`, `isabel_{offended,scared}`, `emily_{stopp,hips,sorry,cry,stick,ballet,think,cold}_shoes` (+ `emily_cry/sorry/think` без суффикса — та же картинка).
   - Зимний наряд `outfit: 'win'`: `emily_*_win` (idle, blink, mouth1, mouth2, talk, wave, walk, run, jump, stopp, sit), `paul_/isabel_{idle,talk,wave,walk}_win`, `sommer_{idle,talk,wave,crouch}_win` (Хайке в пальто). Нет позы в `win` — js/talk.js показывает «стоит» зимой (не комнатную). Абиха зимой — прежний `out`, картинки новые (idle, wave, run, jump, sit, push, crouch, walk, blink, mouth1, mouth2); `tools/abiha_game.py` больше не запускать — он перезапишет `_out` старыми.
   - js/firm.js: шаг 3 — поза `stopp`, шаг 2 — `hips`, если они есть в poses героя.
-  - Эмоций в зимней одежде нет (злится/плачет/извиняется в `win`), нет `isabel_sit_win` — в 46, 47, 51 заглушки помечены `/*STUB*/`. Если Игорь захочет — следующий лист в Gemini.
+  - Вторая волна (19.12 днём, ещё 7 листов): `paul_{angry,cry,sorry,laugh,sit}_win`, `isabel_{angry,laugh,sorry,throw,sit}_win`, `emily_{hurt,sorry,hips,cry,give,cold,reach,laugh}_win`,
+    `emily_{give,sad,laugh,walk,crouch,reach,comfort,sit}_shoes` (sit — на стульчике), `abiha_{cry,sad,sorry,offended}`, `abiha_{cold,cry,sorry,angry}_out`,
+    `sommer_{warn,sweep,crouch,back,lift,clap,give,think}` (sweep — с веником), `paul_/isabel_{walk,sit,crouch}` (sit — на стульчике), `paul_carry`, `isabel_press`, `emily_{cry,sorry,stopp,hips,give,think}_out`.
+    Заглушки в 45–52 заменены. Чего ещё нет: Абиха сидит на стульчике, Марк — эмоции.
 - **Проверка на Маке:** порт 8765 занят другим проектом — наш сервер `python3 -m http.server 8766`, автопроход `BASE=http://localhost:8766/ DEV=1 SPEED=3 W=844 H=390 node tools/autoplay.js 45 m6`. На Маке настоящий микрофон в безголовом Chromium зависает — в autoplay искусственный (FAKEMIC). Playwright: `npm i playwright --no-save && npx playwright install chromium`.
 - Куклы на скелете — Игорю не понравились, отложены (ветка `claude/emily-godot-rig` не используется).
 - **Опубликовано 19.12** (уровни 43–54, мини-игры 6–7, картинки Gemini). Сайт ≈760 МБ из ~1000: при следующей публикации перевалит за 800 — сначала спросить Игоря, какие старые vN удалить (сейчас v7–v13).

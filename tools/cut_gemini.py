@@ -32,6 +32,7 @@ SHEETS = {
     'heike_more': (4, 2, ['warn', 'sweep', 'crouch', 'back', 'lift', 'clap', 'give', 'think']),
     'kids_kita': (4, 2, ['paul_carry', 'paul_walk', 'paul_sit', 'paul_crouch', 'isabel_press', 'isabel_walk', 'isabel_sit', 'isabel_crouch']),
     'emily_out_more': (3, 2, ['cry', 'sorry', 'stopp', 'hips', 'give', 'think']),
+    'abiha_more': (4, 2, ['sitchair', 'give', 'comfort', 'think2', 'stopp', 'hips', 'reach', 'crouch']),
     'abiha_winter': (4, 2, ['idle', 'wave', 'run', 'jump', 'sit', 'push', 'crouch', 'walk']),
 }
 

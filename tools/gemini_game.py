@@ -53,6 +53,7 @@ SETS = {
     'heike_more': [('sommer', 'sommer', 'warn', 1.0, {p: f'sommer_{p}' for p in ['warn', 'sweep', 'crouch', 'back', 'lift', 'clap', 'give', 'think']})],
     'kids_kita': [('paul', 'paul', 'paul_carry', 1.0, {f'paul_{p}': f'paul_{p}' for p in ['carry', 'walk', 'sit', 'crouch']}),
                   ('isabel', 'isabel', 'isabel_walk', 1.02, {f'isabel_{p}': f'isabel_{p}' for p in ['press', 'walk', 'sit', 'crouch']})],
+    'abiha_more': [('abiha', 'abiha_in', 'hips', 1.0, {'sitchair': 'abiha_sitchair', 'give': 'abiha_give', 'comfort': 'abiha_comfort', 'think2': 'abiha_think2', 'stopp': 'abiha_stopp', 'hips': 'abiha_hips', 'reach': 'abiha_reach', 'crouch': 'abiha_crouch'})],
     'emily_out_more': [('emily', 'emily_out', 'hips', 1.0, {p: f'emily_{p}_out' for p in ['cry', 'sorry', 'stopp', 'hips', 'give', 'think']})],
     'abiha_winter': [('abiha', 'abiha_out', 'idle', 1.0, {p: f'abiha_{p}_out' for p in
                       ['wave', 'run', 'jump', 'sit', 'push', 'crouch', 'walk']})],
