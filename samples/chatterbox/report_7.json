@@ -1,6 +1,6 @@
 [
   {
-    "file": "n58_decke__A__narr.wav",
+    "file": "n55_spatz__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -10,12 +10,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Tipp auf die Decke! Dann wird Emily schön warm.",
-    "audio_sec": 3.92,
-    "gen_sec": 57.0
+    "text": "Der Spatz ist klein und braun. Wo ist der Spatz?",
+    "audio_sec": 3.32,
+    "gen_sec": 28.8
   },
   {
-    "file": "e58_do__A__emily2.wav",
+    "file": "e55_nicht__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -25,27 +25,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Donnerstag!",
-    "audio_sec": 0.84,
-    "gen_sec": 22.1
+    "text": "Paul, bitte nicht! Die Vögel haben Angst.",
+    "audio_sec": 2.68,
+    "gen_sec": 17.0
   },
   {
-    "file": "n58_theo__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Theo bringt Emily seine Spielsachen. Tipp auf Theo und zähl!",
-    "audio_sec": 4.64,
-    "gen_sec": 48.5
-  },
-  {
-    "file": "r60_bus__A__narr_ru.wav",
+    "file": "r56_rosa__A__narr_ru.wav",
     "model": "mtl",
     "lang": "ru",
     "preset": "A",
@@ -55,12 +40,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Нажми на автобус! Какой у него номер?",
-    "audio_sec": 3.96,
-    "gen_sec": 43.7
+    "text": "Коньки Эмили — розовые. Нажми на них!",
+    "audio_sec": 4.72,
+    "gen_sec": 24.0
   },
   {
-    "file": "n60_halt__A__narr.wav",
+    "file": "b56_hilfe__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Hilfe! Ich komme nicht hoch!",
+    "audio_sec": 2.4,
+    "gen_sec": 15.9
+  },
+  {
+    "file": "n56_allein__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -70,87 +70,42 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Der Bus hält. Tipp auf das Schild und zähl!",
-    "audio_sec": 3.48,
-    "gen_sec": 40.0
+    "text": "Tipp auf Emily! Sie fährt eine Runde ganz allein.",
+    "audio_sec": 3.56,
+    "gen_sec": 20.2
   },
   {
-    "file": "s60_knopf__A__heike.wav",
+    "file": "r57_tipp__A__narr_ru.wav",
     "model": "mtl",
-    "lang": "de",
+    "lang": "ru",
     "preset": "A",
-    "voice": "heike",
+    "voice": "narr_ru",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Die nächste Haltestelle ist unsere. Emily, drück bitte auf den Stopp-Knopf!",
-    "audio_sec": 4.64,
-    "gen_sec": 48.0
+    "text": "Что нужно для этого костюма? Найди в сундуке и нажми!",
+    "audio_sec": 5.08,
+    "gen_sec": 25.2
   },
   {
-    "file": "e55_koerner__A__emily2.wav",
+    "file": "r57_farbe__A__narr_ru.wav",
     "model": "mtl",
-    "lang": "de",
+    "lang": "ru",
     "preset": "A",
-    "voice": "heike",
+    "voice": "narr_ru",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich streue Körner ins Vogelhaus.",
-    "audio_sec": 2.24,
-    "gen_sec": 31.3
-  },
-  {
-    "file": "n55_rot__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das Rotkehlchen hat eine rote Brust. Wo ist das Rotkehlchen?",
+    "text": "Какой цвет назвали? Нажми на серпантин этого цвета!",
     "audio_sec": 4.88,
-    "gen_sec": 50.2
+    "gen_sec": 24.6
   },
   {
-    "file": "p55_ball__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Hihi! Ich werfe einen Schneeball nach den Vögeln!",
-    "audio_sec": 5.32,
-    "gen_sec": 53.9
-  },
-  {
-    "file": "n55_ende__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Super! Emily war leise, hat die Vögel beschützt und Paul zum Füttern eingeladen.",
-    "audio_sec": 5.52,
-    "gen_sec": 54.7
-  },
-  {
-    "file": "s56_pinguin__A__heike.wav",
+    "file": "s57_berliner__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -160,12 +115,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Schaut mal, ein Pinguin! Der hilft beim Fahren.",
-    "audio_sec": 3.8,
-    "gen_sec": 41.7
+    "text": "Schaut mal, ich habe Pfannkuchen mitgebracht! Emily, zählst du sie?",
+    "audio_sec": 5.28,
+    "gen_sec": 25.7
   },
   {
-    "file": "n56_hoch__A__narr.wav",
+    "file": "s59_leise__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Psst! In der Bücherei sprechen wir leise. Sagt es mal ganz leise!",
+    "audio_sec": 5.08,
+    "gen_sec": 24.4
+  },
+  {
+    "file": "n59_opt_zusammen__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -175,12 +145,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Tipp auf Abiha und hilf ihr hoch!",
-    "audio_sec": 2.24,
-    "gen_sec": 31.4
+    "text": "Emily fragt: Wollen wir zusammen lesen?",
+    "audio_sec": 3.08,
+    "gen_sec": 18.2
   },
   {
-    "file": "e56_allein__A__emily2.wav",
+    "file": "r59_kiste__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Посмотри на картинку на книжке и нажми на ящик с такой же картинкой!",
+    "audio_sec": 5.24,
+    "gen_sec": 26.4
+  },
+  {
+    "file": "e59_mark__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -190,8 +175,8 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich kann schon allein fahren!",
+    "text": "Komm, Mark! Wir lesen zusammen.",
     "audio_sec": 3.0,
-    "gen_sec": 114.9
+    "gen_sec": 83.8
   }
 ]
