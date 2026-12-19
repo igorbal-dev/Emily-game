@@ -12,7 +12,7 @@
     },
     "text": "Mein Schal.",
     "audio_sec": 1.12,
-    "gen_sec": 33.7
+    "gen_sec": 35.9
   },
   {
     "file": "e43_doch__A__emily2.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Doch, Paul! Schau, da ist mein Zeichen!",
     "audio_sec": 3.4,
-    "gen_sec": 40.4
+    "gen_sec": 40.3
   },
   {
     "file": "n43_schwer__A__narr.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Oh! Den zweiten Handschuh schafft Emily nicht allein. Sie braucht Hilfe.",
     "audio_sec": 4.72,
-    "gen_sec": 50.5
+    "gen_sec": 49.4
   },
   {
     "file": "n44_fuenf__A__narr.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Nein, Paul! Du warst gestern dran. Heute bin ich dran.",
     "audio_sec": 4.48,
-    "gen_sec": 49.0
+    "gen_sec": 48.2
   },
   {
     "file": "n44_lachen_nein__A__narr.wav",
@@ -87,7 +87,7 @@
     },
     "text": "Auslachen tut weh. Das macht Emily nicht.",
     "audio_sec": 3.72,
-    "gen_sec": 43.4
+    "gen_sec": 42.0
   },
   {
     "file": "s44_gedicht__A__heike.wav",
@@ -102,7 +102,7 @@
     },
     "text": "Advent, Advent, ein Lichtlein brennt. Erst eins, dann zwei, dann drei, dann vier, dann steht das Christkind vor der Tür.",
     "audio_sec": 9.64,
-    "gen_sec": 91.5
+    "gen_sec": 85.5
   },
   {
     "file": "n49_lauf__A__narr.wav",
@@ -117,7 +117,7 @@
     },
     "text": "Paul kommt! Lauf schnell zum Baum! Tipp auf den Baum!",
     "audio_sec": 3.84,
-    "gen_sec": 44.1
+    "gen_sec": 42.8
   },
   {
     "file": "e49_dubist__A__emily2.wav",
@@ -132,7 +132,7 @@
     },
     "text": "Du bist!",
     "audio_sec": 0.88,
-    "gen_sec": 20.7
+    "gen_sec": 21.5
   },
   {
     "file": "e49_doch__A__emily2.wav",
@@ -147,7 +147,7 @@
     },
     "text": "Doch, Isabel. Ich habe es gesehen.",
     "audio_sec": 3.72,
-    "gen_sec": 101.6
+    "gen_sec": 95.7
   },
   {
     "file": "n50_intro__A__narr.wav",
@@ -162,7 +162,7 @@
     },
     "text": "In der Turnhalle. Heike hat einen Hindernislauf aufgebaut.",
     "audio_sec": 4.88,
-    "gen_sec": 54.2
+    "gen_sec": 50.2
   },
   {
     "file": "s50_anstellen__A__heike.wav",
@@ -177,7 +177,7 @@
     },
     "text": "Jetzt alle zusammen! Bitte hinten anstellen!",
     "audio_sec": 3.84,
-    "gen_sec": 44.7
+    "gen_sec": 42.7
   },
   {
     "file": "e50_schaffst__A__emily2.wav",
@@ -207,7 +207,7 @@
     },
     "text": "Hilfe! Hier ist es so dunkel! Ich habe Angst!",
     "audio_sec": 3.96,
-    "gen_sec": 45.6
+    "gen_sec": 44.3
   },
   {
     "file": "n6_kein__A__narr.wav",
@@ -222,7 +222,7 @@
     },
     "text": "Kein Paar. Such weiter!",
     "audio_sec": 3.0,
-    "gen_sec": 37.4
+    "gen_sec": 37.0
   },
   {
     "file": "n6_katze__A__narr.wav",
@@ -237,7 +237,7 @@
     },
     "text": "die Katze",
     "audio_sec": 1.72,
-    "gen_sec": 105.0
+    "gen_sec": 104.5
   },
   {
     "file": "n6_schal__A__narr.wav",
@@ -252,7 +252,7 @@
     },
     "text": "der Schal",
     "audio_sec": 1.0,
-    "gen_sec": 21.7
+    "gen_sec": 23.2
   },
   {
     "file": "n6_teddy__A__narr.wav",
@@ -267,7 +267,7 @@
     },
     "text": "der Teddy",
     "audio_sec": 1.44,
-    "gen_sec": 25.0
+    "gen_sec": 26.0
   },
   {
     "file": "n7_ende__A__narr.wav",
@@ -282,6 +282,111 @@
     },
     "text": "Alle Briefe sind da! Toll gemacht!",
     "audio_sec": 4.28,
-    "gen_sec": 48.3
+    "gen_sec": 46.4
+  },
+  {
+    "file": "s53_brokkoli__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Möchtest du auch Brokkoli?",
+    "audio_sec": 2.84,
+    "gen_sec": 35.8
+  },
+  {
+    "file": "s53_gern__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Na klar! Hier, bitte.",
+    "audio_sec": 3.08,
+    "gen_sec": 36.7
+  },
+  {
+    "file": "e53_lappen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Oh! Entschuldigung. Ich hole einen Lappen.",
+    "audio_sec": 4.12,
+    "gen_sec": 46.8
+  },
+  {
+    "file": "n54_intro__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily und Abiha sind beste Freundinnen. Heute malen sie zusammen ein großes Bild.",
+    "audio_sec": 5.88,
+    "gen_sec": 58.8
+  },
+  {
+    "file": "b54_freundin__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Du bist nicht mehr meine Freundin!",
+    "audio_sec": 2.48,
+    "gen_sec": 33.2
+  },
+  {
+    "file": "i54_komm__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Komm, spiel mit mir! Abiha ist doof.",
+    "audio_sec": 3.2,
+    "gen_sec": 39.0
+  },
+  {
+    "file": "n54_opt_allein__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily nimmt den Stift ganz für sich.",
+    "audio_sec": 2.64,
+    "gen_sec": 34.6
   }
 ]
