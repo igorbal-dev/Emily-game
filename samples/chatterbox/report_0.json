@@ -1,81 +1,6 @@
 [
   {
-    "file": "n45_herz__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das Herz!",
-    "audio_sec": 0.96,
-    "gen_sec": 19.8
-  },
-  {
-    "file": "n51_was__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Was braucht Emily im Regen? Tipp darauf!",
-    "audio_sec": 3.0,
-    "gen_sec": 17.9
-  },
-  {
-    "file": "e51_komm__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Komm unter meinen Schirm!",
-    "audio_sec": 1.72,
-    "gen_sec": 13.5
-  },
-  {
-    "file": "n51_blatt__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Tipp auf das Blatt und dann auf das Gras!",
-    "audio_sec": 2.24,
-    "gen_sec": 15.1
-  },
-  {
-    "file": "r51_farbe__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Нажми на капельку нужного цвета!",
-    "audio_sec": 4.44,
-    "gen_sec": 22.5
-  },
-  {
-    "file": "s52_abiha__A__heike.wav",
+    "file": "s51_anziehen__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -85,12 +10,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Das kleine grüne Geschenk ist für Abiha. Das ist von dir, Emily!",
-    "audio_sec": 5.32,
-    "gen_sec": 25.3
+    "text": "Es regnet! Wir gehen trotzdem raus. Zieht eure Gummistiefel und Regenjacken an!",
+    "audio_sec": 5.92,
+    "gen_sec": 70.2
   },
   {
-    "file": "e52_klein__A__emily2.wav",
+    "file": "b51_nass__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Brr! Ich habe keinen Schirm. Ich werde ganz nass!",
+    "audio_sec": 5.04,
+    "gen_sec": 52.3
+  },
+  {
+    "file": "e51_gras__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -100,12 +40,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Klein ist auch schön. Schau mal rein!",
-    "audio_sec": 2.84,
-    "gen_sec": 17.7
+    "text": "Wir bringen ihn ins Gras.",
+    "audio_sec": 1.44,
+    "gen_sec": 24.8
   },
   {
-    "file": "n52_baeh_nein__A__narr.wav",
+    "file": "n51_blau__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -115,8 +55,158 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Bäh sagen wir nicht, das macht traurig. Für ein Geschenk sagen wir Danke!",
-    "audio_sec": 4.84,
-    "gen_sec": 24.6
+    "text": "Tipp auf den blauen Tropfen!",
+    "audio_sec": 2.24,
+    "gen_sec": 30.9
+  },
+  {
+    "file": "s52_isabel__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das kleine rote Geschenk ist für Isabel.",
+    "audio_sec": 3.36,
+    "gen_sec": 38.9
+  },
+  {
+    "file": "i52_unfair__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das ist unfair! Paul hat ein größeres!",
+    "audio_sec": 2.96,
+    "gen_sec": 35.4
+  },
+  {
+    "file": "n52_opt_danke__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily sagt: Danke schön!",
+    "audio_sec": 2.56,
+    "gen_sec": 32.9
+  },
+  {
+    "file": "n46_intro__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Es schneit! Der Hof der Kita ist ganz weiß.",
+    "audio_sec": 3.76,
+    "gen_sec": 41.5
+  },
+  {
+    "file": "n46_steine__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Der Schneemann braucht Knöpfe. Tipp auf die Steine und zähl mit!",
+    "audio_sec": 4.08,
+    "gen_sec": 44.1
+  },
+  {
+    "file": "e46_nein__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein, Paul! Wir haben ihn zusammen gebaut.",
+    "audio_sec": 3.4,
+    "gen_sec": 39.5
+  },
+  {
+    "file": "b46_danke__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nicht schlimm! Setz ihm den Hut wieder auf!",
+    "audio_sec": 2.84,
+    "gen_sec": 35.3
+  },
+  {
+    "file": "b47_wer__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wir sind oben! Wer fährt zuerst?",
+    "audio_sec": 2.52,
+    "gen_sec": 32.8
+  },
+  {
+    "file": "e47_unser__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Isabel, das ist unser Schlitten.",
+    "audio_sec": 4.08,
+    "gen_sec": 44.9
+  },
+  {
+    "file": "p47_gut__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein, alles gut.",
+    "audio_sec": 1.92,
+    "gen_sec": 28.3
   }
 ]
