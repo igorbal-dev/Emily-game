@@ -1,50 +1,5 @@
 [
   {
-    "file": "n45_herz__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das Herz!",
-    "audio_sec": 0.96,
-    "gen_sec": 30.3
-  },
-  {
-    "file": "e45_stern__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich nehme den Stern.",
-    "audio_sec": 2.6,
-    "gen_sec": 32.4
-  },
-  {
-    "file": "n45_rot__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Jetzt kommen Streusel drauf. Zuerst die roten Streusel!",
-    "audio_sec": 4.0,
-    "gen_sec": 43.1
-  },
-  {
     "file": "e45_heike__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
@@ -57,10 +12,10 @@
     },
     "text": "Das ist für dich, Heike!",
     "audio_sec": 1.56,
-    "gen_sec": 24.9
+    "gen_sec": 22.3
   },
   {
-    "file": "e48_oben__A__emily2.wav",
+    "file": "e51_stiefel__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -70,12 +25,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Die Kugel kommt nach oben.",
-    "audio_sec": 5.52,
-    "gen_sec": 196.5
+    "text": "Ich brauche Gummistiefel.",
+    "audio_sec": 2.28,
+    "gen_sec": 15.5
   },
   {
-    "file": "e48_absicht__A__emily2.wav",
+    "file": "e51_nicht__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -85,23 +40,83 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Isabel, das war keine Absicht.",
-    "audio_sec": 4.08,
-    "gen_sec": 104.9
+    "text": "Nein! Ich will das nicht. Spritz mich nicht nass!",
+    "audio_sec": 3.72,
+    "gen_sec": 20.4
   },
   {
-    "file": "i48_stern__A__isabel.wav",
+    "file": "n51_sonne__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "isabel",
+    "voice": "narr",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich will auch den Stern aufhängen!",
-    "audio_sec": 2.96,
-    "gen_sec": 34.9
+    "text": "Der Regen hört auf. Die Sonne kommt raus!",
+    "audio_sec": 3.08,
+    "gen_sec": 18.2
+  },
+  {
+    "file": "n52_intro__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Heute ist Wichteln in der Kita! Jedes Kind hat ein kleines Geschenk mitgebracht. Emily hilft beim Verteilen.",
+    "audio_sec": 7.08,
+    "gen_sec": 32.4
+  },
+  {
+    "file": "p52_was__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Was ist denn da drin? Ich mach mal auf!",
+    "audio_sec": 2.56,
+    "gen_sec": 16.7
+  },
+  {
+    "file": "e52_ball__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich glaube, das ist ein Ball!",
+    "audio_sec": 1.88,
+    "gen_sec": 14.0
+  },
+  {
+    "file": "n52_sticker__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wie viele Sticker sind es? Tipp und zähl!",
+    "audio_sec": 3.4,
+    "gen_sec": 19.4
   }
 ]
