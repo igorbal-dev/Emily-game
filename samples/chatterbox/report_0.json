@@ -12,7 +12,7 @@
     },
     "text": "Es ist Winter. Die Kinder sind in der Garderobe.",
     "audio_sec": 3.92,
-    "gen_sec": 56.9
+    "gen_sec": 33.4
   },
   {
     "file": "n43_muetze__A__narr.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Und die Mütze? Emilys Mütze ist rosa. Wo ist sie? Tipp darauf!",
     "audio_sec": 5.4,
-    "gen_sec": 55.6
+    "gen_sec": 29.6
   },
   {
     "file": "e43_kein__A__emily2.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Kein Problem! Hier ist deine Mütze.",
     "audio_sec": 3.76,
-    "gen_sec": 43.3
+    "gen_sec": 23.6
   },
   {
     "file": "b43_klar__A__abiha2.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Na klar! Gib mir deine Hand.",
     "audio_sec": 2.52,
-    "gen_sec": 34.6
+    "gen_sec": 18.6
   },
   {
     "file": "r44_zahl__A__narr_ru.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Найди это число на мешочке и нажми!",
     "audio_sec": 4.64,
-    "gen_sec": 50.9
+    "gen_sec": 28.1
   },
   {
     "file": "n44_auf__A__narr.wav",
@@ -87,7 +87,7 @@
     },
     "text": "Jetzt mach das Säckchen auf! Tipp auf die Achtzehn!",
     "audio_sec": 3.6,
-    "gen_sec": 41.9
+    "gen_sec": 22.5
   },
   {
     "file": "e44_morgen__A__emily2.wav",
@@ -102,7 +102,7 @@
     },
     "text": "Morgen bist du dran, Isabel!",
     "audio_sec": 2.64,
-    "gen_sec": 34.8
+    "gen_sec": 18.8
   },
   {
     "file": "n49_intro__A__narr.wav",
@@ -117,7 +117,7 @@
     },
     "text": "Auf dem Hof der Kita. Die Kinder spielen Fangen. Wer fängt?",
     "audio_sec": 4.04,
-    "gen_sec": 45.8
+    "gen_sec": 24.8
   },
   {
     "file": "n49_baum__A__narr.wav",
@@ -132,7 +132,7 @@
     },
     "text": "Am Baum ist man frei. Aber nur kurz! Tipp auf den Baum und zähl bis fünf!",
     "audio_sec": 4.48,
-    "gen_sec": 48.7
+    "gen_sec": 27.0
   },
   {
     "file": "p49_keine__A__paul.wav",
@@ -147,7 +147,7 @@
     },
     "text": "Keine Pause! Ich krieg dich!",
     "audio_sec": 2.6,
-    "gen_sec": 34.7
+    "gen_sec": 18.9
   },
   {
     "file": "e49_wieder__A__emily2.wav",
@@ -162,7 +162,7 @@
     },
     "text": "Ich spiele wieder mit!",
     "audio_sec": 1.72,
-    "gen_sec": 28.3
+    "gen_sec": 16.2
   },
   {
     "file": "s50_tunnel__A__heike.wav",
@@ -177,7 +177,7 @@
     },
     "text": "Dann durch den Tunnel!",
     "audio_sec": 2.72,
-    "gen_sec": 34.9
+    "gen_sec": 19.6
   },
   {
     "file": "e50_anstellen__A__emily2.wav",
@@ -192,7 +192,7 @@
     },
     "text": "Paul, hinten anstellen, bitte.",
     "audio_sec": 2.64,
-    "gen_sec": 34.8
+    "gen_sec": 18.9
   },
   {
     "file": "n50_schritt__A__narr.wav",
@@ -207,7 +207,7 @@
     },
     "text": "Tipp auf Abiha! Schritt für Schritt.",
     "audio_sec": 3.16,
-    "gen_sec": 38.7
+    "gen_sec": 22.0
   },
   {
     "file": "e50_auch__A__emily2.wav",
@@ -222,7 +222,7 @@
     },
     "text": "Du schaffst das auch, Paul!",
     "audio_sec": 1.6,
-    "gen_sec": 27.6
+    "gen_sec": 15.7
   },
   {
     "file": "r6_sag__A__narr_ru.wav",
@@ -237,7 +237,7 @@
     },
     "text": "Повтори слово вслух!",
     "audio_sec": 2.72,
-    "gen_sec": 35.3
+    "gen_sec": 19.2
   },
   {
     "file": "n6_maus__A__narr.wav",
@@ -252,7 +252,7 @@
     },
     "text": "die Maus",
     "audio_sec": 1.44,
-    "gen_sec": 26.6
+    "gen_sec": 14.8
   },
   {
     "file": "n6_stiefel__A__narr.wav",
@@ -267,7 +267,7 @@
     },
     "text": "der Stiefel",
     "audio_sec": 2.04,
-    "gen_sec": 31.0
+    "gen_sec": 17.2
   },
   {
     "file": "n6_roller__A__narr.wav",
@@ -282,6 +282,126 @@
     },
     "text": "der Roller",
     "audio_sec": 1.72,
-    "gen_sec": 28.3
+    "gen_sec": 15.4
+  },
+  {
+    "file": "s53_teller__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Jeder bekommt einen Teller und einen Löffel.",
+    "audio_sec": 3.72,
+    "gen_sec": 22.8
+  },
+  {
+    "file": "n53_opt_danke__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily sagt: Nein, danke.",
+    "audio_sec": 2.36,
+    "gen_sec": 18.3
+  },
+  {
+    "file": "e53_mein__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Paul, das ist mein Nachtisch.",
+    "audio_sec": 3.52,
+    "gen_sec": 22.8
+  },
+  {
+    "file": "r53_wisch__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Вытри воду! Нажимай на лужу!",
+    "audio_sec": 3.28,
+    "gen_sec": 22.0
+  },
+  {
+    "file": "r54_gelb__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Нажми на жёлтый карандаш!",
+    "audio_sec": 3.28,
+    "gen_sec": 21.4
+  },
+  {
+    "file": "n54_opt_sagen__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily sagt, wie es ihr geht.",
+    "audio_sec": 3.16,
+    "gen_sec": 20.8
+  },
+  {
+    "file": "i54_okay__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ach so. Okay!",
+    "audio_sec": 1.64,
+    "gen_sec": 16.1
+  },
+  {
+    "file": "e54_abwechseln__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wir wechseln uns ab. Erst du, dann ich.",
+    "audio_sec": 2.8,
+    "gen_sec": 19.9
   }
 ]
