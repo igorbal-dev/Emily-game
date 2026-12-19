@@ -1,6 +1,6 @@
 [
   {
-    "file": "n45_rot__A__narr.wav",
+    "file": "r51_was__A__narr_ru.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -10,102 +10,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Jetzt kommen Streusel drauf. Zuerst die roten Streusel!",
-    "audio_sec": 4.0,
-    "gen_sec": 43.2
+    "text": "Что нужно Эмили в дождь? Нажми!",
+    "audio_sec": 4.24,
+    "gen_sec": 30.9
   },
   {
-    "file": "n51_falsch__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das ist für die Sonne. Was brauchst du im Regen?",
-    "audio_sec": 3.04,
-    "gen_sec": 29.3
-  },
-  {
-    "file": "i51_lustig__A__isabel.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "isabel",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das ist doch lustig!",
-    "audio_sec": 3.28,
-    "gen_sec": 30.3
-  },
-  {
-    "file": "p51_tschuess__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Okay … Tschüss, Wurm!",
-    "audio_sec": 1.96,
-    "gen_sec": 22.8
-  },
-  {
-    "file": "n51_ende__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Super! Emily hat ihren Schirm geteilt, Nein gesagt und den Regenwurm gerettet.",
-    "audio_sec": 4.96,
-    "gen_sec": 39.9
-  },
-  {
-    "file": "s52_warten__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Gleich machen wir alle zusammen auf. Ich mache noch schnell die Lichter an.",
-    "audio_sec": 4.92,
-    "gen_sec": 39.3
-  },
-  {
-    "file": "r52_raten__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Подарок Пауля круглый. Что там внутри? Нажми на картинку!",
-    "audio_sec": 4.6,
-    "gen_sec": 37.4
-  },
-  {
-    "file": "e52_freut__A__emily2.wav",
+    "file": "e51_hoer__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -115,8 +25,188 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Das freut mich!",
-    "audio_sec": 1.4,
-    "gen_sec": 18.7
+    "text": "Isabel, hör bitte auf. Ich werde nass!",
+    "audio_sec": 2.68,
+    "gen_sec": 16.7
+  },
+  {
+    "file": "r51_wurm__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Нажми на листик, а потом на траву!",
+    "audio_sec": 4.04,
+    "gen_sec": 21.1
+  },
+  {
+    "file": "e51_regenbogen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Schau mal, ein Regenbogen!",
+    "audio_sec": 2.64,
+    "gen_sec": 16.8
+  },
+  {
+    "file": "s52_emily__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Und das große grüne Geschenk ist für dich, Emily!",
+    "audio_sec": 3.6,
+    "gen_sec": 19.8
+  },
+  {
+    "file": "n52_raten__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Was ist wohl in Pauls Geschenk? Es ist rund. Tipp auf das richtige Bild!",
+    "audio_sec": 4.72,
+    "gen_sec": 23.6
+  },
+  {
+    "file": "b52_gefaellt__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Oh, eine Schneekugel! Das gefällt mir!",
+    "audio_sec": 4.08,
+    "gen_sec": 21.2
+  },
+  {
+    "file": "b46_ja__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Au ja! Wir brauchen drei Kugeln.",
+    "audio_sec": 3.88,
+    "gen_sec": 21.1
+  },
+  {
+    "file": "e46_nicht__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Isabel, nicht ins Gesicht!",
+    "audio_sec": 2.88,
+    "gen_sec": 17.0
+  },
+  {
+    "file": "e46_nase__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Willst du die Nase machen?",
+    "audio_sec": 2.36,
+    "gen_sec": 15.4
+  },
+  {
+    "file": "s46_toll__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Oh! Was für ein schöner Schneemann!",
+    "audio_sec": 3.52,
+    "gen_sec": 19.0
+  },
+  {
+    "file": "n47_paul__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Halt! Unten steht Paul. Ruf ganz laut: Bahn frei!",
+    "audio_sec": 4.28,
+    "gen_sec": 22.0
+  },
+  {
+    "file": "e47_frag__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Dann frag bitte! Nicht einfach nehmen.",
+    "audio_sec": 3.6,
+    "gen_sec": 19.3
+  },
+  {
+    "file": "b47_kalt__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Brr! Mir ist kalt.",
+    "audio_sec": 2.32,
+    "gen_sec": 15.5
   }
 ]
