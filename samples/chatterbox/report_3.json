@@ -1,21 +1,6 @@
 [
   {
-    "file": "r28_tipp__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Переверни две карточки — найди две одинаковые!",
-    "audio_sec": 4.64,
-    "gen_sec": 61.4
-  },
-  {
-    "file": "n28_traurig__A__narr.wav",
+    "file": "n43_stiefel__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -25,27 +10,72 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Mark ist traurig. Er möchte mitspielen. Was macht Emily?",
-    "audio_sec": 4.36,
-    "gen_sec": 47.3
+    "text": "Jetzt die Stiefel! Tipp auf einen Stiefel!",
+    "audio_sec": 4.2,
+    "gen_sec": 30.4
   },
   {
-    "file": "r28_zaehl__A__narr_ru.wav",
+    "file": "p43_nein__A__paul.wav",
     "model": "mtl",
-    "lang": "ru",
+    "lang": "de",
     "preset": "A",
-    "voice": "narr_ru",
+    "voice": "paul",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Нажимай на пары и считай!",
-    "audio_sec": 2.68,
-    "gen_sec": 34.9
+    "text": "Nein, das ist meine!",
+    "audio_sec": 1.88,
+    "gen_sec": 13.9
   },
   {
-    "file": "i29_zwanzig__A__isabel.wav",
+    "file": "n43_zip__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf Abiha! Zieh den Reißverschluss hoch!",
+    "audio_sec": 2.72,
+    "gen_sec": 16.5
+  },
+  {
+    "file": "e43_fertig__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Fertig! Wir gehen raus!",
+    "audio_sec": 1.64,
+    "gen_sec": 13.2
+  },
+  {
+    "file": "p44_will__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich will aufmachen!",
+    "audio_sec": 2.84,
+    "gen_sec": 16.9
+  },
+  {
+    "file": "i44_wann__A__isabel.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,27 +85,57 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich habe zwanzig geschafft!",
-    "audio_sec": 3.16,
-    "gen_sec": 38.0
+    "text": "Und ich? Wann bin ich dran?",
+    "audio_sec": 3.28,
+    "gen_sec": 18.2
   },
   {
-    "file": "i29_klein__A__isabel.wav",
+    "file": "s44_kranz__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "isabel",
+    "voice": "heike",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Du bist zu klein! Du kannst das nicht!",
-    "audio_sec": 3.4,
-    "gen_sec": 40.2
+    "text": "Kommt zum Adventskranz! Wir zünden die Kerzen an.",
+    "audio_sec": 3.88,
+    "gen_sec": 20.4
   },
   {
-    "file": "n29_fuenf__A__narr.wav",
+    "file": "e49_r2__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Müllers Kuh,",
+    "audio_sec": 3.72,
+    "gen_sec": 83.5
+  },
+  {
+    "file": "e49_schubsen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Paul, nicht schubsen! Nur antippen.",
+    "audio_sec": 3.08,
+    "gen_sec": 18.0
+  },
+  {
+    "file": "n49_atmen__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -85,27 +145,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Fünf Sprünge! Super!",
-    "audio_sec": 1.84,
-    "gen_sec": 28.6
+    "text": "Und jetzt tief einatmen … und ausatmen.",
+    "audio_sec": 4.28,
+    "gen_sec": 21.8
   },
   {
-    "file": "n30_opt_geben__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Emily gibt Abiha das Stethoskop.",
-    "audio_sec": 2.04,
-    "gen_sec": 30.8
-  },
-  {
-    "file": "b30_gesund__A__abiha2.wav",
+    "file": "b49_hoch__A__abiha2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -115,72 +160,42 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Alles gut! Du bist gesund.",
-    "audio_sec": 3.04,
-    "gen_sec": 38.3
+    "text": "Ein bisschen. Hilfst du mir hoch?",
+    "audio_sec": 2.32,
+    "gen_sec": 15.5
   },
   {
-    "file": "p30_danke__A__paul.wav",
+    "file": "n50_tipp__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "paul",
+    "voice": "narr",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Danke, Frau Doktor!",
-    "audio_sec": 1.84,
-    "gen_sec": 28.8
+    "text": "Jetzt ist Emily dran. Hör gut zu und tipp auf das richtige Hindernis!",
+    "audio_sec": 4.84,
+    "gen_sec": 24.3
   },
   {
-    "file": "i30_danke__A__isabel.wav",
+    "file": "n50_opt_lachen__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "isabel",
+    "voice": "narr",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Danke, Emily! Du bist eine gute Ärztin.",
-    "audio_sec": 3.68,
-    "gen_sec": 42.8
+    "text": "Emily lacht Abiha aus.",
+    "audio_sec": 2.04,
+    "gen_sec": 14.4
   },
   {
-    "file": "r31_jetzt__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Теперь Эмили шепчет Паулю на ушко. Тихо-тихо!",
-    "audio_sec": 5.16,
-    "gen_sec": 54.9
-  },
-  {
-    "file": "p31_laut__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "DIE KATZE SCHLÄFT!",
-    "audio_sec": 1.56,
-    "gen_sec": 26.7
-  },
-  {
-    "file": "e31_mond__A__emily2.wav",
+    "file": "e50_hoerauf__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -190,12 +205,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Der Mond ist gelb.",
-    "audio_sec": 1.76,
-    "gen_sec": 28.3
+    "text": "Hör auf zu lachen! Das ist nicht nett.",
+    "audio_sec": 3.96,
+    "gen_sec": 21.0
   },
   {
-    "file": "n32_nicht_rot__A__narr.wav",
+    "file": "n50_medaille__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -205,192 +220,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Das ist nicht rot. Schau genau!",
-    "audio_sec": 2.8,
-    "gen_sec": 35.5
-  },
-  {
-    "file": "p32_apfel__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Okay … es war der Apfel. Entschuldigung.",
-    "audio_sec": 3.24,
-    "gen_sec": 39.4
-  },
-  {
-    "file": "p32_ente__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ist es die Ente?",
-    "audio_sec": 1.96,
-    "gen_sec": 29.4
-  },
-  {
-    "file": "n33_intro__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Auf dem Hof ist Himmel und Hölle gemalt. Emily und Isabel wollen hüpfen.",
-    "audio_sec": 4.8,
-    "gen_sec": 51.4
-  },
-  {
-    "file": "n33_gewinnt__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Emily gewinnt! Emily fängt an.",
-    "audio_sec": 3.16,
-    "gen_sec": 38.4
-  },
-  {
-    "file": "n33_hupf__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Jetzt hüpft Emily! Tipp auf die Kästchen, eins nach dem anderen!",
-    "audio_sec": 5.08,
-    "gen_sec": 53.9
-  },
-  {
-    "file": "e33_klar__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Klar! Du bist nach Isabel dran.",
-    "audio_sec": 4.16,
-    "gen_sec": 46.2
-  },
-  {
-    "file": "e34_nicht_nett__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das ist nicht nett. Ich will auch mitspielen!",
-    "audio_sec": 3.8,
-    "gen_sec": 43.2
-  },
-  {
-    "file": "e34_danke__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Danke! Was kochen wir?",
-    "audio_sec": 2.56,
-    "gen_sec": 33.8
-  },
-  {
-    "file": "n34_abiha__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Jetzt weiß Emily, wie das ist. Was sagt sie?",
-    "audio_sec": 4.24,
-    "gen_sec": 46.3
-  },
-  {
-    "file": "n34_ende__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Super! Emily hat gefragt, war fest und hat Hilfe geholt. Und dann hat sie Abiha mitspielen lassen.",
-    "audio_sec": 5.96,
-    "gen_sec": 60.7
-  },
-  {
-    "file": "p35_nein__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich habe sie aber jetzt!",
-    "audio_sec": 1.76,
-    "gen_sec": 28.6
-  },
-  {
-    "file": "n35_rot__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Tipp auf ein rotes Blatt!",
+    "text": "Tipp auf die Kinder und zähl die Medaillen!",
     "audio_sec": 3.0,
-    "gen_sec": 37.9
+    "gen_sec": 17.8
   },
   {
-    "file": "n35_haufen__A__narr.wav",
+    "file": "n6_th_winter__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -400,12 +235,42 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Paul hat einen großen Laubhaufen gemacht.",
-    "audio_sec": 3.12,
-    "gen_sec": 38.2
+    "text": "Heute: Wintersachen!",
+    "audio_sec": 2.44,
+    "gen_sec": 15.7
   },
   {
-    "file": "r35_bauen__A__narr_ru.wav",
+    "file": "n6_erdbeere__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "die Erdbeere",
+    "audio_sec": 1.8,
+    "gen_sec": 13.8
+  },
+  {
+    "file": "n6_ball__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "der Ball",
+    "audio_sec": 0.68,
+    "gen_sec": 10.0
+  },
+  {
+    "file": "r7_tipp__A__narr_ru.wav",
     "model": "mtl",
     "lang": "ru",
     "preset": "A",
@@ -415,338 +280,8 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Нажимай на листики — куча снова растёт!",
-    "audio_sec": 4.44,
-    "gen_sec": 49.4
-  },
-  {
-    "file": "n36_punkte__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Wie viele Punkte hat der Würfel?",
-    "audio_sec": 2.68,
-    "gen_sec": 35.5
-  },
-  {
-    "file": "p36_fuenf__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Eine Fünf!",
-    "audio_sec": 1.08,
-    "gen_sec": 23.3
-  },
-  {
-    "file": "n36_werfen_nein__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nein! Das macht es nicht besser. Noch mal!",
-    "audio_sec": 2.84,
-    "gen_sec": 36.9
-  },
-  {
-    "file": "p36_danke__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Danke! Das war ein tolles Spiel.",
-    "audio_sec": 3.44,
-    "gen_sec": 41.2
-  },
-  {
-    "file": "i37_mag__A__isabel.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "isabel",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Was mag Lulu?",
-    "audio_sec": 1.36,
-    "gen_sec": 25.7
-  },
-  {
-    "file": "n37_du__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Möchtest du das? Emily darf Ja oder Nein sagen. Tipp auf ein Bild!",
-    "audio_sec": 4.88,
-    "gen_sec": 53.8
-  },
-  {
-    "file": "n37_beides__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Beides ist okay. Emily darf Ja oder Nein sagen.",
-    "audio_sec": 4.36,
-    "gen_sec": 49.0
-  },
-  {
-    "file": "s38_regel__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Bei Feuer legt ihr euch auf die Decke. Bei Wasser klettert ihr auf die Bank. Bei Sturm haltet ihr euch am Baum fest!",
-    "audio_sec": 6.56,
-    "gen_sec": 66.6
-  },
-  {
-    "file": "n38_falsch__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nein, nicht dahin! Hör genau hin!",
-    "audio_sec": 2.84,
-    "gen_sec": 36.7
-  },
-  {
-    "file": "n38_wie_viele__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Wie viele Kinder sind auf der Bank? Tipp und zähl!",
-    "audio_sec": 3.4,
-    "gen_sec": 41.7
-  },
-  {
-    "file": "e38_wasser__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Wasser!",
-    "audio_sec": 0.96,
-    "gen_sec": 22.8
-  },
-  {
-    "file": "n39_kroko__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Oh! Da kommt das Krokodil! Es schleicht hinter den Kasper.",
-    "audio_sec": 3.68,
-    "gen_sec": 43.7
-  },
-  {
-    "file": "p39_ich__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich will den Kasper spielen! Gib her!",
-    "audio_sec": 2.4,
-    "gen_sec": 34.2
-  },
-  {
-    "file": "p39_lieb__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ja! Ich bin ein liebes Krokodil!",
-    "audio_sec": 2.88,
-    "gen_sec": 37.2
-  },
-  {
-    "file": "i40_sofort__A__isabel.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "isabel",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nein, sofort!",
-    "audio_sec": 1.56,
-    "gen_sec": 27.1
-  },
-  {
-    "file": "e40_dran__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Zehn! Jetzt bist du dran, Isabel.",
-    "audio_sec": 3.08,
-    "gen_sec": 38.9
-  },
-  {
-    "file": "n40_ende__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Super! Emily hat eine faire Regel gefunden: Bis zehn zählen, dann tauschen!",
-    "audio_sec": 4.72,
-    "gen_sec": 52.6
-  },
-  {
-    "file": "s41_hoer__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Hör gut zu! Ich spiele vor, du spielst nach.",
-    "audio_sec": 3.32,
-    "gen_sec": 41.3
-  },
-  {
-    "file": "p41_spass__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Aber laut macht Spaß! Bumm, bumm, bumm!",
-    "audio_sec": 4.8,
-    "gen_sec": 53.3
-  },
-  {
-    "file": "e41_laut2__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Jetzt alle laut!",
-    "audio_sec": 1.28,
-    "gen_sec": 25.5
-  },
-  {
-    "file": "p42_okay__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Okay. Abwechselnd. Du fängst an!",
-    "audio_sec": 3.4,
-    "gen_sec": 42.3
-  },
-  {
-    "file": "n42_nicht__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Da ist es nicht. Such weiter!",
-    "audio_sec": 3.64,
-    "gen_sec": 44.0
+    "text": "Нажми на письмо!",
+    "audio_sec": 2.96,
+    "gen_sec": 17.2
   }
 ]
