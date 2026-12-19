@@ -20,7 +20,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised}_shoes emily_{idle,blink,mouth1,mouth2,wave,surprised,crouch,laugh}_out abiha_{idle,blink,mouth1,mouth2,laugh,walk}_out isabel_{idle,blink,talk,wave,jump,walk}_win paul_{idle,blink,talk,wave,jump,walk}_win sommer_{idle,blink,talk,wave} sommer_{idle,blink,talk,wave}_win*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised}_shoes emily_{idle,blink,mouth1,mouth2,wave,surprised,crouch,laugh}_out abiha_{idle,blink,mouth1,mouth2,laugh,walk}_out isabel_{idle,blink,talk,wave,jump,walk}_win paul_{idle,blink,talk,wave,jump,walk}_win sommer_{idle,blink,talk,wave} sommer_{idle,blink,talk,wave}_win emily_{hips,stopp}_out abiha_cold_out isabel_{laugh,sorry}_win paul_angry_win*/
 const SND = __SND__;  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht b22_danke n35_falsch i_hihi p_hihi*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
 const SAY = {
@@ -85,14 +85,14 @@ const LEVEL = 51, FRIENDS = ['abiha', 'isabel', 'paul'];
 /* ---------- позы и одежда героев: всё в одном месте. Значение — что есть сейчас; STUB — нужной картинки пока нет (главный заменит) ---------- */
 const POSE = {
   emily_happy: 'laugh',        /* есть: emily_laugh_out */
-  emily_wet: 'surprised',      /*STUB: emily_angry_out — Эмили недовольна: её обрызгали (в куртке)*/
-  emily_stopp: 'wave',         /*STUB: emily_stopp_out — рука вперёд ладонью: «Nein, Paul! Der Regenwurm lebt.» (в куртке)*/
+  emily_wet: 'hips',      /* Gemini */
+  emily_stopp: 'stopp',         /* Gemini */
   emily_call: 'wave',          /* есть: машет Абихе «Komm unter meinen Schirm!» */
-  abiha_cold: 'idle',          /*STUB: abiha_cold_out — Абиха мёрзнет и мокнет, обхватила себя руками (сейчас стоит + капли кодом)*/
+  abiha_cold: 'cold',          /* Gemini */
   abiha_happy: 'laugh',        /* есть: abiha_laugh_out */
-  isabel_laugh: 'jump',        /*STUB: isabel_laugh_win — Изабель смеётся и брызгается (есть только в платье: isabel_laugh); сейчас прыжок в куртке*/
-  isabel_sorry: 'idle',        /*STUB: isabel_sorry_win — Изабель извиняется (есть только в платье: isabel_sorry)*/
-  paul_angry: 'talk',          /*STUB: paul_angry_win — Пауль скривился «Iiih!», хочет наступить на червяка (есть только в футболке: paul_angry)*/
+  isabel_laugh: 'laugh',        /* Gemini */
+  isabel_sorry: 'sorry',        /* Gemini */
+  paul_angry: 'angry',          /* Gemini */
   paul_bye: 'wave'             /* есть: paul_wave_win, машет червяку */
 };
 /* шаг 2 с Изабель (T.firm): общий js/firm.js сам возьмёт позу hips, если у Эмили она будет (нужна уличная: emily_hips_out — добавить в IMG и в список поз) */

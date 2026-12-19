@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,walk,jump,laugh,surprised,stopp}_win abiha_{idle,blink,mouth1,mouth2,wave,walk,jump,push}_out isabel_{idle,blink,talk,wave,walk,jump}_win paul_{idle,blink,talk,wave,walk,jump}_win sommer_{idle,blink,talk,wave}_win*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,walk,jump,laugh,surprised,stopp}_win abiha_{idle,blink,mouth1,mouth2,wave,walk,jump,push}_out isabel_{idle,blink,talk,wave,walk,jump}_win paul_{idle,blink,talk,wave,walk,jump}_win sommer_{idle,blink,talk,wave}_win emily_{hurt,sorry}_win isabel_{throw,laugh,sorry}_win paul_{angry,cry}_win*/
 const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_stopp_tipp r19_stopp i_hihi p_hihi b22_spass n_lauter r_lauter*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
 const SAY = {
@@ -91,17 +91,17 @@ const STICKER = `<svg viewBox="0 0 100 100"><g transform="translate(22 6) scale(
 const OUTFIT = {emily: 'win', abiha: 'out', isabel: 'win', paul: 'win', sommer: 'win'};
 const POSE = {
   emily: {
-    hurt: 'emily_surprised_win',   /*STUB: emily_hurt_win — Эмили в зимнем: снежок попал в лицо, зажмурилась, морщится от боли*/
-    sorry: 'emily_idle_win'        /*STUB: emily_sorry_win — Эмили в зимнем извиняется: виноватое лицо, ладошки у груди*/
+    hurt: 'emily_hurt_win',   /* Gemini */
+    sorry: 'emily_sorry_win'        /* Gemini */
   },
   isabel: {
-    throw: 'isabel_wave_win',      /*STUB: isabel_throw_win — Изабель в зимнем замахивается снежком*/
-    laugh: 'isabel_talk_win',      /*STUB: isabel_laugh_win — Изабель в зимнем хохочет, дразнится*/
-    sorry: 'isabel_idle_win'       /*STUB: isabel_sorry_win — Изабель в зимнем извиняется, виновато опустила голову*/
+    throw: 'isabel_throw_win',      /* Gemini */
+    laugh: 'isabel_laugh_win',      /* Gemini */
+    sorry: 'isabel_sorry_win'       /* Gemini */
   },
   paul: {
-    angry: 'paul_talk_win',        /*STUB: paul_angry_win — Пауль в зимнем злится, топает ногой (хочет сломать снеговика)*/
-    sad: 'paul_idle_win'           /*STUB: paul_cry_win — Пауль в зимнем грустит, плачет (его не позвали играть); слёзы пока кодом — T.tears*/
+    angry: 'paul_angry_win',        /* Gemini */
+    sad: 'paul_cry_win'           /* Gemini */
   }
 };
 for (const [h, ps] of Object.entries(POSE)) for (const [p, k] of Object.entries(ps)) IMG[h + '_' + p + (OUTFIT[h] ? '_' + OUTFIT[h] : '')] = IMG[k];
@@ -289,10 +289,10 @@ async function story(){
   { const stop = T.loudness(v => { paul.el.style.translate = `${(-v*L.hE*0.08).toFixed(1)}px 0`; });
     await T.firm('e46_nein', {step: 2}); stop(); paul.el.style.translate = ''; }
   sfx.whoosh(); paul.u = -1.38; await T.glide(paul, U(-1.38), 0, 400, 'ease-out');
-  paul.set('sad'); T.tears(paul, true);
+  paul.set('sad');
   await play('n46_paul');
   emily.set('wave'); await T.repeat('e46_nase'); emily.set('idle');
-  T.tears(paul, false); paul.set('jump'); paul.hop(); await paul.say('p46_ja'); paul.set('idle'); emily.face(false);
+  paul.set('jump'); paul.hop(); await paul.say('p46_ja'); paul.set('idle'); emily.face(false);
   /* ищем морковку в сугробах */
   const heaps = [['stock', -0.96], ['handschuh', 0.5], ['karotte', 1.08]].map(([k, u]) => { const p = P(HEAP(k), u, 0.18, 0.4, {ratio: 0.6, z: 60}); p.k = k; p.el.classList.add('tight'); popIn(p); return p; });
   while (true){

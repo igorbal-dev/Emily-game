@@ -21,7 +21,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,hips,think}_shoes abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh} isabel_{idle,blink,talk,wave,jump,offended,give,laugh} paul_{idle,blink,talk,wave,jump,pull,give,laugh,cry} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,hips,think}_shoes abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh} isabel_{idle,blink,talk,wave,jump,offended,give,laugh} paul_{idle,blink,talk,wave,jump,pull,give,laugh,cry} sommer_{idle,blink,talk,wave} emily_{give,sad,laugh}_shoes sommer_back*/
 const SND = __SND__;  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n24_fester n_lauter r_lauter e_danke e_danke_schoen e_fuer_dich p35_danke i24_danke b22_danke p_hier i54_okay i_m4_juhu*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
 const SAY = {
@@ -82,10 +82,10 @@ const LEVEL = 52, FRIENDS = ['abiha', 'isabel', 'paul'];
 
 /* ---------- позы героев: все в одном месте. Значение — поза, которая есть сейчас; STUB — нужной картинки пока нет (главный заменит) ---------- */
 const POSE = {
-  emily_give: 'wave',          /*STUB: emily_give_shoes — Эмили протягивает подарок (рука вперёд, ладонь вверх); сейчас машет*/
+  emily_give: 'give',          /* Gemini */
   emily_angry: 'hips',         /* есть: emily_hips_shoes — руки в боки: «Das ist mein Geschenk!» */
-  emily_sad: 'think',          /*STUB: emily_sad_shoes — Эмили разочарована (в подарке носки); сейчас «думает» (emily_think_shoes)*/
-  emily_happy: 'jump',         /*STUB: emily_laugh_shoes — Эмили смеётся в садике (emily_laugh есть только в куртке); сейчас прыжок*/
+  emily_sad: 'sad',          /* Gemini */
+  emily_happy: 'laugh',         /* Gemini */
   paul_tug: 'pull',            /* есть: paul_pull — держит и трясёт чужой подарок */
   paul_give: 'give',           /* есть: paul_give — отдаёт подарок */
   paul_happy: 'laugh',         /* есть: paul_laugh */
@@ -93,7 +93,7 @@ const POSE = {
   isabel_give: 'give',         /* есть: isabel_give — делится наклейками */
   isabel_happy: 'laugh',       /* есть: isabel_laugh */
   abiha_happy: 'laugh',
-  heike_reach: 'wave'          /*STUB: sommer_back — Хайке спиной, включает огоньки на ёлке; сейчас машет*/
+  heike_reach: 'back'          /* Gemini */
 };
 /* шаг 2 (T.firm): общий js/firm.js сам берёт позу hips (emily_hips_shoes) — она есть в списке поз Эмили */
 const posesOf = (who, base) => [...new Set([...base, ...Object.keys(POSE).filter(k => k.startsWith(who + '_')).map(k => POSE[k])])];
