@@ -1,7 +1,8 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Regentag. Уровень 51</title>
 <link rel="stylesheet" href="js/mini.css">
-<!-- Уровень 51 «Regentag» — дождливый день: одеваемся для дождя, прыгаем по лужам (счёт до 6), один зонт на двоих с Абихой,
-     Изабель брызгает («hör bitte auf» → шаг 2 «Spring in eine andere Pfütze!»), спасаем дождевого червяка, радуга по цветам. -->
+<!-- Уровень 51 «Regentag» — дождливый день: одеваемся для дождя («Ich brauche Gummistiefel.»), прыгаем по лужам (счёт до 6), один зонт на двоих с Абихой
+     («Komm unter meinen Schirm!»), Изабель брызгает («Isabel, hör bitte auf. Ich werde nass!» → шаг 2 «Nein! Ich will das nicht. Spritz in die Pfütze, nicht auf mich!»),
+     спасаем дождевого червяка («Nein, Paul! Der Regenwurm lebt.» → в траву), радуга по цветам. -->
 </head><body>
 <div id="stage">
   <canvas id="bg" aria-hidden="true"></canvas>
@@ -19,12 +20,11 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = {"emily_idle_shoes": ["assets/img/f3c638bc729d.webp", 208, 407], "emily_blink_shoes": ["assets/img/0f33b1ccf809.webp", 208, 407], "emily_mouth1_shoes": ["assets/img/3b7a1bb44669.webp", 208, 407], "emily_mouth2_shoes": ["assets/img/349db2cdaea9.webp", 208, 407], "emily_wave_shoes": ["assets/img/2ab85334263f.webp", 252, 394], "emily_jump_shoes": ["assets/img/31f33a5548ba.webp", 279, 346], "emily_surprised_shoes": ["assets/img/b65576956668.webp", 208, 407], "emily_idle_out": ["assets/img/75212f3d100c.webp", 220, 407], "emily_blink_out": ["assets/img/8f259a32dae9.webp", 220, 407], "emily_mouth1_out": ["assets/img/9526ce345376.webp", 220, 407], "emily_mouth2_out": ["assets/img/9526ce345376.webp", 220, 407], "emily_wave_out": ["assets/img/acf19e1e2d3e.webp", 218, 410], "emily_surprised_out": ["assets/img/723e0f67193a.webp", 227, 407], "emily_crouch_out": ["assets/img/56b917379eef.webp", 227, 309], "emily_laugh_out": ["assets/img/919bf61cad53.webp", 232, 399], "abiha_idle_out": ["assets/img/6d71ed799083.webp", 141, 375], "abiha_blink_out": ["assets/img/cd9612e1c921.webp", 141, 375], "abiha_mouth1_out": ["assets/img/67d4d4438d8b.webp", 141, 375], "abiha_mouth2_out": ["assets/img/f1119565498c.webp", 141, 375], "isabel_idle": ["assets/img/7961dcd89080.svg", 240, 420], "isabel_blink": ["assets/img/c5a76f73e7d4.svg", 240, 420], "isabel_talk": ["assets/img/baef4844e6b3.svg", 240, 420], "isabel_wave": ["assets/img/288d5ba24e38.svg", 240, 420], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised}_shoes emily_{idle,blink,mouth1,mouth2,wave,surprised,crouch,laugh}_out abiha_{idle,blink,mouth1,mouth2}_out isabel_{idle,blink,talk,wave} paul_{idle,blink,talk,wave} sommer_{idle,blink,talk,wave}*/
+const IMG = {"emily_idle_shoes": ["assets/img/f3c638bc729d.webp", 208, 407], "emily_blink_shoes": ["assets/img/0f33b1ccf809.webp", 208, 407], "emily_mouth1_shoes": ["assets/img/3b7a1bb44669.webp", 208, 407], "emily_mouth2_shoes": ["assets/img/349db2cdaea9.webp", 208, 407], "emily_wave_shoes": ["assets/img/2ab85334263f.webp", 252, 394], "emily_jump_shoes": ["assets/img/31f33a5548ba.webp", 279, 346], "emily_surprised_shoes": ["assets/img/b65576956668.webp", 208, 407], "emily_idle_out": ["assets/img/75212f3d100c.webp", 220, 407], "emily_blink_out": ["assets/img/8f259a32dae9.webp", 220, 407], "emily_mouth1_out": ["assets/img/9526ce345376.webp", 220, 407], "emily_mouth2_out": ["assets/img/9526ce345376.webp", 220, 407], "emily_wave_out": ["assets/img/acf19e1e2d3e.webp", 218, 410], "emily_surprised_out": ["assets/img/723e0f67193a.webp", 227, 407], "emily_crouch_out": ["assets/img/56b917379eef.webp", 227, 309], "emily_laugh_out": ["assets/img/919bf61cad53.webp", 232, 399], "abiha_idle_out": ["assets/img/f98decc6be16.webp", 146, 374], "abiha_blink_out": ["assets/img/8e2fb94e96bb.webp", 146, 374], "abiha_mouth1_out": ["assets/img/66e73fecfdb9.webp", 146, 374], "abiha_mouth2_out": ["assets/img/e8023104328b.webp", 146, 374], "abiha_laugh_out": ["assets/img/eafa97ae189e.webp", 264, 340], "abiha_walk_out": ["assets/img/e2d64ea3d4cd.webp", 212, 368], "isabel_idle_win": ["assets/img/36286392c68c.webp", 180, 424], "isabel_blink_win": ["assets/img/36286392c68c.webp", 180, 424], "isabel_talk_win": ["assets/img/cc65306ba0af.webp", 256, 423], "isabel_wave_win": ["assets/img/2df99ffcd848.webp", 257, 424], "isabel_jump_win": ["assets/img/2df99ffcd848.webp", 257, 424], "isabel_walk_win": ["assets/img/fe1f0bd38b6e.webp", 224, 418], "paul_idle_win": ["assets/img/e61956167bb6.webp", 184, 407], "paul_blink_win": ["assets/img/e61956167bb6.webp", 184, 407], "paul_talk_win": ["assets/img/2ece5816afb3.webp", 266, 407], "paul_wave_win": ["assets/img/9ed05c7dbb7c.webp", 263, 408], "paul_jump_win": ["assets/img/9ed05c7dbb7c.webp", 263, 408], "paul_walk_win": ["assets/img/456b06915a70.webp", 229, 404], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600], "sommer_idle_win": ["assets/img/022dc37eca2d.webp", 220, 600], "sommer_blink_win": ["assets/img/022dc37eca2d.webp", 220, 600], "sommer_talk_win": ["assets/img/1caf01fdc857.webp", 298, 600], "sommer_wave_win": ["assets/img/2ea3a16a4e51.webp", 277, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised}_shoes emily_{idle,blink,mouth1,mouth2,wave,surprised,crouch,laugh}_out abiha_{idle,blink,mouth1,mouth2,laugh,walk}_out isabel_{idle,blink,talk,wave,jump,walk}_win paul_{idle,blink,talk,wave,jump,walk}_win sommer_{idle,blink,talk,wave} sommer_{idle,blink,talk,wave}_win*/
 const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "b22_danke": "assets/snd/9396131538db.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "e_6": "assets/snd/f1d18f32c4f6.mp3", "i_hihi": "assets/snd/9c8910580b2c.mp3", "n24_fester": "assets/snd/62af96e91cb6.mp3", "n35_falsch": "assets/snd/82f97ebe2f1f.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "p_hihi": "assets/snd/cb778e712f38.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3"};  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht b22_danke n35_falsch i_hihi p_hihi*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
 const SAY = {
-  n51_intro: 'Heute regnet es. Tropf, tropf, tropf! Die Kinder wollen trotzdem raus.',
-  s51_anziehen: 'Es regnet! Wir ziehen Gummistiefel und Regenjacken an.',
+  s51_anziehen: 'Es regnet! Wir gehen trotzdem raus. Zieht eure Gummistiefel und Regenjacken an!',
   n51_was: 'Was braucht Emily im Regen? Tipp darauf!',
   r51_was: 'Что нужно Эмили в дождь? Нажми!',
   n51_falsch: 'Das ist für die Sonne. Was brauchst du im Regen?',
@@ -37,13 +37,12 @@ const SAY = {
   e51_hoer: 'Isabel, hör bitte auf. Ich werde nass!',
   i51_lustig: 'Das ist doch lustig!',
   n24_fester: 'Das hat nicht geklappt. Sag es noch einmal, mit fester Stimme!',
-  e51_nicht: 'Nein! Ich will das nicht. Spring in eine andere Pfütze!',
+  e51_nicht: 'Nein! Ich will das nicht. Spritz mich nicht nass!',
   i51_okay: 'Okay. Entschuldigung, Emily.',
   p51_wurm: 'Iiih, ein Wurm! Ich trete drauf!',
   e51_lebt: 'Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!',
   e51_gras: 'Wir bringen ihn ins Gras.',
-  n51_blatt: 'Tipp auf das Blatt! Emily hebt den Wurm damit auf.',
-  n51_grastipp: 'Und jetzt tipp auf das Gras!',
+  n51_blatt: 'Tipp auf das Blatt und dann auf das Gras!',
   r51_wurm: 'Нажми на листик, а потом на траву!',
   p51_tschuess: 'Okay … Tschüss, Wurm!',
   n51_sonne: 'Der Regen hört auf. Die Sonne kommt raus!',
@@ -70,7 +69,7 @@ Object.assign(CHUNKS, {
   e51_schirm: ['Ich brauche …', 'einen Regenschirm.'],
   e51_komm: ['Komm …', 'unter meinen Schirm!'],
   e51_hoer: ['Isabel, …', 'hör bitte auf.', 'Ich werde nass!'],
-  e51_nicht: ['Nein!', 'Ich will das nicht.', 'Spring in eine andere Pfütze!'],
+  e51_nicht: ['Nein!', 'Ich will das nicht.', 'Spritz mich nicht nass!'],
   e51_lebt: ['Nein, Paul!', 'Der Regenwurm lebt.', 'Tu ihm nicht weh!'],
   e51_gras: ['Wir bringen ihn …', 'ins Gras.'],
   e51_regenbogen: ['Schau mal, …', 'ein Regenbogen!']
@@ -78,9 +77,27 @@ Object.assign(CHUNKS, {
 /* Уровень 51: дождь. Гардероб: выбираем три вещи для дождя (сапоги, дождевик, зонт; сандалии, очки и шляпа — «für die Sonne»),
    «Ich brauche Gummistiefel.» / «Ich brauche einen Regenschirm.». Парк: 6 луж — Эмили прыгает, «Platsch!», счёт 1–6.
    Абиха без зонта мокнет — «Komm unter meinen Schirm!». Изабель брызгает: шаг 1 «Isabel, hör bitte auf. Ich werde nass!»,
-   шаг 2 «Nein! Ich will das nicht. Spring in eine andere Pfütze!». Червяк: «Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!»,
-   «Wir bringen ihn ins Gras.» — листик, потом трава. Дождь кончился: цветные капли → радуга (rot, gelb, grün, blau). */
+   шаг 2 «Nein! Ich will das nicht. Spritz in die Pfütze, nicht auf mich!» — Изабель прыгает в дальнюю лужу. Червяк: «Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!»,
+   «Wir bringen ihn ins Gras.» — листик, потом трава. Дождь кончился: цветные капли → радуга (rot, gelb, grün, blau).
+   Косточки: лужи, зонт для Абихи, Изабель, червяк (остальные две — в конце, T.finish). */
 const LEVEL = 51, FRIENDS = ['abiha', 'isabel', 'paul'];
+
+/* ---------- позы и одежда героев: всё в одном месте. Значение — что есть сейчас; STUB — нужной картинки пока нет (главный заменит) ---------- */
+const POSE = {
+  emily_happy: 'laugh',        /* есть: emily_laugh_out */
+  emily_wet: 'surprised',      /*STUB: emily_angry_out — Эмили недовольна: её обрызгали (в куртке)*/
+  emily_stopp: 'wave',         /*STUB: emily_stopp_out — рука вперёд ладонью: «Nein, Paul! Der Regenwurm lebt.» (в куртке)*/
+  emily_call: 'wave',          /* есть: машет Абихе «Komm unter meinen Schirm!» */
+  abiha_cold: 'idle',          /*STUB: abiha_cold_out — Абиха мёрзнет и мокнет, обхватила себя руками (сейчас стоит + капли кодом)*/
+  abiha_happy: 'laugh',        /* есть: abiha_laugh_out */
+  isabel_laugh: 'jump',        /*STUB: isabel_laugh_win — Изабель смеётся и брызгается (есть только в платье: isabel_laugh); сейчас прыжок в куртке*/
+  isabel_sorry: 'idle',        /*STUB: isabel_sorry_win — Изабель извиняется (есть только в платье: isabel_sorry)*/
+  paul_angry: 'talk',          /*STUB: paul_angry_win — Пауль скривился «Iiih!», хочет наступить на червяка (есть только в футболке: paul_angry)*/
+  paul_bye: 'wave'             /* есть: paul_wave_win, машет червяку */
+};
+/* шаг 2 с Изабель (T.firm): общий js/firm.js сам возьмёт позу hips, если у Эмили она будет (нужна уличная: emily_hips_out — добавить в IMG и в список поз) */
+const OUT = {heike: 'win', isabel: 'win', paul: 'win'};   /* уличная одежда (sommer_*_win, isabel_*_win, paul_*_win); '' — дождевик и сапоги рисуются кодом (cape) */
+const posesOf = (who, base) => [...new Set([...base, ...Object.keys(POSE).filter(k => k.startsWith(who + '_')).map(k => POSE[k])])];
 const STICKER = '<svg viewBox="0 0 100 100"><path d="M50 52 V84 q0 8 -8 8 q-7 0 -7 -7" fill="none" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/><path d="M8 52 Q10 14 50 12 Q90 14 92 52 Q81 42 71 52 Q60 42 50 52 Q40 42 29 52 Q19 42 8 52 Z" fill="#ff5a5a" stroke="#c73838" stroke-width="4" stroke-linejoin="round"/><circle cx="34" cy="32" r="4" fill="#fff"/><circle cx="56" cy="26" r="4" fill="#fff"/><circle cx="72" cy="38" r="4" fill="#fff"/><path d="M14 66 q3 6 0 10 q-3 -4 0 -10 M84 62 q3 6 0 10 q-3 -4 0 -10 M72 78 q3 6 0 10 q-3 -4 0 -10" fill="#5aa8f0"/></svg>';
 let RAIN = true, SUN = false, RB = 0;
 const RBC = ['#f2564a', '#ffd34d', '#4cbf6b', '#4a8ff0'];
@@ -174,7 +191,7 @@ function umbrella(h, o){
 }
 const UMB_E = {hand: [84, 66], w: 170, hx: 120, bot: 3, dots: 1};                 /* Эмили одна */
 const UMB_2 = {hand: [16, 66], w: 235, hx: 126, bot: 3, dots: 1};                 /* Эмили и Абиха (слева) под одним зонтом */
-const UMB_H = {hand: [80, 58], w: 135, hx: 112, bot: 5, c: '#5aa8f0', d: '#2f6fb0'};
+const UMB_H = {hand: [86, 58], w: 170, hx: 112, bot: 5, c: '#5aa8f0', d: '#2f6fb0'};             /* Хайке в пальто (кадр 220×600) */
 /* жёлтые сапоги Эмили: для каждой позы — [центр, верх, низ, ширина] в точках картинки idle (220×407) */
 const EBOOT = '<svg viewBox="0 0 46 84" preserveAspectRatio="none" style="width:100%;height:100%;display:block;overflow:visible"><path d="M8 4 Q8 0 12 0 H34 Q38 0 38 4 V50 Q46 56 45 70 Q44 82 34 83 H12 Q2 82 1 70 Q0 56 8 50 Z" fill="#ffcf33" stroke="#d69a12" stroke-width="2.5" stroke-linejoin="round"/><path d="M3 73 Q23 80 43 73" fill="none" stroke="#d69a12" stroke-width="3" stroke-linecap="round"/><rect x="7.5" y="0.5" width="31" height="8" rx="4" fill="#ffe27a" stroke="#d69a12" stroke-width="2"/><rect x="13" y="13" width="5" height="30" rx="2.5" fill="#fff" opacity=".55"/></svg>';
 const STAND = [[86, 322, 405, 48], [140, 322, 405, 48]];
@@ -209,30 +226,35 @@ function rain(on){ let r = $('#rain'); if (on && !r){ r = document.createElement
 let emily, abiha, isabel, paul, heike, items = [], puddles = [], worm, leaf, tuft, drops = [];
 const KP = ['idle', 'blink', 'talk', 'wave'];
 const PO = () => L.hE*0.5/L.W;                              /* Абиха под зонтом — слева от Эмили на полроста */
+const PAIRX = (x = 0.38) => Math.max(x, (L.W*0.07 + L.hE*1.5)/L.W);   /* Эмили с Абихой под зонтом: зонт не залезает на зонт Хайке (iPad уже) */
+const ISAX = () => Math.max(0.58, PAIRX() + L.hE*0.62/L.W);           /* Изабель рядом, но не вплотную */
+const EX0 = () => (L.W*0.07 + L.hE*0.62)/L.W;                         /* Эмили в начале парка — справа от Хайке, не на ней */
 const clear = () => { stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; };
 function setupGard(){
   clear(); T.place = 'gard'; RAIN = true; SUN = false; RB = 0; rain(false);
   const cap = () => Math.min(0.5, L.W*0.15/L.hE);
-  items = ITEMS.map(it => { const p = T.prop(it.svg, {px: () => L.W*SHX[it.c], py: () => shelfY(it.r) - L.hE*0.03, get w(){ return cap(); }, z: 35}); p.it = it; return p; });
+  items = ITEMS.map(it => { const p = T.prop(it.svg, {px: () => L.W*SHX[it.c], py: () => shelfY(it.r) - L.hE*0.03, get w(){ return cap(); }, z: 35}); p.it = it; p.el.classList.add('tight'); return p; });
   heike = T.hero('sommer', {x: 0.08, h: 1.3, poses: KP});
   emily = T.hero('emily', {x: 0.26, outfit: 'shoes', poses: ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'jump', 'surprised']});
 }
 function setupPark(){
   clear(); rain(true); puddles = []; drops = [];
   const pw = () => Math.min(0.56, L.W*0.122/L.hE);
-  PX.forEach(x => puddles.push(T.prop(PUDDLE, {x, py: () => L.floorY + L.hE*0.1, get w(){ return pw(); }, ratio: 0.5, z: 30})));
+  PX.forEach(x => { const p = T.prop(PUDDLE, {x, py: () => L.floorY + L.hE*0.1, get w(){ return pw(); }, ratio: 0.5, z: 30}); p.el.classList.add('tight'); puddles.push(p); });
   tuft = T.prop(TUFT, {x: 0.62, py: () => L.floorY - L.hE*0.36, w: 0.62, ratio: 70/120, z: 20});
   worm = T.prop(WORM, {x: 0.62, py: () => L.floorY + L.hE*0.07, w: 0.3, ratio: 0.4, z: 57}); worm.el.hidden = true;
   leaf = T.prop(LEAF, {x: 0.72, py: () => L.floorY + L.hE*0.09, w: 0.34, ratio: 50/120, z: 56}); leaf.el.hidden = true;
-  heike = T.hero('sommer', {x: 0.07, h: 1.3, poses: KP}); umbrella(heike, UMB_H);
-  abiha = T.hero('abiha', {x: -0.2, outfit: 'out', poses: ['idle', 'blink', 'mouth1', 'mouth2']});
-  isabel = T.hero('isabel', {x: 1.25, h: 0.95, poses: KP}); cape(isabel, '#ff6b6b', '#c73838', '#ff8fc8', '#d6476a');
-  paul = T.hero('paul', {x: 1.25, h: 0.97, poses: KP}); cape(paul, '#ffd34d', '#d6a21e', '#4cbf6b', '#2a8f48');
-  emily = T.hero('emily', {x: 0.12, outfit: 'out', poses: ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'surprised', 'crouch', 'laugh']}); emily.el.style.zIndex = 52;
+  heike = T.hero('sommer', {x: 0.07, h: 1.3, outfit: OUT.heike, poses: KP}); umbrella(heike, UMB_H);
+  abiha = T.hero('abiha', {x: -0.2, outfit: 'out', poses: posesOf('abiha', ['idle', 'blink', 'mouth1', 'mouth2', 'walk'])});
+  isabel = T.hero('isabel', {x: 1.25, h: 0.95, outfit: OUT.isabel, poses: posesOf('isabel', [...KP, 'walk'])}); if (!OUT.isabel) cape(isabel, '#ff6b6b', '#c73838', '#ff8fc8', '#d6476a');
+  paul = T.hero('paul', {x: 1.25, h: 0.97, outfit: OUT.paul, poses: posesOf('paul', [...KP, 'walk'])}); if (!OUT.paul) cape(paul, '#ffd34d', '#d6a21e', '#4cbf6b', '#2a8f48');
+  emily = T.hero('emily', {x: EX0() - L.hE*0.25/L.W, outfit: 'out', poses: posesOf('emily', ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'surprised', 'crouch', 'laugh'])}); emily.el.style.zIndex = 52;
   emilyBoots(emily); umbrella(emily, UMB_E);
 }
 const count = async i => { showNum(i); await emily.say('e_' + i); };
-const pair = (x, ms) => Promise.all([emily.walkTo(x, ms), abiha.walkTo(x - PO(), ms)]);
+/* идёт с позой «шагает», если она есть */
+const walk = async (h, x, ms) => { if (h.imgs.walk) h.set('walk'); await h.walkTo(x, ms); h.set('idle'); };
+const pair = (x, ms) => Promise.all([emily.walkTo(x, ms), walk(abiha, x - PO(), ms)]);
 const splash = (x, to, n = 16) => { sfx.noise(380, 900, .45); return T.burst([L.W*x, L.floorY + L.hE*0.02], to || null, '#9bd4f5', n); };
 /* предмет летит в точку: x — доля ширины, py — функция низа */
 async function fly(p, x, py, ms = 500){
@@ -242,7 +264,6 @@ async function fly(p, x, py, ms = 500){
 
 async function story(){
   /* гардероб: что нужно для дождя */
-  await play('n51_intro');
   heike.set('talk'); await heike.say('s51_anziehen'); heike.set('idle');
   await play('n51_was');
   let need = 3;
@@ -252,72 +273,70 @@ async function story(){
     need--; sfx.ding(); await fly(p, emily.x, () => L.floorY - L.hE*0.3, 500); p.el.hidden = true; emily.hop();
     if (p.it.k === 'stiefel') await T.repeat('e51_stiefel'); else if (p.it.k === 'schirm') await T.repeat('e51_schirm'); else await praise();
   }
-  emily.set('jump'); emily.hop(); await sleep(500); emily.set('idle');
-  await T.bone(emily);
+  emily.set('jump'); emily.hop(); await praise(); emily.set('idle');
 
   /* парк под дождём: прыгаем по лужам */
   await T.go('park', setupPark);
-  await emily.walkTo(0.14, 300); sfx.whoosh();
+  await emily.walkTo(EX0(), 300); sfx.whoosh();
   await play('n51_pfuetzen');
   let left = [...puddles];
   for (let i = 1; i <= 6; i++){
     const el = await T.tap(left, 'n51_pfuetzen', 'r_tipp_licht'), p = left.find(x => x.el === el); left = left.filter(x => x !== p);
     emily.face(p.o.x < emily.x); await T.glide(emily, p.o.x, 0.3, 300, 'ease-out'); await T.glide(emily, p.o.x, 0, 220, 'ease-in'); emily.face(false);
     splash(p.o.x); p.el.animate([{transform: 'scale(1)'}, {transform: 'scale(1.25,.8)'}, {transform: 'scale(1)'}], {duration: 400});
-    emily.set('laugh'); await count(i); emily.set('idle');
+    emily.set(POSE.emily_happy); await count(i); emily.set('idle');
     if (i === 1){ hideNum(); await T.repeat('e51_platsch'); }
   }
   hideNum(); await praise(); await T.bone(emily);
 
   /* Абиха без зонта */
   await emily.walkTo(0.5, 700);
-  drip(abiha, true); await abiha.walkTo(0.3, 1400); abiha.el.classList.add('wobble');
+  drip(abiha, true); await walk(abiha, 0.3, 1400); abiha.set(POSE.abiha_cold); abiha.el.classList.add('wobble');
   await abiha.say('b51_nass'); abiha.el.classList.remove('wobble');
-  await T.repeat('e51_komm');
-  await abiha.walkTo(emily.x - PO(), 700); umbrella(emily, UMB_2); drip(abiha, false); sfx.ding(); T.hearts(abiha);
-  await abiha.say('b22_danke');
+  emily.set(POSE.emily_call); await T.repeat('e51_komm'); emily.set('idle');
+  await walk(abiha, emily.x - PO(), 700); umbrella(emily, UMB_2); drip(abiha, false); sfx.ding(); T.hearts(abiha);
+  abiha.set(POSE.abiha_happy); await abiha.say('b22_danke'); abiha.set('idle');
   await T.bone(abiha);
 
   /* Изабель брызгает */
-  await pair(0.38, 600);
-  await isabel.walkTo(0.58, 1200); isabel.face(true);
-  const spritz = async () => { isabel.hop(); await sleep(250); emily.set('surprised'); await Promise.all([splash(PX[2], emily, 18), isabel.say('i_hihi')]); };
+  await pair(PAIRX(), 600);
+  await walk(isabel, ISAX(), 1200); isabel.face(true);
+  const spritz = async () => { isabel.set(POSE.isabel_laugh); isabel.hop(); await sleep(250); emily.set(POSE.emily_wet); await Promise.all([splash(isabel.x - 0.03, emily, 18), isabel.say('i_hihi')]); isabel.set('idle'); };
   await spritz();
-  emily.set('idle'); await T.repeat('e51_hoer');
-  isabel.set('talk'); await isabel.say('i51_lustig'); isabel.set('idle'); await spritz(); emily.set('idle');
+  await T.repeat('e51_hoer');
+  isabel.set(POSE.isabel_laugh); await isabel.say('i51_lustig'); await spritz();
   await play('n24_fester');
   await T.firm('e51_nicht', {who: isabel, step: 2, dir: 1});
-  isabel.set('talk'); await isabel.say('i51_okay'); isabel.set('idle');
-  await isabel.walkTo(PX[4], 600); isabel.hop(); await sleep(250); emily.set('laugh'); await Promise.all([splash(PX[4], null, 20), isabel.say('i_hihi')]); emily.set('idle');
+  isabel.face(true); isabel.set(POSE.isabel_sorry); await isabel.say('i51_okay'); isabel.set('idle');
+  await walk(isabel, PX[5], 700); isabel.set(POSE.isabel_laugh); isabel.hop(); await sleep(250); emily.set(POSE.emily_happy); await Promise.all([splash(PX[5], null, 20), isabel.say('i_hihi')]); emily.set('idle'); isabel.set('idle');
   await T.bone(emily);
   isabel.set('wave'); await isabel.walkTo(1.25, 900); isabel.set('idle');
 
   /* дождевой червяк */
   worm.el.hidden = false; const wig = worm.el.animate([{transform: 'scaleX(1)'}, {transform: 'scaleX(.78)'}, {transform: 'scaleX(1)'}], {duration: 900, iterations: Infinity});
-  await paul.walkTo(0.82, 1100); paul.face(true);
-  paul.set('talk'); await paul.say('p51_wurm'); paul.set('idle'); paul.hop(); await T.glide(paul, 0.74, 0, 350, 'ease-out'); emily.set('surprised');
-  await sleep(300); emily.set('idle'); await T.repeat('e51_lebt');
+  await walk(paul, 0.82, 1100); paul.face(true);
+  paul.set(POSE.paul_angry); await paul.say('p51_wurm'); paul.hop(); await T.glide(paul, 0.74, 0, 350, 'ease-out'); paul.set('idle'); emily.set('surprised');
+  await sleep(300); emily.set(POSE.emily_stopp); await T.repeat('e51_lebt'); emily.set('idle');
   sfx.whoosh(); await T.glide(paul, 0.85, 0, 400, 'ease-out');
   await T.repeat('e51_gras');
   leaf.el.hidden = false; leaf.el.animate([{transform: 'scale(.3)'}, {transform: 'none'}], {duration: 400, easing: 'cubic-bezier(.3,1.6,.5,1)'});
   await play('n51_blatt');
   await T.tap([leaf], 'n51_blatt', 'r51_wurm');
-  await pair(0.5, 500); emily.set('crouch');
+  await pair(PAIRX(0.5), 500); emily.set('crouch');
   await fly(leaf, 0.62, () => L.floorY + L.hE*0.11, 450); worm.el.animate([{transform: 'translateY(-30%)'}, {transform: 'none'}], {duration: 300}); sfx.pop();
-  await play('n51_grastipp');
-  await T.tap([tuft], 'n51_grastipp', 'r51_wurm');
+  await T.tap([tuft], 'n51_blatt', 'r51_wurm');
   const gy = () => L.floorY - L.hE*0.38;
   await Promise.all([fly(leaf, 0.62, () => gy() + L.hE*0.04, 700), fly(worm, 0.62, gy, 700)]);
   await worm.el.animate([{transform: 'none', opacity: 1}, {transform: 'translate(40%,-60%) scale(.5)', opacity: 0}], {duration: 700, fill: 'forwards'}).finished.catch(() => {});
   wig.cancel(); worm.el.hidden = true; leaf.el.hidden = true; sfx.ding(); T.hearts(tuft); emily.set('idle');
-  paul.set('wave'); await paul.say('p51_tschuess'); paul.set('idle');
+  paul.set(POSE.paul_bye); await paul.say('p51_tschuess'); paul.set('idle');
   await T.bone(tuft);
 
   /* дождь кончился: радуга */
   RAIN = false; SUN = true; rain(false); tLayout(); umbrella(emily, null); umbrella(heike, null); sfx.ding();
   await play('n51_sonne');
   const dy = () => L.floorY - L.hE*1.1, dw = () => Math.min(0.42, L.W*0.1/L.hE);
-  drops = [['gelb', 0.36], ['blau', 0.5], ['rot', 0.64], ['gruen', 0.78]].map(([c, x]) => { const p = T.prop(DROP(...DROPS[c]), {x, py: dy, get w(){ return dw(); }, z: 56}); p.c = c;
+  drops = [['gelb', 0.36], ['blau', 0.5], ['rot', 0.64], ['gruen', 0.78]].map(([c, x]) => { const p = T.prop(DROP(...DROPS[c]), {x, py: dy, get w(){ return dw(); }, z: 56}); p.c = c; p.el.classList.add('tight');
     p.el.animate([{transform: 'translateY(-150%)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 500, easing: 'cubic-bezier(.3,1.4,.5,1)'}); return p; });
   for (const c of ['rot', 'gelb', 'gruen', 'blau']){
     await play('n51_' + c);
@@ -329,10 +348,9 @@ async function story(){
   }
   sfx.fanfare(); emily.set('wave');
   await T.repeat('e51_regenbogen');
-  emily.set('idle'); await isabel.walkTo(0.68, 900); isabel.face(true);
-  await T.bone(emily);
-  [emily, abiha, isabel, paul].forEach(h => h.hop()); emily.set('laugh'); isabel.set('wave'); paul.set('wave'); await play('n51_ende');
-  [emily, isabel, paul].forEach(h => h.set('idle'));
+  emily.set('idle'); await walk(isabel, 0.68, 900); isabel.face(true);
+  [emily, abiha, isabel, paul].forEach(h => h.hop()); emily.set(POSE.emily_happy); abiha.set(POSE.abiha_happy); isabel.set('wave'); paul.set('wave'); await play('n51_ende');
+  [emily, abiha, isabel, paul].forEach(h => h.set('idle'));
 }
 T.start(IMG.emily_wave_out[0], setupGard);
 setupGard();

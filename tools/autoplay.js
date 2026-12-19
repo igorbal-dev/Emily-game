@@ -1,6 +1,6 @@
 /* Автопроверка: открывает уровни в браузере, ускоряет время, сам «говорит» в фальшивый микрофон
    и тыкает по нажимаемым предметам, пока уровень не дойдёт до кнопки «ещё раз».
-   Запуск: node tools/autoplay.js [номера уровней]  (нужен сервер: python3 -m http.server 8765) */
+   Запуск: node tools/autoplay.js [номера уровней или m6 m7]  (нужен сервер: python3 -m http.server 8765) */
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const levels = process.argv.slice(2).length ? process.argv.slice(2) : ['0','1','2','3','4','5','6','7','8','9','10','11','12'];
@@ -81,7 +81,7 @@ async function dragTry(page){
     page.on('response', r => { if (r.status() >= 400 && r.request().method() !== 'HEAD') errs.push(r.status() + ' ' + r.url()); });   /* HEAD — проверка «есть ли следующий уровень» (js/common.js) */
     await page.addInitScript(INIT);
     if (process.env.DEV) await page.addInitScript(() => localStorage.setItem('emily-dev', '1'));   /* DEV=1 — режим разработчика: закрытые уровни открыты */
-    await page.goto(BASE + 'l' + lv + '.html');
+    await page.goto(BASE + (/^m\d/.test(lv) ? lv : 'l' + lv) + '.html');   /* m6, m7 — мини-игры */
     await page.waitForTimeout(500);
     await page.click('#go', {force:true});
     let nextHref = null;
