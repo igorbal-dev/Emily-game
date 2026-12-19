@@ -11067,6 +11067,96 @@
    ],
    "voice": "narr",
    "text": "Super! Emily hat leise gesprochen, das Buch mit Isabel geteilt und es selbst ausgeliehen."
+  },
+  {
+   "id": "s31_satz",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Ich flüstere einen Satz. Ihr flüstert ihn weiter, ganz leise. Das letzte Kind sagt ihn laut."
+  },
+  {
+   "id": "s31_richtig2",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Hihi! Der Satz war: Theo mag Kekse!"
+  },
+  {
+   "id": "s31_neu2",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Gut. Wir fangen noch mal an. Ein neuer Satz!"
+  },
+  {
+   "id": "n34_ende2",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat gefragt, mit fester Stimme gesprochen und Hilfe geholt. Und dann hat sie Abiha mitspielen lassen."
+  },
+  {
+   "id": "n38_ende2",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat gesagt: Die Bank ist für alle! Und dann durfte sie selbst rufen."
+  },
+  {
+   "id": "e48_lichter",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich hänge den Stern auf, und du machst die Lichter an. Okay?"
+  },
+  {
+   "id": "e52_abwarten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Klein ist auch schön. Warte mal ab!"
+  },
+  {
+   "id": "e54_gestritten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein. Abiha ist meine Freundin. Wir haben uns nur gestritten."
+  },
+  {
+   "id": "e59_psst2",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Psst, Paul! Hier sind wir leise."
   }
  ]
 }
