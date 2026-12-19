@@ -12,7 +12,7 @@
     },
     "text": "Mir ist kalt.",
     "audio_sec": 1.64,
-    "gen_sec": 21.9
+    "gen_sec": 21.3
   },
   {
     "file": "e58_mi__A__emily2.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Da kommt ein Bus! Tipp auf den Bus! Welche Nummer hat er?",
     "audio_sec": 3.56,
-    "gen_sec": 19.2
+    "gen_sec": 19.6
   },
   {
     "file": "s60_zaehlen__A__heike.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Wir fahren fünf Haltestellen. Zählt mit!",
     "audio_sec": 2.92,
-    "gen_sec": 16.7
+    "gen_sec": 17.2
   },
   {
     "file": "e60_fest__A__emily2.wav",
@@ -87,6 +87,111 @@
     },
     "text": "Ich halte mich fest.",
     "audio_sec": 1.24,
-    "gen_sec": 11.5
+    "gen_sec": 11.6
+  },
+  {
+    "file": "s55_helfen__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wir helfen den Vögeln. Hier ist ein Vogelhaus!",
+    "audio_sec": 2.64,
+    "gen_sec": 16.0
+  },
+  {
+    "file": "n55_amsel__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Die Amsel ist ganz schwarz. Wo ist die Amsel?",
+    "audio_sec": 4.0,
+    "gen_sec": 20.8
+  },
+  {
+    "file": "n55_zaehl__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Psst! Die Vögel kommen zurück. Wie viele Vögel sind da? Tipp und zähl!",
+    "audio_sec": 4.12,
+    "gen_sec": 21.7
+  },
+  {
+    "file": "s55_toll__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Schaut mal, alle Vögel fressen! Ihr wart ganz leise. Toll!",
+    "audio_sec": 4.56,
+    "gen_sec": 22.1
+  },
+  {
+    "file": "e56_glatt__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Huch! Das Eis ist glatt!",
+    "audio_sec": 2.84,
+    "gen_sec": 16.4
+  },
+  {
+    "file": "e56_helfe__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Komm, ich helfe dir! Halt dich an mir fest!",
+    "audio_sec": 2.88,
+    "gen_sec": 17.2
+  },
+  {
+    "file": "i56_ok__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ja, alles okay. Nichts passiert.",
+    "audio_sec": 4.84,
+    "gen_sec": 48.9
   }
 ]
