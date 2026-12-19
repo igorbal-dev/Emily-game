@@ -1,6 +1,51 @@
 [
   {
-    "file": "n45_stern__A__narr.wav",
+    "file": "e48_oben__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Die Kugel kommt nach oben.",
+    "audio_sec": 5.52,
+    "gen_sec": 176.0
+  },
+  {
+    "file": "e51_schirm__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich brauche einen Regenschirm.",
+    "audio_sec": 3.4,
+    "gen_sec": 104.4
+  },
+  {
+    "file": "i51_okay__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Okay. Entschuldigung, Emily.",
+    "audio_sec": 2.52,
+    "gen_sec": 25.4
+  },
+  {
+    "file": "n51_rot__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -10,42 +55,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Der Stern!",
-    "audio_sec": 1.6,
-    "gen_sec": 27.0
+    "text": "Tipp auf den roten Tropfen!",
+    "audio_sec": 2.28,
+    "gen_sec": 24.7
   },
   {
-    "file": "n45_mehr__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das Blech ist noch nicht voll. Tipp auf die Formen und zähl mit!",
-    "audio_sec": 4.48,
-    "gen_sec": 28.2
-  },
-  {
-    "file": "n45_gruen__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Und jetzt die grünen Streusel!",
-    "audio_sec": 3.12,
-    "gen_sec": 22.3
-  },
-  {
-    "file": "s45_danke__A__heike.wav",
+    "file": "s52_paul__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,12 +70,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Oh, danke schön! Mmm, lecker!",
-    "audio_sec": 3.76,
-    "gen_sec": 24.7
+    "text": "Das große rote Geschenk ist für Paul.",
+    "audio_sec": 2.64,
+    "gen_sec": 25.9
   },
   {
-    "file": "n48_blau__A__narr.wav",
+    "file": "e52_mein__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Paul, das ist mein Geschenk. Bitte nicht aufmachen.",
+    "audio_sec": 5.36,
+    "gen_sec": 41.3
+  },
+  {
+    "file": "n52_auf__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -70,38 +100,23 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Jetzt eine blaue Kugel! Die kommt nach unten.",
-    "audio_sec": 3.4,
-    "gen_sec": 24.7
+    "text": "Jetzt machen alle zusammen auf! Tipp auf dein Geschenk und zähl: eins, zwei, drei!",
+    "audio_sec": 5.96,
+    "gen_sec": 46.0
   },
   {
-    "file": "e48_schlimm__A__emily2.wav",
+    "file": "i52_teilen__A__isabel.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "emily2",
+    "voice": "isabel",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Nicht schlimm, Paul. Das kann passieren.",
-    "audio_sec": 3.28,
-    "gen_sec": 24.1
-  },
-  {
-    "file": "e48_vorschlag__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich hänge den Stern auf, und du machst das Licht an. Okay?",
-    "audio_sec": 3.2,
-    "gen_sec": 24.0
+    "text": "Sechs Sticker! Ich teile mit euch!",
+    "audio_sec": 3.04,
+    "gen_sec": 28.7
   }
 ]
