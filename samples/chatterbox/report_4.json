@@ -1,6 +1,6 @@
 [
   {
-    "file": "e48_oben__A__emily2.wav",
+    "file": "e51_stiefel__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -10,72 +10,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Die Kugel kommt nach oben.",
-    "audio_sec": 5.52,
-    "gen_sec": 176.0
-  },
-  {
-    "file": "e51_schirm__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich brauche einen Regenschirm.",
-    "audio_sec": 3.4,
-    "gen_sec": 104.4
-  },
-  {
-    "file": "i51_okay__A__isabel.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "isabel",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Okay. Entschuldigung, Emily.",
-    "audio_sec": 2.52,
-    "gen_sec": 25.4
-  },
-  {
-    "file": "n51_rot__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Tipp auf den roten Tropfen!",
+    "text": "Ich brauche Gummistiefel.",
     "audio_sec": 2.28,
-    "gen_sec": 24.7
+    "gen_sec": 23.5
   },
   {
-    "file": "s52_paul__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das große rote Geschenk ist für Paul.",
-    "audio_sec": 2.64,
-    "gen_sec": 25.9
-  },
-  {
-    "file": "e52_mein__A__emily2.wav",
+    "file": "e51_nicht__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -85,12 +25,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Paul, das ist mein Geschenk. Bitte nicht aufmachen.",
-    "audio_sec": 5.36,
-    "gen_sec": 41.3
+    "text": "Nein! Ich will das nicht. Spritz mich nicht nass!",
+    "audio_sec": 3.72,
+    "gen_sec": 20.3
   },
   {
-    "file": "n52_auf__A__narr.wav",
+    "file": "n51_sonne__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -100,12 +40,87 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Jetzt machen alle zusammen auf! Tipp auf dein Geschenk und zähl: eins, zwei, drei!",
-    "audio_sec": 5.96,
-    "gen_sec": 46.0
+    "text": "Der Regen hört auf. Die Sonne kommt raus!",
+    "audio_sec": 3.08,
+    "gen_sec": 18.2
   },
   {
-    "file": "i52_teilen__A__isabel.wav",
+    "file": "n52_intro__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Heute ist Wichteln in der Kita! Jedes Kind hat ein kleines Geschenk mitgebracht. Emily hilft beim Verteilen.",
+    "audio_sec": 7.08,
+    "gen_sec": 32.6
+  },
+  {
+    "file": "p52_was__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Was ist denn da drin? Ich mach mal auf!",
+    "audio_sec": 2.56,
+    "gen_sec": 16.5
+  },
+  {
+    "file": "e52_ball__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich glaube, das ist ein Ball!",
+    "audio_sec": 1.88,
+    "gen_sec": 14.7
+  },
+  {
+    "file": "n52_sticker__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wie viele Sticker sind es? Tipp und zähl!",
+    "audio_sec": 3.4,
+    "gen_sec": 19.6
+  },
+  {
+    "file": "n46_unten__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Welche Kugel kommt nach unten? Tipp darauf!",
+    "audio_sec": 3.04,
+    "gen_sec": 18.5
+  },
+  {
+    "file": "i46_sorry__A__isabel.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -115,8 +130,83 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Sechs Sticker! Ich teile mit euch!",
+    "text": "Entschuldigung. Ich wollte nur Spaß machen.",
+    "audio_sec": 4.16,
+    "gen_sec": 22.6
+  },
+  {
+    "file": "r46_karotte__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Где морковка? Нажми на неё!",
+    "audio_sec": 3.32,
+    "gen_sec": 19.2
+  },
+  {
+    "file": "n47_intro__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Es hat geschneit! Emily und Abiha gehen im Park Schlitten fahren.",
+    "audio_sec": 4.6,
+    "gen_sec": 23.4
+  },
+  {
+    "file": "p47_seite__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Oh! Ich gehe zur Seite!",
+    "audio_sec": 2.84,
+    "gen_sec": 39.5
+  },
+  {
+    "file": "e47_zusammen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ja! Komm, wir fahren zusammen!",
     "audio_sec": 3.04,
-    "gen_sec": 28.7
+    "gen_sec": 18.2
+  },
+  {
+    "file": "b47_bitte__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ja, bitte!",
+    "audio_sec": 0.92,
+    "gen_sec": 10.7
   }
 ]
