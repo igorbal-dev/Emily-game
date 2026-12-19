@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "file": "s31_satz__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich flüstere einen Satz. Ihr flüstert ihn weiter, ganz leise. Das letzte Kind sagt ihn laut.",
+    "audio_sec": 5.84,
+    "gen_sec": 50.4
+  },
+  {
+    "file": "e59_psst2__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Psst, Paul! Hier sind wir leise.",
+    "audio_sec": 2.6,
+    "gen_sec": 24.8
+  }
+]
