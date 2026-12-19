@@ -1,123 +1,18 @@
 [
   {
-    "file": "n58_piep__A__narr.wav",
+    "file": "b55_knoedel__A__abiha2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "heike",
+    "voice": "abiha2",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Piep, piep! Emily hat Fieber. Mama fragt: Was tut dir weh?",
-    "audio_sec": 4.2,
-    "gen_sec": 45.9
-  },
-  {
-    "file": "n58_kalender__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ein neuer Tag! Tipp auf den Kalender!",
-    "audio_sec": 3.48,
-    "gen_sec": 34.3
-  },
-  {
-    "file": "e58_anstecken__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich will dich nicht anstecken. Später spielen wir!",
-    "audio_sec": 3.6,
-    "gen_sec": 34.4
-  },
-  {
-    "file": "n60_intro__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Die Kita macht einen Ausflug. Alle warten an der Haltestelle auf den Bus.",
-    "audio_sec": 4.2,
-    "gen_sec": 38.9
-  },
-  {
-    "file": "e60_aussteigen__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Erst aussteigen lassen!",
-    "audio_sec": 3.16,
-    "gen_sec": 32.2
-  },
-  {
-    "file": "s60_fest__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Emily, halt dich gut fest! Der Bus fährt gleich los.",
+    "text": "Und ich habe Meisenknödel! Die hängen wir an den Baum.",
     "audio_sec": 4.04,
-    "gen_sec": 37.6
-  },
-  {
-    "file": "n55_intro__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Es ist Winter. Im Schnee finden die Vögel kein Futter.",
-    "audio_sec": 4.68,
-    "gen_sec": 42.3
-  },
-  {
-    "file": "n55_meise__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Die Meise hat einen gelben Bauch. Wo ist die Meise?",
-    "audio_sec": 3.96,
-    "gen_sec": 37.7
+    "gen_sec": 55.4
   },
   {
     "file": "e55_schnell__A__emily2.wav",
@@ -132,40 +27,10 @@
     },
     "text": "Oh, das war zu schnell. Jetzt bin ich leise.",
     "audio_sec": 3.04,
-    "gen_sec": 31.5
+    "gen_sec": 36.5
   },
   {
-    "file": "p55_ja__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Au ja! Ganz leise.",
-    "audio_sec": 2.6,
-    "gen_sec": 100.4
-  },
-  {
-    "file": "e56_zumachen__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Heike, kannst du mir bitte die Schlittschuhe zumachen?",
-    "audio_sec": 3.92,
-    "gen_sec": 35.2
-  },
-  {
-    "file": "n56_runde__A__narr.wav",
+    "file": "n55_ende__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -175,9 +40,24 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Tipp auf den Pinguin! Jeder fährt eine Runde. Zähl die Runden!",
-    "audio_sec": 4.76,
-    "gen_sec": 40.9
+    "text": "Super! Emily war leise, hat die Vögel beschützt und Paul zum Füttern eingeladen.",
+    "audio_sec": 5.52,
+    "gen_sec": 53.5
+  },
+  {
+    "file": "n56_einer__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily will den Pinguin auch. Aber es gibt nur einen.",
+    "audio_sec": 4.24,
+    "gen_sec": 44.7
   },
   {
     "file": "n56_ups__A__narr.wav",
@@ -192,6 +72,111 @@
     },
     "text": "Ups! Emily passt nicht auf und stößt gegen Isabel.",
     "audio_sec": 3.8,
-    "gen_sec": 32.9
+    "gen_sec": 41.9
+  },
+  {
+    "file": "i57_prinzessin__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich bin eine Prinzessin! Was brauche ich?",
+    "audio_sec": 2.88,
+    "gen_sec": 36.0
+  },
+  {
+    "file": "e57_maske__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Paul, Isabel hat Angst. Nimm bitte die Maske ab.",
+    "audio_sec": 4.36,
+    "gen_sec": 46.3
+  },
+  {
+    "file": "n57_piratin__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Dann kommt die Piratin!",
+    "audio_sec": 2.32,
+    "gen_sec": 31.3
+  },
+  {
+    "file": "e57_toll__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Fasching ist toll!",
+    "audio_sec": 1.4,
+    "gen_sec": 25.5
+  },
+  {
+    "file": "n59_dino__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Und Emily? Sie mag Dinos. Wo ist das Dino-Buch?",
+    "audio_sec": 3.48,
+    "gen_sec": 39.7
+  },
+  {
+    "file": "e59_psst__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Psst, Paul! Hier ist es leise.",
+    "audio_sec": 2.48,
+    "gen_sec": 32.7
+  },
+  {
+    "file": "s59_ausweis__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Hier ist unser Büchereiausweis. Tipp darauf!",
+    "audio_sec": 4.56,
+    "gen_sec": 46.8
   }
 ]
