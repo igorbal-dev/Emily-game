@@ -12,7 +12,7 @@
     },
     "text": "Mama misst Fieber. Tipp auf das Thermometer und zähl bis zehn!",
     "audio_sec": 4.52,
-    "gen_sec": 60.9
+    "gen_sec": 60.0
   },
   {
     "file": "e58_niese__A__emily2.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Ich niese in den Ellenbogen.",
     "audio_sec": 3.12,
-    "gen_sec": 108.8
+    "gen_sec": 105.0
   },
   {
     "file": "n58_mark__A__narr.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Mark will kuscheln und spielen. Aber Emily ist krank!",
     "audio_sec": 4.28,
-    "gen_sec": 46.9
+    "gen_sec": 45.3
   },
   {
     "file": "e58_jetzt__A__emily2.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Komm, Mark! Jetzt spielen wir!",
     "audio_sec": 2.52,
-    "gen_sec": 33.4
+    "gen_sec": 33.1
   },
   {
     "file": "p60_erster__A__paul.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Ich will als Erster rein!",
     "audio_sec": 3.68,
-    "gen_sec": 42.5
+    "gen_sec": 40.5
   },
   {
     "file": "e60_setzen__A__emily2.wav",
@@ -87,7 +87,7 @@
     },
     "text": "Möchten Sie sich setzen?",
     "audio_sec": 1.88,
-    "gen_sec": 29.5
+    "gen_sec": 28.6
   },
   {
     "file": "s60_lob__A__heike.wav",
@@ -102,6 +102,111 @@
     },
     "text": "Toll gemacht, Kinder! Und Emily hat der Oma geholfen.",
     "audio_sec": 5.16,
-    "gen_sec": 53.3
+    "gen_sec": 50.3
+  },
+  {
+    "file": "s55_leise__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Gleich kommen die Vögel. Jetzt sind wir ganz leise und bewegen uns nicht.",
+    "audio_sec": 5.08,
+    "gen_sec": 51.0
+  },
+  {
+    "file": "e55_rot__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich sehe ein Rotkehlchen!",
+    "audio_sec": 2.44,
+    "gen_sec": 32.7
+  },
+  {
+    "file": "e55_ruhe__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein! Lass die Vögel in Ruhe!",
+    "audio_sec": 2.72,
+    "gen_sec": 34.0
+  },
+  {
+    "file": "r56_rosa__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Коньки Эмили — розовые. Нажми на них!",
+    "audio_sec": 4.72,
+    "gen_sec": 47.8
+  },
+  {
+    "file": "n56_opt_weg__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily nimmt Isabel den Pinguin weg.",
+    "audio_sec": 3.36,
+    "gen_sec": 38.8
+  },
+  {
+    "file": "e56_kinder__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Langsam! Hier sind kleine Kinder.",
+    "audio_sec": 3.28,
+    "gen_sec": 38.0
+  },
+  {
+    "file": "n56_ende__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily hat um Hilfe gebeten, sich mit Isabel abgewechselt, Abiha geholfen und sich entschuldigt.",
+    "audio_sec": 6.6,
+    "gen_sec": 61.8
   }
 ]
