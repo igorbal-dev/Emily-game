@@ -1,0 +1,282 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Memory! Мини-игра 6</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Мини-игра 6 «Memory» — словарное мемори: 6 пар, темы меняются по кругу, ведущая называет слово с артиклем, Эмили повторяет найденную пару. ТЗ: docs/tz/mini-6-memory.md -->
+<style>
+#stage{background:radial-gradient(120% 90% at 50% 40%,#ffe9c9 0%,#fbd3a0 55%,#eeb878 100%)}
+#stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 46px,rgba(255,255,255,0) 46px 92px);pointer-events:none}
+#board{position:absolute;z-index:40;display:grid;transition:opacity .5s}
+#board.fade{opacity:.12;pointer-events:none}
+.card{position:relative;border:0;padding:0;background:none;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent;touch-action:none}
+.card .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.4,.1,.3,1.2)}
+.card.open .in{transform:rotateY(180deg)}
+.card .f{position:absolute;inset:0;border-radius:14%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;box-shadow:0 5px 0 rgba(140,90,40,.35);overflow:hidden}
+.card .f svg{width:100%;height:100%;display:block}
+.card .back{background:#32b67a;border:4px solid #fff;box-sizing:border-box}
+.card .front{background:#fff;transform:rotateY(180deg);border:5px solid var(--art,#fff);box-sizing:border-box;padding:5%}
+.card.hint .in{animation:m6hint 1.1s ease-in-out infinite}
+@keyframes m6hint{50%{transform:translateY(-5%) scale(1.04)}}
+.card.ok .front{box-shadow:0 5px 0 rgba(140,90,40,.35),0 0 0 5px #fff36b,0 0 22px 6px #ffd84d}
+.card.ok{animation:m6ok .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes m6ok{40%{transform:scale(1.12) rotate(-3deg)}}
+.card.say{animation:m6say 1s ease-in-out infinite;z-index:2}
+@keyframes m6say{50%{transform:scale(1.07)}}
+.card.got{opacity:.55;transition:opacity .5s}
+.card.no .in{animation:m6no .4s ease-in-out}
+@keyframes m6no{0%,100%{transform:rotateY(180deg) translateX(0)}25%{transform:rotateY(180deg) translateX(6%)}75%{transform:rotateY(180deg) translateX(-6%)}}
+#shelf{position:absolute;z-index:40;display:grid;pointer-events:none}
+#shelf .slot{border-radius:22%;background:rgba(255,255,255,.45);border:3px dashed rgba(138,90,30,.45);box-sizing:border-box;display:grid;place-items:center;overflow:hidden}
+#shelf .slot.on{background:#fff;border:3px solid var(--art,#32b67a);animation:m6ok .5s cubic-bezier(.3,1.6,.5,1)}
+#shelf .slot svg{width:86%;height:86%;display:block}
+#em{position:absolute;z-index:38;pointer-events:none;transform-origin:50% 100%}
+#em img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}
+#em.hop{animation:m6hop .5s ease-out 2}
+@keyframes m6hop{50%{transform:translateY(-9%)}}
+#theme{position:absolute;left:50%;top:50%;z-index:70;transform:translate(-50%,-50%);display:flex;gap:2vmin;pointer-events:none;padding:2.5vmin;border-radius:5vmin;background:rgba(255,255,255,.92);box-shadow:0 8px 0 rgba(140,90,40,.3)}
+#theme svg{width:min(13vw,24vh);height:min(13vw,24vh);display:block}
+#theme.in{animation:m6th .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes m6th{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}}
+</style>
+</head><body>
+<div id="stage">
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="board"></div>
+  <div id="shelf"></div>
+  <div id="em"><img alt=""></div>
+  <div id="theme" hidden></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+</div>
+<script>
+const IMG = {"emily_idle": ["assets/img/c64929b2d467.webp", 208, 407], "emily_blink": ["assets/img/bb16d273f7a0.webp", 208, 407], "emily_wave": ["assets/img/1fdaea62d38d.webp", 252, 394], "emily_jump": ["assets/img/7b1a90a6eb6d.webp", 279, 346]};  /*IMG: emily_{idle,blink,wave,jump}*/
+const SND = {"a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_name_apfel": "assets/snd/2183950de128.mp3", "a_name_banane": "assets/snd/66e4a34cc26e.mp3", "a_name_birne": "assets/snd/3c6b8356309d.mp3", "a_name_orange": "assets/snd/4957568bf8d6.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "e_6": "assets/snd/f1d18f32c4f6.mp3", "n28_paar": "assets/snd/a378297aba60.mp3", "n28_tipp": "assets/snd/f1a84980ee4a.mp3", "n6_alle": "assets/snd/74748815fbc1.mp3", "n6_auto": "assets/snd/3e68f0b1e9cf.mp3", "n6_ball": "assets/snd/d705aac2e984.mp3", "n6_buch": "assets/snd/d05671bbd5bd.mp3", "n6_erdbeere": "assets/snd/506a2c08841f.mp3", "n6_fisch": "assets/snd/2506924e3daf.mp3", "n6_handschuh": "assets/snd/81f5a2c24776.mp3", "n6_hase": "assets/snd/7cc6cbab7e48.mp3", "n6_hund": "assets/snd/9c9f6fc098e2.mp3", "n6_jacke": "assets/snd/840225d64939.mp3", "n6_katze": "assets/snd/bfe83608acc3.mp3", "n6_kein": "assets/snd/7bbb8a2d0582.mp3", "n6_kirsche": "assets/snd/a35c7d61005c.mp3", "n6_maus": "assets/snd/816fa5e1888a.mp3", "n6_muetze": "assets/snd/20490664081e.mp3", "n6_puppe": "assets/snd/bd4b5de37962.mp3", "n6_roller": "assets/snd/807c0d7f7569.mp3", "n6_schal": "assets/snd/672e53e56ff2.mp3", "n6_schlitten": "assets/snd/7b77ed260f57.mp3", "n6_start": "assets/snd/f9617ce7d42c.mp3", "n6_stiefel": "assets/snd/b36b4efabe55.mp3", "n6_teddy": "assets/snd/3295cf8c3610.mp3", "n6_th_obst": "assets/snd/e5df8e9e9969.mp3", "n6_th_spiel": "assets/snd/021d6a0ae7cc.mp3", "n6_th_tiere": "assets/snd/969f19d4702c.mp3", "n6_th_winter": "assets/snd/96abf18aec17.mp3", "n6_vogel": "assets/snd/d10ff88816b4.mp3", "r28_tipp": "assets/snd/a1afa8123ef2.mp3", "r6_sag": "assets/snd/246e751ede2e.mp3", "t_bark": "assets/snd/d5a7365a3230.mp3"};  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach a_name_apfel a_name_banane a_name_birne a_name_orange n28_paar n28_tipp r28_tipp t_bark*/
+/* тексты фраз; записи — art/voice_new.json. n6_… — ведущая, r6_… — русская подсказка. Нет записи — говорит голос браузера (js/mini.js).
+   Уже записанные фразы берём из других уровней: слова Apfel/Banane/Birne/Orange (уровень 10: a_name_…), «Ein Paar!» n28_paar,
+   «Tipp auf zwei Karten!» n28_tipp и русская подсказка r28_tipp (уровень 28). */
+const SAY = {
+  n6_start: 'Finde zwei gleiche Karten!',
+  n6_kein: 'Kein Paar. Such weiter!',
+  n6_alle: 'Alle Paare gefunden!',
+  r6_sag: 'Повтори слово вслух!',
+  n6_th_tiere: 'Heute: die Tiere!',
+  n6_th_obst: 'Heute: das Obst!',
+  n6_th_winter: 'Heute: Wintersachen!',
+  n6_th_spiel: 'Heute: Spielsachen!',
+  n6_hund: 'der Hund',
+  n6_katze: 'die Katze',
+  n6_hase: 'der Hase',
+  n6_maus: 'die Maus',
+  n6_vogel: 'der Vogel',
+  n6_fisch: 'der Fisch',
+  n6_erdbeere: 'die Erdbeere',
+  n6_kirsche: 'die Kirsche',
+  n6_muetze: 'die Mütze',
+  n6_schal: 'der Schal',
+  n6_handschuh: 'der Handschuh',
+  n6_stiefel: 'der Stiefel',
+  n6_jacke: 'die Jacke',
+  n6_schlitten: 'der Schlitten',
+  n6_ball: 'der Ball',
+  n6_auto: 'das Auto',
+  n6_puppe: 'die Puppe',
+  n6_teddy: 'der Teddy',
+  n6_buch: 'das Buch',
+  n6_roller: 'der Roller'
+};
+</script>
+<script src="js/mini.js"></script>
+<script>
+/* Memory: 12 карточек (6 пар) рубашкой вверх. Нажала — карточка переворачивается, ведущая называет слово с артиклем.
+   Пара — карточки светятся, картинка ложится на полочку слева, Эмили повторяет слово в микрофон. Не пара — переворачиваются обратно.
+   Рамка карточки — цвет артикля: der синий, die красный, das зелёный. Темы идут по кругу (localStorage 'emily-m6'). */
+const KEY = 'memory', MAX_BONES = 6, MIN_BONES = 3;
+const ART = {der: '#2f80ed', die: '#ef5350', das: '#32b67a'};
+const S4 = 'stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const PICS = {
+  hund: `<ellipse cx="22" cy="48" rx="13" ry="25" fill="#8a5a2e" stroke="#5e3b1c" ${S4} transform="rotate(14 22 48)"/><ellipse cx="78" cy="48" rx="13" ry="25" fill="#8a5a2e" stroke="#5e3b1c" ${S4} transform="rotate(-14 78 48)"/><ellipse cx="50" cy="48" rx="31" ry="33" fill="#d9a066" stroke="#5e3b1c" ${S4}/><ellipse cx="50" cy="64" rx="18" ry="14" fill="#fff3e0" stroke="#5e3b1c" stroke-width="3"/><path d="M44 72 q6 14 12 0 z" fill="#ff7a8a" stroke="#c2475a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="56" rx="7" ry="5" fill="#3b2a1f"/><path d="M50 61 v7 M42 70 q8 5 16 0" fill="none" stroke="#3b2a1f" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="40" r="4.5" fill="#3b2a1f"/><circle cx="62" cy="40" r="4.5" fill="#3b2a1f"/><circle cx="39.5" cy="38.5" r="1.5" fill="#fff"/><circle cx="63.5" cy="38.5" r="1.5" fill="#fff"/>`,
+  katze: `<path d="M20 44 L18 10 L44 26 Z M80 44 L82 10 L56 26 Z" fill="#f4a340" stroke="#a8641a" ${S4}/><path d="M24 34 L23 19 L35 27 Z M76 34 L77 19 L65 27 Z" fill="#ffc9d0"/><ellipse cx="50" cy="54" rx="33" ry="30" fill="#f4a340" stroke="#a8641a" ${S4}/><path d="M42 26 l3 10 M50 24 v11 M58 26 l-3 10" stroke="#c9741f" stroke-width="4" stroke-linecap="round"/><ellipse cx="37" cy="50" rx="5" ry="7" fill="#3fae5a"/><ellipse cx="63" cy="50" rx="5" ry="7" fill="#3fae5a"/><ellipse cx="37" cy="50" rx="1.8" ry="6" fill="#222"/><ellipse cx="63" cy="50" rx="1.8" ry="6" fill="#222"/><path d="M46 61 h8 l-4 5 z" fill="#ff7a8a"/><path d="M50 66 q-5 7 -10 2 M50 66 q5 7 10 2" fill="none" stroke="#7a4a1e" stroke-width="3" stroke-linecap="round"/><path d="M30 62 L8 58 M30 67 L9 71 M70 62 L92 58 M70 67 L91 71" stroke="#7a4a1e" stroke-width="2.5" stroke-linecap="round"/>`,
+  hase: `<ellipse cx="37" cy="26" rx="10" ry="24" fill="#f4f1ec" stroke="#8d8275" ${S4} transform="rotate(-8 37 26)"/><ellipse cx="63" cy="26" rx="10" ry="24" fill="#f4f1ec" stroke="#8d8275" ${S4} transform="rotate(8 63 26)"/><ellipse cx="37" cy="27" rx="4.5" ry="16" fill="#ffc2cc" transform="rotate(-8 37 27)"/><ellipse cx="63" cy="27" rx="4.5" ry="16" fill="#ffc2cc" transform="rotate(8 63 27)"/><ellipse cx="50" cy="64" rx="29" ry="27" fill="#f4f1ec" stroke="#8d8275" ${S4}/><circle cx="39" cy="58" r="4.5" fill="#3b2a1f"/><circle cx="61" cy="58" r="4.5" fill="#3b2a1f"/><circle cx="40.5" cy="56.5" r="1.5" fill="#fff"/><circle cx="62.5" cy="56.5" r="1.5" fill="#fff"/><ellipse cx="50" cy="68" rx="5" ry="3.5" fill="#ff7a8a"/><path d="M50 71 v4 M50 75 q-6 5 -11 0 M50 75 q6 5 11 0" fill="none" stroke="#8d8275" stroke-width="3" stroke-linecap="round"/><rect x="45.5" y="77" width="9" height="8" rx="2" fill="#fff" stroke="#8d8275" stroke-width="2.5"/><path d="M50 77 v8" stroke="#8d8275" stroke-width="2"/>`,
+  maus: `<circle cx="26" cy="30" r="19" fill="#a9b0ba" stroke="#666e7a" ${S4}/><circle cx="74" cy="30" r="19" fill="#a9b0ba" stroke="#666e7a" ${S4}/><circle cx="26" cy="30" r="10" fill="#ffc2cc"/><circle cx="74" cy="30" r="10" fill="#ffc2cc"/><path d="M50 90 C28 84 20 62 26 46 C32 30 68 30 74 46 C80 62 72 84 50 90 Z" fill="#b9c0ca" stroke="#666e7a" ${S4}/><circle cx="40" cy="54" r="4.5" fill="#222"/><circle cx="60" cy="54" r="4.5" fill="#222"/><circle cx="41.5" cy="52.5" r="1.5" fill="#fff"/><circle cx="61.5" cy="52.5" r="1.5" fill="#fff"/><circle cx="50" cy="80" r="5.5" fill="#ff7a8a" stroke="#c2475a" stroke-width="2"/><path d="M40 72 L18 66 M40 77 L19 80 M60 72 L82 66 M60 77 L81 80" stroke="#666e7a" stroke-width="2.5" stroke-linecap="round"/>`,
+  vogel: `<path d="M22 58 L4 50 L8 68 Z" fill="#2a6fd0" stroke="#1d4f9a" ${S4}/><ellipse cx="46" cy="56" rx="29" ry="23" fill="#4a9bf5" stroke="#1d4f9a" ${S4}/><ellipse cx="50" cy="64" rx="17" ry="12" fill="#ffe9b0"/><circle cx="72" cy="36" r="17" fill="#4a9bf5" stroke="#1d4f9a" ${S4}/><path d="M87 34 L99 39 L87 44 Z" fill="#ffb02e" stroke="#c97a10" stroke-width="3" stroke-linejoin="round"/><circle cx="76" cy="33" r="4" fill="#222"/><circle cx="77.3" cy="31.7" r="1.400" fill="#fff"/><path d="M30 50 Q40 32 58 46 Q50 64 30 50 Z" fill="#2a6fd0" stroke="#1d4f9a" stroke-width="3.5" stroke-linejoin="round"/><path d="M42 78 v12 M36 90 h12 M56 78 v12 M50 90 h12" stroke="#c97a10" stroke-width="3.5" stroke-linecap="round" fill="none"/>`,
+  fisch: `<path d="M30 50 L6 28 Q12 50 6 72 Z" fill="#ff8a3c" stroke="#c2541a" ${S4}/><path d="M48 26 Q58 10 70 26 Z M50 74 Q58 88 68 74 Z" fill="#ff8a3c" stroke="#c2541a" ${S4}/><ellipse cx="58" cy="50" rx="34" ry="25" fill="#ffa64d" stroke="#c2541a" ${S4}/><path d="M44 30 Q52 50 44 70 M57 27 Q65 50 57 73" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="44" r="6" fill="#fff" stroke="#c2541a" stroke-width="2"/><circle cx="77.5" cy="44" r="3" fill="#222"/><path d="M82 58 q5 2 8 -2" fill="none" stroke="#c2541a" stroke-width="3" stroke-linecap="round"/><circle cx="92" cy="22" r="4" fill="none" stroke="#6fb8f0" stroke-width="2.5"/><circle cx="85" cy="12" r="2.5" fill="none" stroke="#6fb8f0" stroke-width="2"/>`,
+  apfel: `<path d="M50 32 C22 18 10 46 20 70 C28 92 44 90 50 84 C56 90 72 92 80 70 C90 46 78 18 50 32 Z" fill="#8ed14a" stroke="#4f8a1f" ${S4}/><path d="M28 48 Q30 38 38 36" fill="none" stroke="#d9f5a8" stroke-width="6" stroke-linecap="round"/><path d="M50 33 Q50 20 56 12" stroke="#7a4a1e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M55 22 Q70 8 82 18 Q70 30 55 22 Z" fill="#3aa655" stroke="#237a3a" stroke-width="3" stroke-linejoin="round"/>`,
+  banane: `<path d="M14 30 Q12 24 18 22 L24 24 Q28 62 58 70 Q76 74 88 64 Q92 62 92 68 Q80 90 54 88 Q16 82 14 30 Z" fill="#ffd93b" stroke="#b98a12" ${S4}/><path d="M22 34 Q28 68 60 78 Q76 82 88 70" fill="none" stroke="#f0b820" stroke-width="3.5" stroke-linecap="round"/><path d="M14 30 Q12 24 18 22 L24 24 L23 30 Z" fill="#7a5a1e" stroke="#5a3f10" stroke-width="2.5" stroke-linejoin="round"/><circle cx="91" cy="66" r="3.5" fill="#5a3f10"/>`,
+  birne: `<path d="M50 20 C36 20 38 40 32 50 C20 62 20 90 50 90 C80 90 80 62 68 50 C62 40 64 20 50 20 Z" fill="#f2df5a" stroke="#a89420" ${S4}/><path d="M36 62 Q34 72 40 80" fill="none" stroke="#fff7b8" stroke-width="6" stroke-linecap="round"/><path d="M50 21 Q49 12 54 6" stroke="#7a4a1e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M53 14 Q66 4 76 12 Q66 22 53 14 Z" fill="#3aa655" stroke="#237a3a" stroke-width="3" stroke-linejoin="round"/>`,
+  orange: `<circle cx="50" cy="54" r="36" fill="#ff9a1f" stroke="#c2620a" ${S4}/><g fill="#e07f10"><circle cx="36" cy="46" r="2"/><circle cx="48" cy="66" r="2"/><circle cx="64" cy="52" r="2"/><circle cx="58" cy="74" r="2"/><circle cx="34" cy="64" r="2"/><circle cx="68" cy="68" r="2"/><circle cx="52" cy="40" r="2"/></g><path d="M28 42 Q32 30 42 26" fill="none" stroke="#ffd08a" stroke-width="6" stroke-linecap="round"/><path d="M44 19 l6 4 l6 -4 l-2 7 h-8 z" fill="#3aa655" stroke="#237a3a" stroke-width="2.5" stroke-linejoin="round"/><path d="M54 20 Q66 6 80 14 Q70 26 54 20 Z" fill="#3aa655" stroke="#237a3a" stroke-width="3" stroke-linejoin="round"/>`,
+  erdbeere: `<path d="M50 94 C30 80 14 58 18 40 C22 22 78 22 82 40 C86 58 70 80 50 94 Z" fill="#f23b4a" stroke="#a81524" ${S4}/><g fill="#ffe58a"><ellipse cx="36" cy="44" rx="2.5" ry="3.5"/><ellipse cx="52" cy="42" rx="2.5" ry="3.5"/><ellipse cx="67" cy="46" rx="2.5" ry="3.5"/><ellipse cx="42" cy="58" rx="2.5" ry="3.5"/><ellipse cx="59" cy="59" rx="2.5" ry="3.5"/><ellipse cx="30" cy="56" rx="2.5" ry="3.5"/><ellipse cx="50" cy="73" rx="2.5" ry="3.5"/><ellipse cx="70" cy="60" rx="2.5" ry="3.5"/><ellipse cx="40" cy="72" rx="2.5" ry="3.5"/><ellipse cx="60" cy="74" rx="2.5" ry="3.5"/></g><path d="M50 30 L30 36 L22 22 L38 22 L36 8 L50 18 L64 8 L62 22 L78 22 L70 36 Z" fill="#3aa655" stroke="#237a3a" stroke-width="3.5" stroke-linejoin="round"/>`,
+  kirsche: `<path d="M30 62 Q34 30 62 10 M70 66 Q68 34 62 10" fill="none" stroke="#5a8a2a" stroke-width="5" stroke-linecap="round"/><path d="M62 10 Q80 2 94 14 Q80 26 62 10 Z" fill="#3aa655" stroke="#237a3a" stroke-width="3" stroke-linejoin="round"/><circle cx="29" cy="72" r="21" fill="#c2132e" stroke="#7a0a1c" ${S4}/><circle cx="71" cy="76" r="21" fill="#c2132e" stroke="#7a0a1c" ${S4}/><path d="M18 66 Q20 58 28 56 M60 70 Q62 62 70 60" fill="none" stroke="#ff8a9a" stroke-width="5" stroke-linecap="round"/>`,
+  muetze: `<circle cx="50" cy="16" r="12" fill="#fff" stroke="#b9c0ca" ${S4}/><path d="M16 70 C14 30 34 24 50 24 C66 24 86 30 84 70 Z" fill="#7d5cd6" stroke="#4c3496" ${S4}/><path d="M22 44 l10 8 l10 -8 l8 8 l8 -8 l10 8 l10 -8" fill="none" stroke="#ffd84d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="64" width="80" height="22" rx="10" fill="#ffd84d" stroke="#b98a12" ${S4}/><path d="M26 66 v18 M38 66 v18 M50 66 v18 M62 66 v18 M74 66 v18" stroke="#e0b320" stroke-width="3"/>`,
+  schal: `<path d="M22 22 Q50 6 78 22 Q84 34 76 42 Q50 30 24 42 Q16 34 22 22 Z" fill="#ef5350" stroke="#a82420" ${S4}/><path d="M56 34 L76 40 L70 88 L48 86 Z" fill="#ef5350" stroke="#a82420" ${S4}/><path d="M36 26 l-4 12 M50 24 v10 M64 26 l4 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M54 52 l20 3 M52 68 l20 3" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 86 v9 M57 87 v9 M64 88 v8 M70 88 v8" stroke="#a82420" stroke-width="3.5" stroke-linecap="round"/>`,
+  handschuh: `<path d="M34 62 L34 34 C34 12 70 12 70 34 L70 62 Z" fill="#ef5350" stroke="#a82420" ${S4}/><path d="M34 46 C22 44 12 34 18 26 C24 18 34 26 36 34 Z" fill="#ef5350" stroke="#a82420" ${S4}/><path d="M52 28 l3 6 l6 1 l-4.5 4.5 l1 6 l-5.5 -3 l-5.5 3 l1 -6 l-4.5 -4.5 l6 -1 z" fill="#fff"/><rect x="28" y="60" width="48" height="26" rx="8" fill="#fff" stroke="#b9c0ca" ${S4}/><path d="M40 62 v22 M52 62 v22 M64 62 v22" stroke="#d5dbe3" stroke-width="3"/>`,
+  stiefel: `<path d="M30 10 H60 V56 Q84 58 88 76 V82 H30 Z" fill="#f2c230" stroke="#a8800e" ${S4}/><rect x="26" y="8" width="38" height="14" rx="5" fill="#ffe58a" stroke="#a8800e" ${S4}/><path d="M26 80 H90 V90 H26 Z" fill="#5a4a3a" stroke="#3b2a1f" ${S4}/><path d="M60 60 Q72 62 78 70" fill="none" stroke="#ffe58a" stroke-width="5" stroke-linecap="round"/><path d="M38 34 v30" stroke="#ffe58a" stroke-width="5" stroke-linecap="round"/>`,
+  jacke: `<path d="M34 14 L16 24 L6 62 L22 68 L26 48 L26 90 H74 L74 48 L78 68 L94 62 L84 24 L66 14 Q50 26 34 14 Z" fill="#3b9de0" stroke="#1d5f96" ${S4}/><path d="M34 14 Q50 30 66 14 Q62 6 50 6 Q38 6 34 14 Z" fill="#8a5a2e" stroke="#5e3b1c" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 24 V90" stroke="#1d5f96" stroke-width="3.5"/><path d="M50 24 V90" stroke="#ffd84d" stroke-width="2" stroke-dasharray="3 4"/><path d="M32 62 h10 v12 h-10 z M58 62 h10 v12 h-10 z" fill="#2f86c6" stroke="#1d5f96" stroke-width="3" stroke-linejoin="round"/><path d="M8 58 l15 6 M92 58 l-15 6" stroke="#1d5f96" stroke-width="3"/>`,
+  schlitten: `<path d="M14 40 H78 Q90 40 90 30" fill="none" stroke="#b06a2a" stroke-width="9" stroke-linecap="round"/><path d="M16 40 H76" stroke="#e0a05a" stroke-width="4" stroke-linecap="round"/><path d="M26 44 V66 M62 44 V66" stroke="#8a5a1e" stroke-width="6" stroke-linecap="round"/><path d="M10 68 H76 Q94 68 94 52 Q94 44 88 44" fill="none" stroke="#c0392b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 34 Q70 20 50 38" fill="none" stroke="#f2c230" stroke-width="3" stroke-linecap="round"/><g fill="#fff" stroke="#b9d4ea" stroke-width="2"><ellipse cx="30" cy="84" rx="26" ry="7"/><ellipse cx="72" cy="86" rx="22" ry="6"/></g><path d="M20 14 v10 M15 19 h10 M48 8 v8 M44 12 h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+  ball: `<circle cx="50" cy="50" r="38" fill="#fff" stroke="#3b6aa0" ${S4}/><path d="M50 12 A38 38 0 0 1 83 31 Q64 40 50 50 Z" fill="#ef5350"/><path d="M83 69 A38 38 0 0 1 50 88 Q52 66 50 50 Z" fill="#ffd84d"/><path d="M17 69 A38 38 0 0 1 17 31 Q36 40 50 50 Z" fill="#4a9bf5"/><path d="M50 12 Q52 34 50 50 M83 31 Q64 40 50 50 M83 69 Q64 60 50 50 M50 88 Q52 66 50 50 M17 69 Q36 60 50 50 M17 31 Q36 40 50 50" fill="none" stroke="#3b6aa0" stroke-width="2.5"/><circle cx="50" cy="50" r="38" fill="none" stroke="#3b6aa0" stroke-width="4"/><circle cx="50" cy="50" r="6" fill="#fff" stroke="#3b6aa0" stroke-width="2.5"/>`,
+  auto: `<path d="M6 68 V52 Q8 44 20 42 L32 24 H64 L78 42 Q94 44 94 56 V68 Z" fill="#ef5350" stroke="#a82420" ${S4}/><path d="M36 30 H48 V42 H28 Z M54 30 H61 L70 42 H54 Z" fill="#cfe9ff" stroke="#a82420" stroke-width="2.5" stroke-linejoin="round"/><circle cx="28" cy="70" r="12" fill="#3b2a1f"/><circle cx="72" cy="70" r="12" fill="#3b2a1f"/><circle cx="28" cy="70" r="5" fill="#d5dbe3"/><circle cx="72" cy="70" r="5" fill="#d5dbe3"/><circle cx="90" cy="54" r="3.5" fill="#ffd84d"/>`,
+  puppe: `<path d="M24 40 Q8 44 12 62 Q20 60 26 50 Z M76 40 Q92 44 88 62 Q80 60 74 50 Z" fill="#f2c230" stroke="#a8800e" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 62 L22 96 H78 L66 62 Z" fill="#ff7ab0" stroke="#c2477a" ${S4}/><circle cx="50" cy="40" r="25" fill="#ffe1c4" stroke="#c9905a" ${S4}/><path d="M25 40 Q24 14 50 14 Q76 14 75 40 Q66 26 50 26 Q34 26 25 40 Z" fill="#f2c230" stroke="#a8800e" stroke-width="3.5" stroke-linejoin="round"/><circle cx="41" cy="42" r="3.5" fill="#3b2a1f"/><circle cx="59" cy="42" r="3.5" fill="#3b2a1f"/><circle cx="35" cy="50" r="4" fill="#ffb0b8"/><circle cx="65" cy="50" r="4" fill="#ffb0b8"/><path d="M43 52 q7 6 14 0" fill="none" stroke="#c2477a" stroke-width="3" stroke-linecap="round"/><path d="M42 12 L32 4 L32 20 Z M58 12 L68 4 L68 20 Z" fill="#ef5350" stroke="#a82420" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="12" r="5" fill="#ef5350" stroke="#a82420" stroke-width="3"/><circle cx="50" cy="74" r="3" fill="#fff"/><circle cx="50" cy="86" r="3" fill="#fff"/>`,
+  teddy: `<circle cx="24" cy="26" r="15" fill="#b9793a" stroke="#74461a" ${S4}/><circle cx="76" cy="26" r="15" fill="#b9793a" stroke="#74461a" ${S4}/><circle cx="24" cy="26" r="7" fill="#f0c89a"/><circle cx="76" cy="26" r="7" fill="#f0c89a"/><circle cx="50" cy="54" r="35" fill="#b9793a" stroke="#74461a" ${S4}/><ellipse cx="50" cy="66" rx="16" ry="13" fill="#f0c89a"/><ellipse cx="50" cy="60" rx="6" ry="4.5" fill="#3b2a1f"/><path d="M50 64 v6 M42 72 q8 6 16 0" fill="none" stroke="#3b2a1f" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="46" r="4" fill="#3b2a1f"/><circle cx="63" cy="46" r="4" fill="#3b2a1f"/><path d="M36 90 L50 84 L64 90 L64 98 L50 92 L36 98 Z" fill="#ef5350" stroke="#a82420" stroke-width="3" stroke-linejoin="round"/>`,
+  buch: `<path d="M50 26 Q30 14 8 20 V80 Q30 74 50 86 Z" fill="#fff" stroke="#1f8a5a" ${S4}/><path d="M50 26 Q70 14 92 20 V80 Q70 74 50 86 Z" fill="#fff" stroke="#1f8a5a" ${S4}/><path d="M4 26 V86 Q30 80 50 92 Q70 80 96 86 V26" fill="none" stroke="#32b67a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 34 Q30 30 42 36 M16 46 Q30 42 42 48 M16 58 Q30 54 42 60" fill="none" stroke="#b9c0ca" stroke-width="3.5" stroke-linecap="round"/><path d="M71 34 l3.5 7 l8 1 l-6 5.5 l1.5 8 l-7 -4 l-7 4 l1.5 -8 l-6 -5.5 l8 -1 z" fill="#ffd84d" stroke="#b98a12" stroke-width="2.5" stroke-linejoin="round"/>`,
+  roller: `<path d="M72 78 L62 16" stroke="#7d5cd6" stroke-width="7" stroke-linecap="round"/><path d="M48 14 H76" stroke="#3b2a1f" stroke-width="8" stroke-linecap="round"/><path d="M20 76 H66 Q72 76 72 70" fill="none" stroke="#7d5cd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 73 H58" stroke="#b9a4f0" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="84" r="11" fill="#ffd84d" stroke="#3b2a1f" ${S4}/><circle cx="78" cy="84" r="11" fill="#ffd84d" stroke="#3b2a1f" ${S4}/><circle cx="18" cy="84" r="3" fill="#3b2a1f"/><circle cx="78" cy="84" r="3" fill="#3b2a1f"/>`
+};
+const svg = id => `<svg viewBox="-2 -2 104 104" aria-hidden="true">${PICS[id]}</svg>`;
+const BACK = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"><path d="M-10 30 L30 -10 M-10 70 L70 -10 M-10 110 L110 -10 M30 110 L110 30 M70 110 L110 70"/></g><g transform="translate(50 50)"><path d="M0 -24 L6.5 -8 L24 -7 L10.5 4.5 L15 22 L0 12.5 L-15 22 L-10.5 4.5 L-24 -7 L-6.5 -8 Z" fill="#fff" stroke="#1f8a5a" stroke-width="3" stroke-linejoin="round"/></g></svg>';
+/* слово: [id, артикль, ключ записи] */
+const W = (id, art, snd) => ({id, art, snd: snd || 'n6_' + id});
+const THEMES = [
+  {key: 'tiere', say: 'n6_th_tiere', words: [W('hund', 'der'), W('katze', 'die'), W('hase', 'der'), W('maus', 'die'), W('vogel', 'der'), W('fisch', 'der')]},
+  {key: 'obst', say: 'n6_th_obst', words: [W('apfel', 'der', 'a_name_apfel'), W('banane', 'die', 'a_name_banane'), W('birne', 'die', 'a_name_birne'), W('orange', 'die', 'a_name_orange'), W('erdbeere', 'die'), W('kirsche', 'die')]},
+  {key: 'winter', say: 'n6_th_winter', words: [W('muetze', 'die'), W('schal', 'der'), W('handschuh', 'der'), W('stiefel', 'der'), W('jacke', 'die'), W('schlitten', 'der')]},
+  {key: 'spiel', say: 'n6_th_spiel', words: [W('ball', 'der'), W('auto', 'das'), W('puppe', 'die'), W('teddy', 'der'), W('buch', 'das'), W('roller', 'der')]}
+];
+/* темы по кругу: первая — случайная, дальше следующая; последняя запоминается на устройстве */
+function nextTheme(){
+  let last = -1; try { last = +(JSON.parse(localStorage.getItem('emily-m6') || '{}').last ?? -1); } catch(e){}
+  const q = new URLSearchParams(location.search).get('t');
+  let i = !(last >= 0 && last < THEMES.length) ? Math.floor(Math.random()*THEMES.length) : (last + 1) % THEMES.length;
+  if (q !== null && THEMES[+q]) i = +q;                      /* m6.html?t=2 — тема для проверки */
+  try { localStorage.setItem('emily-m6', JSON.stringify({last: i})); } catch(e){}
+  return THEMES[i];
+}
+
+const board = $('#board'), shelf = $('#shelf'), em = $('#em'), emImg = $('#em img'), themeBox = $('#theme');
+const S = {theme: null, cards: [], open: [], lock: true, pairs: 0, miss: 0, tries: 0, lastTap: 0, run: 0, hints: 0, done: false};
+let LY = {};
+function layout(){
+  const Wd = stage.clientWidth, Hd = stage.clientHeight, land = Wd >= Hd;
+  const cols = land ? 4 : 3, rows = land ? 3 : 4, cs = getComputedStyle(document.documentElement);
+  const gap = clamp(Math.min(Wd, Hd)*0.028, 8, 20), pad = clamp(Math.min(Wd, Hd)*0.03, 10, 24);
+  let side, top, bottom;
+  if (land){ side = clamp(Wd*0.19, 150, 200); top = pad; bottom = pad; }
+  else { side = pad; top = 124; bottom = clamp(Wd*0.17, 60, 110) + pad*2; }
+  const c = Math.floor(Math.min((Wd - 2*side - (cols - 1)*gap)/cols, (Hd - top - bottom - (rows - 1)*gap)/rows));
+  const bw = cols*c + (cols - 1)*gap, bh = rows*c + (rows - 1)*gap, bx = (Wd - bw)/2, by = top + (Hd - top - bottom - bh)/2;
+  Object.assign(board.style, {left: bx + 'px', top: by + 'px', width: bw + 'px', height: bh + 'px', gap: gap + 'px', gridTemplateColumns: `repeat(${cols},${c}px)`, gridAutoRows: c + 'px'});
+  /* полочка найденных пар: слева под кнопкой «домой» (в портрете — ряд внизу) */
+  if (land){
+    const sw = Math.min(bx - 2*pad, 170), sg = 8, s = Math.floor(Math.min((sw - sg)/2, (Hd - 64 - pad - 2*sg)/3)), shh = 3*s + 2*sg;
+    Object.assign(shelf.style, {left: Math.max(6, (bx - (2*s + sg))/2) + 'px', top: (64 + (Hd - 64 - pad - shh)/2) + 'px', gap: sg + 'px', gridTemplateColumns: `repeat(2,${s}px)`, gridAutoRows: s + 'px'});
+    const eh = Math.min(Hd - 130 - pad, (Wd - bx - bw)*1.9, Hd*0.62), ew = Math.min(Wd - bx - bw - 8, eh*0.62);
+    Object.assign(em.style, {display: '', width: ew + 'px', height: eh + 'px', left: (bx + bw + (Wd - bx - bw - ew)/2) + 'px', top: (Hd - pad*0.4 - eh) + 'px'});
+  } else {
+    const sg = 8, s = Math.floor(Math.min((Wd - 2*pad - 5*sg - 110)/6, bottom - 2*pad));
+    Object.assign(shelf.style, {left: (110 + (Wd - 110 - (6*s + 5*sg))/2) + 'px', top: (Hd - pad - s) + 'px', gap: sg + 'px', gridTemplateColumns: `repeat(6,${s}px)`, gridAutoRows: s + 'px'});
+    em.style.display = 'none';
+  }
+  LY = {Wd, Hd, c, bx, by, bw, bh};
+}
+function emSet(p){ emImg.src = IMG['emily_' + p][0]; em.dataset.p = p; }
+function emHop(p, ms){ emSet(p); em.classList.remove('hop'); void em.offsetWidth; em.classList.add('hop'); const r = S.run; setTimeout(() => { if (S.run === r && !S.done) emSet('idle'); }, ms || 1400); }
+setInterval(() => { if (em.dataset.p === 'idle'){ emSet('blink'); setTimeout(() => { if (em.dataset.p === 'blink') emSet('idle'); }, 160); } }, 3400);
+
+function setup(){
+  S.theme = nextTheme(); S.cards = []; S.open = []; S.pairs = 0; S.miss = 0; S.tries = 0; S.hints = 0; S.lock = true; S.done = false; S.run++;
+  board.innerHTML = ''; shelf.innerHTML = ''; board.classList.remove('fade'); shelf.hidden = false; $('#purse').hidden = true;
+  const ws = S.theme.words, deck = ws.concat(ws).map(w => ({w, r: Math.random()})).sort((a, b) => a.r - b.r).map(x => x.w);
+  deck.forEach((w, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'card'; b.dataset.k = w.id; b.style.setProperty('--art', ART[w.art]);
+    b.innerHTML = `<span class="in"><span class="f back">${BACK}</span><span class="f front">${svg(w.id)}</span></span>`;
+    b.addEventListener('pointerdown', e => { e.preventDefault(); tap(b, w); });
+    b.animate([{transform: 'scale(0) rotate(-20deg)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 320, delay: 60*i, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards'});
+    board.appendChild(b); S.cards.push(b);
+  });
+  for (let i = 0; i < 6; i++){ const s = document.createElement('div'); s.className = 'slot'; shelf.appendChild(s); }
+  emSet('idle'); layout();
+}
+/* нажатие на карточку: первая — открыть и назвать; вторая — открыть, назвать и сравнить */
+async function tap(b, w){
+  if (S.lock || b.classList.contains('open')) return;
+  S.lastTap = performance.now(); S.cards.forEach(c => c.classList.remove('hint'));
+  b.classList.add('open'); sfx.pop();
+  const said = play(w.snd);
+  S.open.push({b, w, said});
+  if (S.open.length < 2) return;
+  S.lock = true; S.tries++;
+  const run = S.run, [x, y] = S.open; S.open = [];
+  await Promise.all([x.said, y.said]); if (run !== S.run) return;
+  if (x.w.id === y.w.id) await pair(x, y, run);
+  else {
+    S.miss++; await sleep(650); if (run !== S.run) return;
+    sfx.tone(330, 250, 220, 'sine', .14);
+    for (const c of [x.b, y.b]){ c.classList.add('no'); }
+    await sleep(420);
+    for (const c of [x.b, y.b]){ c.classList.remove('no', 'open'); }
+    if (S.miss === 1) await play('n6_kein');
+    await sleep(200);
+  }
+  if (run !== S.run) return;
+  S.lastTap = performance.now();
+  if (S.pairs === 6) return finish(run);
+  S.lock = false;
+}
+async function pair(x, y, run){
+  S.pairs++; sfx.ding();
+  for (const c of [x.b, y.b]){ c.classList.add('ok'); }
+  const slot = shelf.children[S.pairs - 1]; slot.innerHTML = svg(x.w.id); slot.style.setProperty('--art', ART[x.w.art]); slot.classList.add('on');
+  emHop('jump');
+  if (S.pairs === 1) await play('n28_paar'); else await sleep(350);
+  if (run !== S.run) return;
+  /* Эмили повторяет слово: образец → микрофон; ещё раз «Sag es nach!», потом русская подсказка. Без микрофона — засчитывается */
+  for (const c of [x.b, y.b]) c.classList.add('say');
+  for (let i = 0; i < 3; i++){
+    if (i === 1) await play('a_nach');
+    if (i === 2) await play('r6_sag');
+    await play(x.w.snd); await sleep(120);
+    if (run !== S.run) return;
+    if (!mic){ await sleep(900); break; }
+    if (await listen()) break;
+  }
+  for (const c of [x.b, y.b]){ c.classList.remove('say'); c.classList.add('got'); }
+  if (S.pairs < 6 && S.pairs % 2 === 0) await praise();
+}
+/* долго не нажимает: карточки покачиваются, подсказка — два раза по-немецки, потом по-русски */
+setInterval(async () => {
+  if (S.lock || S.done || speaking || performance.now() - S.lastTap < 8000) return;
+  S.lastTap = performance.now(); S.hints++;
+  S.cards.forEach(c => { if (!c.classList.contains('open')) c.classList.add('hint'); });
+  const run = S.run; setTimeout(() => { if (run === S.run) S.cards.forEach(c => c.classList.remove('hint')); }, 3300);
+  await play(S.hints % 3 === 0 ? 'r28_tipp' : 'n28_tipp');
+}, 500);
+/* награда: 6 косточек, если лишних попыток мало; меньше 3 не бывает */
+const bonesFor = miss => miss <= 5 ? 6 : miss <= 8 ? 5 : miss <= 12 ? 4 : MIN_BONES;
+
+async function game(){
+  setup();
+  themeBox.innerHTML = S.theme.words.slice(0, 3).map(w => svg(w.id)).join(''); themeBox.hidden = false; themeBox.classList.remove('in'); void themeBox.offsetWidth; themeBox.classList.add('in');
+  const run = S.run;
+  await sleep(500);
+  emSet('wave'); await Promise.all([play(S.theme.say), sleep(1700)]); if (run !== S.run) return;
+  themeBox.hidden = true;
+  await play('n6_start'); if (run !== S.run) return;
+  emSet('idle');
+  S.lastTap = performance.now(); S.lock = false;
+}
+async function finish(run){
+  S.done = true; S.lock = true;
+  sfx.fanfare(); emSet('jump'); em.classList.remove('hop'); void em.offsetWidth; em.classList.add('hop');
+  for (const [i, c] of S.cards.entries()) c.animate([{transform: 'none'}, {transform: 'translateY(-10%) rotate(4deg)'}, {transform: 'none'}], {duration: 450, delay: i*45});
+  await play('n6_alle'); if (run !== S.run) return;
+  play('t_bark');
+  const n = bonesFor(S.miss);
+  board.classList.add('fade');
+  await saveMini(KEY, n, {from: [...shelf.children], hide: [shelf]});
+  if (run !== S.run) return;
+  S.cards.forEach(c => c.classList.remove('got')); board.classList.remove('fade');   /* все шесть пар ещё раз на виду */
+  await praise();
+  $('#again').hidden = false;
+}
+
+addEventListener('resize', layout); addEventListener('orientationchange', () => setTimeout(layout, 200));
+emSet('idle'); layout();
+miniStart(IMG.emily_wave[0], game);
+window.__mini = () => ({theme: S.theme && S.theme.key, lock: S.lock, pairs: S.pairs, miss: S.miss, tries: S.tries, done: S.done, bones: bonesFor(S.miss),
+  cards: S.cards.map(c => ({k: c.dataset.k, open: c.classList.contains('open')}))});
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

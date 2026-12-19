@@ -27,6 +27,7 @@ REF = {
     'emily_shoes': dict(H=401.0, pad=3.0),  # f3c638bc729d.webp 208×407
     'emily_out': dict(H=402.0, pad=2.0),    # 75212f3d100c.webp 220×407 (куртка без шапки)
     'abiha_out': dict(H=367.0, pad=4.0),    # 6d71ed799083.webp 141×375 (пуховик и шапка)
+    'abiha_in': dict(H=353.0, pad=4.0),     # abiha_idle fa848f76752c.webp 252×361 (дома: футболка, штаны)
 }
 
 # лист: [(герой, опора роста, поза стоит на листе, поправка роста, {поза листа: ключ игры})]
@@ -42,6 +43,18 @@ SETS = {
     'emily_winter': [('emily', 'emily_out', 'idle', 1.07, {p: f'emily_{p}_win' for p in
                       ['talk', 'wave', 'walk', 'run', 'jump', 'stopp', 'sit']})],
     'heike_outdoor': [('sommer', 'sommer', 'idle', 1.0, {p: f'sommer_{p}_win' for p in ['idle', 'talk', 'wave', 'crouch']})],
+    # вторая волна (19.12 днём): эмоции в зимнем, недостающие позы в садике, Абиха, Хайке, Эмили в куртке
+    'kids_winter_emotions': [('paul', 'paul', 'paul_sorry', 1.04, {f'paul_{p}': f'paul_{p}_win' for p in ['angry', 'cry', 'sorry', 'laugh', 'sit']}),
+                             ('isabel', 'isabel', 'isabel_sorry', 1.0, {f'isabel_{p}': f'isabel_{p}_win' for p in ['angry', 'laugh', 'sorry', 'throw', 'sit']})],
+    'emily_winter_emotions': [('emily', 'emily_out', 'hips', 1.07, {p: f'emily_{p}_win' for p in ['hurt', 'sorry', 'hips', 'cry', 'give', 'cold', 'reach', 'laugh']})],
+    'emily_kita': [('emily', 'emily_shoes', 'sad', 1.0, {p: f'emily_{p}_shoes' for p in ['give', 'sad', 'laugh', 'walk', 'crouch', 'reach', 'comfort', 'sit']})],
+    'abiha_emotions': [('abiha', 'abiha_in', 'sad', 1.0, {p: f'abiha_{p}' for p in ['cry', 'sad', 'sorry', 'offended']}),
+                       ('abiha', 'abiha_out', 'sorry_out', 1.0, {f'{p}_out': f'abiha_{p}_out' for p in ['cold', 'cry', 'sorry', 'angry']})],
+    'heike_more': [('sommer', 'sommer', 'warn', 1.0, {p: f'sommer_{p}' for p in ['warn', 'sweep', 'crouch', 'back', 'lift', 'clap', 'give', 'think']})],
+    'kids_kita': [('paul', 'paul', 'paul_carry', 1.0, {f'paul_{p}': f'paul_{p}' for p in ['carry', 'walk', 'sit', 'crouch']}),
+                  ('isabel', 'isabel', 'isabel_walk', 1.02, {f'isabel_{p}': f'isabel_{p}' for p in ['press', 'walk', 'sit', 'crouch']})],
+    'abiha_more': [('abiha', 'abiha_in', 'hips', 1.0, {'sitchair': 'abiha_sitchair', 'give': 'abiha_give', 'comfort': 'abiha_comfort', 'think2': 'abiha_think2', 'stopp': 'abiha_stopp', 'hips': 'abiha_hips', 'reach': 'abiha_reach', 'crouch': 'abiha_crouch'})],
+    'emily_out_more': [('emily', 'emily_out', 'hips', 1.0, {p: f'emily_{p}_out' for p in ['cry', 'sorry', 'stopp', 'hips', 'give', 'think']})],
     'abiha_winter': [('abiha', 'abiha_out', 'idle', 1.0, {p: f'abiha_{p}_out' for p in
                       ['wave', 'run', 'jump', 'sit', 'push', 'crouch', 'walk']})],
 }
@@ -55,7 +68,7 @@ ALIAS = {
     'paul_blink_win': 'paul_idle_win', 'paul_jump_win': 'paul_wave_win', 'paul_hide_win': 'paul_idle_win',
     'isabel_blink_win': 'isabel_idle_win', 'isabel_jump_win': 'isabel_wave_win', 'isabel_hide_win': 'isabel_idle_win',
     'sommer_blink_win': 'sommer_idle_win',
-    'emily_laugh_win': 'emily_jump_win', 'emily_surprised_win': 'emily_mouth2_win', 'emily_crouch_win': 'emily_sit_win',
+    'emily_surprised_win': 'emily_mouth2_win', 'emily_crouch_win': 'emily_sit_win',
     'emily_counting_win': 'emily_talk_win', 'emily_ball_win': 'emily_idle_win',
     'emily_cry': 'emily_cry_shoes', 'emily_sorry': 'emily_sorry_shoes', 'emily_think': 'emily_think_shoes',   # в группе (без суффикса)
     'abiha_laugh_out': 'abiha_jump_out', 'abiha_cross_out': 'abiha_idle_out', 'abiha_peace_out': 'abiha_wave_out',

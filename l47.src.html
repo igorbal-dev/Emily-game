@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,walk,jump,surprised,stopp,sit}_win abiha_{idle,blink,mouth1,mouth2,wave,walk,jump,sit}_out isabel_{idle,blink,talk,wave,walk,jump}_win paul_{idle,blink,talk,wave,walk,jump}_win theo_{idle,blink,happy,bark} theo_run{1..3}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,walk,jump,surprised,stopp,sit}_win abiha_{idle,blink,mouth1,mouth2,wave,walk,jump,sit}_out isabel_{idle,blink,talk,wave,walk,jump}_win paul_{idle,blink,talk,wave,walk,jump}_win theo_{idle,blink,happy,bark} theo_run{1..3} emily_sorry_win abiha_cold_out isabel_{angry,sorry,sit}_win paul_angry_win*/
 const SND = __SND__;  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht t_bark b22_spass e22_danke n24_fester b22_danke n_lauter r_lauter*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль) */
 const SAY = {
@@ -78,7 +78,7 @@ Object.assign(CHUNKS, {
       «Nein, alles gut.» — «Nächstes Mal rufe ich: Bahn frei!»
    5. Замёрзли: «Brr! Mir ist kalt.» — «Möchtest du Tee?» — «Ja, bitte!»; из термоса 4 чашки — считаем.
    Горка — профиль hl(x) (высота в ростах), общий для фона и героев; санки с седоками — «связка» S, едет по профилю и наклоняется.
-   Седоки: у кого есть поза «сидит» (Эмили, Абиха) — сидят по-настоящему; Изабель пока стоит в санках, обрезана по пояс (STUB). */
+   Седоки: у кого есть поза «сидит» (Эмили, Абиха, Изабель) — сидят по-настоящему; Изабель раньше пока стоит в санках, обрезана по пояс (STUB). */
 const LEVEL = 47, FRIENDS = ['abiha', 'paul', 'isabel'];
 const STICKER = '<svg viewBox="0 0 100 100"><path d="M0 44 Q40 46 100 84 V100 H0 Z" fill="#eaf3fd" stroke="#bcd3ee" stroke-width="3"/><g transform="rotate(22 50 56)"><path d="M22 62 H70 Q84 62 82 48 Q81 42 75 41" fill="none" stroke="#8a5a1e" stroke-width="5" stroke-linecap="round"/><path d="M34 46 V60 M62 46 V60" stroke="#b07b3c" stroke-width="5" stroke-linecap="round"/><rect x="24" y="39" width="48" height="9" rx="4.5" fill="#e8a55a" stroke="#b07b3c" stroke-width="2.5"/></g><g stroke="#7fb4ea" stroke-width="3" stroke-linecap="round"><path d="M72 12 v16 M64 20 h16 M66 14 l12 12 M78 14 l-12 12"/><path d="M22 14 v10 M17 19 h10"/></g></svg>';
 
@@ -90,18 +90,18 @@ const STICKER = '<svg viewBox="0 0 100 100"><path d="M0 44 Q40 46 100 84 V100 H0
 const OUTFIT = {emily: 'win', abiha: 'out', isabel: 'win', paul: 'win'};
 const POSE = {
   emily: {
-    sorry: 'emily_idle_win'        /*STUB: emily_sorry_win — Эмили в зимнем извиняется: виноватое лицо, ладошки у груди*/
+    sorry: 'emily_sorry_win'        /* Gemini */
   },
   abiha: {
-    cold: 'abiha_idle_out'         /*STUB: abiha_cold_out — Абиха в куртке дрожит от холода, обхватила себя руками («Brr!»); дрожь пока кодом — wobble*/
+    cold: 'abiha_cold_out'         /* Gemini */
   },
   isabel: {
-    angry: 'isabel_talk_win',      /*STUB: isabel_angry_win — Изабель в зимнем упрямится «Ich will aber auch fahren!» (руки скрещены)*/
-    ask: 'isabel_idle_win'         /*STUB: isabel_sorry_win — Изабель в зимнем виновато просит «Darf ich auch mal fahren?»*/
-    /*STUB: isabel_sit_win — Изабель сидит на санках (как emily_sit_win). Пока её нет, Изабель стоит в санках, обрезана по пояс (sit() ниже)*/
+    angry: 'isabel_angry_win',      /* Gemini */
+    ask: 'isabel_sorry_win'         /* Gemini */
+    /* isabel_sit_win — сидит на санках (Gemini, подключено в IP) */
   },
   paul: {
-    angry: 'paul_talk_win'         /*STUB: paul_angry_win — Пауль в зимнем сердится «Hey! Pass doch auf!» (его задели санками)*/
+    angry: 'paul_angry_win'         /* Gemini */
   }
 };
 for (const [h, ps] of Object.entries(POSE)) for (const [p, k] of Object.entries(ps)) IMG[h + '_' + p + (OUTFIT[h] ? '_' + OUTFIT[h] : '')] = IMG[k];
@@ -168,7 +168,7 @@ let emily, abiha, paul, isabel, theo, sled, thermos, cups = [];
 const S = {x: 0.62, flip: true, riders: []};       /* связка: где санки, куда смотрят, кто сидит */
 const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'walk', 'jump', 'surprised', 'stopp', 'sit', 'sorry'];
 const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'walk', 'jump', 'sit', 'cold'];
-const IP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'angry', 'ask'];
+const IP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'angry', 'ask', 'sit'];   /* sit — сидит в санках (Gemini) */
 const PP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'angry'];
 const BOT = 0.62, CT = 0.35, TX = 0.2, WX = 0.075, RX = 0.74;   /* санки внизу, конец подъёма, старт наверху, место ожидания, конец спуска */
 const tween = (ms, f) => new Promise(res => { const t0 = performance.now(); const step = () => { const u = Math.min(1, (performance.now() - t0)/ms); f(u); if (u < 1) requestAnimationFrame(step); else res(); }; step(); });

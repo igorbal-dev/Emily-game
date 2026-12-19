@@ -1,0 +1,426 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Eislaufen. Уровень 56</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 56 «Eislaufen» — поход садика на каток в парке: находим розовые коньки, просим Хайке «Heike, kannst du mir bitte die Schlittschuhe zumachen?»; один пингвин-помощник на двоих с Изабель — «Erst du, dann ich. Eine Runde!», считаем круги 1–3; Абиха упала — «Komm, ich helfe dir! Halt dich an mir fest!»; Пауль носится — «Paul, fahr bitte langsam!» → «Langsam! Hier sind kleine Kinder.»; Эмили толкнула Изабель — «Entschuldigung! Alles okay?»; финал «Ich kann schon allein fahren!» -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = {"emily_idle_win": ["assets/img/79b204301c7c.webp", 234, 436], "emily_blink_win": ["assets/img/a6d50c506770.webp", 234, 436], "emily_mouth1_win": ["assets/img/06f8d6ad1224.webp", 234, 436], "emily_mouth2_win": ["assets/img/f2c536470baf.webp", 234, 436], "emily_talk_win": ["assets/img/68548d3245a2.webp", 270, 433], "emily_wave_win": ["assets/img/1f0a1a57f992.webp", 255, 438], "emily_walk_win": ["assets/img/1ac62bc9ad7e.webp", 286, 425], "emily_jump_win": ["assets/img/2252e0a20c0f.webp", 332, 408], "emily_laugh_win": ["assets/img/9520740816bb.webp", 242, 428], "emily_surprised_win": ["assets/img/f2c536470baf.webp", 234, 436], "emily_hurt_win": ["assets/img/610a2854585e.webp", 234, 438], "emily_reach_win": ["assets/img/05c5b156e504.webp", 268, 424], "emily_give_win": ["assets/img/71f18dc93753.webp", 244, 440], "emily_sorry_win": ["assets/img/e6e9fd4fbe5b.webp", 236, 438], "emily_hips_win": ["assets/img/75d719ced21b.webp", 236, 436], "abiha_idle_out": ["assets/img/f98decc6be16.webp", 146, 374], "abiha_blink_out": ["assets/img/8e2fb94e96bb.webp", 146, 374], "abiha_mouth1_out": ["assets/img/66e73fecfdb9.webp", 146, 374], "abiha_mouth2_out": ["assets/img/e8023104328b.webp", 146, 374], "abiha_wave_out": ["assets/img/93db075cd7c8.webp", 208, 376], "abiha_walk_out": ["assets/img/e2d64ea3d4cd.webp", 212, 368], "abiha_jump_out": ["assets/img/eafa97ae189e.webp", 264, 340], "abiha_sit_out": ["assets/img/588de259fa69.webp", 310, 302], "isabel_idle_win": ["assets/img/36286392c68c.webp", 180, 424], "isabel_blink_win": ["assets/img/36286392c68c.webp", 180, 424], "isabel_talk_win": ["assets/img/cc65306ba0af.webp", 256, 423], "isabel_wave_win": ["assets/img/2df99ffcd848.webp", 257, 424], "isabel_walk_win": ["assets/img/fe1f0bd38b6e.webp", 224, 418], "isabel_jump_win": ["assets/img/2df99ffcd848.webp", 257, 424], "isabel_angry_win": ["assets/img/29dd85579d37.webp", 178, 422], "isabel_laugh_win": ["assets/img/49ba6b45dfb3.webp", 228, 422], "isabel_sorry_win": ["assets/img/b2d4ad6cb792.webp", 178, 424], "isabel_sit_win": ["assets/img/0da3845479a4.webp", 309, 336], "paul_idle_win": ["assets/img/e61956167bb6.webp", 184, 407], "paul_blink_win": ["assets/img/e61956167bb6.webp", 184, 407], "paul_talk_win": ["assets/img/2ece5816afb3.webp", 266, 407], "paul_wave_win": ["assets/img/9ed05c7dbb7c.webp", 263, 408], "paul_walk_win": ["assets/img/456b06915a70.webp", 229, 404], "paul_jump_win": ["assets/img/9ed05c7dbb7c.webp", 263, 408], "paul_laugh_win": ["assets/img/49230960a107.webp", 231, 408], "paul_sorry_win": ["assets/img/178eecf43d4d.webp", 214, 407], "sommer_idle_win": ["assets/img/022dc37eca2d.webp", 220, 600], "sommer_blink_win": ["assets/img/022dc37eca2d.webp", 220, 600], "sommer_talk_win": ["assets/img/1caf01fdc857.webp", 298, 600], "sommer_wave_win": ["assets/img/2ea3a16a4e51.webp", 277, 600], "sommer_crouch_win": ["assets/img/674bafa14970.webp", 296, 444]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,walk,jump,laugh,surprised,hurt,reach,give,sorry,hips}_win abiha_{idle,blink,mouth1,mouth2,wave,walk,jump,sit}_out isabel_{idle,blink,talk,wave,walk,jump,angry,laugh,sorry,sit}_win paul_{idle,blink,talk,wave,walk,jump,laugh,sorry}_win sommer_{idle,blink,talk,wave,crouch}_win*/
+const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "b22_danke": "assets/snd/9396131538db.mp3", "b22_spass": "assets/snd/1e7a08ef655f.mp3", "b56_hilfe": "assets/snd/4cbad146e61d.mp3", "e56_allein": "assets/snd/47d7a824f9e4.mp3", "e56_erst": "assets/snd/21a4cf99bb2c.mp3", "e56_glatt": "assets/snd/fd7db8436718.mp3", "e56_helfe": "assets/snd/11b05eac1556.mp3", "e56_kinder": "assets/snd/b2a1be004d41.mp3", "e56_langsam": "assets/snd/9fd6a4677975.mp3", "e56_sorry": "assets/snd/917531d940f1.mp3", "e56_zumachen": "assets/snd/345908a48e6e.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "i48_okay": "assets/snd/5191780b3448.mp3", "i56_ok": "assets/snd/438d048d9293.mp3", "i56_will": "assets/snd/3a9597f90b54.mp3", "i_hihi": "assets/snd/9c8910580b2c.mp3", "n19_was": "assets/snd/a410e8e1a1bc.mp3", "n24_fester": "assets/snd/62af96e91cb6.mp3", "n54_nein": "assets/snd/a6536d24d0af.mp3", "n54_opt_abwechseln": "assets/snd/e15316ae355c.mp3", "n56_allein": "assets/snd/1df6f2e5e2b7.mp3", "n56_einer": "assets/snd/b0834d1055cb.mp3", "n56_ende": "assets/snd/e0415456e0d3.mp3", "n56_hoch": "assets/snd/d548362f0845.mp3", "n56_intro": "assets/snd/b3cd2c79dde9.mp3", "n56_offen": "assets/snd/cf88fa9ca5f4.mp3", "n56_opt_weg": "assets/snd/977e7059ac4d.mp3", "n56_rosa": "assets/snd/c1175bcf3c71.mp3", "n56_runde": "assets/snd/109d43abe8be.mp3", "n56_ups": "assets/snd/6fd41ee1db81.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "p56_okay": "assets/snd/15738ba45567.mp3", "p56_schnell": "assets/snd/dd4a3112980e.mp3", "p_hihi": "assets/snd/cb778e712f38.mp3", "r19_was": "assets/snd/b08bdfeafaf6.mp3", "r56_rosa": "assets/snd/4a6c7ef2021c.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3", "s56_klar": "assets/snd/ad6936a58957.mp3", "s56_pinguin": "assets/snd/f8819399ef7e.mp3", "s56_toll": "assets/snd/b958e727b867.mp3"};  /*SND: e_{1..3} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht i48_okay n19_was r19_was n54_opt_abwechseln n54_nein b22_danke b22_spass n24_fester p_hihi i_hihi n_lauter r_lauter*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
+const SAY = {
+  n56_intro: 'Heute geht die Kita eislaufen! Zuerst ziehen alle die Schlittschuhe an.',
+  n56_rosa: 'Emilys Schlittschuhe sind rosa. Tipp darauf!',
+  r56_rosa: 'Коньки Эмили — розовые. Нажми на них!',
+  n56_offen: 'Oh! Die Schlittschuhe sind noch offen. Das schafft Emily nicht allein.',
+  e56_zumachen: 'Heike, kannst du mir bitte die Schlittschuhe zumachen?',
+  s56_klar: 'Na klar! So, jetzt sind sie fest.',
+  e56_glatt: 'Huch! Das Eis ist glatt!',
+  s56_pinguin: 'Schaut mal, ein Pinguin! Der hilft beim Fahren.',
+  i56_will: 'Den Pinguin will ich!',
+  n56_einer: 'Emily will den Pinguin auch. Aber es gibt nur einen.',
+  n56_opt_weg: 'Emily nimmt Isabel den Pinguin weg.',
+  e56_erst: 'Erst du, dann ich. Eine Runde!',
+  n56_runde: 'Tipp auf den Pinguin! Jeder fährt eine Runde. Zähl die Runden!',
+  b56_hilfe: 'Hilfe! Ich komme nicht hoch!',
+  e56_helfe: 'Komm, ich helfe dir! Halt dich an mir fest!',
+  n56_hoch: 'Tipp auf Abiha und hilf ihr hoch!',
+  p56_schnell: 'Platz da! Ich bin der Schnellste!',
+  e56_langsam: 'Paul, fahr bitte langsam!',
+  e56_kinder: 'Langsam! Hier sind kleine Kinder.',
+  p56_okay: 'Okay, okay. Ich fahre langsam.',
+  n56_ups: 'Ups! Emily passt nicht auf und stößt gegen Isabel.',
+  e56_sorry: 'Entschuldigung! Alles okay?',
+  i56_ok: 'Ja, alles okay. Nichts passiert.',
+  e56_allein: 'Ich kann schon allein fahren!',
+  n56_allein: 'Tipp auf Emily! Sie fährt eine Runde ganz allein.',
+  s56_toll: 'Toll, Emily! Du fährst ja ganz allein!',
+  n56_ende: 'Super! Emily hat um Hilfe gebeten, sich mit Isabel abgewechselt, Abiha geholfen und sich entschuldigt.'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+/* кусочки трудных фраз Эмили (правила — в начале js/chunks.js) */
+Object.assign(CHUNKS, {
+  e56_zumachen: ['Heike, …', 'kannst du mir bitte …', 'die Schlittschuhe …', 'zumachen?'],
+  e56_glatt: ['Huch!', 'Das Eis ist glatt!'],
+  e56_erst: ['Erst du, …', 'dann ich.', 'Eine Runde!'],
+  e56_helfe: ['Komm, …', 'ich helfe dir!', 'Halt dich an mir fest!'],
+  e56_langsam: ['Paul, …', 'fahr bitte langsam!'],
+  e56_kinder: ['Langsam!', 'Hier sind …', 'kleine Kinder.'],
+  e56_sorry: ['Entschuldigung!', 'Alles okay?'],
+  e56_allein: ['Ich kann schon …', 'allein fahren!']
+});
+/* Уровень 56 «Eislaufen»: поход садика на каток в парке.
+   1. У катка (скамейка): три пары коньков — находим розовые («Emilys Schlittschuhe sind rosa.»), они на ногах у Эмили, но не застёгнуты —
+      Эмили шатается: «Heike, kannst du mir bitte die Schlittschuhe zumachen?» — Хайке приседает и застёгивает: «Na klar!».
+   2. На льду (T.go): «Huch! Das Eis ist glatt!». Хайке приносит пингвина-помощника; Изабель: «Den Pinguin will ich!» — Эмили тоже хочет.
+      Карточки (отнять / по очереди) — «Erst du, dann ich. Eine Runde!» — «Okay! Abgemacht!». Нажимаем на пингвина: круг Изабель (1),
+      круг Эмили (2), круг Изабель (3) — считаем круги. Круг — овал по льду: спереди вправо, сзади влево (глубина d — дальше, выше и меньше).
+   3. Абиха падает (сидит на льду): «Hilfe! Ich komme nicht hoch!» — «Komm, ich helfe dir! Halt dich an mir fest!» — нажать на Абиху.
+   4. Пауль носится и задевает Эмили: шаг 1 «Paul, fahr bitte langsam!» — он снова мчится, к малышу — шаг 2 (T.firm)
+      «Langsam! Hier sind kleine Kinder.» — «Okay, okay. Ich fahre langsam.»
+   5. Неправа Эмили: поехала быстро с пингвином и толкнула Изабель (та села на лёд) — «Entschuldigung! Alles okay?» — «Ja, alles okay.»
+   6. Эмили отдаёт пингвина: «Ich kann schon allein fahren!» — нажать на Эмили, она едет круг сама. Хайке хвалит.
+   Коньки: под сапожками героев код дорисовывает лезвия (skates(): ступни находятся по картинке позы — самые нижние непрозрачные точки).
+   Координаты: u — от центра экрана, в «ростах» (L.hE); d — глубина (0 — впереди, 0.5 — дальше). Позы — таблица OUTFIT / POSE. */
+const LEVEL = 56, FRIENDS = ['abiha', 'isabel', 'paul'];
+
+/* ---------- позы героев — всё в одном месте ----------
+   OUTFIT — наряд героя: суффикс ключей картинок ('win' — зимнее из Gemini; 'out' — Абиха в куртке). Обычные позы берутся по наряду.
+   POSE — позы-эмоции: поза в этом уровне → готовая картинка из IMG (все настоящие, из Gemini 19.12; заглушек нет). */
+const OUTFIT = {emily: 'win', abiha: 'out', isabel: 'win', paul: 'win', sommer: 'win'};
+const POSE = {
+  emily: {
+    reach: 'emily_reach_win',      /* тянется к пингвину */
+    give: 'emily_give_win',        /* протягивает руку Абихе / отдаёт пингвина */
+    hurt: 'emily_hurt_win',        /* Пауль задел */
+    sorry: 'emily_sorry_win',      /* «Entschuldigung! Alles okay?» */
+    hips: 'emily_hips_win'         /* шаг 2 лестницы (js/firm.js сам ставит позу hips) */
+  },
+  abiha: {sit: 'abiha_sit_out'},   /* упала, сидит на льду */
+  isabel: {
+    angry: 'isabel_angry_win',     /* на карточке «отнимают пингвина» */
+    laugh: 'isabel_laugh_win',
+    sorry: 'isabel_sorry_win',
+    sit: 'isabel_sit_win'          /* упала на лёд */
+  },
+  paul: {
+    laugh: 'paul_laugh_win',       /* «Platz da! Ich bin der Schnellste!» */
+    sorry: 'paul_sorry_win'        /* «Okay, okay. Ich fahre langsam.» */
+  }
+};
+for (const [h, ps] of Object.entries(POSE)) for (const [p, k] of Object.entries(ps)) IMG[h + '_' + p + (OUTFIT[h] ? '_' + OUTFIT[h] : '')] = IMG[k];
+
+/* ---------- предметы ---------- */
+const SKATE1 = (c, d, x) => `<g transform="translate(${x} 0)"><path d="M8 10 Q8 4 14 4 H30 Q36 4 36 10 V38 Q48 40 52 48 Q54 56 46 58 H10 Q6 58 6 52 Z" fill="${c}" stroke="${d}" stroke-width="3" stroke-linejoin="round"/>` +
+  '<path d="M14 15 L30 19 M14 24 L30 28 M14 33 L30 37" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M13 58 V66 M44 58 V66" stroke="#8193a8" stroke-width="4"/>' +
+  '<path d="M4 66 H52 Q60 66 58 72 Q57 75 52 74 H6 Q2 74 4 66 Z" fill="#e8eef5" stroke="#5f7489" stroke-width="2.5"/></g>';
+const PAIR = (c, d) => `<svg viewBox="0 0 120 80">${SKATE1(c, d, 2)}${SKATE1(c, d, 60)}</svg>`;
+const PENGG = '<path d="M20 50 V14 Q20 5 29 5 H71 Q80 5 80 14 V50" fill="none" stroke="#2a8fd6" stroke-width="8" stroke-linecap="round"/>' +
+  '<path d="M20 50 V14 Q20 5 29 5 H71 Q80 5 80 14 V50" fill="none" stroke="#7cc4f4" stroke-width="3" stroke-linecap="round"/>' +
+  '<rect x="8" y="138" width="84" height="9" rx="4.5" fill="#dfe8f1" stroke="#5f7489" stroke-width="2.5"/>' +
+  '<ellipse cx="36" cy="136" rx="11" ry="6" fill="#ffa31f" stroke="#c97a10" stroke-width="2"/><ellipse cx="64" cy="136" rx="11" ry="6" fill="#ffa31f" stroke="#c97a10" stroke-width="2"/>' +
+  '<path d="M18 86 Q4 104 12 122" fill="none" stroke="#2a2f3a" stroke-width="11" stroke-linecap="round"/><path d="M82 86 Q96 104 88 122" fill="none" stroke="#2a2f3a" stroke-width="11" stroke-linecap="round"/>' +
+  '<ellipse cx="50" cy="96" rx="33" ry="40" fill="#2a2f3a" stroke="#14171d" stroke-width="3"/><ellipse cx="50" cy="104" rx="22" ry="30" fill="#fff"/>' +
+  '<circle cx="50" cy="50" r="25" fill="#2a2f3a" stroke="#14171d" stroke-width="3"/><path d="M33 52 Q41 38 50 46 Q59 38 67 52 Q66 68 50 70 Q34 68 33 52 Z" fill="#fff"/>' +
+  '<circle cx="43" cy="52" r="3.6" fill="#14171d"/><circle cx="57" cy="52" r="3.6" fill="#14171d"/><circle cx="42" cy="51" r="1.2" fill="#fff"/><circle cx="56" cy="51" r="1.2" fill="#fff"/>' +
+  '<path d="M44 59 L56 59 L50 66 Z" fill="#ffa31f" stroke="#c97a10" stroke-width="1.5" stroke-linejoin="round"/><circle cx="37" cy="61" r="3.5" fill="#ff9fbf" opacity=".8"/><circle cx="63" cy="61" r="3.5" fill="#ff9fbf" opacity=".8"/>' +
+  '<path d="M27 72 Q50 84 73 72 L74 81 Q50 93 26 81 Z" fill="#e2483a" stroke="#a82e25" stroke-width="2"/><path d="M62 80 L66 96 L57 95 Z" fill="#e2483a" stroke="#a82e25" stroke-width="2" stroke-linejoin="round"/>';
+const PENG = `<svg viewBox="0 0 100 150">${PENGG}</svg>`, PW = 0.42;   /* пингвин-помощник: ширина в ростах */
+const STICKER = `<svg viewBox="0 0 100 100"><path d="M8 84 Q50 74 92 84" fill="none" stroke="#9fd2f2" stroke-width="5" stroke-linecap="round"/><g transform="translate(6 20) scale(.95)">${SKATE1('#ff8fc8', '#d6478f', 0)}</g><g transform="translate(52 22) scale(.4)">${PENGG}</g><g stroke="#7fb4ea" stroke-width="3" stroke-linecap="round"><path d="M80 8 v14 M73 15 h14 M75 10 l10 10 M85 10 l-10 10"/></g></svg>`;
+/* лезвие конька под сапожком (рисунок тянется по ширине ступни) */
+const BLADE = '<svg viewBox="0 0 60 14" preserveAspectRatio="none"><path d="M12 0 V7 M48 0 V7" stroke="#8193a8" stroke-width="6"/><rect x="2" y="6" width="56" height="7" rx="3.5" fill="#eef3f8" stroke="#5f7489" stroke-width="2"/></svg>';
+const BLH = 5;                                        /* высота лезвия, % роста героя */
+
+/* ---------- фон: у катка (T.place '') и на льду (T.place 'eis') ---------- */
+function fir(g, x, y, h){
+  g.fillStyle = '#7a5230'; g.fillRect(x - h*0.04, y - h*0.12, h*0.08, h*0.12);
+  for (let k = 0; k < 3; k++){ const by = y - h*(0.1 + k*0.26), w = h*(0.3 - k*0.065), th = h*0.42;
+    g.fillStyle = k % 2 ? '#3f9160' : '#2f7d52'; g.beginPath(); g.moveTo(x - w, by); g.lineTo(x, by - th); g.lineTo(x + w, by); g.closePath(); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - w*0.5, by - th*0.5); g.lineTo(x, by - th); g.lineTo(x + w*0.5, by - th*0.5);
+    g.quadraticCurveTo(x + w*0.25, by - th*0.38, x, by - th*0.5); g.quadraticCurveTo(x - w*0.25, by - th*0.38, x - w*0.5, by - th*0.5); g.fill(); }
+}
+function sky(g, W, hz, hE){
+  const gr = g.createLinearGradient(0, 0, 0, hz); gr.addColorStop(0, '#9cc8ef'); gr.addColorStop(1, '#edf6fe'); g.fillStyle = gr; g.fillRect(0, 0, W, hz);
+  g.fillStyle = 'rgba(255,248,214,.95)'; g.beginPath(); g.arc(W*0.8, hz*0.22, hE*0.1, 0, 7); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.85)'; for (const [x, y, r] of [[0.25, 0.18, 0.09], [0.55, 0.3, 0.06], [0.92, 0.42, 0.07]]){ g.beginPath(); g.ellipse(W*x, hz*y, hE*r*2, hE*r, 0, 0, 7); g.fill(); }
+  /* дома Берлина вдали, крыши в снегу */
+  const cols = ['#eccdb6', '#cfdcec', '#ece0b4', '#e2c3c3', '#d5e2cd'];
+  for (let i = 0, x = -10; x < W; i++){ const w = hE*(0.5 + (i % 3)*0.12), h = hE*(0.3 + ((i*7) % 4)*0.08);
+    g.fillStyle = cols[i % cols.length]; g.fillRect(x, hz - h, w, h); g.fillStyle = 'rgba(90,120,160,.3)';
+    for (let wy = hz - h + hE*0.08; wy < hz - hE*0.1; wy += hE*0.14) for (let wx = x + w*0.15; wx < x + w*0.8; wx += w*0.3) g.fillRect(wx, wy, w*0.16, hE*0.07);
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(x - hE*0.02, hz - h - hE*0.03, w + hE*0.04, hE*0.06, hE*0.03); g.fill(); x += w + 2; }
+}
+function drawScene(g, W, H, L){
+  const fy = L.floorY, hE = L.hE, X = u => W/2 + u*hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  if (T.place === 'eis'){
+    const hz = H*0.5, bt = hz - hE*0.16;
+    sky(g, W, bt - hE*0.22, hE);
+    /* парк за бортиком: ёлки, фонари с гирляндой */
+    let gr = g.createLinearGradient(0, bt - hE*0.22, 0, bt); gr.addColorStop(0, '#f1f7fe'); gr.addColorStop(1, '#e2edf8'); g.fillStyle = gr; g.fillRect(0, bt - hE*0.22, W, hE*0.22);
+    for (const [x, h] of [[0.04, 0.55], [0.17, 0.42], [0.36, 0.5], [0.6, 0.46], [0.74, 0.58], [0.93, 0.5]]) fir(g, W*x, bt + hE*0.02, hE*h);
+    const lamps = [0.1, 0.32, 0.54, 0.76, 0.98].map(x => W*x), ly = bt - hE*0.62;
+    for (const x of lamps){ g.fillStyle = '#4a5568'; g.fillRect(x - hE*0.012, ly, hE*0.024, bt - ly); g.beginPath(); g.arc(x, ly, hE*0.04, 0, 7); g.fillStyle = '#ffe9a0'; g.fill(); }
+    g.strokeStyle = '#4a5568'; g.lineWidth = hE*0.006; g.beginPath();
+    for (let i = 0; i < lamps.length - 1; i++){ g.moveTo(lamps[i], ly + hE*0.05); g.quadraticCurveTo((lamps[i] + lamps[i + 1])/2, ly + hE*0.2, lamps[i + 1], ly + hE*0.05); } g.stroke();
+    const bulb = ['#ff6b6b', '#ffd84d', '#5ad17a', '#5aa8f0'];
+    for (let i = 0; i < lamps.length - 1; i++) for (let k = 1; k < 8; k++){ const t = k/8, a = lamps[i], b = lamps[i + 1], c = (a + b)/2;
+      const x = (1 - t)*(1 - t)*a + 2*(1 - t)*t*c + t*t*b, y = (1 - t)*(1 - t)*(ly + hE*0.05) + 2*(1 - t)*t*(ly + hE*0.2) + t*t*(ly + hE*0.05);
+      g.fillStyle = bulb[(i*7 + k) % 4]; g.beginPath(); g.arc(x, y + hE*0.015, hE*0.014, 0, 7); g.fill(); }
+    /* бортик катка */
+    g.fillStyle = '#ffffff'; g.fillRect(0, bt, W, hz - bt); g.fillStyle = '#2f80ed'; g.fillRect(0, bt, W, hE*0.035);
+    g.fillStyle = 'rgba(47,128,237,.18)'; for (let x = 0; x < W; x += hE*0.55) g.fillRect(x, bt + hE*0.035, hE*0.02, hz - bt - hE*0.035);
+    /* лёд */
+    gr = g.createLinearGradient(0, hz, 0, H); gr.addColorStop(0, '#e6f6fe'); gr.addColorStop(1, '#bcdff3'); g.fillStyle = gr; g.fillRect(0, hz, W, H - hz);
+    g.fillStyle = 'rgba(255,255,255,.55)'; for (const [x, y, w] of [[0.15, 0.12, 0.9], [0.62, 0.3, 1.2], [0.35, 0.62, 1.0], [0.85, 0.75, 0.8]]){ g.beginPath(); g.ellipse(W*x, hz + (H - hz)*y, hE*w*0.5, hE*0.035, -0.05, 0, 7); g.fill(); }
+    g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = hE*0.008;
+    for (const [x, y, r, a] of [[0.2, 0.3, 0.6, 0.3], [0.5, 0.55, 0.9, -0.2], [0.78, 0.25, 0.5, 0.1], [0.3, 0.85, 0.7, -0.1], [0.7, 0.9, 0.6, 0.2]]){ g.beginPath(); g.ellipse(W*x, hz + (H - hz)*y, hE*r, hE*r*0.12, a, Math.PI*1.1, Math.PI*1.9); g.stroke(); }
+    g.fillStyle = 'rgba(120,170,210,.18)'; g.fillRect(0, hz, W, hE*0.03);
+    return;
+  }
+  /* у катка: снег, ёлки, вдали бортик катка, деревянная скамейка */
+  const hz = H*0.5;
+  sky(g, W, hz - hE*0.1, hE);
+  let gr = g.createLinearGradient(0, hz - hE*0.1, 0, H); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#dbe8f3'); g.fillStyle = gr; g.fillRect(0, hz - hE*0.1, W, H);
+  for (const [x, h] of [[0.03, 0.6], [0.16, 0.45], [0.86, 0.5], [0.97, 0.66]]) fir(g, W*x, hz, hE*h);
+  /* бортик катка справа вдали, на нём синяя полоска, за ним блестит лёд */
+  const r0 = X(0.2); g.fillStyle = '#d9effc'; g.fillRect(r0, hz - hE*0.1, W - r0, hE*0.1);
+  g.fillStyle = '#fff'; g.fillRect(r0, hz - hE*0.04, W - r0, hE*0.1); g.fillStyle = '#2f80ed'; g.fillRect(r0, hz - hE*0.04, W - r0, hE*0.02);
+  g.fillStyle = '#fff'; g.beginPath(); g.ellipse(r0, hz + hE*0.06, hE*0.12, hE*0.05, 0, 0, 7); g.fill();
+  /* скамейка за детьми */
+  const bx0 = X(-1.25), bx1 = X(-0.05), sy = fy - hE*0.5;
+  g.fillStyle = '#6e4a2e'; for (const x of [bx0 + hE*0.1, bx1 - hE*0.1]){ g.fillRect(x - hE*0.025, sy, hE*0.05, hE*0.34); }
+  g.fillStyle = '#b9824a'; g.strokeStyle = '#7a5230'; g.lineWidth = hE*0.012;
+  for (const [y, hh] of [[sy - hE*0.02, hE*0.07], [sy - hE*0.3, hE*0.07], [sy - hE*0.2, hE*0.07]]){ g.beginPath(); g.roundRect(bx0, y, bx1 - bx0, hh, hh*0.4); g.fill(); g.stroke(); }
+  g.fillStyle = '#fff'; g.beginPath(); g.roundRect(bx0 + hE*0.05, sy - hE*0.33, bx1 - bx0 - hE*0.1, hE*0.03, hE*0.015); g.fill();
+  g.fillStyle = 'rgba(160,190,215,.3)'; for (let i = 0; i < 7; i++){ const x = (i*41.3 % 100)/100*W, y = hz + hE*0.12 + (i*29.7 % 100)/100*(H - hz - hE*0.2); g.beginPath(); g.ellipse(x, y, hE*(0.22 + (i % 3)*0.08), hE*0.025, 0, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(160,190,215,.35)'; g.beginPath(); g.ellipse(W*0.5, fy + hE*0.05, W*0.46, hE*0.06, 0, 0, 7); g.fill();
+}
+
+/* ---------- сцена: всё в «ростах» ---------- */
+const cx = u => L.W/2 + u*L.hE, gy = v => L.floorY + v*L.hE, U = u => 0.5 + u*L.hE/L.W, half = () => L.W/2/L.hE;
+const baseY = d => L.floorY - (L.floorY - L.H*0.55)*d;   /* где стоит герой на глубине d (как в js/talk.js) */
+const P = (svg, u, v, w, o = {}) => { const q = {u, v}, p = T.prop(svg, Object.assign({px: () => cx(q.u), py: () => gy(q.v), w}, o)); Object.defineProperties(p, {u: {get: () => q.u, set: x => q.u = x}, v: {get: () => q.v, set: x => q.v = x}}); return p; };
+async function arc(p, u, v, ms = 600, up = 0.3){ const r0 = p.el.getBoundingClientRect(); p.u = u; p.v = v; p.place(); const r1 = p.el.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top;
+  await p.el.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: `translate(${dx/2}px,${dy/2 - up*L.hE}px)`}, {transform: 'none'}], {duration: ms, easing: 'ease-in-out'}).finished.catch(() => {}); }
+const popIn = p => { p.el.hidden = false; return p.el.animate([{opacity: 0, transform: 'scale(.4)'}, {opacity: 1, transform: 'none'}], {duration: 350, easing: 'cubic-bezier(.3,1.5,.5,1)'}).finished.catch(() => {}); };
+const drop = p => { p.el.remove(); const i = T.props.indexOf(p); if (i >= 0) T.props.splice(i, 1); };
+const fadeOut = p => p.el.animate([{opacity: 1}, {opacity: 0}], {duration: 400, fill: 'forwards'}).finished.then(() => drop(p)).catch(() => drop(p));
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const hu = (h, u) => { h.u = u; h.x = U(u); h.place(); };
+const walkU = async (h, u, ms) => { h.u = u; const b = h.base; if (h.imgs.walk) h.set('walk'); await h.walkTo(U(u), ms); if (h.base === 'walk') h.set(b === 'walk' ? 'idle' : b); };
+const syncU = h => h.u = (h.x - 0.5)*L.W/L.hE;
+const numAt = u => Object.assign($('#count').style, u == null ? {left: '', top: ''} : {left: (U(u)*100).toFixed(1) + '%', top: '22%'});
+const tween = (ms, f) => new Promise(res => { const t0 = performance.now(); const step = () => { const k = Math.min(1, (performance.now() - t0)/ms); f(k); if (k < 1) requestAnimationFrame(step); else res(); }; step(); });
+addEventListener('resize', () => setTimeout(() => { Object.values(T.heroes).forEach(h => { if (h.u != null){ h.x = U(h.u); h.place(); } }); if (pen) placePen(); }, 0));
+
+const css56 = document.createElement('style');
+css56.textContent = `.bl56{position:absolute;height:${BLH}%;pointer-events:none}.bl56 svg{width:100%;height:100%;display:block}
+.char.skate56{animation:skate56 .7s ease-in-out infinite}
+@keyframes skate56{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.prop.wob56{animation:wobble .3s ease-in-out 3}`;
+document.head.appendChild(css56);
+
+/* ---------- коньки: лезвия под ступнями ----------
+   Ступни ищем по картинке позы: в каждом столбце — самая нижняя непрозрачная точка; столбцы, что почти у самого низа, — подошвы.
+   Две самые широкие полоски = две ступни. Сидит (одна очень широкая полоска) — лезвий не рисуем. */
+const FEET = {};
+function feetOf(src){
+  if (src in FEET) return FEET[src]; FEET[src] = null;
+  const im = new Image();
+  im.onload = () => { try {
+    const cw = 120, ch = Math.max(1, Math.round(im.naturalHeight*cw/im.naturalWidth)), c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0, cw, ch); const a = g.getImageData(0, 0, cw, ch).data, low = [];
+    for (let x = 0; x < cw; x++){ let y = ch - 1; while (y >= 0 && a[(y*cw + x)*4 + 3] < 128) y--; low.push(y); }
+    const maxY = Math.max(...low), segs = []; let cur = null, gap = 99;
+    for (let x = 0; x < cw; x++){ if (low[x] >= maxY - ch*0.12){ if (cur && gap <= 2){ cur.b = x; cur.y = Math.max(cur.y, low[x]); } else segs.push(cur = {a: x, b: x, y: low[x]}); gap = 0; } else gap++; }
+    const f = segs.filter(s => s.b - s.a >= 3).sort((p, q) => (q.b - q.a) - (p.b - p.a)).slice(0, 2);
+    FEET[src] = f.some(s => (s.b - s.a)/cw > 0.42) ? [] : f.map(s => ({x: (s.a + s.b + 1)/2/cw, w: (s.b - s.a + 1)/cw, y: (s.y + 1)/ch}));
+  } catch(e){ FEET[src] = []; }
+  Object.values(T.heroes).forEach(fitBlades); };
+  im.onerror = () => { FEET[src] = []; };
+  im.src = src; return null;
+}
+function fitBlades(h){ if (!h.bl) return; const im = h.imgs[h.pose], f = h.skates && im ? feetOf(im.src) : null;
+  h.bl.forEach((b, i) => { const s = f && f[i]; b.style.display = s ? '' : 'none'; if (!s) return;
+    const l0 = parseFloat(im.style.left) || 0, w0 = parseFloat(im.style.width) || 100, h0 = parseFloat(im.style.height) || 100;
+    Object.assign(b.style, {left: (l0 + (s.x - s.w*0.55)*w0).toFixed(2) + '%', width: (s.w*1.1*w0).toFixed(2) + '%', bottom: ((1 - s.y)*h0 - BLH).toFixed(2) + '%'}); }); }
+function skates(h, on = true){
+  if (!h.bl){ h.bl = [0, 1].map(() => { const b = document.createElement('i'); b.className = 'bl56'; b.innerHTML = BLADE; h.body.appendChild(b); return b; });
+    const show0 = h.show.bind(h); h.show = p => { show0(p); fitBlades(h); }; }
+  h.skates = on; h.lift = on ? BLH/100*h.k : 0; h.place(); fitBlades(h);
+  if (on) Object.values(h.imgs).forEach(im => feetOf(im.src));   /* ступни всех поз — заранее */
+}
+/* сесть на лёд / встать */
+const sitDown = h => { h.set('sit'); h.lift = 0; h.place(); };
+const standUp = h => { h.set('idle'); h.lift = h.skates ? BLH/100*h.k : 0; h.place(); };
+
+/* ---------- катание ---------- */
+let emily, abiha, isabel, paul, heike, pen, kid, mom, pairs = [];
+const km = {u: 9};                                  /* мама с малышом катаются сзади (d 0.62): где малыш */
+const pq = {u: 0.4, d: 0};                           /* пингвин: где он и на какой глубине */
+const placePen = () => { if (!pen) return; pen.o.w = PW*(1 - pq.d*0.25); pen.place(); pen.el.style.zIndex = 41 + Math.round((1 - pq.d)*10); };
+const setD = (h, u, d = h.d) => { h.u = u; h.d = d; h.x = U(u); h.place(); h.el.style.zIndex = 40 + Math.round((1 - d)*10); };
+const swish = h => { sfx.noise(180, 3200, .05); T.burst([cx(h.u), baseY(h.d) - L.hE*0.02], null, '#ffffff', 2); };
+/* скользит в u (за ним — пингвин, если o.pen: +1 — справа, −1 — слева); o.arc — объезд сзади, o.d — новая глубина */
+async function skate(h, u, ms = 900, o = {}){
+  const u0 = h.u, d0 = h.d, d1 = o.d ?? d0, b = h.base; h.face(u < u0); h.set(o.pose || 'walk'); h.el.classList.add('skate56'); let last = -1;
+  await tween(ms, k => { const e = o.lin ? k : k*k*(3 - 2*k); setD(h, u0 + (u - u0)*e, d0 + (d1 - d0)*e + (o.arc || 0)*Math.sin(Math.PI*k));
+    if (o.pen){ pq.u = h.u + o.pen*0.3*(1 - h.d*0.25); pq.d = h.d; placePen(); }
+    const s = Math.floor(k*ms/280); if (s !== last){ last = s; swish(h); } });
+  h.el.classList.remove('skate56'); h.face(false); h.set(o.end || (b === 'walk' ? 'idle' : b));
+}
+/* круг по катку: спереди в сторону dir, сзади обратно; с пингвином — он едет перед героем */
+const LAP = {rx: 1.0, dd: 0.25};
+async function lap(h, withPen, ms = 3000, dir = 1){
+  const us = h.u, b = h.base; h.set('walk'); h.el.classList.add('skate56'); let last = -1;
+  await tween(ms, k => { const t = k*2*Math.PI, c = Math.cos(t); setD(h, us + dir*LAP.rx*Math.sin(t), LAP.dd*(1 - c)); h.face(dir*c < 0);
+    if (withPen){ pq.u = h.u + dir*0.3*c*(1 - h.d*0.25); pq.d = h.d; placePen(); }
+    const s = Math.floor(k*ms/300); if (s !== last){ last = s; swish(h); } });
+  setD(h, us, 0); h.face(false); h.el.classList.remove('skate56'); h.set(b); if (withPen){ pq.u = us + 0.3; pq.d = 0; placePen(); }
+}
+async function moveKM(u, ms){ const u0 = km.u; await tween(ms, k => { km.u = u0 + (u - u0)*k; kid.place(); mom.place(); }); }
+async function movePen(u, ms = 500){ const u0 = pq.u; await tween(ms, k => { pq.u = u0 + (u - u0)*k*k*(3 - 2*k); placePen(); }); }
+
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'walk', 'jump', 'laugh', 'surprised', 'hurt', 'reach', 'give', 'sorry', 'hips'];
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'walk', 'jump', 'sit'];
+const IP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'laugh', 'sorry', 'sit'];
+const PP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'laugh', 'sorry'];
+const HP = ['idle', 'blink', 'talk', 'wave', 'crouch'];
+const clear = () => { stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; pen = null; numAt(null); };
+/* у катка: скамейка, три пары коньков на снегу */
+function setup(){
+  T.place = ''; clear();
+  const us = [0.08, 0.5, 0.92].sort(() => Math.random() - 0.5);
+  pairs = [['blau', '#4a8ff0', '#2a5fb0'], ['rosa', '#ff8fc8', '#d6478f'], ['gruen', '#3fb56a', '#23804a']].map(([k, c, d], i) => { const p = P(PAIR(c, d), us[i], 0.18, 0.4, {ratio: 80/120, z: 56}); p.k = k; return p; });
+  heike = T.hero('sommer', {h: 1.35, outfit: OUTFIT.sommer, poses: HP}); hu(heike, 1.38);
+  abiha = T.hero('abiha', {outfit: OUTFIT.abiha, poses: AP}); hu(abiha, -1.3); skates(abiha);
+  emily = T.hero('emily', {outfit: OUTFIT.emily, poses: EP}); hu(emily, -0.45);
+}
+/* на льду: вдали мама с малышом; Хайке за краем, пингвин появится */
+function setupIce(){
+  clear();
+  kid = T.prop(personSVG({style: 'pony', hair: '#8a5a2e', shirt: '#ff7a59', pants: '#5aa8f0', shoes: '#c0503c'}), {px: () => cx(km.u), py: () => baseY(0.62), w: 0.64*0.85*60/130, ratio: 130/60, z: 43});
+  mom = T.prop(personSVG({style: 'long', hair: '#3a2416', shirt: '#9b6bff', pants: '#3c4a6b'}), {px: () => cx(km.u + 0.26), py: () => baseY(0.62), w: 1.25*0.85*60/130, ratio: 130/60, z: 43});
+  km.u = half() + 1;
+  [kid, mom].forEach(p => p.el.style.pointerEvents = 'none');
+  Object.assign(pq, {u: 0.4, d: 0}); pen = T.prop(PENG, {px: () => cx(pq.u), py: () => baseY(pq.d), w: PW, ratio: 1.5, z: 51}); pen.el.hidden = true;
+  heike = T.hero('sommer', {h: 1.35, d: 0.5, outfit: OUTFIT.sommer, poses: HP}); hu(heike, -half() - 0.6);
+  abiha = T.hero('abiha', {outfit: OUTFIT.abiha, poses: AP}); hu(abiha, -1.22); skates(abiha);
+  paul = T.hero('paul', {h: 0.95, outfit: OUTFIT.paul, poses: PP}); hu(paul, 1.42); skates(paul);
+  isabel = T.hero('isabel', {h: 0.93, outfit: OUTFIT.isabel, poses: IP}); hu(isabel, 0.95); skates(isabel);
+  emily = T.hero('emily', {outfit: OUTFIT.emily, poses: EP}); hu(emily, -0.75); skates(emily);
+}
+/* карточки: отнять пингвина или по очереди */
+const CARD_BG = '#eef8ff', CARD_ICE = '#cfeaf8';
+const CARDS = [
+  {clip: 'n56_opt_weg', ok: false, bg: CARD_BG, ground: CARD_ICE, parts: [{img: 'emily_reach_win', x: 26, h: 66}, {svg: PENG, x: 45, y: 40, w: 22, hh: 44}, {img: 'isabel_angry_win', x: 78, h: 62}, {fx: 'zap', x: 50, y: 12, flip: true}]},
+  {clip: 'n54_opt_abwechseln', bg: CARD_BG, ground: CARD_ICE, parts: [{img: 'isabel_walk_win', x: 26, h: 62}, {svg: PENG, x: 50, y: 40, w: 22, hh: 44}, {img: 'emily_wave_win', x: 80, h: 66}, {fx: 'hearts', x: 74, y: 4}]}
+];
+
+async function story(){
+  /* 1. у катка: найти розовые коньки */
+  await play('n56_intro');
+  await play('n56_rosa');
+  const pink = pairs.find(p => p.k === 'rosa');
+  while (true){ const el = await T.tap(pairs, 'n56_rosa', 'r56_rosa'); if (el === pink.el) break; shake(el); sfx.bonk(); await play('n56_rosa'); }
+  sfx.ding(); pairs.filter(p => p !== pink).forEach(fadeOut);
+  await arc(pink, emily.u, 0.04, 600, 0.3); drop(pink); skates(emily); sfx.pop();
+  /* не застёгнуты — Эмили шатается и просит Хайке */
+  emily.el.classList.add('wobble'); emily.set('surprised');
+  await play('n56_offen');
+  emily.set('idle'); await T.repeat('e56_zumachen');
+  heike.set('wave'); await walkU(heike, emily.u + 0.62, 900);
+  heike.set('crouch'); await sleep(350);
+  for (const du of [-0.1, 0.1]){ sfx.clink(); T.burst([cx(emily.u + du), gy(-0.05)], null, '#ffd84d', 6); await sleep(400); }
+  emily.el.classList.remove('wobble');
+  await play('s56_klar');                               /* сидит на корточках — говорит без «рта» (рот нарисован только у стоящих поз) */
+  heike.set('idle'); await walkU(heike, 1.38, 800);
+  emily.set('jump'); emily.hop(); abiha.set('jump'); abiha.hop(); await sleep(600); emily.set('idle'); abiha.set('idle');
+  await T.bone(emily);
+
+  /* 2. на льду */
+  await T.go('eis', setupIce);
+  emily.el.classList.add('wobble'); await skate(emily, -0.62, 700, {pose: 'surprised', end: 'surprised'});
+  await T.repeat('e56_glatt'); emily.el.classList.remove('wobble'); emily.set('idle');
+  heike.set('wave'); await walkU(heike, -0.25, 1400); heike.set('talk'); popIn(pen); sfx.pop();
+  await heike.say('s56_pinguin'); heike.set('idle');
+  isabel.set('laugh'); await skate(isabel, 0.78, 600, {end: 'wave'}); await isabel.say('i56_will');
+  emily.set('reach'); await play('n56_einer');
+  await T.choose(CARDS, 'n19_was', 'r19_was', 'n54_nein');
+  isabel.set('idle'); emily.set('wave'); await T.repeat('e56_erst'); emily.set('idle');
+  isabel.set('laugh'); await isabel.say('i48_okay'); isabel.set('idle');
+  heike.set('wave'); walkU(heike, -half() - 0.6, 1400).then(() => heike.set('idle'));
+  await skate(isabel, 0.1, 900, {arc: 0.2});
+  /* круги: Изабель, Эмили, Изабель — считаем */
+  await play('n56_runde');
+  numAt(-1.0);
+  for (let i = 1; i <= 3; i++){
+    const h = i === 2 ? emily : isabel, o = i === 2 ? isabel : emily;
+    if (i > 1){ hideNum(); await skate(o, o === isabel ? 0.95 : -0.75, 700, {arc: 0.18}); await skate(h, 0.1, 700, {arc: 0.12}); }
+    await T.tap([pen], 'n56_runde', 'r_tipp_licht');
+    await lap(h, true, 3000);
+    showNum(i); await emily.say('e_' + i);
+  }
+  await sleep(250); hideNum(); numAt(null);
+  await T.bone(pen);
+  /* Изабель с пингвином отъезжает вправо */
+  await skate(isabel, 0.95, 800, {pen: -1});
+
+  /* 3. Абиха падает */
+  await skate(abiha, -1.05, 500); abiha.el.classList.add('wobble'); await sleep(450); abiha.el.classList.remove('wobble');
+  sitDown(abiha); sfx.bonk(); T.burst([cx(-1.05), gy(-0.05)], null, '#ffffff', 10);
+  await play('b56_hilfe');                              /* сидит — говорит без «рта» */
+  await skate(emily, -0.5, 500); emily.set('give');
+  await T.repeat('e56_helfe');
+  await play('n56_hoch');
+  await T.tap([abiha], 'n56_hoch', 'r_tipp_licht');
+  standUp(abiha); abiha.hop(); sfx.pop(); emily.set('idle');
+  await abiha.say('b22_danke'); T.hearts(abiha);
+  await T.bone(abiha);
+
+  /* 4. Пауль носится; сзади приезжают мама с малышом */
+  await moveKM(0.15, 2200);
+  paul.set('laugh'); await paul.say('p56_schnell');
+  await skate(paul, -0.15, 900, {arc: 0.12, pose: 'laugh', lin: true}); sfx.bonk();
+  emily.set('hurt'); emily.el.classList.add('wobble'); await sleep(500); emily.el.classList.remove('wobble'); emily.set('idle');
+  await T.repeat('e56_langsam');
+  play('p_hihi'); await skate(paul, 0.3, 700, {d: 0.42, pose: 'laugh', lin: true});
+  kid.el.classList.add('wob56'); sfx.bonk(); setTimeout(() => kid.el.classList.remove('wob56'), 900);
+  paul.set('laugh');
+  await play('n24_fester');
+  await T.firm('e56_kinder', {who: paul, step: 2});
+  syncU(paul); paul.lift = BLH/100*paul.k; paul.place();
+  paul.set('sorry'); await paul.say('p56_okay'); paul.set('idle');
+  await Promise.all([skate(paul, 1.42, 2400, {d: 0}), sleep(600).then(() => moveKM(-half() - 1.2, 2600))]);
+  await T.bone(paul);
+
+  /* 5. неправа Эмили: поехала быстро с пингвином и толкнула Изабель */
+  await skate(emily, 0.35, 900, {arc: 0.15});        /* пингвин стоит слева от Изабель — Эмили берёт его */
+  const pr = play('n56_ups');
+  await skate(emily, 0.52, 350, {pen: 1, lin: true}); sfx.bonk();
+  isabel.el.classList.add('wobble'); await sleep(300); isabel.el.classList.remove('wobble'); sitDown(isabel); T.burst([cx(isabel.u), gy(-0.05)], null, '#ffffff', 10);
+  await skate(emily, 0.22, 400, {pen: 1}); emily.set('surprised');
+  await pr;
+  emily.set('sorry'); await T.repeat('e56_sorry'); emily.set('idle');
+  standUp(isabel); isabel.hop(); await isabel.say('i56_ok');
+
+  /* 6. «Ich kann schon allein fahren!» — пингвина отдаёт Изабель, круг сама */
+  emily.set('laugh'); await T.repeat('e56_allein');
+  emily.set('give'); await movePen(0.64, 600); emily.set('idle'); isabel.set('laugh'); isabel.hop(); await play('i_hihi'); isabel.set('idle');
+  await play('n56_allein');
+  await T.tap([emily], 'n56_allein', 'r_tipp_licht');
+  await lap(emily, false, 3200, -1);
+  emily.set('jump'); emily.hop(); T.hearts(emily);
+  heike.set('wave'); await walkU(heike, -0.25, 1400);
+  heike.set('talk'); await heike.say('s56_toll'); heike.set('wave');
+  sfx.fanfare(); [emily, abiha, isabel, paul].forEach(h => { h.set('jump'); h.hop(); });
+  await Promise.all([play('b22_spass'), play('i_hihi'), play('p_hihi')]);
+  emily.set('laugh'); [abiha, isabel, paul].forEach(h => h.set('idle')); await play('n56_ende');
+  [emily, heike].forEach(h => h.set('idle'));
+}
+T.start(IMG.emily_jump_win[0], setup);   /* картинка на кнопке «играть» */
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

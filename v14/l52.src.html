@@ -1,0 +1,404 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Wichteln. Уровень 52</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 52 «Wichteln» — подарки в садике перед Рождеством: раздаём подарки по описанию (groß/klein + Farbe, «Das ist für dich, Paul!», считаем 1–4);
+     Пауль трясёт подарок Эмили («Paul, das ist mein Geschenk. Bitte nicht aufmachen.» → шаг 2 «Nein! Leg es bitte zurück. Wir machen alle zusammen auf.»);
+     Изабель: «Das ist unfair! Paul hat ein größeres!» — «Klein ist auch schön. Schau mal rein!»; угадываем по форме («Ich glaube, das ist ein Ball!»);
+     открываем на «eins, zwei, drei»; носки — карточки «Bäh!» / «Danke schön!»; Абихе нравится подарок Эмили — «Das freut mich!»; Изабель делится наклейками (считаем 1–6); «Frohe Weihnachten!» -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,hips,think}_shoes abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh} isabel_{idle,blink,talk,wave,jump,offended,give,laugh} paul_{idle,blink,talk,wave,jump,pull,give,laugh,cry} sommer_{idle,blink,talk,wave}*/
+const SND = __SND__;  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n24_fester n_lauter r_lauter e_danke e_danke_schoen e_fuer_dich p35_danke i24_danke b22_danke p_hier i54_okay i_m4_juhu*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
+const SAY = {
+  n52_intro: 'Heute ist Wichteln in der Kita! Jedes Kind hat ein kleines Geschenk mitgebracht. Emily hilft beim Verteilen.',
+  s52_paul: 'Das große rote Geschenk ist für Paul.',
+  r52_tipp: 'Найди этот подарок: большой или маленький? Какого цвета? Нажми на него!',
+  e52_paul: 'Das ist für dich, Paul!',
+  s52_isabel: 'Das kleine rote Geschenk ist für Isabel.',
+  s52_abiha: 'Das kleine grüne Geschenk ist für Abiha. Das ist von dir, Emily!',
+  s52_emily: 'Und das große grüne Geschenk ist für dich, Emily!',
+  s52_warten: 'Gleich machen wir alle zusammen auf. Ich mache noch schnell die Lichter an.',
+  p52_was: 'Was ist denn da drin? Ich mach mal auf!',
+  e52_mein: 'Paul, das ist mein Geschenk. Bitte nicht aufmachen.',
+  p52_kurz: 'Nur ganz kurz! Ich bin so neugierig!',
+  e52_zurueck: 'Nein! Leg es bitte zurück. Wir machen alle zusammen auf.',
+  i52_unfair: 'Das ist unfair! Paul hat ein größeres!',
+  e52_klein: 'Klein ist auch schön. Schau mal rein!',
+  n52_raten: 'Was ist wohl in Pauls Geschenk? Es ist rund. Tipp auf das richtige Bild!',
+  r52_raten: 'Подарок Пауля круглый. Что там внутри? Нажми на картинку!',
+  e52_ball: 'Ich glaube, das ist ein Ball!',
+  n52_auf: 'Jetzt machen alle zusammen auf! Tipp auf dein Geschenk und zähl: eins, zwei, drei!',
+  n52_socken: 'Und in Emilys Geschenk? Oh … Socken.',
+  n52_opt_baeh: 'Emily ruft: Bäh, Socken!',
+  n52_opt_danke: 'Emily sagt: Danke schön!',
+  n52_baeh_nein: 'Bäh sagen wir nicht, das macht traurig. Für ein Geschenk sagen wir Danke!',
+  b52_gefaellt: 'Oh, eine Schneekugel! Das gefällt mir!',
+  e52_freut: 'Das freut mich!',
+  n52_sticker: 'Wie viele Sticker sind es? Tipp und zähl!',
+  i52_teilen: 'Sechs Sticker! Ich teile mit euch!',
+  e52_frohe: 'Frohe Weihnachten!',
+  n52_ende: 'Super! Emily hat gewartet, Danke gesagt und Isabel getröstet. Und Isabel hat geteilt!'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+Object.assign(CHUNKS, {
+  e52_paul: ['Das ist für dich, …', 'Paul!'],
+  e52_mein: ['Paul, das ist …', 'mein Geschenk.', 'Bitte nicht aufmachen.'],
+  e52_zurueck: ['Nein!', 'Leg es bitte zurück.', 'Wir machen alle zusammen auf.'],
+  e52_klein: ['Klein ist auch schön.', 'Schau mal rein!'],
+  e52_ball: ['Ich glaube, …', 'das ist …', 'ein Ball!']
+});
+/* Уровень 52 «Wichteln»: группа в садике перед Рождеством, ёлка, под ней четыре подарка (два больших, два маленьких; красные и зелёные).
+   1. Хайке описывает подарок (groß/klein + Farbe) — нажимаем нужный, он летит к ребёнку, считаем 1–4; «Das ist für dich, Paul!».
+   2. Хайке включает огоньки на ёлке, Пауль хватает подарок Эмили и трясёт: шаг 1 «Paul, das ist mein Geschenk. Bitte nicht aufmachen.»,
+      «Nur ganz kurz!», шаг 2 (громко) «Nein! Leg es bitte zurück. Wir machen alle zusammen auf.» — «Okay! Hier, bitte!».
+   3. Изабель: «Das ist unfair! Paul hat ein größeres!» — «Klein ist auch schön. Schau mal rein!».
+   4. Угадываем по форме: подарок Пауля круглый — мяч, книга или мишка? — «Ich glaube, das ist ein Ball!».
+   5. Открываем все вместе: три нажатия на свой подарок — «eins, zwei, drei!». Мяч угадали.
+   6. У Эмили носки: карточки «Bäh!» (мягко неверно) / «Danke schön!». 7. Абихе нравится снежный шар от Эмили: «Das gefällt mir!» — «Das freut mich!».
+   8. У Изабель наклейки: считаем 1–6, «Ich teile mit euch!» — наклейки летят всем на кофточки. 9. «Frohe Weihnachten!» */
+const LEVEL = 52, FRIENDS = ['abiha', 'isabel', 'paul'];
+
+/* ---------- позы героев: все в одном месте. Значение — поза, которая есть сейчас; STUB — нужной картинки пока нет (главный заменит) ---------- */
+const POSE = {
+  emily_give: 'wave',          /*STUB: emily_give_shoes — Эмили протягивает подарок (рука вперёд, ладонь вверх); сейчас машет*/
+  emily_angry: 'hips',         /* есть: emily_hips_shoes — руки в боки: «Das ist mein Geschenk!» */
+  emily_sad: 'think',          /*STUB: emily_sad_shoes — Эмили разочарована (в подарке носки); сейчас «думает» (emily_think_shoes)*/
+  emily_happy: 'jump',         /*STUB: emily_laugh_shoes — Эмили смеётся в садике (emily_laugh есть только в куртке); сейчас прыжок*/
+  paul_tug: 'pull',            /* есть: paul_pull — держит и трясёт чужой подарок */
+  paul_give: 'give',           /* есть: paul_give — отдаёт подарок */
+  paul_happy: 'laugh',         /* есть: paul_laugh */
+  isabel_offended: 'offended', /* есть: isabel_offended — «Das ist unfair!» */
+  isabel_give: 'give',         /* есть: isabel_give — делится наклейками */
+  isabel_happy: 'laugh',       /* есть: isabel_laugh */
+  abiha_happy: 'laugh',
+  heike_reach: 'wave'          /*STUB: sommer_back — Хайке спиной, включает огоньки на ёлке; сейчас машет*/
+};
+/* шаг 2 (T.firm): общий js/firm.js сам берёт позу hips (emily_hips_shoes) — она есть в списке поз Эмили */
+const posesOf = (who, base) => [...new Set([...base, ...Object.keys(POSE).filter(k => k.startsWith(who + '_')).map(k => POSE[k])])];
+
+const STAR5 = (cx, cy, R, k = 0.45) => { let d = ''; for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i % 2 ? R*k : R; d += (i ? 'L' : 'M') + (cx + Math.cos(a)*r).toFixed(1) + ' ' + (cy + Math.sin(a)*r).toFixed(1); } return d + 'Z'; };
+/* ---------- подарки: коробка, круглый (мяч), мягкий (носки) ---------- */
+const BOW = (y, s = 1) => `<g transform="translate(50 ${y}) scale(${s})"><path d="M0 0 C-10 -20 -28 -18 -24 -6 C-22 0 -10 1 0 0 Z M0 0 C10 -20 28 -18 24 -6 C22 0 10 1 0 0 Z" fill="#ffd34d" stroke="#d6a21e" stroke-width="3" stroke-linejoin="round"/><circle r="6" fill="#ffe27a" stroke="#d6a21e" stroke-width="3"/></g>`;
+const DOTS = '<g fill="#fff" opacity=".35"><circle cx="24" cy="56" r="4"/><circle cx="32" cy="82" r="4"/><circle cx="72" cy="58" r="4"/><circle cx="78" cy="84" r="4"/><circle cx="62" cy="74" r="3"/><circle cx="20" cy="72" r="3"/></g>';
+const GIFT_BOX = (c, d) => `<svg viewBox="0 0 100 100"><rect x="12" y="38" width="76" height="58" rx="6" fill="${c}" stroke="${d}" stroke-width="4"/>${DOTS}<rect x="6" y="26" width="88" height="18" rx="5" fill="${c}" stroke="${d}" stroke-width="4"/><rect x="43" y="26" width="14" height="70" fill="#ffd34d" stroke="#d6a21e" stroke-width="2.5"/>${BOW(26)}</svg>`;
+const GIFT_ROUND = (c, d) => `<svg viewBox="0 0 100 100"><path d="M38 32 L28 10 Q39 17 50 8 Q61 17 72 10 L62 32 Z" fill="${c}" stroke="${d}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="62" r="35" fill="${c}" stroke="${d}" stroke-width="4"/>${DOTS}<ellipse cx="37" cy="50" rx="7" ry="12" fill="#fff" opacity=".3" transform="rotate(24 37 50)"/><path d="M37 30 Q50 36 63 30" fill="none" stroke="#ffd34d" stroke-width="7" stroke-linecap="round"/>${BOW(31, 0.7)}</svg>`;
+const GIFT_SOFT = (c, d) => `<svg viewBox="0 0 100 100"><path d="M10 42 Q6 26 24 28 Q50 20 76 28 Q94 26 90 42 Q95 66 90 84 Q86 96 70 94 Q50 98 30 94 Q14 96 10 84 Q5 66 10 42 Z" fill="${c}" stroke="${d}" stroke-width="4" stroke-linejoin="round"/>${DOTS}<path d="M24 38 q6 8 2 16 M76 38 q-6 8 -2 16 M38 86 q12 -4 24 0" fill="none" stroke="${d}" stroke-width="2.5" stroke-linecap="round" opacity=".5"/><path d="M8 62 Q50 55 92 62" fill="none" stroke="#ffd34d" stroke-width="9" stroke-linecap="round"/>${BOW(58, 0.8)}</svg>`;
+const RED = ['#e8504a', '#a92f2a'], GREEN = ['#3fa86b', '#27724b'];
+/* внутри подарков */
+const BALL = '<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="44" fill="#fff"/><path d="M50 52 L50 8 A44 44 0 0 1 94 52 Z" fill="#e8504a"/><path d="M50 52 L50 96 A44 44 0 0 1 6 52 Z" fill="#4a8ff0"/><path d="M50 52 L6 52 A44 44 0 0 1 50 8 Z" fill="#ffd34d"/><circle cx="50" cy="52" r="44" fill="none" stroke="#2f5fb0" stroke-width="4"/><circle cx="50" cy="52" r="9" fill="#fff" stroke="#2f5fb0" stroke-width="3"/><ellipse cx="34" cy="30" rx="10" ry="6" fill="#fff" opacity=".55" transform="rotate(-30 34 30)"/></svg>';
+const SOCK = (c, d) => `<path d="M22 6 H46 V54 Q46 62 54 64 L76 70 Q90 74 88 86 Q86 96 72 94 L36 88 Q22 86 22 70 Z" fill="${c}" stroke="${d}" stroke-width="3.5" stroke-linejoin="round"/><rect x="22" y="6" width="24" height="11" fill="#fff" stroke="${d}" stroke-width="3"/><path d="M22 30 H46 M22 42 H46" stroke="#fff" stroke-width="5"/><path d="M76 70 Q90 74 88 86 Q86 96 72 94 Q78 82 76 70 Z" fill="#fff" stroke="${d}" stroke-width="2.5"/><path d="${STAR5(34, 58, 6)}" fill="#ffd34d"/>`;
+const SOCKS = `<svg viewBox="0 0 100 100"><g transform="translate(-10 2)">${SOCK('#c73838', '#8a2020')}</g><g transform="translate(8 -2)">${SOCK('#e8504a', '#a92f2a')}</g></svg>`;
+const GLOBE = '<svg viewBox="0 0 100 100"><path d="M22 80 H78 L84 96 H16 Z" fill="#c0562f" stroke="#8a3a1c" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="44" r="38" fill="#d8efff" stroke="#7fb3dd" stroke-width="3.5"/><ellipse cx="50" cy="72" rx="30" ry="9" fill="#fff"/><circle cx="50" cy="62" r="11" fill="#fff" stroke="#c9d8e6" stroke-width="2"/><circle cx="50" cy="44" r="8" fill="#fff" stroke="#c9d8e6" stroke-width="2"/><circle cx="47" cy="42" r="1.5" fill="#333"/><circle cx="53" cy="42" r="1.5" fill="#333"/><path d="M50 45 l7 2 l-7 1 Z" fill="#ff8a2a"/><path d="M42 38 h16 v-3 h-3 v-7 h-10 v7 h-3 Z" fill="#3a3a4a"/><g class="flakes" fill="#fff"><circle cx="30" cy="30" r="2.2"/><circle cx="66" cy="24" r="2"/><circle cx="74" cy="44" r="2.4"/><circle cx="26" cy="52" r="2"/><circle cx="58" cy="16" r="1.8"/><circle cx="38" cy="20" r="1.8"/></g><path d="M28 22 Q36 12 48 10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>';
+/* наклейки: шесть разных */
+const STK = {
+  star: `<path d="${STAR5(50, 54, 40)}" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/><path d="${STAR5(50, 54, 40)}" fill="#ffd34d" stroke="#d6a21e" stroke-width="4" stroke-linejoin="round"/>`,
+  heart: '<path d="M50 90 C8 60 6 28 30 20 C42 16 50 26 50 32 C50 26 58 16 70 20 C94 28 92 60 50 90 Z" fill="#ff6b8a" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M50 90 C8 60 6 28 30 20 C42 16 50 26 50 32 C50 26 58 16 70 20 C94 28 92 60 50 90 Z" fill="none" stroke="#d6476a" stroke-width="4"/>',
+  flake: '<circle cx="50" cy="50" r="44" fill="#fff"/><circle cx="50" cy="50" r="38" fill="#cfe8ff" stroke="#5aa8f0" stroke-width="3"/><g stroke="#2f80ed" stroke-width="6" stroke-linecap="round"><path d="M50 20 V80 M24 35 L76 65 M24 65 L76 35"/><path d="M42 24 L50 32 L58 24 M42 76 L50 68 L58 76" fill="none"/></g>',
+  tree: '<path d="M50 8 L84 78 H16 Z" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/><path d="M50 8 L84 78 H16 Z" fill="#3fa86b" stroke="#27724b" stroke-width="4" stroke-linejoin="round"/><rect x="43" y="78" width="14" height="14" fill="#a8703a" stroke="#fff" stroke-width="4"/><circle cx="44" cy="46" r="5" fill="#e8504a"/><circle cx="60" cy="62" r="5" fill="#ffd34d"/><circle cx="38" cy="66" r="4" fill="#4a8ff0"/>',
+  moon: '<path d="M62 10 A42 42 0 1 0 90 66 A34 34 0 1 1 62 10 Z" fill="#ffe27a" stroke="#fff" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M62 10 A42 42 0 1 0 90 66 A34 34 0 1 1 62 10 Z" fill="none" stroke="#d6a21e" stroke-width="4" stroke-linejoin="round"/><circle cx="36" cy="58" r="4" fill="#d6a21e"/>',
+  smile: '<circle cx="50" cy="50" r="44" fill="#fff"/><circle cx="50" cy="50" r="38" fill="#ffb347" stroke="#d6802a" stroke-width="4"/><circle cx="37" cy="42" r="5" fill="#5a3a1e"/><circle cx="63" cy="42" r="5" fill="#5a3a1e"/><path d="M32 58 Q50 76 68 58" fill="none" stroke="#5a3a1e" stroke-width="5" stroke-linecap="round"/>'
+};
+const STK_ORDER = ['star', 'heart', 'flake', 'tree', 'moon', 'smile'];
+const STKSVG = k => `<svg viewBox="0 0 100 100">${STK[k]}</svg>`;
+const SHEET_SMALL = `<svg viewBox="0 0 100 100"><rect x="8" y="16" width="84" height="72" rx="9" fill="#fff" stroke="#e0c9e8" stroke-width="4"/>${STK_ORDER.map((k, i) => `<g transform="translate(${16 + (i % 3)*24} ${24 + Math.floor(i/3)*30}) scale(.2)">${STK[k]}</g>`).join('')}</svg>`;
+const BOARD = '<svg viewBox="0 0 260 160" preserveAspectRatio="none"><rect x="4" y="4" width="252" height="152" rx="22" fill="#fff" stroke="#e0c9e8" stroke-width="6"/><rect x="16" y="16" width="228" height="128" rx="14" fill="none" stroke="#f3e2f7" stroke-width="3" stroke-dasharray="10 8"/></svg>';
+/* облако «что внутри?» и три картинки */
+const THINK = '<svg viewBox="0 0 300 170" preserveAspectRatio="none"><circle cx="46" cy="158" r="9" fill="#fff" stroke="#c9d8e6" stroke-width="3"/><circle cx="66" cy="140" r="6" fill="#fff" stroke="#c9d8e6" stroke-width="3"/><rect x="8" y="6" width="284" height="128" rx="48" fill="#fff" stroke="#c9d8e6" stroke-width="4"/></svg>';
+const BOOK = '<svg viewBox="0 0 100 100"><rect x="14" y="18" width="72" height="66" rx="5" fill="#4a8ff0" stroke="#2a5fb0" stroke-width="4"/><rect x="14" y="18" width="12" height="66" fill="#2a5fb0"/><rect x="34" y="30" width="42" height="18" rx="3" fill="#fff" opacity=".85"/><path d="${STAR5(55, 66, 9)}" fill="#ffd34d"/><path d="M20 84 H86" stroke="#fff" stroke-width="4"/></svg>';
+const TEDDY = '<svg viewBox="0 0 100 100"><g fill="#c98f55" stroke="#8a5a2a" stroke-width="3.5"><circle cx="30" cy="18" r="9"/><circle cx="70" cy="18" r="9"/><ellipse cx="50" cy="70" rx="24" ry="24"/><circle cx="24" cy="62" r="9"/><circle cx="76" cy="62" r="9"/><circle cx="34" cy="90" r="9"/><circle cx="66" cy="90" r="9"/><circle cx="50" cy="32" r="20"/></g><ellipse cx="50" cy="38" rx="9" ry="7" fill="#f3d2a8"/><circle cx="50" cy="35" r="3" fill="#3a2a1a"/><circle cx="43" cy="28" r="2.5" fill="#3a2a1a"/><circle cx="57" cy="28" r="2.5" fill="#3a2a1a"/><ellipse cx="50" cy="72" rx="12" ry="13" fill="#f3d2a8"/></svg>';
+/* картинки для карточек: «Бэ!» (язык показывает) и «спасибо» (сердечко) */
+const BAEH_BUBBLE = '<svg viewBox="0 0 100 80"><path d="M12 6 H88 a8 8 0 0 1 8 8 V50 a8 8 0 0 1 -8 8 H40 L22 76 L26 58 H12 a8 8 0 0 1 -8 -8 V14 a8 8 0 0 1 8 -8 Z" fill="#fff" stroke="#9aa6b2" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="32" r="19" fill="#c9e86b" stroke="#7a9a2a" stroke-width="3"/><path d="M41 24 l5 4 l-5 3 M59 24 l-5 4 l5 3" fill="none" stroke="#3a4a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 38 Q45 34 50 38 Q55 42 60 38" fill="none" stroke="#3a4a1a" stroke-width="3" stroke-linecap="round"/><path d="M47 39 Q50 50 54 39" fill="#ff7a8a" stroke="#d6476a" stroke-width="2"/></svg>';
+const HEART_BUBBLE = '<svg viewBox="0 0 100 80"><path d="M12 6 H88 a8 8 0 0 1 8 8 V50 a8 8 0 0 1 -8 8 H40 L22 76 L26 58 H12 a8 8 0 0 1 -8 -8 V14 a8 8 0 0 1 8 -8 Z" fill="#fff" stroke="#9fb4c8" stroke-width="4" stroke-linejoin="round"/><path d="M50 50 C30 38 28 22 38 18 C44 16 50 21 50 25 C50 21 56 16 62 18 C72 22 70 38 50 50 Z" fill="#ff6b8a" stroke="#d6476a" stroke-width="3"/></svg>';
+const STICKER = `<svg viewBox="0 0 100 100"><rect x="14" y="40" width="72" height="54" rx="6" fill="#e8504a" stroke="#a92f2a" stroke-width="4"/><rect x="8" y="28" width="84" height="17" rx="5" fill="#e8504a" stroke="#a92f2a" stroke-width="4"/><rect x="43" y="28" width="14" height="66" fill="#ffd34d" stroke="#d6a21e" stroke-width="2.5"/>${BOW(28)}<path d="${STAR5(22, 14, 8)}" fill="#ffd34d" stroke="#d6a21e" stroke-width="2"/><path d="${STAR5(82, 12, 6)}" fill="#ffd34d" stroke="#d6a21e" stroke-width="2"/></svg>`;
+(() => { const css = document.createElement('style'); css.textContent = `
+  .prop.hint:not(.tapme){animation:hintp 1.1s ease-in-out infinite}
+  @keyframes hintp{0%,100%{filter:drop-shadow(0 0 3px #fff36b);transform:scale(1)}50%{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #ffd84d);transform:scale(1.06)}}
+  .prop.rattle{animation:rattle .16s ease-in-out infinite}
+  @keyframes rattle{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(9deg) translateY(-6%)}}
+  .snowing .flakes{animation:snowf 1.2s linear infinite}
+  @keyframes snowf{0%{transform:translateY(-8px);opacity:.3}50%{opacity:1}100%{transform:translateY(14px);opacity:.2}}
+  .badge{position:absolute;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+  .badge svg{width:100%;height:100%;display:block}
+  .held{position:absolute}`; document.head.appendChild(css); })();
+
+/* ---------- раскладка (в ростах героя hE): слева направо Изабель, Пауль, Абиха, Эмили, ёлка с подарками, Хайке ---------- */
+const K = () => L.W/L.hE;
+const STEP = () => 0.4 + 0.13*Math.max(0, K() - 3.33);   /* шаг между детьми: на iPad теснее */
+const SX = i => (0.34 + i*STEP())*L.hE;                  /* место ребёнка i (px): 0 Изабель, 1 Пауль, 2 Абиха, 3 Эмили */
+const PX = () => SX(3) + 0.78*L.hE;                      /* ёлка и горка подарков (px) */
+const HX = () => L.W - 0.4*L.hE;                         /* Хайке (px) */
+let LIGHTS = false;
+
+/* ---------- фон: группа в садике, окно со снегом, бумажные звёзды, ёлка ---------- */
+function drawTree(g, cx, base, u){
+  g.fillStyle = '#d0603a'; g.strokeStyle = '#9a3f22'; g.lineWidth = u*0.015;
+  g.beginPath(); g.moveTo(cx - u*0.17, base - u*0.2); g.lineTo(cx + u*0.17, base - u*0.2); g.lineTo(cx + u*0.13, base); g.lineTo(cx - u*0.13, base); g.closePath(); g.fill(); g.stroke();
+  g.fillRect(cx - u*0.19, base - u*0.24, u*0.38, u*0.06); g.strokeRect(cx - u*0.19, base - u*0.24, u*0.38, u*0.06);
+  g.fillStyle = '#7a4a1e'; g.fillRect(cx - u*0.05, base - u*0.34, u*0.1, u*0.1);
+  const tiers = [[base - u*0.3, 0.54, 0.56], [base - u*0.68, 0.43, 0.5], [base - u*1.02, 0.32, 0.45]];
+  for (const [by, hw, h] of tiers){
+    g.fillStyle = '#2f8a4e'; g.strokeStyle = '#1f6a39'; g.lineWidth = u*0.02;
+    g.beginPath(); g.moveTo(cx, by - u*h); g.lineTo(cx + u*hw, by); g.quadraticCurveTo(cx, by + u*0.09, cx - u*hw, by); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(cx, by - u*h); g.lineTo(cx - u*hw*0.55, by - u*0.02); g.lineTo(cx - u*hw*0.2, by); g.closePath(); g.fill();
+  }
+  /* гирлянда: огоньки по дугам */
+  const cols = ['#ff5a5a', '#ffd34d', '#5aa8f0', '#ff8fc8', '#7ee08a'];
+  let k = 0;
+  for (const [by, hw] of [[base - u*0.42, 0.42], [base - u*0.8, 0.33], [base - u*1.14, 0.22]]){
+    g.strokeStyle = '#1f5a30'; g.lineWidth = u*0.008; g.beginPath(); g.moveTo(cx - u*hw, by - u*0.04); g.quadraticCurveTo(cx, by + u*0.06, cx + u*hw, by - u*0.04); g.stroke();
+    for (let i = 0; i <= 5; i++){ const t = i/5, x = cx - u*hw + 2*u*hw*t, y = by - u*0.04 + u*0.1*2*t*(1 - t) + u*0.012;
+      if (LIGHTS){ g.save(); g.shadowColor = cols[k % 5]; g.shadowBlur = u*0.06; g.fillStyle = cols[k % 5]; g.beginPath(); g.arc(x, y, u*0.022, 0, 7); g.fill(); g.restore(); }
+      else { g.fillStyle = '#9aa69e'; g.beginPath(); g.arc(x, y, u*0.017, 0, 7); g.fill(); }
+      k++; } }
+  /* шары */
+  for (const [dx, dy, c] of [[-0.3, 0.36, '#e8504a'], [0.22, 0.48, '#ffd34d'], [0.02, 0.62, '#4a8ff0'], [-0.18, 0.86, '#ffd34d'], [0.2, 0.92, '#e8504a'], [-0.06, 1.2, '#e8504a'], [0.12, 1.24, '#4a8ff0']]){
+    g.fillStyle = c; g.beginPath(); g.arc(cx + u*dx, base - u*dy, u*0.04, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.arc(cx + u*dx - u*0.012, base - u*dy - u*0.012, u*0.012, 0, 7); g.fill(); }
+  /* звезда наверху */
+  const sy = base - u*1.5;
+  g.save(); if (LIGHTS){ g.shadowColor = '#fff36b'; g.shadowBlur = u*0.12; }
+  g.fillStyle = LIGHTS ? '#ffe04d' : '#e8c24a'; g.strokeStyle = '#c98a12'; g.lineWidth = u*0.012; g.fill(new Path2D(STAR5(cx, sy, u*0.11))); g.restore();
+  g.strokeStyle = '#c98a12'; g.lineWidth = u*0.012; g.stroke(new Path2D(STAR5(cx, sy, u*0.11)));
+}
+function drawScene(g, W, H, L){
+  reseat();
+  const fy = L.floorY, hE = L.hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, fy); gr.addColorStop(0, '#fff3da'); gr.addColorStop(1, '#ffe3b0'); g.fillStyle = gr; g.fillRect(0, 0, W, fy);
+  /* окно со снегом над детьми */
+  { const w = hE*0.82, h = hE*0.6, x = SX(1.5) - w/2, y = Math.max(H*0.03, fy - hE*1.78);
+    gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#8fc4ee'); gr.addColorStop(1, '#dff0fb'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x + w*0.4, y + h*1.02, w*0.8, h*0.26, 0, 0, 7); g.fill();
+    for (let i = 0; i < 16; i++){ g.beginPath(); g.arc(x + ((i*37.7) % 100)/100*w, y + ((i*61.3 + 13) % 100)/100*h*0.8, hE*(0.012 + (i % 3)*0.004), 0, 7); g.fill(); } g.restore();
+    g.strokeStyle = '#fff'; g.lineWidth = hE*0.04; g.strokeRect(x, y, w, h); g.beginPath(); g.moveTo(x + w/2, y); g.lineTo(x + w/2, y + h); g.stroke();
+    g.fillStyle = '#e8904a'; g.fillRect(x - hE*0.05, y + h, w + hE*0.1, hE*0.045); }
+  /* бумажные звёзды на ниточках */
+  for (const [x0, len, c] of [[SX(2.75), 0.22, '#ffd34d']]){
+    const x = x0, y = H*0.03 + hE*len; g.strokeStyle = '#c9a77a'; g.lineWidth = hE*0.008; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, y); g.stroke();
+    g.fillStyle = c; g.strokeStyle = 'rgba(120,80,30,.5)'; g.lineWidth = hE*0.01; const p = new Path2D(STAR5(x, y + hE*0.08, hE*0.08)); g.fill(p); g.stroke(p); }
+  /* панель, пол, ковёр */
+  g.fillStyle = '#ffd9a0'; g.fillRect(0, fy - hE*0.55, W, hE*0.55); g.fillStyle = '#f2bd7a'; g.fillRect(0, fy - hE*0.55, W, hE*0.035);
+  gr = g.createLinearGradient(0, fy - hE*0.06, 0, H); gr.addColorStop(0, '#c98f55'); gr.addColorStop(1, '#b57c44'); g.fillStyle = gr; g.fillRect(0, fy - hE*0.06, W, H - fy + hE*0.06);
+  g.fillStyle = '#e8606a'; g.beginPath(); g.ellipse(SX(1.5), fy + hE*0.03, hE*1.0, hE*0.12, 0, 0, 7); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = hE*0.02; g.setLineDash([hE*0.05, hE*0.04]); g.beginPath(); g.ellipse(SX(1.5), fy + hE*0.03, hE*0.9, hE*0.09, 0, 0, 7); g.stroke(); g.setLineDash([]);
+  drawTree(g, PX(), fy - hE*0.06, hE);
+}
+
+/* ---------- герои и предметы ---------- */
+let emily, abiha, isabel, paul, heike, gifts = {}, inside = {}, think, opts = [], board, stickers = [];
+const EP = posesOf('emily', ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'hips', 'stopp']);   /* позы без картинки пропускаются */
+const AP = posesOf('abiha', ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'jump', 'laugh']);
+const PP = posesOf('paul', ['idle', 'blink', 'talk', 'wave', 'jump']);
+const IP = posesOf('isabel', ['idle', 'blink', 'talk', 'wave', 'jump']);
+const HP = posesOf('heike', ['idle', 'blink', 'talk', 'wave']);
+function reseat(){ if (!L.W) return; for (const h of Object.values(T.heroes)) if (h.slot) h.x = h.slot()/L.W; }
+const put = (h, f) => { h.slot = f; h.x = f()/L.W; h.place(); };
+const go = (h, f, ms) => { h.slot = f; return h.walkTo(f()/L.W, ms); };
+/* подарки: кому, вид, цвет, размер; место в горке под ёлкой (смещение от ёлки в ростах) */
+const GIFTS = {
+  emily: {svg: GIFT_SOFT(...GREEN), w: 0.44, dx: -0.25, dy: -0.12, z: 33},
+  paul: {svg: GIFT_ROUND(...RED), w: 0.44, dx: 0.25, dy: -0.12, z: 33},
+  isabel: {svg: GIFT_BOX(...RED), w: 0.32, dx: -0.21, dy: 0.08, z: 34},
+  abiha: {svg: GIFT_BOX(...GREEN), w: 0.32, dx: 0.21, dy: 0.08, z: 34}
+};
+const KID = {};                                          /* кому → герой */
+const feet = h => [() => h.x*L.W, () => L.floorY + L.hE*0.08];
+function setup(){
+  stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; gifts = {}; inside = {}; opts = []; stickers = [];
+  LIGHTS = false; numAt('', '');
+  for (const [k, o] of Object.entries(GIFTS)){
+    const p = T.prop(o.svg, {px: () => PX() + o.dx*L.hE, py: () => L.floorY + o.dy*L.hE, w: o.w, z: o.z}); p.el.classList.add('tight'); p.k = k; gifts[k] = p; }
+  heike = T.hero('sommer', {x: 0.9, h: 1.3, poses: HP}); put(heike, HX); heike.face(true);
+  isabel = T.hero('isabel', {x: 0.1, h: 0.95, poses: IP}); put(isabel, () => SX(0));
+  paul = T.hero('paul', {x: 0.2, h: 0.97, poses: PP}); put(paul, () => SX(1));
+  abiha = T.hero('abiha', {x: 0.3, poses: AP}); put(abiha, () => SX(2));
+  emily = T.hero('emily', {x: 0.4, outfit: 'shoes', poses: EP}); put(emily, () => SX(3)); emily.el.style.zIndex = 52;
+  Object.assign(KID, {emily, paul, isabel, abiha});
+}
+async function fly(p, px, py, ms = 500){
+  const r0 = p.el.getBoundingClientRect(); p.o.px = px; p.o.py = py; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+/* предмет в руках героя: переносится внутрь героя и двигается вместе с ним (box — [центр x, низ y] в % рамки героя) */
+async function hold(p, h, [cx, by]){
+  const r0 = p.el.getBoundingClientRect(), hw = h.el.offsetWidth, hh = h.el.offsetHeight, w = r0.width/hw*100, ht = r0.height/hh*100;
+  p.place0 = p.place; p.place = () => {}; h.el.appendChild(p.el);
+  Object.assign(p.el.style, {left: (cx - w/2) + '%', top: (by - ht) + '%', width: w + '%', height: ht + '%', zIndex: 3});
+  const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: 450, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+async function release(p, px, py, z){
+  const r0 = p.el.getBoundingClientRect(); stage.appendChild(p.el); p.el.style.zIndex = z; p.place = p.place0; await fly(p, px, py, 0); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: 500, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+/* наклейка на кофточке героя (в % рамки героя) */
+const CHEST = {emily: [50, 44, 20], abiha: [50, 50, 15], paul: [50, 47, 17], isabel: [50, 47, 17], sommer: [50, 40, 12]};
+function badge(h, k, dx = 0){ const [x, y, w] = CHEST[h.name], b = document.createElement('div'); b.className = 'badge'; b.innerHTML = STKSVG(k);
+  Object.assign(b.style, {left: (x + dx - w/2) + '%', top: y + '%', width: w + '%', aspectRatio: '1'}); h.body.appendChild(b); return b; }
+const numAt = (left, top) => Object.assign($('#count').style, {left, top});
+const pop = (p, ms = 380) => p.el.animate([{transform: 'scale(.2)'}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,1.6,.5,1)'}).finished.catch(() => {});
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const hsay = async (h, clip, pose = 'talk') => { h.set(pose); await h.say(clip); h.set('idle'); };
+const count = async i => { showNum(i); await emily.say('e_' + i); };
+/* выбор подарка по описанию: ошиблась — подарок качается, Хайке повторяет */
+async function pickGift(k, clip){
+  while (true){
+    const left = Object.values(gifts).filter(p => !p.given), el = await T.tap(left, clip, 'r52_tipp'), p = left.find(x => x.el === el);
+    if (p.k === k){ sfx.ding(); return p; }
+    shake(el); sfx.bonk(); await hsay(heike, clip);
+  }
+}
+
+async function story(){
+  /* 1. раздаём подарки по описанию, считаем */
+  await play('n52_intro');
+  const order = [['paul', 's52_paul'], ['isabel', 's52_isabel'], ['abiha', 's52_abiha'], ['emily', 's52_emily']];
+  for (let i = 0; i < order.length; i++){
+    const [k, clip] = order[i], kid = KID[k];
+    await hsay(heike, clip);
+    const p = await pickGift(k, clip); p.given = true;
+    emily.set(k === 'emily' ? 'idle' : POSE.emily_give);
+    p.el.style.zIndex = 55; await fly(p, ...feet(kid), 650); sfx.pop(); kid.hop();
+    await count(i + 1); hideNum();
+    if (k === 'paul'){ await T.repeat('e52_paul'); emily.set('idle'); paul.set(POSE.paul_happy); await paul.say('p35_danke'); paul.set('idle'); }
+    else if (k === 'isabel'){ await emily.say('e_fuer_dich'); emily.set('idle'); await hsay(isabel, 'i24_danke'); }
+    else if (k === 'abiha'){ await emily.say('e_fuer_dich'); emily.set('idle'); abiha.set('peace'); await abiha.say('b22_danke'); abiha.set('idle'); T.hearts(abiha); }
+    else { emily.set(POSE.emily_happy); await emily.say('e_danke'); emily.set('idle'); }
+  }
+  await praise(); await T.bone(emily);
+
+  /* 2. Хайке включает огоньки, а Пауль хватает подарок Эмили */
+  await hsay(heike, 's52_warten');
+  await go(heike, () => PX() + 0.62*L.hE, 700); heike.face(true); heike.set(POSE.heike_reach);
+  const eg = gifts.emily;
+  paul.set('talk'); await go(paul, () => SX(3) + 0.52*L.hE, 1100); paul.face(false);
+  paul.set(POSE.paul_tug); await hold(eg, paul, [77, 66]); eg.el.classList.add('rattle'); sfx.noise(500, 700, .18);
+  await play('p52_was');                                 /* play, а не say: поза «тянет» не сбивается анимацией рта */
+  eg.el.classList.remove('rattle');
+  emily.set(POSE.emily_angry); await sleep(300);
+  await T.repeat('e52_mein');
+  eg.el.classList.add('rattle'); sfx.noise(400, 700, .18); paul.hop(); await play('p52_kurz'); eg.el.classList.remove('rattle');
+  await play('n24_fester');
+  await T.firm('e52_zurueck', {who: paul, step: 2, dir: 1});
+  paul.face(false); paul.set(POSE.paul_give);
+  await Promise.all([release(eg, ...feet(emily), 55), play('p_hier')]); paul.set('idle'); emily.set('idle');
+  await go(paul, () => SX(1), 1000); paul.face(false);
+  await T.bone(emily);
+  LIGHTS = true; tLayout(); sfx.fanfare(); T.burst([PX(), L.floorY - L.hE*1.55], null, '#ffe27a', 16);
+  heike.set('idle'); await sleep(500); await go(heike, HX, 700); heike.face(true);
+
+  /* 3. Изабель: у Пауля подарок больше */
+  isabel.set(POSE.isabel_offended); await sleep(300);
+  await play('i52_unfair');
+  await T.repeat('e52_klein');
+  isabel.set('idle'); await isabel.say('i54_okay');
+
+  /* 4. угадываем по форме: что в круглом подарке Пауля? */
+  gifts.paul.el.classList.add('hint');
+  think = T.prop(THINK, {px: () => L.W/2, py: () => L.floorY - L.hE*0.98, w: 1.75, ratio: 0.64/1.75, z: 57}); think.el.style.pointerEvents = 'none';
+  const ox = [-0.56, 0, 0.56];
+  opts = [['buch', BOOK], ['ball', BALL], ['teddy', TEDDY]].map(([k, svg], i) => { const p = T.prop(svg, {px: () => L.W/2 + ox[i]*L.hE, py: () => L.floorY - L.hE*1.13, w: 0.42, z: 58}); p.k = k; p.el.classList.add('tight'); return p; });
+  pop(think); opts.forEach(p => pop(p)); sfx.pop();
+  await play('n52_raten');
+  while (true){ const el = await T.tap(opts, 'n52_raten', 'r52_raten'), p = opts.find(x => x.el === el);
+    if (p.k === 'ball'){ sfx.ding(); p.el.animate([{transform: 'none'}, {transform: 'translateY(-14%) scale(1.12)'}, {transform: 'none'}], {duration: 500}); break; }
+    shake(el); sfx.bonk(); await play('n52_raten'); }
+  await T.repeat('e52_ball');
+  [think, ...opts].forEach(p => p.el.hidden = true); gifts.paul.el.classList.remove('hint');
+
+  /* 5. открываем все вместе: раз, два, три */
+  await play('n52_auf');
+  for (let i = 1; i <= 3; i++){
+    await T.tap([eg], 'n52_auf', 'r_tipp_licht');
+    Object.values(gifts).forEach(p => p.el.animate([{transform: 'none'}, {transform: `rotate(${i % 2 ? -8 : 8}deg) scale(1.08)`}, {transform: 'none'}], {duration: 320}));
+    await count(i);
+  }
+  hideNum(); sfx.fanfare();
+  const CONTENT = {paul: [BALL, 0.3], emily: [SOCKS, 0.34], abiha: [GLOBE, 0.3], isabel: [SHEET_SMALL, 0.3]};
+  for (const [k, p] of Object.entries(gifts)){
+    const [svg, w] = CONTENT[k]; T.burst(p, null, k === 'emily' || k === 'abiha' ? '#3fa86b' : '#e8504a', 12); p.el.hidden = true;
+    const c = T.prop(svg, {px: () => KID[k].x*L.W, py: () => L.floorY + L.hE*0.08, w, z: 55}); inside[k] = c; pop(c, 450); }
+  [emily, abiha, paul, isabel].forEach(h => h.hop());
+  await sleep(500);
+  /* мяч — угадали! */
+  paul.set(POSE.paul_happy); paul.hop();
+  inside.paul.el.animate([{transform: 'none'}, {transform: 'translateY(-60%)'}, {transform: 'none'}, {transform: 'translateY(-25%)'}, {transform: 'none'}], {duration: 1100, easing: 'ease-in-out'});
+  await play('a_super'); paul.set('idle');
+
+  /* 6. у Эмили носки: «Bäh!» или «Danke schön!» */
+  await hold(inside.emily, emily, [66, 70]);
+  emily.set(POSE.emily_sad); await play('n52_socken');
+  const cb = {bg: '#fff3da', ground: '#c98f55'};
+  await T.choose([
+    {parts: [{img: 'emily_surprised_shoes', x: 28, h: 66}, {svg: BAEH_BUBBLE, x: 48, y: 4, w: 28, hh: 30}, {svg: SOCKS, x: 50, y: 56, w: 18}, {img: 'paul_cry', x: 76, h: 60}], clip: 'n52_opt_baeh', ok: false, ...cb},
+    {parts: [{img: 'emily_jump_shoes', x: 30, h: 64}, {svg: HEART_BUBBLE, x: 52, y: 4, w: 28, hh: 30}, {svg: SOCKS, x: 52, y: 56, w: 18}, {img: 'paul_laugh', x: 78, h: 60}, {fx: 'hearts', x: 66, y: 18}], clip: 'n52_opt_danke', ...cb}
+  ], 'n19_was', 'r19_was', 'n52_baeh_nein');
+  emily.set('idle'); await T.repeat('e_danke_schoen'); T.hearts(emily);
+  await release(inside.emily, ...feet(emily), 55);       /* носки — к ногам, чтобы не закрывали лицо, когда Эмили прыгает */
+  emily.set(POSE.emily_happy); emily.hop(); await sleep(500); emily.set('idle');
+  await T.bone(emily);
+
+  /* 7. Абихе нравится подарок Эмили */
+  await hold(inside.abiha, abiha, [64, 68]); inside.abiha.el.classList.add('snowing');
+  inside.abiha.el.animate([{transform: 'none'}, {transform: 'rotate(-12deg)'}, {transform: 'rotate(12deg)'}, {transform: 'none'}], {duration: 700});
+  abiha.set(POSE.abiha_happy); await abiha.say('b52_gefaellt'); abiha.set('idle');
+  await T.repeat('e52_freut'); T.hearts(abiha); emily.hop();
+  await release(inside.abiha, ...feet(abiha), 55);
+
+  /* 8. у Изабель наклейки: считаем и делимся */
+  isabel.set(POSE.isabel_happy); isabel.hop(); await isabel.say('i_m4_juhu'); isabel.set('idle');
+  inside.isabel.el.hidden = true;
+  board = T.prop(BOARD, {px: () => L.W/2, py: () => L.floorY - L.hE*0.6, get w(){ return 1.36; }, ratio: 160/260, z: 57}); board.el.style.pointerEvents = 'none';
+  stickers = STK_ORDER.map((k, i) => { const p = T.prop(STKSVG(k), {px: () => L.W/2 + ((i % 3) - 1)*0.4*L.hE, py: () => L.floorY - L.hE*(i < 3 ? 1.06 : 0.69), w: 0.32, z: 58}); p.k = k; p.el.classList.add('tight'); return p; });
+  pop(board); stickers.forEach(p => pop(p)); sfx.pop();
+  { const nh = Math.min(180, Math.max(70, 0.22*Math.min(L.W, L.H))), bt = L.floorY - L.hE*1.44;   /* цифра над доской (iPad) или справа от неё (телефон) */
+    if (bt > nh + 10) numAt('50%', `${(bt - nh/2 - 4)/L.H*100}%`); else numAt(`${(L.W/2 + 1.0*L.hE)/L.W*100}%`, `${(L.floorY - 0.95*L.hE)/L.H*100}%`); }
+  await play('n52_sticker');
+  for (let i = 1; i <= 6; i++){
+    const left = stickers.filter(p => !p.done), el = await T.tap(left, 'n52_sticker', 'r_tipp_licht'), p = left.find(x => x.el === el);
+    p.done = true; p.el.animate([{transform: 'none'}, {transform: 'translateY(-14%) scale(1.15)'}, {transform: 'none'}], {duration: 450}); await count(i);
+  }
+  hideNum(); numAt('', '');
+  isabel.set(POSE.isabel_give); await play('i52_teilen');
+  const to = [emily, abiha, paul, heike, isabel, isabel];
+  for (let i = 0; i < 6; i++){
+    const h = to[i], p = stickers[i], [x, y] = CHEST[h.name], r = h.el.getBoundingClientRect(), st = stage.getBoundingClientRect();
+    p.o.w = 0.14; await fly(p, () => r.left - st.left + r.width*x/100, () => r.top - st.top + r.height*y/100 + L.hE*0.06, 420);
+    p.el.hidden = true; badge(h, p.k, i === 5 ? 14 : i === 4 ? -14 : 0); sfx.pop(); if (i < 4) h.hop();
+  }
+  isabel.set('idle'); board.el.hidden = true; T.hearts(isabel);
+  await T.bone(isabel);
+
+  /* 9. Frohe Weihnachten! */
+  emily.set('wave'); await T.repeat('e52_frohe'); emily.set('idle');
+  sfx.fanfare(); [emily, abiha, paul, isabel].forEach(h => { h.set('jump'); h.hop(); }); heike.face(true); heike.set('wave');
+  T.burst([PX(), L.floorY - L.hE*1.55], null, '#ffe27a', 16);
+  await play('n52_ende');
+  [emily, abiha, paul, isabel, heike].forEach(h => h.set('idle'));
+}
+T.start(IMG.emily_jump_shoes[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

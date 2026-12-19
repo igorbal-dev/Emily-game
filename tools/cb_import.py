@@ -11,11 +11,17 @@ TEXT = {p['id']: p['text'] for p in json.load(open(PROBES, encoding='utf-8'))['p
 def max_len(t): return 0.9 + 0.11*len(re.sub(r'[^\w]', '', re.sub(r'\[[^\]]*\]', '', t)))*1.5
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout or 0)
 out_path = 'art/voice_new.json'; done = json.load(open(out_path))
+# Марк: +5 полутонов. Нет rubberband в ffmpeg (Mac/Homebrew) — повышаем частотой дискретизации и возвращаем темп
+HAS_RB = 'rubberband' in subprocess.run(['ffmpeg', '-hide_banner', '-filters'], capture_output=True, text=True).stdout
+def PITCH(w):
+    if HAS_RB: return 'rubberband=pitch=1.3348,'
+    sr = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate', '-of', 'csv=p=0', w], capture_output=True, text=True).stdout.strip() or 24000)
+    return f'asetrate={round(sr*1.3348)},aresample={sr},atempo={1/1.3348:.4f},'
 af = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse'
 for w in sorted(glob.glob(os.path.join(sys.argv[1], '*.wav'))):
     key = os.path.basename(w).split('__')[0]
     if key in done and '--force' not in sys.argv: continue
-    f = ('rubberband=pitch=1.3348,' if re.match(r'k\d*_', key) else '') + af
+    f = (PITCH(w) if re.match(r'k\d*_', key) else '') + af
     if key in TEXT and dur(w) > max_len(TEXT[key]):         # слишком длинно: слово в начале, дальше лишнее — обрезаем с затуханием
         m = max_len(TEXT[key]); f = f'atrim=0:{m:.2f},afade=t=out:st={max(0, m - 0.25):.2f}:d=0.25,' + f; print('обрезано', key, round(dur(w), 1), '→', round(m, 1))
     res = tempfile.mktemp(suffix='.mp3')

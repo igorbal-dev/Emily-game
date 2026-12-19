@@ -21,7 +21,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,hips}_shoes paul_{idle,blink,talk,wave,jump,cry,freeze,laugh} isabel_{idle,blink,talk,wave,jump,angry,offended,laugh,sorry,scared} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,hips,reach,comfort}_shoes paul_{idle,blink,talk,wave,jump,cry,freeze,laugh,carry} isabel_{idle,blink,talk,wave,jump,angry,offended,laugh,sorry,scared,press} sommer_{idle,blink,talk,wave,sweep,lift}*/
 const SND = __SND__;  /*SND: e_{1..8} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n35_falsch a_zaehl_mit*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, i — Изабель, p — Пауль, s — Хайке) */
 const SAY = {
@@ -91,12 +91,12 @@ const POSE = {
   isabel_want: 'offended',/* «Ich will auch den Stern aufhängen!» */
   isabel_happy: 'laugh',  /* «Okay! Abgemacht!» */
   emily_scold: 'hips',    /* только на карточке «ругать»: руки в боки */
-  paul_carry: 'idle',     /*STUB: Пауль несёт шар двумя руками перед собой*/
-  isabel_press: 'jump',   /*STUB: Изабель наклонилась и нажимает кнопку гирлянды*/
-  heike_sweep: 'idle',    /*STUB: Хайке подметает осколки веником в совок (пока веник и совок нарисованы рядом кодом)*/
-  heike_lift: 'wave',     /*STUB: Хайке поднимает Эмили под мышки*/
-  emily_reach: 'wave',    /*STUB: Эмили тянется рукой вверх, к звезде*/
-  emily_comfort: 'idle'   /*STUB: Эмили гладит Пауля по плечу (и на карточке «утешить»)*/
+  paul_carry: 'carry',   /* Пауль несёт шар двумя руками (Gemini) */
+  isabel_press: 'press',   /* Изабель наклонилась и нажимает кнопку (Gemini) */
+  heike_sweep: 'sweep',   /* Хайке подметает веником в совок (Gemini) */
+  heike_lift: 'lift',   /* Хайке поднимает Эмили (Gemini) */
+  emily_reach: 'reach',   /* Эмили тянется рукой вверх (Gemini) */
+  emily_comfort: 'comfort'   /* Эмили утешает Пауля (Gemini) */
 };
 
 /* ---------- рисунки ---------- */
@@ -335,9 +335,9 @@ async function story(){
   await T.repeat('e48_heike');
   heike.el.style.zIndex = 52; await walkU(heike, 0.48, 1100); heike.face(true);
   await heike.say('s48_fegen');
-  heike.set(POSE.heike_sweep); broom = P(BROOM, 0.2, 0.1, 0.5, {ratio: 110/120, z: 56}); await popIn(broom);
-  for (let k = 0; k < 3; k++){ sfx.noise(260, 900, .12); await broom.el.animate([{transform: 'none'}, {transform: 'translateX(12%) rotate(8deg)'}, {transform: 'none'}], {duration: 420}).finished.catch(() => {}); shards.el.style.opacity = String(1 - (k + 1)/3); }
-  shards.el.remove(); await popOut(broom); broom.el.remove(); heike.set('idle'); sfx.ding();
+  heike.set(POSE.heike_sweep);   /* веник и совок — на картинке Хайке; метёт — покачивается */
+  for (let k = 0; k < 3; k++){ sfx.noise(260, 900, .12); await heike.el.animate([{transform: 'none'}, {transform: 'translateX(4%) rotate(2deg)'}, {transform: 'none'}], {duration: 420}).finished.catch(() => {}); shards.el.style.opacity = String(1 - (k + 1)/3); }
+  shards.el.remove(); heike.set('idle'); sfx.ding();
   await walkU(heike, POS.heike, 1100); heike.face(true); heike.el.style.zIndex = Z.heike;
   /* новый шар для Пауля */
   const gb = boxBalls.find(x => x.c === 'gruen'); boxBalls = boxBalls.filter(x => x !== gb); gb.p.el.style.zIndex = 58; heike.set('wave');

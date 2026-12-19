@@ -1,0 +1,401 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Weihnachtsbaum. Уровень 48</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 48 «Weihnachtsbaum» — наряжаем ёлку в группе: шары по цветам и местам («Die Kugel kommt nach oben.»), считаем шары (6) и огоньки (8);
+     Пауль нечаянно разбил шар и плачет, Изабель: «Paul macht immer alles kaputt!» → утешить: «Isabel, das war keine Absicht.», «Nicht schlimm, Paul. Das kann passieren.»;
+     осколки не трогаем — «Heike, eine Kugel ist kaputt!»; звезда: «Heike, kannst du mich bitte hochheben?», договориться с Изабель:
+     «Ich hänge den Stern auf, und du machst das Licht an. Okay?»; финал — «O Tannenbaum…», «Frohe Weihnachten!». План: docs/agents/LEVELS_TODO.md -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,hips}_shoes paul_{idle,blink,talk,wave,jump,cry,freeze,laugh} isabel_{idle,blink,talk,wave,jump,angry,offended,laugh,sorry,scared} sommer_{idle,blink,talk,wave}*/
+const SND = __SND__;  /*SND: e_{1..8} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n35_falsch a_zaehl_mit*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, i — Изабель, p — Пауль, s — Хайке) */
+const SAY = {
+  s48_intro: 'Heute schmücken wir den Weihnachtsbaum! Hier sind die Kugeln.',
+  n48_rot: 'Eine rote Kugel! Tipp auf die rote Kugel!',
+  r48_kugel: 'Найди шарик нужного цвета и нажми на него!',
+  n48_oben: 'Die Kugel kommt nach oben. Tipp oben auf den Baum!',
+  r48_wo: 'Куда вешаем шарик? Послушай и нажми на это место на ёлке!',
+  e48_oben: 'Die Kugel kommt nach oben.',
+  n48_blau: 'Jetzt eine blaue Kugel! Die kommt nach unten.',
+  n48_gelb: 'Und eine gelbe Kugel! Die kommt in die Mitte.',
+  p48_kaputt: 'Oh nein! Die Kugel ist kaputt! Das wollte ich nicht!',
+  i48_immer: 'Paul macht immer alles kaputt!',
+  n48_opt_schimpfen: 'Emily schimpft auch mit Paul.',
+  n48_opt_troesten: 'Emily tröstet Paul.',
+  n48_nein: 'Paul ist schon traurig. Das war keine Absicht. Noch mal!',
+  e48_absicht: 'Isabel, das war keine Absicht.',
+  e48_schlimm: 'Nicht schlimm, Paul. Das kann passieren.',
+  n48_scherben: 'Vorsicht, Scherben! Nicht anfassen! Wir rufen Heike. Tipp auf Heike!',
+  r48_heike: 'Осколки руками не трогаем! Позови Хайке — нажми на неё!',
+  e48_heike: 'Heike, eine Kugel ist kaputt!',
+  s48_fegen: 'Danke, Emily! Ich fege die Scherben weg.',
+  n48_zaehl: 'Wie viele Kugeln hängen am Baum? Tipp auf die Kugeln und zähl mit!',
+  e48_hochheben: 'Heike, kannst du mich bitte hochheben?',
+  i48_stern: 'Ich will auch den Stern aufhängen!',
+  e48_vorschlag: 'Ich hänge den Stern auf, und du machst das Licht an. Okay?',
+  i48_okay: 'Okay! Abgemacht!',
+  s48_hopp: 'Na klar! Hopp! Jetzt häng den Stern auf!',
+  s48_lied: 'O Tannenbaum, o Tannenbaum, wie grün sind deine Blätter!',
+  e48_frohe: 'Frohe Weihnachten!',
+  n48_ende: 'Super! Emily hat Paul getröstet und Heike gerufen. Und mit Isabel hat sie eine gute Lösung gefunden.'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script>
+Object.assign(CHUNKS, {
+  e48_oben: ['Die Kugel …', 'kommt nach oben.'],
+  e48_absicht: ['Isabel, …', 'das war keine Absicht.'],
+  e48_schlimm: ['Nicht schlimm, Paul.', 'Das kann passieren.'],
+  e48_heike: ['Heike, …', 'eine Kugel …', 'ist kaputt!'],
+  e48_hochheben: ['Heike, …', 'kannst du mich …', 'bitte hochheben?'],
+  e48_vorschlag: ['Ich hänge den Stern auf, …', 'und du machst das Licht an.', 'Okay?']
+});
+/* Уровень 48 «Weihnachtsbaum»: группа в садике, большая ёлка, коробка с шарами на столике у Хайке.
+   1. Хайке: «Heute schmücken wir den Weihnachtsbaum!» Ведущая называет цвет — нажимаем шар в коробке, потом место на ёлке (oben / unten / in der Mitte):
+      красный — наверх («Die Kugel kommt nach oben.» — Эмили повторяет), синий — вниз, жёлтый — в середину.
+   2. Изабель вешает два шара, Пауль несёт серебряный — спотыкается, шар разбивается, Пауль плачет: «Das wollte ich nicht!»
+      Изабель: «Paul macht immer alles kaputt!» — карточки (тоже ругать / утешить) → «Isabel, das war keine Absicht.», «Nicht schlimm, Paul. Das kann passieren.»
+      Осколки не трогаем: нажимаем на Хайке — «Heike, eine Kugel ist kaputt!» — она подметает; Пауль вешает новый шар.
+   3. Считаем шары на ёлке (6).
+   4. Звезда: «Heike, kannst du mich bitte hochheben?» — Изабель: «Ich will auch den Stern aufhängen!» — «Ich hänge den Stern auf, und du machst das Licht an. Okay?» —
+      «Okay! Abgemacht!» Хайке поднимает Эмили, нажимаем на звезду — она на верхушке.
+   5. Изабель включает гирлянду — считаем огоньки (8). Хайке: «O Tannenbaum, o Tannenbaum, wie grün sind deine Blätter!» — «Frohe Weihnachten!» */
+const LEVEL = 48, FRIENDS = ['paul', 'isabel'];
+/* Позы героев в одном месте. Где картинки эмоции ещё нет — заглушка (STUB): стоит обычная поза.
+   Когда появится картинка: добавить ключ в список IMG вверху (например heike_sweep) и вписать позу сюда ('sweep'). */
+const POSE = {
+  paul_trip: 'freeze',    /* Пауль спотыкается (теряет равновесие, нога в воздухе) */
+  paul_cry: 'cry',        /* плачет (слёзы на картинке) */
+  paul_happy: 'laugh',    /* новый шар на ёлке */
+  isabel_scared: 'scared',/* шар разбился */
+  isabel_angry: 'angry',  /* «Paul macht immer alles kaputt!» */
+  isabel_sorry: 'sorry',  /* поняла: «Das war keine Absicht.» */
+  isabel_want: 'offended',/* «Ich will auch den Stern aufhängen!» */
+  isabel_happy: 'laugh',  /* «Okay! Abgemacht!» */
+  emily_scold: 'hips',    /* только на карточке «ругать»: руки в боки */
+  paul_carry: 'idle',     /*STUB: Пауль несёт шар двумя руками перед собой*/
+  isabel_press: 'jump',   /*STUB: Изабель наклонилась и нажимает кнопку гирлянды*/
+  heike_sweep: 'idle',    /*STUB: Хайке подметает осколки веником в совок (пока веник и совок нарисованы рядом кодом)*/
+  heike_lift: 'wave',     /*STUB: Хайке поднимает Эмили под мышки*/
+  emily_reach: 'wave',    /*STUB: Эмили тянется рукой вверх, к звезде*/
+  emily_comfort: 'idle'   /*STUB: Эмили гладит Пауля по плечу (и на карточке «утешить»)*/
+};
+
+/* ---------- рисунки ---------- */
+const STARP = (cx, cy, R, k = 0.45) => { let d = ''; for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i % 2 ? R*k : R; d += (i ? 'L' : 'M') + (cx + Math.cos(a)*r).toFixed(1) + ' ' + (cy + Math.sin(a)*r).toFixed(1); } return d + 'Z'; };
+const KC = {rot: ['#e8443a', '#a92a22'], blau: ['#3f86e8', '#2559a8'], gelb: ['#ffd23f', '#c9971a'], lila: ['#9b6bff', '#6b3fc4'], rosa: ['#ff8fc0', '#d65a92'], gruen: ['#3fb86b', '#24834a'], silber: ['#e3e9f0', '#8a97a6']};
+/* шар: viewBox 60×70, центр шара (30, 41), радиус 26; сверху колпачок и петелька */
+const BALL = c => { const [f, d] = KC[c]; return `<svg viewBox="0 0 60 70"><circle cx="30" cy="5" r="3.6" fill="none" stroke="#c9a23a" stroke-width="2.2"/><rect x="23" y="8" width="14" height="8" rx="2" fill="#f0cf63" stroke="#b08a2a" stroke-width="2"/>` +
+  `<circle cx="30" cy="41" r="26" fill="${f}" stroke="${d}" stroke-width="3"/><path d="M6.5 46 Q18 38 30 46 T53.5 46" fill="none" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>` +
+  `<g fill="#fff" opacity=".6"><circle cx="18" cy="54" r="1.8"/><circle cx="30" cy="57" r="1.8"/><circle cx="42" cy="54" r="1.8"/></g><ellipse cx="21" cy="30" rx="6.5" ry="4.5" fill="#fff" opacity=".6" transform="rotate(-30 21 30)"/></svg>`; };
+/* части ёлки для выбора места: oben / in der Mitte / unten (многоугольники в точках рисунка ёлки 200×290) */
+const ZONE = {oben: [[100, 6], [158, 113], [42, 113]], mitte: [[44, 116], [156, 116], [184, 187], [16, 187]], unten: [[16, 190], [184, 190], [200, 253], [0, 253]]};
+const zy = k => [Math.min(...ZONE[k].map(p => p[1])) - 3, Math.max(...ZONE[k].map(p => p[1])) + 3];
+const ZONESVG = k => { const [y0, y1] = zy(k); return `<svg viewBox="0 ${y0} 200 ${y1 - y0}" preserveAspectRatio="none"><path d="M${ZONE[k].map(p => p.join(' ')).join(' L')} Z" fill="rgba(255,255,255,.3)" stroke="#fff" stroke-width="3.5" stroke-dasharray="9 7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`; };
+const SHARDS = '<svg viewBox="0 0 100 40"><g stroke="#8a97a6" stroke-width="2" stroke-linejoin="round"><path d="M8 34 L20 22 L26 35 Z" fill="#e3e9f0"/><path d="M30 36 L40 18 L50 30 L44 37 Z" fill="#cfd8e2"/><path d="M56 35 L64 24 L74 34 Z" fill="#e3e9f0"/><path d="M78 37 L86 26 L94 36 Z" fill="#cfd8e2"/><path d="M18 38 L22 31 L28 38 Z" fill="#cfd8e2"/></g>' +
+  '<rect x="58" y="12" width="13" height="8" rx="2" fill="#f0cf63" stroke="#b08a2a" stroke-width="2" transform="rotate(25 64 16)"/><path d="M36 26 L42 22 M60 30 L66 28" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+const STARSVG = `<svg viewBox="0 0 100 100"><path d="${STARP(50, 52, 46, 0.46)}" fill="#ffd23f" stroke="#c9971a" stroke-width="5" stroke-linejoin="round"/><path d="${STARP(50, 52, 26, 0.46)}" fill="#fff3a8" stroke-linejoin="round"/><g fill="#fff"><circle cx="38" cy="40" r="3"/><circle cx="62" cy="58" r="2.4"/><circle cx="50" cy="30" r="2"/></g></svg>`;
+const BROOM = '<svg viewBox="0 0 120 110"><path d="M86 4 L52 80" stroke="#b8803a" stroke-width="7" stroke-linecap="round"/><path d="M40 74 L66 86 L58 106 L22 92 Z" fill="#e3b94f" stroke="#a87e2a" stroke-width="3" stroke-linejoin="round"/>' +
+  '<path d="M30 92 L34 82 M38 96 L42 85 M46 99 L50 88 M54 102 L57 92" stroke="#a87e2a" stroke-width="2" stroke-linecap="round"/><path d="M70 104 H112 L106 88 H76 Z" fill="#4aa8e0" stroke="#2a78b0" stroke-width="3" stroke-linejoin="round"/><rect x="104" y="80" width="14" height="6" rx="3" fill="#2a78b0"/></svg>';
+const SWITCH = on => `<svg viewBox="0 0 60 40"><ellipse cx="30" cy="34" rx="27" ry="5" fill="rgba(60,30,10,.2)"/><path d="M6 32 Q6 12 30 12 Q54 12 54 32 Z" fill="#4a4f58" stroke="#2c3036" stroke-width="2.5"/>` +
+  `<ellipse cx="30" cy="${on ? 18 : 15}" rx="12" ry="${on ? 4 : 6}" fill="${on ? '#5ad16e' : '#e8504a'}" stroke="${on ? '#2e9a44' : '#a92f2a'}" stroke-width="2"/>${on ? '<circle cx="30" cy="12" r="11" fill="#9dff8a" opacity=".35"/>' : ''}</svg>`;
+const TABLE = '<svg viewBox="0 0 100 40" preserveAspectRatio="none"><rect x="9" y="6" width="7" height="34" fill="#b8642a"/><rect x="84" y="6" width="7" height="34" fill="#b8642a"/><rect x="2" y="1.5" width="96" height="8" rx="3" fill="#e8904a" stroke="#b8642a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+/* коробка с шарами: задняя стенка (за шарами) и передняя (перед шарами, нажатия пропускает) */
+const BOXBACK = '<svg viewBox="0 0 220 95" preserveAspectRatio="none"><path d="M10 95 V12 Q10 4 18 4 H202 Q210 4 210 12 V95 Z" fill="#b8322b" stroke="#8a2420" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M14 10 H206" stroke="#e8665a" stroke-width="4"/></svg>';
+const BOXFRONT = `<svg viewBox="0 0 220 42"><path d="M2 2 H218 L212 40 H8 Z" fill="#e2483a" stroke="#a5312a" stroke-width="3" stroke-linejoin="round"/><path d="M5 12 H215" stroke="#ffd23f" stroke-width="5"/><path d="${STARP(110, 26, 10)}" fill="#ffd23f" stroke="#c9971a" stroke-width="1.5"/></svg>`;
+const NOTE = '<svg viewBox="0 0 40 50"><path d="M14 38 V8 L34 4 V32" fill="none" stroke="#e2483a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9" cy="39" rx="8" ry="6" fill="#e2483a" transform="rotate(-20 9 39)"/><ellipse cx="29" cy="33" rx="8" ry="6" fill="#e2483a" transform="rotate(-20 29 33)"/></svg>';
+const STICKER = `<svg viewBox="0 0 100 100"><path d="M44 84 H56 V94 H44 Z" fill="#8a5a2e"/><path d="M50 14 L72 44 H62 L80 66 H66 L86 88 H14 L34 66 H20 L38 44 H28 Z" fill="#2f8a4e" stroke="#1f6a39" stroke-width="3" stroke-linejoin="round"/>` +
+  `<circle cx="42" cy="54" r="5" fill="#e8443a"/><circle cx="60" cy="72" r="5" fill="#3f86e8"/><circle cx="36" cy="78" r="5" fill="#ffd23f"/><circle cx="56" cy="40" r="4" fill="#9b6bff"/><path d="${STARP(50, 14, 12)}" fill="#ffd23f" stroke="#c9971a" stroke-width="2"/></svg>`;
+
+/* ёлка 200×290 (на широком экране телефона рисунок растягивается вширь): три яруса, ствол, красная подставка; гирлянда — отдельный слой поверх шаров */
+const TIERS = [[128, 250, 98], [58, 182, 78], [10, 110, 54]];         /* верх яруса, низ, полуширина */
+const TREE = (() => { let s = '<svg viewBox="0 0 200 290" preserveAspectRatio="none"><defs><linearGradient id="tg48" x1="0" x2="1"><stop offset="0" stop-color="#3d9c5c"/><stop offset=".55" stop-color="#2f8a4e"/><stop offset="1" stop-color="#256f3f"/></linearGradient></defs>' +
+    '<rect x="89" y="236" width="22" height="26" fill="#8a5a2e" stroke="#5e3a1e" stroke-width="3"/><path d="M64 264 H136 L130 288 H70 Z" fill="#d9483b" stroke="#a5312a" stroke-width="3" stroke-linejoin="round"/><rect x="58" y="256" width="84" height="11" rx="5" fill="#e8665a" stroke="#a5312a" stroke-width="3"/>';
+  for (const [ty, by, hw] of TIERS){ const n = Math.round(hw/16); let d = `M100 ${ty} L${100 + hw} ${by}`;
+    for (let i = 0; i < n; i++){ const x0 = 100 + hw - i*2*hw/n, x1 = x0 - 2*hw/n; d += ` Q${((x0 + x1)/2).toFixed(1)} ${by + 9} ${x1.toFixed(1)} ${by}`; }
+    s += `<path d="${d} Z" fill="url(#tg48)" stroke="#1f6a39" stroke-width="3" stroke-linejoin="round"/>`;
+    for (let k = 1; k <= 3; k++){ const y = ty + (by - ty)*k/4, w = hw*k/4*0.8; s += `<path d="M${100 - w} ${y + 6} Q${100 - w/2} ${y - 2} 100 ${y + 4} Q${100 + w/2} ${y - 2} ${100 + w} ${y + 6}" fill="none" stroke="#56b06e" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`; } }
+  return s + '</svg>'; })();
+const WIRES = ['M70 40 Q100 62 130 46', 'M36 110 Q100 142 164 106', 'M26 186 Q100 216 174 184'];
+const BULBS = [[86, 48], [116, 50], [52, 117], [100, 125], [148, 114], [44, 193], [100, 201], [156, 191]];
+const BULBC = ['#ff5a4a', '#ffd23f', '#4aa8ff', '#6ee07a'];
+const GARL = n => '<svg viewBox="0 0 200 290" preserveAspectRatio="none">' + WIRES.map(d => `<path d="${d}" fill="none" stroke="#1d4f2e" stroke-width="2.5" stroke-linecap="round"/>`).join('') +
+  BULBS.map(([x, y], i) => { const c = BULBC[i % 4], on = i < n;
+    return (on ? `<circle cx="${x}" cy="${y + 3}" r="14" fill="${c}" opacity=".35"/>` : '') + `<rect x="${x - 2.5}" y="${y - 6}" width="5" height="5" rx="1" fill="#2c3036"/>` +
+      `<ellipse cx="${x}" cy="${y + 3}" rx="5.5" ry="7" fill="${on ? c : '#9aa39a'}" stroke="${on ? '#fff' : '#5f6a60'}" stroke-width="${on ? 1.5 : 1.2}"/>` + (on ? `<circle cx="${x - 1.5}" cy="${y + 1}" r="1.8" fill="#fff"/>` : ''); }).join('') + '</svg>';
+
+(() => { const css = document.createElement('style'); css.textContent = `
+  .prop.sel48{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 14px #ffd84d) !important}
+  .prop.counted48{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #ffd84d)}
+  .prop.lit48{animation:lit48 1.4s ease-in-out infinite}
+  @keyframes lit48{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25) drop-shadow(0 0 6px #fff3a8)}}
+  .prop.glit48{animation:glit48 1.2s ease-in-out infinite}
+  @keyframes glit48{0%,100%{filter:drop-shadow(0 0 4px #fff36b)}50%{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px #ffd84d)}}`; document.head.appendChild(css); })();
+
+/* ---------- раскладка: координаты в «ростах» от центра экрана (u) и от пола (v, вниз +) — одинаково на телефоне и на iPad ---------- */
+const cx = u => L.W/2 + u*L.hE, gy = v => L.floorY + v*L.hE, U = u => 0.5 + u*L.hE/L.W, half = () => L.W/2/L.hE;
+const val = x => typeof x === 'function' ? x() : x;
+const sideU = () => Math.min(half() - 0.3, 1.85);
+const POS = {isabel: () => -sideU()*0.93, emily: () => -sideU()*0.5, sw: () => -sideU()*0.71, paul: () => sideU()*0.55, box: () => sideU() - 0.14, heike: () => sideU()};
+const TH = 1.45, TV = 0.05;                                 /* ёлка: высота (в ростах), низ подставки */
+const TW = () => Math.min(1.25, Math.max(0.9, (Math.min(-POS.emily(), POS.paul()) - 0.2)*2));   /* ширина: на телефоне шире (места больше), на iPad ≈ 1 */
+const TX = x => (x/200 - 0.5)*TW(), TY = y => TV - (290 - y)*TH/290;   /* точка рисунка ёлки → (u, v) */
+const BW = () => Math.max(0.2, 62/L.hE);                    /* шар не меньше ~60 px на телефоне */
+const STW = () => Math.max(0.26, 66/L.hE);
+const TABLEV = -0.38;
+/* места шаров на ёлке (точки рисунка 200×290): oben / mitte / unten — для Эмили, остальные — для Изабель и Пауля */
+const SPOT = {oben: [100, 86], mitte: [66, 154], unten: [160, 226], lila: [134, 154], rosa: [40, 226], gruen: [100, 228]};
+const ballV = vc => () => val(vc) + BW()*29/60;               /* низ картинки шара, если центр шара в vc */
+const spotU = k => () => TX(SPOT[k][0]), spotV = k => ballV(() => TY(SPOT[k][1]));
+const slotU = k => () => POS.box() + (k % 2 ? 0.52 : -0.52)*BW(), slotV = k => ballV(() => TABLEV - (k < 2 ? 1.02 : 0.48)*BW());
+/* предмет: u, v (низ), w, ratio могут быть функциями — тогда пересчитываются при повороте экрана */
+const P = (svg, u, v, w, o = {}) => { const q = {u, v};
+  const p = T.prop(svg, Object.assign({px: () => cx(val(q.u)), py: () => gy(val(q.v)), w: val(w)}, o, {ratio: val(o.ratio || 1)}));
+  if (typeof w === 'function') Object.defineProperty(p.o, 'w', {get: w});
+  if (typeof o.ratio === 'function') Object.defineProperty(p.o, 'ratio', {get: o.ratio});
+  Object.defineProperties(p, {u: {get: () => q.u, set: x => q.u = x}, v: {get: () => q.v, set: x => q.v = x}}); p.place(); return p; };
+async function fly(p, u, v, ms = 450, easing = 'cubic-bezier(.3,.7,.4,1)'){ const r0 = p.el.getBoundingClientRect(); p.u = u; p.v = v; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: ms, easing}).finished.catch(() => {}); }
+const popIn = p => { p.el.hidden = false; return p.el.animate([{opacity: 0, transform: 'scale(.4)'}, {opacity: 1, transform: 'none'}], {duration: 350, easing: 'cubic-bezier(.3,1.5,.5,1)'}).finished.catch(() => {}); };
+const popOut = async p => { await p.el.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'scale(.4)'}], {duration: 250}).finished.catch(() => {}); p.el.hidden = true; };
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const swingIn = p => p.el.animate([{transform: 'rotate(14deg)', transformOrigin: '50% 0'}, {transform: 'rotate(-9deg)', transformOrigin: '50% 0'}, {transform: 'rotate(4deg)', transformOrigin: '50% 0'}, {transform: 'none', transformOrigin: '50% 0'}], {duration: 700});
+/* герой стоит в точке u (число или функция) */
+const hu = (h, f) => { h.uf = typeof f === 'function' ? f : () => f; h.x = U(h.uf()); h.place(); };
+const walkU = (h, f, ms) => { h.uf = typeof f === 'function' ? f : () => f; return h.walkTo(U(h.uf()), ms); };
+addEventListener('resize', () => setTimeout(() => Object.values(T.heroes).forEach(h => { if (h.uf){ h.x = U(h.uf()); h.place(); } }), 0));
+
+/* ---------- фон: группа в садике зимой (окно со снегом, рисунок на стене, ковёр под ёлкой, провод гирлянды к кнопке) ---------- */
+function drawScene(g, W, H, L){
+  const fy = L.floorY, hE = L.hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, fy); gr.addColorStop(0, '#fff4dc'); gr.addColorStop(1, '#ffe6b8'); g.fillStyle = gr; g.fillRect(0, 0, W, fy);
+  /* окно слева: снег, ёлки во дворе */
+  { const w = hE*0.82, h = hE*0.6, x = cx(-sideU()*0.72) - w/2, y = Math.max(hE*0.1, fy - hE*1.8);
+    gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#9cc9ea'); gr.addColorStop(1, '#e2f2fb'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+    g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x + w*0.3, y + h*1.02, w*0.6, h*0.26, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x + w*0.9, y + h, w*0.5, h*0.32, 0, 0, 7); g.fill();
+    g.fillStyle = '#3f8a55'; for (const [tx, s] of [[0.22, 0.8], [0.74, 1]]){ const bx = x + w*tx, by = y + h*0.86; for (let k = 0; k < 3; k++){ g.beginPath(); g.moveTo(bx, by - h*s*(0.62 - k*0.12)); g.lineTo(bx - w*s*(0.09 + k*0.035), by - h*s*(0.3 - k*0.13)); g.lineTo(bx + w*s*(0.09 + k*0.035), by - h*s*(0.3 - k*0.13)); g.closePath(); g.fill(); } }
+    g.fillStyle = '#fff'; for (let i = 0; i < 24; i++){ g.beginPath(); g.arc(x + (i*37.3 % 100)/100*w, y + (i*53.9 % 100)/100*h*0.85, hE*(0.011 + (i % 3)*0.004), 0, 7); g.fill(); }
+    g.restore();
+    g.strokeStyle = '#fff'; g.lineWidth = hE*0.045; g.strokeRect(x, y, w, h); g.lineWidth = hE*0.03; g.beginPath(); g.moveTo(x + w/2, y); g.lineTo(x + w/2, y + h); g.stroke();
+    g.fillStyle = '#e8904a'; g.fillRect(x - hE*0.06, y + h, w + hE*0.12, hE*0.05); }
+  /* детский рисунок справа: снеговик */
+  { const w = hE*0.36, h = hE*0.3, x = cx(sideU()*0.55) - w/2, y = Math.max(hE*0.12, fy - hE*1.72);
+    g.save(); g.translate(x + w/2, y); g.rotate(0.04); g.fillStyle = '#fff'; g.strokeStyle = '#e6dccd'; g.lineWidth = hE*0.01; g.fillRect(-w/2, 0, w, h); g.strokeRect(-w/2, 0, w, h);
+    g.fillStyle = '#cfe8ff'; g.fillRect(-w/2 + hE*0.01, h*0.72, w - hE*0.02, h*0.26);
+    g.fillStyle = '#fff'; g.strokeStyle = '#8fb7e0'; g.lineWidth = hE*0.008; for (const [yy, r] of [[0.62, 0.14], [0.36, 0.1]]){ g.beginPath(); g.arc(0, h*yy, h*r*1.2, 0, 7); g.fill(); g.stroke(); }
+    g.fillStyle = '#f08a24'; g.beginPath(); g.moveTo(0, h*0.36); g.lineTo(h*0.12, h*0.38); g.lineTo(0, h*0.4); g.fill();
+    g.fillStyle = '#e2483a'; g.fillRect(-h*0.1, h*0.17, h*0.2, h*0.06); g.fillStyle = '#e8904a'; g.fillRect(-hE*0.012, -hE*0.025, hE*0.024, hE*0.05); g.restore(); }
+  /* панель, пол */
+  g.fillStyle = '#ffd9a0'; g.fillRect(0, fy - hE*0.55, W, hE*0.55); g.fillStyle = '#f2bd7a'; g.fillRect(0, fy - hE*0.55, W, hE*0.035);
+  gr = g.createLinearGradient(0, fy - hE*0.06, 0, H); gr.addColorStop(0, '#c98f55'); gr.addColorStop(1, '#b57c44'); g.fillStyle = gr; g.fillRect(0, fy - hE*0.06, W, H - fy + hE*0.06);
+  g.strokeStyle = 'rgba(120,70,30,.18)'; g.lineWidth = Math.max(1, hE*0.008); for (let i = 0; i < 12; i++){ const x = W*(i + 0.3)/12; g.beginPath(); g.moveTo(x, fy + hE*0.01); g.lineTo(x - hE*0.1, H); g.stroke(); }
+  /* ковёр под ёлкой */
+  g.fillStyle = '#d9483b'; g.beginPath(); g.ellipse(cx(0), fy + hE*0.04, hE*0.72, hE*0.1, 0, 0, 7); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = hE*0.014; g.setLineDash([hE*0.04, hE*0.035]); g.beginPath(); g.ellipse(cx(0), fy + hE*0.04, hE*0.62, hE*0.075, 0, 0, 7); g.stroke(); g.setLineDash([]);
+  /* провод гирлянды: от подставки ёлки по полу к кнопке */
+  g.strokeStyle = '#1d4f2e'; g.lineWidth = Math.max(2, hE*0.016); g.beginPath(); g.moveTo(cx(-0.12), gy(0.02));
+  g.bezierCurveTo(cx(-0.3), gy(0.1), cx(POS.sw()*0.6), gy(0.03), cx(POS.sw() + 0.08), gy(0.07)); g.stroke();
+  /* гирлянда из бумажных звёзд под потолком (видна на высоком экране) */
+  const gy0 = fy - hE*2.0; if (gy0 > hE*0.05){ g.strokeStyle = '#2f8a55'; g.lineWidth = hE*0.025; g.beginPath();
+    for (let i = 0; i <= 6; i++){ const x0 = W*i/6; if (!i) g.moveTo(x0, gy0); else g.quadraticCurveTo(x0 - W/12, gy0 + hE*0.12, x0, gy0); } g.stroke();
+    for (let i = 0; i < 12; i++){ const x0 = W*(i + 0.5)/12, y0 = gy0 + hE*0.09; g.fillStyle = i % 2 ? '#ffcf4a' : '#e2483a'; g.beginPath();
+      for (let k = 0; k < 10; k++){ const a = -Math.PI/2 + k*Math.PI/5, r = (k % 2 ? 0.45 : 1)*hE*0.045; g[k ? 'lineTo' : 'moveTo'](x0 + Math.cos(a)*r, y0 + Math.sin(a)*r); } g.closePath(); g.fill(); } }
+}
+
+/* ---------- сцена ---------- */
+let emily, paul, isabel, heike, tree, garl, table, boxBack, boxFront, star, sw, shards, broom, ghosts = {}, boxBalls = [], treeBalls = [];
+const poses = (base, ...extra) => [...new Set([...base, ...extra])];
+const EP = poses(['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised'], POSE.emily_reach, POSE.emily_comfort);   /* emily_hips_shoes — только для карточки */
+const PP = poses(['idle', 'blink', 'talk', 'wave', 'jump'], POSE.paul_carry, POSE.paul_trip, POSE.paul_cry, POSE.paul_happy);
+const IP = poses(['idle', 'blink', 'talk', 'wave', 'jump'], POSE.isabel_scared, POSE.isabel_angry, POSE.isabel_sorry, POSE.isabel_want, POSE.isabel_happy, POSE.isabel_press);
+const HP = poses(['idle', 'blink', 'talk', 'wave'], POSE.heike_sweep, POSE.heike_lift);
+const Z = {heike: 30, tree: 31, table: 32, boxBack: 33, ballBack: 34, ballFront: 35, boxFront: 36, treeBall: 38, garl: 39, kids: 50};
+function boxBall(c, k){ const p = P(BALL(c), slotU(k), slotV(k), BW, {ratio: 70/60, z: k < 2 ? Z.ballBack : Z.ballFront}); p.el.classList.add('tight', 'ball48'); const b = {p, c, k}; boxBalls.push(b); return b; }
+/* шары стоят тесно, и прозрачная рамка одного шара может лежать на другом: нажатие засчитываем шару, чей центр ближе к пальцу */
+stage.addEventListener('pointerdown', e => {
+  const hit = e.target.closest && e.target.closest('.prop'); if (!hit) return;
+  const cand = [...stage.querySelectorAll('.ball48.tapme')]; if (!cand.length) return;
+  const dist = el => { const r = el.getBoundingClientRect(); return {d: Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height*41/70)), r: r.width*0.5}; };
+  let best = null, bd = 1e9; for (const el of cand){ const {d, r} = dist(el); if (d < r && d < bd){ best = el; bd = d; } }
+  if (best && best !== hit && T.onTap(best)){ e.preventDefault(); e.stopPropagation(); }
+}, true);
+function setup(){
+  stage.querySelectorAll('.char,.prop,.fly48').forEach(e => e.remove()); T.heroes = {}; T.props = []; ghosts = {}; boxBalls = []; treeBalls = [];
+  tree = P(TREE, 0, TV, TW, {ratio: () => TH/TW(), z: Z.tree});
+  garl = P(GARL(0), 0, TV, TW, {ratio: () => TH/TW(), z: Z.garl}); garl.el.style.pointerEvents = 'none';
+  table = P(TABLE, POS.box, 0.02, () => 2.2*BW() + 0.26, {ratio: () => (0.02 - TABLEV)/(2.2*BW() + 0.26), z: Z.table});
+  boxBack = P(BOXBACK, POS.box, TABLEV, () => 2.2*BW(), {ratio: 95/220, z: Z.boxBack});
+  boxFront = P(BOXFRONT, POS.box, TABLEV + 0.01, () => 2.2*BW(), {ratio: 42/220*0.9, z: Z.boxFront});
+  [table, boxBack, boxFront].forEach(p => p.el.style.pointerEvents = 'none');
+  ['blau', 'gelb', 'rot', 'lila'].forEach((c, k) => boxBall(c, k));
+  for (const k of ['oben', 'mitte', 'unten']){ const [y0, y1] = zy(k); ghosts[k] = P(ZONESVG(k), 0, () => TY(y1), TW, {ratio: () => (y1 - y0)*TH/290/TW(), z: Z.treeBall + 1}); ghosts[k].el.classList.add('tight'); ghosts[k].el.hidden = true; }
+  sw = P(SWITCH(false), POS.sw, 0.09, 0.24, {ratio: 40/60, z: 55}); sw.el.style.pointerEvents = 'none';
+  star = P(STARSVG, POS.box, () => TABLEV - 0.3*BW(), STW, {z: 58}); star.el.hidden = true;
+  heike = T.hero('sommer', {h: 1.35, poses: HP});   /* выше коробки с шарами: лицо не закрыто */ hu(heike, POS.heike); heike.face(true); heike.el.style.zIndex = Z.heike;
+  isabel = T.hero('isabel', {h: 0.95, poses: IP}); hu(isabel, POS.isabel);
+  emily = T.hero('emily', {outfit: 'shoes', poses: EP}); hu(emily, POS.emily);
+  paul = T.hero('paul', {h: 0.97, poses: PP}); hu(paul, POS.paul); paul.face(true);
+  Object.assign($('#count').style, {left: '25%', top: '27%'});   /* число счёта — слева над детьми, не поверх верхушки ёлки */
+}
+/* ведущая называет цвет — нажимаем шар в коробке; потом место — нажимаем на ёлке; шар летит туда */
+async function hang(c, clipC, spot, clipS){
+  await play(clipC);
+  let b;
+  while (true){
+    const el = await T.tap(boxBalls.map(x => x.p), clipC, 'r48_kugel'); b = boxBalls.find(x => x.p.el === el);
+    if (b.c === c) break;
+    shake(el); sfx.bonk(); await play('n35_falsch');
+  }
+  sfx.ding(); b.p.el.classList.add('sel48');
+  if (clipS !== clipC) await play(clipS);
+  Object.values(ghosts).forEach(popIn);
+  while (true){
+    const el = await T.tap(Object.values(ghosts), clipS, 'r48_wo');
+    if (el === ghosts[spot].el) break;
+    shake(el); sfx.bonk(); await play(clipS);
+  }
+  Object.values(ghosts).forEach(g => g.el.hidden = true);
+  b.p.el.classList.remove('sel48'); await toTree(b, spot);
+}
+async function toTree(b, spot){
+  boxBalls = boxBalls.filter(x => x !== b); b.p.el.style.zIndex = 59;
+  await fly(b.p, spotU(spot), spotV(spot), 650); b.p.el.style.zIndex = Z.treeBall; sfx.clink(); swingIn(b.p); treeBalls.push(b.p);
+}
+const count = async n => { showNum(n); await emily.say('e_' + n); };
+/* ноты над Хайке, пока она поёт */
+async function notes(h, n = 6){
+  const st = stage.getBoundingClientRect();
+  for (let i = 0; i < n; i++){ const r = h.el.getBoundingClientRect(), d = document.createElement('i'), w = L.hE*0.13; d.className = 'fly fly48'; d.innerHTML = NOTE;
+    Object.assign(d.style, {left: (r.left - st.left + r.width*(0.2 + Math.random()*0.5) - w/2) + 'px', top: (r.top - st.top + r.height*0.05) + 'px', width: w + 'px', height: w*1.25 + 'px'}); stage.appendChild(d);
+    d.animate([{transform: 'translate(0,0) scale(.5)', opacity: 0}, {transform: `translate(${-L.hE*0.1}px,${-L.hE*0.2}px) scale(1)`, opacity: 1, offset: .3}, {transform: `translate(${-L.hE*0.25}px,${-L.hE*0.55}px) scale(1.1) rotate(-15deg)`, opacity: 0}], {duration: 1600, easing: 'ease-out'}).finished.then(() => d.remove()).catch(() => d.remove());
+    await sleep(450); }
+}
+
+async function story(){
+  /* 1. шары: цвет и место */
+  heike.set('wave'); await heike.say('s48_intro'); heike.set('idle');
+  await hang('rot', 'n48_rot', 'oben', 'n48_oben');
+  await T.repeat('e48_oben');
+  await hang('blau', 'n48_blau', 'unten', 'n48_blau');
+  await hang('gelb', 'n48_gelb', 'mitte', 'n48_gelb');
+  emily.set('jump'); emily.hop(); sfx.ding(); await sleep(600); emily.set('idle');
+  await T.bone(emily);
+
+  /* 2. Изабель вешает два шара; Пауль несёт серебряный — спотыкается, шар разбивается */
+  for (const [c, k] of [['rosa', 0], ['silber', 1], ['gruen', 2]]){ popIn(boxBall(c, k).p); await sleep(150); }
+  isabel.set('wave');
+  for (const c of ['lila', 'rosa']){ await sleep(300); await toTree(boxBalls.find(x => x.c === c), c); }
+  isabel.set('jump'); isabel.hop(); await sleep(500); isabel.set('idle');
+  const sb = boxBalls.find(x => x.c === 'silber'); boxBalls = boxBalls.filter(x => x !== sb); sb.p.el.style.zIndex = 58;
+  paul.set(POSE.paul_carry); await fly(sb.p, () => val(paul.uf) - 0.14, -0.42, 500);
+  const tripU = 0.6;
+  await Promise.all([walkU(paul, tripU, 900), fly(sb.p, tripU - 0.14, -0.42, 900, 'ease-in-out')]); paul.face(true);
+  paul.set(POSE.paul_trip); sfx.bonk(); paul.el.animate([{transform: 'none'}, {transform: 'rotate(-9deg) translateX(-6%)'}, {transform: 'none'}], {duration: 600});
+  await fly(sb.p, 0.2, 0.09, 420, 'cubic-bezier(.5,0,1,1)');
+  sb.p.el.remove(); sfx.noise(380, 3200, .35); sfx.clink(); T.burst([cx(0.2), gy(0.02)], null, '#dfe6ee', 16);
+  shards = P(SHARDS, 0.2, 0.1, 0.46, {ratio: 0.4, z: 55}); popIn(shards);
+  emily.set('surprised'); isabel.set(POSE.isabel_scared);
+  paul.set(POSE.paul_cry); await sleep(400);
+  await paul.say('p48_kaputt');
+  emily.set('idle'); isabel.set(POSE.isabel_angry); await isabel.say('i48_immer'); isabel.set('idle');
+  /* ругать или утешить? */
+  const card = (parts, clip, ok) => ({parts, clip, ok, bg: '#fff1d6', ground: '#c98f55'});
+  await T.choose([
+    card([{img: `emily_${POSE.emily_scold}_shoes`, x: 30, h: 70}, {img: `paul_${POSE.paul_cry}`, x: 72, h: 66, flip: true}, {fx: 'zap', x: 41, y: 30}], 'n48_opt_schimpfen', false),
+    card([{img: `emily_${POSE.emily_comfort}_shoes`, x: 36, h: 70}, {img: `paul_${POSE.paul_cry}`, x: 66, h: 66, flip: true}, {fx: 'hearts', x: 50, y: 14}], 'n48_opt_troesten')], 'n19_was', 'r19_was', 'n48_nein');
+  emily.face(true); await T.repeat('e48_absicht'); emily.face(false);
+  isabel.set(POSE.isabel_sorry); await sleep(600);
+  emily.set(POSE.emily_comfort); await T.repeat('e48_schlimm'); emily.set('idle');
+  paul.set('idle'); paul.hop(); isabel.set('idle'); T.hearts(paul, 2); await sleep(600);
+  /* осколки не трогаем — зовём Хайке */
+  await walkU(paul, () => POS.paul() + 0.25, 700); paul.face(true);
+  await play('n48_scherben');
+  boxBalls.forEach(b => b.p.el.style.pointerEvents = 'none');
+  await T.tap([heike], 'n48_scherben', 'r48_heike');
+  boxBalls.forEach(b => b.p.el.style.pointerEvents = '');
+  await T.repeat('e48_heike');
+  heike.el.style.zIndex = 52; await walkU(heike, 0.48, 1100); heike.face(true);
+  await heike.say('s48_fegen');
+  heike.set(POSE.heike_sweep); broom = P(BROOM, 0.2, 0.1, 0.5, {ratio: 110/120, z: 56}); await popIn(broom);
+  for (let k = 0; k < 3; k++){ sfx.noise(260, 900, .12); await broom.el.animate([{transform: 'none'}, {transform: 'translateX(12%) rotate(8deg)'}, {transform: 'none'}], {duration: 420}).finished.catch(() => {}); shards.el.style.opacity = String(1 - (k + 1)/3); }
+  shards.el.remove(); await popOut(broom); broom.el.remove(); heike.set('idle'); sfx.ding();
+  await walkU(heike, POS.heike, 1100); heike.face(true); heike.el.style.zIndex = Z.heike;
+  /* новый шар для Пауля */
+  const gb = boxBalls.find(x => x.c === 'gruen'); boxBalls = boxBalls.filter(x => x !== gb); gb.p.el.style.zIndex = 58; heike.set('wave');
+  await fly(gb.p, () => val(paul.uf) - 0.14, -0.42, 600); heike.set('idle'); paul.set(POSE.paul_carry);
+  await Promise.all([walkU(paul, 0.42, 800), fly(gb.p, 0.28, -0.42, 800, 'ease-in-out')]); paul.face(true);
+  boxBalls.push(gb); await toTree(gb, 'gruen');
+  paul.set(POSE.paul_happy); paul.hop(); T.hearts(paul); await sleep(700); paul.set('idle');
+  await walkU(paul, POS.paul, 700); paul.face(true);
+  await T.bone(paul);
+
+  /* 3. считаем шары */
+  await play('n48_zaehl');
+  let left = [...treeBalls];
+  for (let n = 1; left.length; n++){
+    const el = await T.tap(left, 'n48_zaehl', 'r_tipp_licht'), p = left.find(x => x.el === el); left = left.filter(x => x !== p);
+    p.el.classList.add('counted48'); swingIn(p); await count(n);
+  }
+  await sleep(300); hideNum(); treeBalls.forEach(p => p.el.classList.remove('counted48')); await praise();
+  await T.bone(tree);
+
+  /* 4. звезда: попросить Хайке поднять; Изабель тоже хочет — договариваемся */
+  await popIn(star); star.el.classList.add('glit48'); sfx.ding();
+  emily.set(POSE.emily_reach); await T.repeat('e48_hochheben'); emily.set('idle');
+  isabel.set(POSE.isabel_want); await isabel.say('i48_stern'); isabel.set('idle');
+  emily.face(true); await T.repeat('e48_vorschlag'); emily.face(false);
+  isabel.set(POSE.isabel_happy); isabel.hop(); await isabel.say('i48_okay'); isabel.set('idle'); T.hearts(isabel, 2);
+  heike.el.style.zIndex = 49;
+  await Promise.all([walkU(heike, () => POS.emily() + 0.25, 1300), fly(star, () => POS.emily() + 0.18, -0.62, 1300, 'ease-in-out')]); heike.face(true);
+  heike.set(POSE.heike_lift); emily.set(POSE.emily_reach);
+  const hs = heike.say('s48_hopp');
+  await Promise.all([T.glide(emily, emily.x, 0.5, 700, 'ease-out'), fly(star, () => POS.emily() + 0.22, -1.25, 700, 'ease-out')]); await hs;
+  await T.tap([star], 's48_hopp', 'r_tipp_licht');
+  star.el.classList.remove('glit48'); star.el.style.zIndex = 59;
+  await fly(star, 0, () => TY(16) + STW()*0.5, 700, 'ease-in-out'); star.el.style.zIndex = Z.garl + 1;
+  sfx.fanfare(); T.burst([cx(0), gy(TY(16))], null, '#ffd84d', 18); star.el.classList.add('glit48');
+  await T.glide(emily, emily.x, 0, 600, 'ease-in'); emily.set('jump'); emily.hop(); heike.set('idle');
+  await walkU(heike, POS.heike, 1300); heike.face(true); heike.el.style.zIndex = Z.heike; emily.set('idle');
+  await T.bone(star);
+
+  /* 5. Изабель включает гирлянду — считаем огоньки */
+  await walkU(isabel, () => POS.sw() - 0.2, 600);
+  isabel.set(POSE.isabel_press); sw.el.innerHTML = SWITCH(true); sfx.tone(900, 600, 80, 'square', .1); await sleep(300);
+  await play('a_zaehl_mit');
+  for (let i = 1; i <= 8; i++){ garl.el.innerHTML = GARL(i); sfx.tone(1100 + i*60, 1300 + i*60, 120, 'triangle', .12); await count(i); }
+  await sleep(300); hideNum(); garl.el.classList.add('lit48'); isabel.set('jump'); isabel.hop(); sfx.fanfare(); await sleep(700); isabel.set('idle');
+  await walkU(isabel, POS.isabel, 600);
+
+  /* финал: песенка и «Frohe Weihnachten!» */
+  heike.set('talk'); const nt = notes(heike, 6); await heike.say('s48_lied'); await nt; heike.set('idle');
+  await T.repeat('e48_frohe');
+  [emily, paul, isabel].forEach(h => { h.set('jump'); h.hop(); }); heike.set('wave'); sfx.fanfare(); T.hearts(emily); T.hearts(paul); T.hearts(isabel);
+  await play('n48_ende');
+  [emily, paul, isabel, heike].forEach(h => h.set('idle'));
+  Object.assign($('#count').style, {left: '', top: ''});
+}
+T.start(IMG.emily_wave_shoes[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

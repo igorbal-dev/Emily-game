@@ -1,0 +1,617 @@
+{
+ "becker_idle": [
+  "assets/img/2a1924faa1a3.svg",
+  300,
+  600
+ ],
+ "becker_blink": [
+  "assets/img/1e21fe805660.svg",
+  300,
+  600
+ ],
+ "becker_talk": [
+  "assets/img/d1c1a3a699c8.svg",
+  300,
+  600
+ ],
+ "becker_wave": [
+  "assets/img/1dccc7924a99.svg",
+  300,
+  600
+ ],
+ "seller_idle": [
+  "assets/img/38810fb4b912.svg",
+  300,
+  520
+ ],
+ "seller_blink": [
+  "assets/img/e5876e869076.svg",
+  300,
+  520
+ ],
+ "seller_talk": [
+  "assets/img/af01c48ff228.svg",
+  300,
+  520
+ ],
+ "seller_wave": [
+  "assets/img/6f586ca4f738.svg",
+  300,
+  520
+ ],
+ "sofia_idle": [
+  "assets/img/12bd730bdbbf.svg",
+  240,
+  420
+ ],
+ "sofia_blink": [
+  "assets/img/35b340b9865f.svg",
+  240,
+  420
+ ],
+ "sofia_talk": [
+  "assets/img/59c6ad9d3a72.svg",
+  240,
+  420
+ ],
+ "sofia_wave": [
+  "assets/img/51ecfa8a9c15.svg",
+  240,
+  420
+ ],
+ "sofia_jump": [
+  "assets/img/4ce9149adfd7.svg",
+  240,
+  420
+ ],
+ "sofia_laugh": [
+  "assets/img/1d119741c322.svg",
+  240,
+  420
+ ],
+ "sofia_sad": [
+  "assets/img/573304ff8304.svg",
+  240,
+  420
+ ],
+ "sofia_dance": [
+  "assets/img/914d9271b4f9.svg",
+  240,
+  420
+ ],
+ "leon_idle": [
+  "assets/img/75329a72130b.svg",
+  240,
+  420
+ ],
+ "leon_blink": [
+  "assets/img/386a5ba75ea2.svg",
+  240,
+  420
+ ],
+ "leon_talk": [
+  "assets/img/d51b0cec0ae9.svg",
+  240,
+  420
+ ],
+ "leon_wave": [
+  "assets/img/980311427a0d.svg",
+  240,
+  420
+ ],
+ "leon_jump": [
+  "assets/img/602968ec6bcc.svg",
+  240,
+  420
+ ],
+ "leon_laugh": [
+  "assets/img/1f1ae3e9f023.svg",
+  240,
+  420
+ ],
+ "leon_sad": [
+  "assets/img/dd2a1be522f6.svg",
+  240,
+  420
+ ],
+ "leon_throw": [
+  "assets/img/ee723d20fbe8.svg",
+  240,
+  420
+ ],
+ "leon_mud": [
+  "assets/img/7f97235c10a8.svg",
+  240,
+  420
+ ],
+ "leon_sly": [
+  "assets/img/965125ec4a3d.svg",
+  240,
+  420
+ ],
+ "leon_shy": [
+  "assets/img/a198b3b57489.svg",
+  240,
+  420
+ ],
+ "leon_oh": [
+  "assets/img/e68921ca1ecf.svg",
+  240,
+  420
+ ],
+ "leon_mudsad": [
+  "assets/img/70fd438f000a.svg",
+  240,
+  420
+ ],
+ "abiha_idle": [
+  "assets/img/fa848f76752c.webp",
+  252,
+  361
+ ],
+ "abiha_wave": [
+  "assets/img/3d7524d2c8fa.webp",
+  252,
+  361
+ ],
+ "abiha_cross": [
+  "assets/img/d80c857c06db.webp",
+  252,
+  361
+ ],
+ "abiha_peace": [
+  "assets/img/540be744bd81.webp",
+  252,
+  361
+ ],
+ "abiha_walk": [
+  "assets/img/fffa865249e2.webp",
+  252,
+  361
+ ],
+ "abiha_walkf": [
+  "assets/img/e4388dec932b.webp",
+  252,
+  361
+ ],
+ "abiha_run": [
+  "assets/img/3d830c89807d.webp",
+  252,
+  361
+ ],
+ "abiha_jump": [
+  "assets/img/4cfb6296447d.webp",
+  252,
+  361
+ ],
+ "abiha_think": [
+  "assets/img/fe368e6c3218.webp",
+  252,
+  361
+ ],
+ "abiha_sit": [
+  "assets/img/cb1193d78e14.webp",
+  252,
+  361
+ ],
+ "abiha_laugh": [
+  "assets/img/4cfb6296447d.webp",
+  252,
+  361
+ ],
+ "abiha_blink": [
+  "assets/img/80c0b58f8e9f.webp",
+  252,
+  361
+ ],
+ "abiha_mouth1": [
+  "assets/img/d3289978defd.webp",
+  252,
+  361
+ ],
+ "abiha_mouth2": [
+  "assets/img/3569203761d0.webp",
+  252,
+  361
+ ],
+ "abiha_idle_out": [
+  "assets/img/f98decc6be16.webp",
+  146,
+  374
+ ],
+ "abiha_blink_out": [
+  "assets/img/8e2fb94e96bb.webp",
+  146,
+  374
+ ],
+ "abiha_mouth1_out": [
+  "assets/img/66e73fecfdb9.webp",
+  146,
+  374
+ ],
+ "abiha_mouth2_out": [
+  "assets/img/e8023104328b.webp",
+  146,
+  374
+ ],
+ "abiha_wave_out": [
+  "assets/img/93db075cd7c8.webp",
+  208,
+  376
+ ],
+ "abiha_cross_out": [
+  "assets/img/f98decc6be16.webp",
+  146,
+  374
+ ],
+ "abiha_peace_out": [
+  "assets/img/93db075cd7c8.webp",
+  208,
+  376
+ ],
+ "abiha_walk_out": [
+  "assets/img/e2d64ea3d4cd.webp",
+  212,
+  368
+ ],
+ "abiha_walkf_out": [
+  "assets/img/e2d64ea3d4cd.webp",
+  212,
+  368
+ ],
+ "abiha_run_out": [
+  "assets/img/da25ffbfde6f.webp",
+  254,
+  374
+ ],
+ "abiha_jump_out": [
+  "assets/img/eafa97ae189e.webp",
+  264,
+  340
+ ],
+ "abiha_think_out": [
+  "assets/img/f98decc6be16.webp",
+  146,
+  374
+ ],
+ "abiha_sit_out": [
+  "assets/img/588de259fa69.webp",
+  310,
+  302
+ ],
+ "abiha_laugh_out": [
+  "assets/img/eafa97ae189e.webp",
+  264,
+  340
+ ],
+ "paul_angry": [
+  "assets/img/b76850874976.webp",
+  168,
+  392
+ ],
+ "paul_cry": [
+  "assets/img/4161a9cdf5ff.webp",
+  163,
+  384
+ ],
+ "paul_pull": [
+  "assets/img/d61425df56cc.webp",
+  224,
+  389
+ ],
+ "paul_give": [
+  "assets/img/3c2bbf242178.webp",
+  258,
+  394
+ ],
+ "paul_sorry": [
+  "assets/img/9a02f2e8c4a3.webp",
+  188,
+  388
+ ],
+ "paul_laugh": [
+  "assets/img/495f595694da.webp",
+  251,
+  396
+ ],
+ "paul_back": [
+  "assets/img/7e965f780e90.webp",
+  164,
+  394
+ ],
+ "paul_freeze": [
+  "assets/img/698437761009.webp",
+  302,
+  390
+ ],
+ "isabel_angry": [
+  "assets/img/02de233abb6d.webp",
+  200,
+  424
+ ],
+ "isabel_cry": [
+  "assets/img/571ae7952a74.webp",
+  206,
+  417
+ ],
+ "isabel_pull": [
+  "assets/img/60623f7da1d5.webp",
+  288,
+  416
+ ],
+ "isabel_give": [
+  "assets/img/af641abee328.webp",
+  261,
+  424
+ ],
+ "isabel_sorry": [
+  "assets/img/ce6aab1d4fdd.webp",
+  197,
+  416
+ ],
+ "isabel_laugh": [
+  "assets/img/87872aa55368.webp",
+  198,
+  422
+ ],
+ "isabel_back": [
+  "assets/img/112a60c68633.webp",
+  199,
+  423
+ ],
+ "isabel_freeze": [
+  "assets/img/c9edd94001f0.webp",
+  318,
+  422
+ ],
+ "isabel_offended": [
+  "assets/img/306dbb2c97a3.webp",
+  206,
+  422
+ ],
+ "isabel_scared": [
+  "assets/img/b1e4e4dd0738.webp",
+  198,
+  421
+ ],
+ "paul_idle_win": [
+  "assets/img/e61956167bb6.webp",
+  184,
+  407
+ ],
+ "paul_talk_win": [
+  "assets/img/2ece5816afb3.webp",
+  266,
+  407
+ ],
+ "paul_wave_win": [
+  "assets/img/9ed05c7dbb7c.webp",
+  263,
+  408
+ ],
+ "paul_walk_win": [
+  "assets/img/456b06915a70.webp",
+  229,
+  404
+ ],
+ "isabel_idle_win": [
+  "assets/img/36286392c68c.webp",
+  180,
+  424
+ ],
+ "isabel_talk_win": [
+  "assets/img/cc65306ba0af.webp",
+  256,
+  423
+ ],
+ "isabel_wave_win": [
+  "assets/img/2df99ffcd848.webp",
+  257,
+  424
+ ],
+ "isabel_walk_win": [
+  "assets/img/fe1f0bd38b6e.webp",
+  224,
+  418
+ ],
+ "emily_stopp_shoes": [
+  "assets/img/907060177724.webp",
+  216,
+  406
+ ],
+ "emily_hips_shoes": [
+  "assets/img/87f25023d9b7.webp",
+  216,
+  408
+ ],
+ "emily_sorry_shoes": [
+  "assets/img/0599ec7a6b0c.webp",
+  225,
+  416
+ ],
+ "emily_cry_shoes": [
+  "assets/img/d35822bf2ccd.webp",
+  221,
+  408
+ ],
+ "emily_stick_shoes": [
+  "assets/img/05b775f986b5.webp",
+  254,
+  412
+ ],
+ "emily_ballet_shoes": [
+  "assets/img/dc25cd0e596e.webp",
+  240,
+  419
+ ],
+ "emily_think_shoes": [
+  "assets/img/e8fa8b9343c5.webp",
+  224,
+  417
+ ],
+ "emily_cold_shoes": [
+  "assets/img/c12cf4f9a2ab.webp",
+  226,
+  404
+ ],
+ "emily_talk_win": [
+  "assets/img/68548d3245a2.webp",
+  270,
+  433
+ ],
+ "emily_wave_win": [
+  "assets/img/1f0a1a57f992.webp",
+  255,
+  438
+ ],
+ "emily_walk_win": [
+  "assets/img/1ac62bc9ad7e.webp",
+  286,
+  425
+ ],
+ "emily_run_win": [
+  "assets/img/c877bf2d9ff2.webp",
+  366,
+  424
+ ],
+ "emily_jump_win": [
+  "assets/img/2252e0a20c0f.webp",
+  332,
+  408
+ ],
+ "emily_stopp_win": [
+  "assets/img/378eda5ba1db.webp",
+  234,
+  437
+ ],
+ "emily_sit_win": [
+  "assets/img/5a698ab2aeda.webp",
+  424,
+  354
+ ],
+ "sommer_idle_win": [
+  "assets/img/022dc37eca2d.webp",
+  220,
+  600
+ ],
+ "sommer_talk_win": [
+  "assets/img/1caf01fdc857.webp",
+  298,
+  600
+ ],
+ "sommer_wave_win": [
+  "assets/img/2ea3a16a4e51.webp",
+  277,
+  600
+ ],
+ "sommer_crouch_win": [
+  "assets/img/674bafa14970.webp",
+  296,
+  444
+ ],
+ "abiha_push_out": [
+  "assets/img/6b11fb391366.webp",
+  326,
+  358
+ ],
+ "abiha_crouch_out": [
+  "assets/img/b0e131b573e3.webp",
+  168,
+  320
+ ],
+ "emily_idle_win": [
+  "assets/img/79b204301c7c.webp",
+  234,
+  436
+ ],
+ "emily_blink_win": [
+  "assets/img/a6d50c506770.webp",
+  234,
+  436
+ ],
+ "emily_mouth1_win": [
+  "assets/img/06f8d6ad1224.webp",
+  234,
+  436
+ ],
+ "emily_mouth2_win": [
+  "assets/img/f2c536470baf.webp",
+  234,
+  436
+ ],
+ "paul_blink_win": [
+  "assets/img/e61956167bb6.webp",
+  184,
+  407
+ ],
+ "paul_jump_win": [
+  "assets/img/9ed05c7dbb7c.webp",
+  263,
+  408
+ ],
+ "paul_hide_win": [
+  "assets/img/e61956167bb6.webp",
+  184,
+  407
+ ],
+ "isabel_blink_win": [
+  "assets/img/36286392c68c.webp",
+  180,
+  424
+ ],
+ "isabel_jump_win": [
+  "assets/img/2df99ffcd848.webp",
+  257,
+  424
+ ],
+ "isabel_hide_win": [
+  "assets/img/36286392c68c.webp",
+  180,
+  424
+ ],
+ "sommer_blink_win": [
+  "assets/img/022dc37eca2d.webp",
+  220,
+  600
+ ],
+ "emily_laugh_win": [
+  "assets/img/2252e0a20c0f.webp",
+  332,
+  408
+ ],
+ "emily_surprised_win": [
+  "assets/img/f2c536470baf.webp",
+  234,
+  436
+ ],
+ "emily_crouch_win": [
+  "assets/img/5a698ab2aeda.webp",
+  424,
+  354
+ ],
+ "emily_counting_win": [
+  "assets/img/68548d3245a2.webp",
+  270,
+  433
+ ],
+ "emily_ball_win": [
+  "assets/img/79b204301c7c.webp",
+  234,
+  436
+ ],
+ "emily_cry": [
+  "assets/img/d35822bf2ccd.webp",
+  221,
+  408
+ ],
+ "emily_sorry": [
+  "assets/img/0599ec7a6b0c.webp",
+  225,
+  416
+ ],
+ "emily_think": [
+  "assets/img/e8fa8b9343c5.webp",
+  224,
+  417
+ ]
+}

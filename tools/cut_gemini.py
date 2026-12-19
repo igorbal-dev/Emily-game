@@ -24,6 +24,15 @@ SHEETS = {
     'heike_outdoor': (4, 1, ['idle', 'talk', 'wave', 'crouch']),
     'emily_winter_faces': (4, 1, ['idle', 'blink', 'mouth1', 'mouth2']),
     'abiha_winter_faces': (4, 1, ['idle', 'blink', 'mouth1', 'mouth2']),
+    'kids_winter_emotions': (5, 2, ['paul_angry', 'paul_cry', 'paul_sorry', 'paul_laugh', 'paul_sit',
+                                    'isabel_angry', 'isabel_laugh', 'isabel_sorry', 'isabel_throw', 'isabel_sit']),
+    'emily_winter_emotions': (4, 2, ['hurt', 'sorry', 'hips', 'cry', 'give', 'cold', 'reach', 'laugh']),
+    'emily_kita': (4, 2, ['give', 'sad', 'laugh', 'walk', 'crouch', 'reach', 'comfort', 'sit']),
+    'abiha_emotions': (4, 2, ['cry', 'sad', 'sorry', 'offended', 'cold_out', 'cry_out', 'sorry_out', 'angry_out']),
+    'heike_more': (4, 2, ['warn', 'sweep', 'crouch', 'back', 'lift', 'clap', 'give', 'think']),
+    'kids_kita': (4, 2, ['paul_carry', 'paul_walk', 'paul_sit', 'paul_crouch', 'isabel_press', 'isabel_walk', 'isabel_sit', 'isabel_crouch']),
+    'emily_out_more': (3, 2, ['cry', 'sorry', 'stopp', 'hips', 'give', 'think']),
+    'abiha_more': (4, 2, ['sitchair', 'give', 'comfort', 'think2', 'stopp', 'hips', 'reach', 'crouch']),
     'abiha_winter': (4, 2, ['idle', 'wave', 'run', 'jump', 'sit', 'push', 'crouch', 'walk']),
 }
 

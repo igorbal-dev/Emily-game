@@ -1,0 +1,455 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Bus fahren. Уровень 60</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 60 «Bus fahren» — садик едет на автобусе (Берлин, зима). На остановке считаем автобусы по номерам 1–5, наш — пятый: «Unser Bus kommt!»;
+     Пауль рвётся в дверь, а оттуда выходит мужчина: «Paul, nicht drängeln!» → шаг 2 «Erst aussteigen lassen!»; в автобусе считаем остановки 1–5;
+     входит бабушка, мест нет — Эмили встаёт: «Möchten Sie sich setzen?» — «Danke, wie nett!»; держимся за петлю: «Ich halte mich fest.»;
+     кнопка «стоп»: «Wir müssen hier aussteigen.»; выходим у парка и говорим водителю «Danke schön!». -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = {"emily_idle_win": ["assets/img/79b204301c7c.webp", 234, 436], "emily_blink_win": ["assets/img/a6d50c506770.webp", 234, 436], "emily_mouth1_win": ["assets/img/06f8d6ad1224.webp", 234, 436], "emily_mouth2_win": ["assets/img/f2c536470baf.webp", 234, 436], "emily_talk_win": ["assets/img/68548d3245a2.webp", 270, 433], "emily_wave_win": ["assets/img/1f0a1a57f992.webp", 255, 438], "emily_walk_win": ["assets/img/1ac62bc9ad7e.webp", 286, 425], "emily_jump_win": ["assets/img/2252e0a20c0f.webp", 332, 408], "emily_surprised_win": ["assets/img/f2c536470baf.webp", 234, 436], "emily_stopp_win": ["assets/img/378eda5ba1db.webp", 234, 437], "emily_sit_win": ["assets/img/5a698ab2aeda.webp", 424, 354], "emily_hips_win": ["assets/img/75d719ced21b.webp", 236, 436], "emily_give_win": ["assets/img/71f18dc93753.webp", 244, 440], "emily_reach_win": ["assets/img/05c5b156e504.webp", 268, 424], "emily_laugh_win": ["assets/img/9520740816bb.webp", 242, 428], "abiha_idle_out": ["assets/img/f98decc6be16.webp", 146, 374], "abiha_blink_out": ["assets/img/8e2fb94e96bb.webp", 146, 374], "abiha_mouth1_out": ["assets/img/66e73fecfdb9.webp", 146, 374], "abiha_mouth2_out": ["assets/img/e8023104328b.webp", 146, 374], "abiha_wave_out": ["assets/img/93db075cd7c8.webp", 208, 376], "abiha_walk_out": ["assets/img/e2d64ea3d4cd.webp", 212, 368], "abiha_jump_out": ["assets/img/eafa97ae189e.webp", 264, 340], "abiha_sit_out": ["assets/img/588de259fa69.webp", 310, 302], "abiha_cold_out": ["assets/img/c4e727d7c611.webp", 156, 375], "abiha_laugh_out": ["assets/img/eafa97ae189e.webp", 264, 340], "paul_idle_win": ["assets/img/e61956167bb6.webp", 184, 407], "paul_blink_win": ["assets/img/e61956167bb6.webp", 184, 407], "paul_talk_win": ["assets/img/2ece5816afb3.webp", 266, 407], "paul_wave_win": ["assets/img/9ed05c7dbb7c.webp", 263, 408], "paul_walk_win": ["assets/img/456b06915a70.webp", 229, 404], "paul_jump_win": ["assets/img/9ed05c7dbb7c.webp", 263, 408], "paul_sit_win": ["assets/img/42d080e4decd.webp", 324, 323], "paul_angry_win": ["assets/img/9e9763aed3b0.webp", 234, 408], "paul_sorry_win": ["assets/img/178eecf43d4d.webp", 214, 407], "paul_laugh_win": ["assets/img/49230960a107.webp", 231, 408], "isabel_idle_win": ["assets/img/36286392c68c.webp", 180, 424], "isabel_blink_win": ["assets/img/36286392c68c.webp", 180, 424], "isabel_talk_win": ["assets/img/cc65306ba0af.webp", 256, 423], "isabel_wave_win": ["assets/img/2df99ffcd848.webp", 257, 424], "isabel_walk_win": ["assets/img/fe1f0bd38b6e.webp", 224, 418], "isabel_jump_win": ["assets/img/2df99ffcd848.webp", 257, 424], "isabel_sit_win": ["assets/img/0da3845479a4.webp", 309, 336], "isabel_laugh_win": ["assets/img/49ba6b45dfb3.webp", 228, 422], "sommer_idle_win": ["assets/img/022dc37eca2d.webp", 220, 600], "sommer_blink_win": ["assets/img/022dc37eca2d.webp", 220, 600], "sommer_talk_win": ["assets/img/1caf01fdc857.webp", 298, 600], "sommer_wave_win": ["assets/img/2ea3a16a4e51.webp", 277, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,walk,jump,surprised,stopp,sit,hips,give,reach,laugh}_win abiha_{idle,blink,mouth1,mouth2,wave,walk,jump,sit,cold,laugh}_out paul_{idle,blink,talk,wave,walk,jump,sit,angry,sorry,laugh}_win isabel_{idle,blink,talk,wave,walk,jump,sit,laugh}_win sommer_{idle,blink,talk,wave}_win*/
+const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "b47_kalt": "assets/snd/0b3aad9d28d3.mp3", "e60_aussteigen": "assets/snd/94e08b2a6097.mp3", "e60_draengeln": "assets/snd/40cb562a1f1e.mp3", "e60_fest": "assets/snd/53f6c7a64224.mp3", "e60_kommt": "assets/snd/d4f3f275229f.mp3", "e60_raus": "assets/snd/df1c61826cff.mp3", "e60_setzen": "assets/snd/072caf3886c2.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "e_danke_schoen": "assets/snd/acc27f7b887e.mp3", "i39_ja": "assets/snd/2a83cec62dcb.mp3", "n24_fester": "assets/snd/62af96e91cb6.mp3", "n60_bus": "assets/snd/db7fc89a84a8.mp3", "n60_ende": "assets/snd/555bc56b446e.mp3", "n60_griff": "assets/snd/8fade05d06a8.mp3", "n60_halt": "assets/snd/828322935c02.mp3", "n60_intro": "assets/snd/364e5d3ecec5.mp3", "n60_oma": "assets/snd/497988ee4497.mp3", "n60_oma_danke": "assets/snd/bc992df9c54b.mp3", "n60_tuer": "assets/snd/0d91df590ee3.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "p50_nagut": "assets/snd/1f0d9e18d7e3.mp3", "p60_erster": "assets/snd/4588f9c8bcd9.mp3", "r60_bus": "assets/snd/0897211ed313.mp3", "r60_halt": "assets/snd/fa32ba646e10.mp3", "r60_knopf": "assets/snd/7f4b36d68f3e.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3", "s60_fest": "assets/snd/f3c2b79ffc67.mp3", "s60_fuenf": "assets/snd/20ae27334536.mp3", "s60_knopf": "assets/snd/653b166f4cf0.mp3", "s60_lob": "assets/snd/7a76ce3cc981.mp3", "s60_richtig": "assets/snd/7a3d8b3e100c.mp3", "s60_zaehlen": "assets/snd/8cceedbb7c28.mp3"};  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n24_fester n_lauter r_lauter b47_kalt i39_ja p50_nagut e_danke_schoen*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, она же говорит за бабушку; r — русская подсказка; e — Эмили; p — Пауль; s — Хайке) */
+const SAY = {
+  n60_intro: 'Die Kita macht einen Ausflug. Alle warten an der Haltestelle auf den Bus.',
+  s60_fuenf: 'Wir fahren mit dem Bus Nummer fünf. Passt gut auf!',
+  n60_bus: 'Da kommt ein Bus! Tipp auf den Bus! Welche Nummer hat er?',
+  r60_bus: 'Нажми на автобус! Какой у него номер?',
+  e60_kommt: 'Unser Bus kommt!',
+  n60_tuer: 'Die Tür geht auf. Ein Mann will aussteigen.',
+  p60_erster: 'Ich will als Erster rein!',
+  e60_draengeln: 'Paul, nicht drängeln!',
+  e60_aussteigen: 'Erst aussteigen lassen!',
+  s60_richtig: 'Richtig, Emily! Erst aussteigen, dann einsteigen.',
+  s60_zaehlen: 'Wir fahren fünf Haltestellen. Zählt mit!',
+  n60_halt: 'Der Bus hält. Tipp auf das Schild und zähl!',
+  r60_halt: 'Автобус остановился! Нажми на табличку остановки и считай!',
+  n60_oma: 'Eine Oma steigt ein. Aber alle Plätze sind besetzt. Was sagt Emily?',
+  e60_setzen: 'Möchten Sie sich setzen?',
+  n60_oma_danke: 'Danke, wie nett!',
+  s60_fest: 'Emily, halt dich gut fest! Der Bus fährt gleich los.',
+  n60_griff: 'Wo kann Emily sich festhalten? Tipp darauf!',
+  e60_fest: 'Ich halte mich fest.',
+  s60_knopf: 'Die nächste Haltestelle ist unsere. Emily, drück bitte auf den Stopp-Knopf!',
+  r60_knopf: 'Нажми на красную кнопку «Стоп»!',
+  e60_raus: 'Wir müssen hier aussteigen.',
+  s60_lob: 'Toll gemacht, Kinder! Und Emily hat der Oma geholfen.',
+  n60_ende: 'Super! Emily hat gesagt: Erst aussteigen lassen! Sie hat der Oma ihren Platz gegeben und sich gut festgehalten.'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+/* кусочки трудных фраз Эмили (правила — в начале js/chunks.js) */
+Object.assign(CHUNKS, {
+  e60_aussteigen: ['Erst aussteigen …', 'lassen!'],
+  e60_setzen: ['Möchten Sie …', 'sich setzen?'],
+  e60_raus: ['Wir müssen hier …', 'aussteigen.']
+});
+/* Уровень 60 «Bus fahren»: поход садика на автобусе. Три места: остановка на улице Берлина (снег), салон автобуса, остановка у парка.
+   1. Остановка: «Wir fahren mit dem Bus Nummer fünf.» Абиха мёрзнет: «Brr! Mir ist kalt.» Автобусы подъезжают по очереди с номерами 1, 2, 3, 4, 5 —
+      нажимаем на автобус, Эмили называет номер (счёт 1–5). Пятый — наш: «Unser Bus kommt!»
+   2. Средняя дверь открывается, выходит мужчина. Пауль: «Ich will als Erster rein!» — встаёт в дверях. Шаг 1 «Paul, nicht drängeln!» — Пауль толкается дальше —
+      шаг 2 (T.firm, Пауль отшатывается от громкого голоса) «Erst aussteigen lassen!» — «Na gut.» Мужчина выходит, Хайке: «Richtig, Emily! Erst aussteigen, dann einsteigen.»
+   3. Салон: дети сидят (спинки сидений закрывают ноги), Хайке стоит. «Wir fahren fünf Haltestellen. Zählt mit!» За окном едет город;
+      на остановке в окне табличка — нажимаем, Эмили считает 1–5 (табло под потолком зажигает кружки).
+   4. На второй остановке входит бабушка (рисунок кодом, говорит голос ведущей), мест нет: Эмили встаёт — «Möchten Sie sich setzen?» — «Danke, wie nett!»
+   5. «Emily, halt dich gut fest!» — нажимаем петлю, Эмили берётся (поза reach): «Ich halte mich fest.» Автобус трогается рывком — остальных качает.
+   6. После 4-й остановки: «Drück bitte auf den Stopp-Knopf!» — красная кнопка на поручне, «Wir müssen hier aussteigen.»
+   7. У парка все выходят, Эмили машет водителю: «Danke schön!» — водитель машет, гудит и уезжает. Хайке хвалит. */
+const LEVEL = 60, FRIENDS = ['abiha', 'paul', 'isabel'];
+const STICKER = '<svg viewBox="0 0 100 100"><path d="M8 34 Q8 22 20 22 H80 Q94 22 94 38 V74 Q94 80 88 80 H12 Q8 80 8 74 Z" fill="#ffd23f" stroke="#b88f00" stroke-width="4"/><rect x="14" y="30" width="20" height="20" rx="3" fill="#6f9cc4"/><rect x="38" y="30" width="20" height="20" rx="3" fill="#6f9cc4"/><rect x="62" y="30" width="14" height="44" rx="2" fill="#bcd6ea" stroke="#41607e" stroke-width="2"/><path d="M80 30 H88 Q92 30 92 36 V52 H80 Z" fill="#9cc2e2"/><circle cx="26" cy="82" r="9" fill="#2c2c34"/><circle cx="74" cy="82" r="9" fill="#2c2c34"/><path d="M36 64 C28 58 28 52 32 51 C34 50 36 52 36 54 C36 52 38 50 40 51 C44 52 44 58 36 64 Z" fill="#ff6b8a"/></svg>';
+
+/* ---------- позы героев — всё в одном месте ----------
+   OUTFIT — наряд героя: суффикс ключей картинок ('win' — зимнее из Gemini; 'out' — Абиха в куртке). Обычные позы (idle, talk, wave, walk, jump, sit…) берутся по наряду.
+   POSE — позы этого уровня → готовая картинка из IMG. STUB — заглушка: нужной картинки ещё нет, стоит похожая. */
+const OUTFIT = {emily: 'win', abiha: 'out', isabel: 'win', paul: 'win', sommer: 'win'};
+const POSE = {
+  emily: {
+    offer: 'emily_give_win',      /* есть: протягивает руку — «Möchten Sie sich setzen?» */
+    hold: 'emily_reach_win',      /* есть: рука вверх — держится за петлю */
+    happy: 'emily_laugh_win'      /* есть */
+  },
+  abiha: {
+    cold: 'abiha_cold_out'        /* есть: дрожит, обхватила себя («Brr! Mir ist kalt.») */
+  },
+  paul: {
+    push: 'paul_angry_win',       /*STUB: paul_push_win — Пауль протискивается к двери плечом вперёд; сейчас топает ногой (angry)*/
+    sorry: 'paul_sorry_win',      /* есть: смущён — «Na gut.» */
+    happy: 'paul_laugh_win'       /* есть */
+  },
+  isabel: {
+    happy: 'isabel_laugh_win'     /* есть */
+  }
+};
+for (const [h, ps] of Object.entries(POSE)) for (const [p, k] of Object.entries(ps)) IMG[h + '_' + p + (OUTFIT[h] ? '_' + OUTFIT[h] : '')] = IMG[k];
+/* взрослые-прохожие (новых персонажей нет): рисунки кодом, в IMG как картинки — тогда они ходят и садятся, как герои */
+const svgImg = (s, w, h) => ['data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')), w, h];
+const OMA_HEAD = (x, y) => `<g transform="translate(${x} ${y})"><circle r="13" fill="#f3cfae" stroke="#d9a67e" stroke-width="2"/><path d="M-14 2 Q-16 -16 0 -16 Q16 -16 14 2 Q11 -9 0 -9 Q-11 -9 -14 2 Z" fill="#dcdce2" stroke="#b9b9c4" stroke-width="1.5"/><circle cx="0" cy="-17" r="6" fill="#dcdce2" stroke="#b9b9c4" stroke-width="1.5"/><circle cx="-5" cy="1" r="4.2" fill="#fff" fill-opacity=".4" stroke="#5a4a6a" stroke-width="1.6"/><circle cx="5" cy="1" r="4.2" fill="#fff" fill-opacity=".4" stroke="#5a4a6a" stroke-width="1.6"/><path d="M-0.8 1 h1.6" stroke="#5a4a6a" stroke-width="1.6"/><circle cx="-5" cy="1" r="1.5" fill="#3a2a1a"/><circle cx="5" cy="1" r="1.5" fill="#3a2a1a"/><path d="M-5 7 Q0 11 5 7" fill="none" stroke="#b5523a" stroke-width="1.6" stroke-linecap="round"/><circle cx="-10" cy="6" r="2.5" fill="#ffb0a0" opacity=".6"/><circle cx="10" cy="6" r="2.5" fill="#ffb0a0" opacity=".6"/></g>`;
+const OMA = `<svg viewBox="0 0 64 130"><path d="M50 70 L55 127" stroke="#7a4a22" stroke-width="3.5" stroke-linecap="round"/><path d="M21 104 h7 v20 h-7Z M34 104 h7 v20 h-7Z" fill="#cfa98a"/><path d="M18 122 h12 v6 h-12Z M33 122 h12 v6 h-12Z" fill="#4a3a32"/>` +
+  '<path d="M15 46 Q31 38 47 46 L51 108 H11 Z" fill="#8a5fb0" stroke="#5f3f80" stroke-width="2.5" stroke-linejoin="round"/><path d="M31 47 V106" stroke="#5f3f80" stroke-width="1.5"/><g fill="#e8c24a"><circle cx="34" cy="60" r="1.8"/><circle cx="34" cy="74" r="1.8"/><circle cx="34" cy="88" r="1.8"/></g>' +
+  '<path d="M16 50 L9 84" stroke="#8a5fb0" stroke-width="9" stroke-linecap="round"/><circle cx="9" cy="86" r="4" fill="#f3cfae"/><path d="M2 86 H18 L16 102 H4 Z" fill="#c9503a" stroke="#8a3020" stroke-width="2" stroke-linejoin="round"/><path d="M6 86 Q10 78 14 86" fill="none" stroke="#8a3020" stroke-width="2"/>' +
+  `<path d="M46 50 L52 70" stroke="#8a5fb0" stroke-width="9" stroke-linecap="round"/><circle cx="52" cy="71" r="4" fill="#f3cfae"/><path d="M21 44 Q31 51 41 44 L41 50 Q31 57 21 50 Z" fill="#e8c24a"/>${OMA_HEAD(31, 28)}</svg>`;
+const OMA_SIT = `<svg viewBox="0 0 90 104"><path d="M80 52 L86 102" stroke="#7a4a22" stroke-width="3.5" stroke-linecap="round"/><path d="M80 52 Q78 46 72 48" fill="none" stroke="#7a4a22" stroke-width="3.5" stroke-linecap="round"/>` +
+  '<path d="M60 76 L62 98 h8 l-1 -22 Z" fill="#cfa98a"/><path d="M58 96 h15 v6 h-15Z" fill="#4a3a32"/><path d="M20 62 H64 Q72 66 68 80 H22 Z" fill="#8a5fb0" stroke="#5f3f80" stroke-width="2.5" stroke-linejoin="round"/>' +
+  '<path d="M16 38 Q30 30 44 38 L46 78 H14 Z" fill="#8a5fb0" stroke="#5f3f80" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 44 L52 62" stroke="#8a5fb0" stroke-width="9" stroke-linecap="round"/>' +
+  `<path d="M44 56 H62 L60 70 H46 Z" fill="#c9503a" stroke="#8a3020" stroke-width="2" stroke-linejoin="round"/><path d="M48 56 Q53 48 58 56" fill="none" stroke="#8a3020" stroke-width="2"/><circle cx="54" cy="63" r="4" fill="#f3cfae"/><path d="M20 36 Q30 42 40 36 L40 41 Q30 47 20 41 Z" fill="#e8c24a"/>${OMA_HEAD(30, 20)}</svg>`;
+const MANN = () => personSVG({skin: '#e9b48a', hair: '#5a3a22', style: 'short', shirt: '#3f6a8f', pants: '#2f3442', shoes: '#222'});
+Object.assign(IMG, {oma_idle: svgImg(OMA, 64, 130), oma_sit: svgImg(OMA_SIT, 90, 104)});
+
+/* ---------- автобус (сбоку, едет вправо): n — номер на табло, open — средняя дверь открыта, wave — водитель машет ---------- */
+const BUS = (n, o = {}) => {
+  const win = (x, w) => `<rect x="${x}" y="28" width="${w}" height="38" rx="5" fill="#6f9cc4" stroke="#41607e" stroke-width="2.5"/><path d="M${x + 7} 60 L${x + w*0.5} 33" stroke="#fff" stroke-width="5" opacity=".3" stroke-linecap="round"/>`;
+  const door = (x, open) => open
+    ? `<rect x="${x}" y="26" width="32" height="82" rx="3" fill="#35404f"/><rect x="${x + 3}" y="92" width="26" height="8" rx="2" fill="#56606e"/><rect x="${x - 1}" y="26" width="6" height="82" rx="2" fill="#bcd6ea" stroke="#41607e" stroke-width="1.5"/><rect x="${x + 27}" y="26" width="6" height="82" rx="2" fill="#bcd6ea" stroke="#41607e" stroke-width="1.5"/>`
+    : `<rect x="${x}" y="26" width="32" height="82" rx="3" fill="#bcd6ea" stroke="#41607e" stroke-width="2.5"/><path d="M${x + 16} 26 V108" stroke="#41607e" stroke-width="2.5"/><rect x="${x + 4}" y="31" width="8" height="40" rx="2" fill="#93b7d6"/><rect x="${x + 20}" y="31" width="8" height="40" rx="2" fill="#93b7d6"/>`;
+  const wheel = x => `<path d="M${x - 21} 114 A21 21 0 0 1 ${x + 21} 114 Z" fill="#c99a00"/><circle cx="${x}" cy="112" r="15" fill="#2c2c34"/><circle cx="${x}" cy="112" r="6" fill="#b9c0c8"/>`;
+  return `<svg viewBox="0 0 300 130"><rect x="20" y="1" width="140" height="10" rx="4" fill="#e3b400" stroke="#b88f00" stroke-width="2.5"/>` +
+    '<path d="M4 24 Q4 8 22 8 H272 Q294 8 295 32 L296 104 Q296 114 284 114 H16 Q4 114 4 102 Z" fill="#ffd23f" stroke="#b88f00" stroke-width="4" stroke-linejoin="round"/><path d="M6 82 H294" stroke="#f0b400" stroke-width="5"/>' +
+    `${win(12, 52)}${win(70, 52)}${win(166, 46)}${door(128, o.open)}${door(218, false)}` +
+    '<path d="M256 30 H284 Q292 30 293 40 L294 78 H256 Z" fill="#9cc2e2" stroke="#41607e" stroke-width="2.5"/>' +
+    '<path d="M262 78 Q264 60 276 58 Q290 60 290 78 Z" fill="#3f6fb0"/><circle cx="276" cy="48" r="8" fill="#f3cfae"/><path d="M267 46 Q268 37 276 37 Q285 37 285 46 Z" fill="#2a3a6a"/><rect x="266" y="44" width="22" height="3" rx="1.5" fill="#1a2650"/><circle cx="279" cy="49" r="1.3" fill="#3a2a1a"/><path d="M276 53 Q279 55 282 53" fill="none" stroke="#b5523a" stroke-width="1.3" stroke-linecap="round"/>' +
+    (o.wave ? '<path d="M268 66 L261 42" stroke="#3f6fb0" stroke-width="7" stroke-linecap="round"/><circle cx="260" cy="39" r="5" fill="#f3cfae"/>' : '') +
+    `<rect x="250" y="10" width="42" height="18" rx="4" fill="#1e1e24"/><text x="271" y="25" text-anchor="middle" font-family="Trebuchet MS,system-ui,sans-serif" font-weight="800" font-size="17" fill="#ffb020">${n}</text>` +
+    `<circle cx="290" cy="96" r="5" fill="#fff6c0" stroke="#c9a000" stroke-width="2"/>${wheel(56)}${wheel(198)}</svg>`;
+};
+/* знак остановки (жёлтый круг, зелёный значок автобуса) и табличка с номером линии */
+const BUSICON = '<rect x="-10" y="-8" width="20" height="13" rx="3" fill="#fff"/><rect x="-8" y="-6" width="7" height="5" fill="#2f8a4e"/><rect x="1" y="-6" width="7" height="5" fill="#2f8a4e"/><circle cx="-6" cy="6" r="2.2" fill="#fff"/><circle cx="6" cy="6" r="2.2" fill="#fff"/>';
+const POLE = '<svg viewBox="0 0 50 220"><rect x="22" y="40" width="6" height="178" rx="3" fill="#8a95a2"/><circle cx="25" cy="26" r="22" fill="#ffd23f" stroke="#2f8a4e" stroke-width="4"/><circle cx="25" cy="26" r="15" fill="#2f8a4e"/>' +
+  `<g transform="translate(25 25)">${BUSICON}</g><rect x="8" y="54" width="34" height="26" rx="4" fill="#fff" stroke="#2f8a4e" stroke-width="3"/><text x="25" y="74" text-anchor="middle" font-family="Trebuchet MS,system-ui,sans-serif" font-weight="800" font-size="20" fill="#2f8a4e">5</text>` +
+  '<rect x="12" y="90" width="26" height="32" rx="3" fill="#fff" stroke="#8a95a2" stroke-width="2"/><path d="M16 98 H34 M16 104 H30 M16 110 H34 M16 116 H28" stroke="#c9d0d8" stroke-width="2"/></svg>';
+const SIGN = `<svg viewBox="0 0 50 70"><rect x="22" y="40" width="6" height="30" fill="#8a95a2"/><circle cx="25" cy="25" r="22" fill="#ffd23f" stroke="#2f8a4e" stroke-width="4"/><circle cx="25" cy="25" r="15" fill="#2f8a4e"/><g transform="translate(25 24)">${BUSICON}</g></svg>`;
+const SHELTER = '<svg viewBox="0 0 160 220"><rect x="8" y="14" width="6" height="204" fill="#6f7d8c"/><rect x="146" y="14" width="6" height="204" fill="#6f7d8c"/><rect x="14" y="20" width="132" height="150" fill="#cfe6f5" opacity=".5" stroke="#9fb8cc" stroke-width="2"/>' +
+  '<rect x="98" y="30" width="42" height="80" rx="3" fill="#fff" stroke="#9fb8cc" stroke-width="2"/><rect x="102" y="34" width="34" height="72" fill="#bfe3ff"/><circle cx="126" cy="48" r="7" fill="#ffd34d"/><path d="M102 106 L114 80 L124 94 L130 86 L136 106 Z" fill="#5fae4a"/>' +
+  '<rect x="20" y="146" width="70" height="8" rx="3" fill="#b9793a"/><rect x="26" y="154" width="5" height="22" fill="#6f7d8c"/><rect x="80" y="154" width="5" height="22" fill="#6f7d8c"/>' +
+  '<rect x="2" y="6" width="156" height="12" rx="4" fill="#5a6a7a"/><path d="M2 8 Q20 -1 40 5 Q70 -3 100 5 Q130 -2 158 8 L158 10 H2 Z" fill="#fff"/></svg>';
+/* салон: спинка сиденья (сбоку), перегородка, петля, кнопка «стоп», табло остановок */
+const BACK = '<svg viewBox="0 0 30 110"><rect x="4" y="10" width="22" height="98" rx="9" fill="#3f6fb0" stroke="#284a80" stroke-width="3"/><g fill="#ffd23f" opacity=".7"><circle cx="11" cy="30" r="2"/><circle cx="19" cy="44" r="2"/><circle cx="11" cy="58" r="2"/><circle cx="19" cy="72" r="2"/><circle cx="11" cy="86" r="2"/></g><rect x="2" y="2" width="26" height="12" rx="6" fill="#c9d0d8" stroke="#8a95a2" stroke-width="2.5"/></svg>';
+const PANEL = '<svg viewBox="0 0 30 110"><rect x="3" y="4" width="24" height="104" rx="5" fill="#c9dbe9" stroke="#8a9bb0" stroke-width="3"/><rect x="8" y="10" width="14" height="92" rx="3" fill="#e2eef7"/></svg>';
+const STRAP = '<svg viewBox="0 0 30 180"><path d="M15 0 V140" stroke="#8a95a2" stroke-width="5"/><path d="M15 138 L4 172 Q15 180 26 172 Z" fill="none" stroke="#e8b400" stroke-width="7" stroke-linejoin="round"/></svg>';
+const BUTTON = on => `<svg viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="12" fill="#f2f4f7" stroke="#8a95a2" stroke-width="3"/><circle cx="30" cy="30" r="17" fill="${on ? '#ff5a4a' : '#d93a30'}" stroke="#9a2018" stroke-width="3"/>${on ? '<circle cx="30" cy="30" r="22" fill="none" stroke="#ffd34d" stroke-width="3"/>' : ''}<path d="M22 32 V24 a2.5 2.5 0 0 1 5 0 V21 a2.5 2.5 0 0 1 5 0 V23 a2.5 2.5 0 0 1 5 0 V34 Q37 41 30 41 Q24 41 22 35 Z" fill="#fff"/></svg>`;
+const DISPLAY = k => `<svg viewBox="0 0 200 40"><rect x="2" y="2" width="196" height="36" rx="10" fill="#1e1e24" stroke="#5a6070" stroke-width="3"/><g transform="translate(22 20)">${BUSICON.replace(/#fff/g, '#ffb020').replace(/#2f8a4e/g, '#1e1e24')}</g>` +
+  [1, 2, 3, 4, 5].map(i => `<circle cx="${30 + i*30}" cy="20" r="11" fill="${i <= k ? '#ffb020' : '#3a3e4a'}"/><text x="${30 + i*30}" y="25.5" text-anchor="middle" font-family="Trebuchet MS,system-ui,sans-serif" font-weight="800" font-size="15" fill="${i <= k ? '#1e1e24' : '#6a7080'}">${i}</text>`).join('') + '</svg>';
+
+(() => { const css = document.createElement('style'); css.textContent = `
+  .wobble{animation:wobble .3s ease-in-out infinite}
+  .ride{animation:ride .45s ease-in-out infinite}
+  @keyframes ride{0%,100%{translate:0 0}50%{translate:0 -1.2%}}
+  #snow{position:absolute;inset:0;z-index:58;pointer-events:none;overflow:hidden}
+  #snow i{position:absolute;top:-4%;border-radius:50%;background:#fff;opacity:.9;animation:snowfall linear infinite}
+  @keyframes snowfall{0%{transform:translate(0,0)}50%{transform:translate(2.5vw,55vh)}100%{transform:translate(-1vw,112vh)}}`; document.head.appendChild(css); })();
+
+/* ---------- раскладка (в ростах hE) ---------- */
+const BUSW = 3.0;                                   /* длина автобуса */
+const ROAD = () => L.floorY - 0.2*L.hE;             /* колёса автобуса: дорога за тротуаром */
+const DX = () => L.W/2 - 0.06*L.hE;                 /* середина средней двери, когда автобус стоит по центру */
+const HX0 = () => 0.5*L.hE;                         /* Хайке у остановки */
+/* салон: торс сидящего на месте i (0–3), перегородка за последним местом, место у петли, Хайке у двери справа */
+const SB = () => Math.max(0.42, (L.W/L.hE - 3.49)/2 + 0.31);   /* на широком экране вся группа — по центру */
+const SX = i => (SB() + i*0.47)*L.hE;
+const EX = () => SX(3) + 0.62*L.hE;
+const HKX = () => Math.min(L.W - 0.3*L.hE, EX() + 0.95*L.hE);
+const SIGNX = () => SX(2);
+const HC = {emily: 0.25, abiha: 0.30, paul: 0.31, isabel: 0.32};   /* где голова на картинке «сидит» (доля ширины) */
+let busOff = 0, cityOff = 0;
+
+/* ---------- фон ---------- */
+function drawScene(g, W, H, L){
+  reseat();
+  if (T.place === 'bus') return drawInside(g, W, H, L);
+  drawStreet(g, W, H, L, T.place === 'park');
+}
+const hash = i => { const x = Math.sin(i*127.1 + 311.7)*43758.5453; return x - Math.floor(x); };
+const HOUSE = ['#ecc9a8', '#cfdcec', '#ecdfae', '#e2c3c3', '#d5e2cd', '#e9d2e6'];
+function fir(g, x, y, h){
+  g.fillStyle = '#8a5a1e'; g.fillRect(x - h*0.04, y - h*0.12, h*0.08, h*0.12);
+  for (let k = 0; k < 3; k++){ const by = y - h*(0.1 + k*0.26), w = h*(0.3 - k*0.065), th = h*0.42;
+    g.fillStyle = k % 2 ? '#3f9160' : '#2f7d52'; g.beginPath(); g.moveTo(x - w, by); g.lineTo(x, by - th); g.lineTo(x + w, by); g.closePath(); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x - w*0.5, by - th*0.5); g.lineTo(x, by - th); g.lineTo(x + w*0.5, by - th*0.5);
+    g.quadraticCurveTo(x + w*0.25, by - th*0.38, x, by - th*0.5); g.quadraticCurveTo(x - w*0.25, by - th*0.38, x - w*0.5, by - th*0.5); g.fill(); }
+}
+function drawStreet(g, W, H, L, park){
+  const fy = L.floorY, hE = L.hE, hz = fy - 0.46*hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, hz); gr.addColorStop(0, '#a9c7e0'); gr.addColorStop(1, '#e8f1f8'); g.fillStyle = gr; g.fillRect(0, 0, W, hz);
+  g.fillStyle = 'rgba(255,255,255,.85)'; for (const [cx, cy, r] of [[0.2, 0.1, 0.08], [0.55, 0.16, 0.06], [0.85, 0.08, 0.07]]){ g.beginPath(); g.ellipse(W*cx, H*cy, hE*r*2, hE*r, 0, 0, 7); g.fill(); }
+  if (!park){
+    /* дома Берлина: окна, карнизы, снег на крышах */
+    for (let i = 0, x = -hE*0.1; x < W; i++){ const w = hE*(0.62 + hash(i)*0.3), h = hE*(0.85 + hash(i + 7)*0.4), top = hz - h;
+      g.fillStyle = HOUSE[i % HOUSE.length]; g.fillRect(x, top, w, h);
+      g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x, top, w, hE*0.05);
+      g.fillStyle = '#fff'; g.beginPath(); g.roundRect(x - hE*0.02, top - hE*0.05, w + hE*0.04, hE*0.08, hE*0.04); g.fill();
+      for (let wy = top + hE*0.16; wy < hz - hE*0.25; wy += hE*0.24) for (let k = 0; k < 3; k++){ const wx = x + w*(0.12 + k*0.3);
+        g.fillStyle = (i + k + Math.round(wy)) % 4 ? '#7fa3c4' : '#ffe9a0'; g.fillRect(wx, wy, w*0.17, hE*0.13); g.fillStyle = '#fff'; g.fillRect(wx - hE*0.01, wy + hE*0.13, w*0.17 + hE*0.02, hE*0.022); }
+      g.fillStyle = 'rgba(80,60,40,.25)'; g.fillRect(x + w - 2, top, 2, h);
+      x += w; }
+  } else {
+    /* парк: заснеженные ели, забор, ворота */
+    g.fillStyle = '#eef4fa'; g.fillRect(0, hz - hE*0.2, W, hE*0.2);
+    for (let i = 0, x = hE*0.2; x < W + hE*0.3; i++, x += hE*(0.55 + hash(i)*0.35)) fir(g, x, hz - hE*0.05, hE*(0.5 + hash(i + 3)*0.3));
+    g.fillStyle = '#fff'; for (let i = 0; i < 8; i++){ g.beginPath(); g.ellipse(W*hash(i + 40), hz - hE*0.06, hE*(0.12 + hash(i)*0.1), hE*0.06, 0, Math.PI, 0); g.fill(); }
+    g.strokeStyle = '#8a5a2e'; g.lineWidth = hE*0.025; g.beginPath(); g.moveTo(0, hz - hE*0.22); g.lineTo(W, hz - hE*0.22); g.moveTo(0, hz - hE*0.1); g.lineTo(W, hz - hE*0.1); g.stroke();
+    for (let x = hE*0.1; x < W; x += hE*0.22){ g.fillStyle = '#a06a32'; g.fillRect(x, hz - hE*0.32, hE*0.04, hE*0.32); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + hE*0.02, hz - hE*0.32, hE*0.03, 0, 7); g.fill(); }
+    const gx = L.W/2 + 0.25*hE; g.fillStyle = '#5f8a4a'; g.fillRect(gx - hE*0.42, hz - hE*0.9, hE*0.08, hE*0.9); g.fillRect(gx + hE*0.34, hz - hE*0.9, hE*0.08, hE*0.9);
+    g.strokeStyle = '#5f8a4a'; g.lineWidth = hE*0.07; g.beginPath(); g.arc(gx, hz - hE*0.86, hE*0.38, Math.PI, 0); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.ellipse(gx, hz - hE*1.24, hE*0.2, hE*0.04, 0, 0, 7); g.fill();
+    g.fillStyle = '#e8a050'; g.beginPath(); g.arc(gx, hz - hE*0.86, hE*0.12, 0, 7); g.fill(); g.fillStyle = '#5a3a1e'; for (const dx of [-0.04, 0.04]){ g.beginPath(); g.arc(gx + dx*hE, hz - hE*0.88, hE*0.015, 0, 7); g.fill(); }
+    g.fillStyle = '#e8a050'; for (const dx of [-0.09, 0.09]){ g.beginPath(); g.arc(gx + dx*hE, hz - hE*0.96, hE*0.04, 0, 7); g.fill(); }
+  }
+  /* задний тротуар, дорога, бордюр, наш тротуар */
+  g.fillStyle = '#dfe4ea'; g.fillRect(0, hz - hE*0.04, W, hE*0.05);
+  gr = g.createLinearGradient(0, hz, 0, fy - 0.12*hE); gr.addColorStop(0, '#8e949e'); gr.addColorStop(1, '#7b818b'); g.fillStyle = gr; g.fillRect(0, hz, W, fy - 0.12*hE - hz);
+  g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = hE*0.018; g.setLineDash([hE*0.22, hE*0.18]); g.beginPath(); g.moveTo(0, hz + hE*0.1); g.lineTo(W, hz + hE*0.1); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#c9ced6'; g.fillRect(0, fy - 0.13*hE, W, 0.04*hE);
+  gr = g.createLinearGradient(0, fy - 0.09*hE, 0, H); gr.addColorStop(0, '#d8dde3'); gr.addColorStop(1, '#c3c9d1'); g.fillStyle = gr; g.fillRect(0, fy - 0.09*hE, W, H);
+  g.strokeStyle = 'rgba(120,130,145,.25)'; g.lineWidth = 1.5; for (let x = 0; x < W; x += hE*0.28){ g.beginPath(); g.moveTo(x, fy - 0.09*hE); g.lineTo(x - hE*0.1, H); g.stroke(); }
+  g.fillStyle = '#fff'; for (let i = 0; i < 7; i++){ const x = W*hash(i + 20), w = hE*(0.2 + hash(i)*0.2); g.beginPath(); g.ellipse(x, H - hE*0.02, w, hE*0.05, 0, Math.PI, 0); g.fill(); }
+}
+/* салон автобуса: потолок, окна (за ними едет город), поручень, сиденья, пол */
+function drawInside(g, W, H, L){
+  const fy = L.floorY, hE = L.hE, ceil = fy - 1.46*hE, wt = fy - 1.32*hE, wb = fy - 0.74*hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.fillStyle = '#e9edf2'; g.fillRect(0, 0, W, wt);
+  g.fillStyle = '#fffbe6'; for (let x = hE*0.3; x < W; x += hE*1.1) g.fillRect(x, ceil - hE*0.1, hE*0.6, hE*0.04);
+  /* город за окнами */
+  g.save(); g.beginPath(); g.rect(0, wt, W, wb - wt); g.clip();
+  let gr = g.createLinearGradient(0, wt, 0, wb); gr.addColorStop(0, '#a9c7e0'); gr.addColorStop(1, '#eaf2f8'); g.fillStyle = gr; g.fillRect(0, wt, W, wb - wt);
+  const HW = hE*0.62, i0 = Math.floor(cityOff/HW) - 1;
+  for (let i = i0; (i*HW - cityOff) < W + HW; i++){ const x = i*HW - cityOff, r = hash(i), h = hE*(0.28 + r*0.3), top = wb - hE*0.04 - h;
+    if (r > 0.82){ fir(g, x + HW/2, wb - hE*0.03, hE*0.42); continue; }
+    g.fillStyle = HOUSE[Math.abs(i) % HOUSE.length]; g.fillRect(x + 2, top, HW - 4, h);
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(x, top - hE*0.03, HW, hE*0.05, hE*0.02); g.fill();
+    g.fillStyle = 'rgba(90,120,160,.45)'; for (let wy = top + hE*0.07; wy < wb - hE*0.1; wy += hE*0.12) for (const k of [0.18, 0.58]) g.fillRect(x + HW*k, wy, HW*0.22, hE*0.06); }
+  g.fillStyle = '#f4f7fa'; g.fillRect(0, wb - hE*0.04, W, hE*0.04);
+  g.restore();
+  /* стенка, стойки окон, рамы */
+  g.fillStyle = '#efeae0'; g.fillRect(0, wt - hE*0.03, W, hE*0.03); g.fillRect(0, wb, W, fy - wb);
+  g.fillStyle = '#dcd6ca'; g.fillRect(0, wb + hE*0.12, W, fy - wb - hE*0.12);
+  g.fillStyle = '#c9cfd6'; for (let x = hE*0.12; x < W; x += hE*0.94){ g.fillRect(x, wt, hE*0.06, wb - wt); }
+  g.strokeStyle = '#3a3e4a'; g.lineWidth = hE*0.012; g.beginPath(); g.moveTo(0, wt); g.lineTo(W, wt); g.moveTo(0, wb); g.lineTo(W, wb); g.stroke();
+  /* поручень под потолком и петли */
+  g.strokeStyle = '#e8b400'; g.lineWidth = hE*0.03; g.beginPath(); g.moveTo(0, fy - 1.42*hE); g.lineTo(W, fy - 1.42*hE); g.stroke();
+  g.strokeStyle = '#8a95a2'; g.lineWidth = hE*0.014;
+  for (let i = 0; i < 4; i++){ const x = SX(i) + 0.05*hE; g.beginPath(); g.moveTo(x, fy - 1.42*hE); g.lineTo(x, fy - 1.0*hE); g.stroke();
+    g.strokeStyle = '#e8b400'; g.lineWidth = hE*0.02; g.beginPath(); g.moveTo(x, fy - 1.0*hE); g.lineTo(x - hE*0.035, fy - 0.92*hE); g.lineTo(x + hE*0.035, fy - 0.92*hE); g.closePath(); g.stroke(); g.strokeStyle = '#8a95a2'; g.lineWidth = hE*0.014; }
+  /* сиденья (подушки; спинки — предметы поверх детей) */
+  for (let i = 0; i < 4; i++){ const x = SX(i);
+    g.fillStyle = '#8a95a2'; g.fillRect(x - 0.02*hE, fy - 0.18*hE, 0.1*hE, 0.18*hE);
+    g.fillStyle = '#3f6fb0'; g.strokeStyle = '#284a80'; g.lineWidth = hE*0.012; g.beginPath(); g.roundRect(x - 0.18*hE, fy - 0.26*hE, 0.42*hE, 0.09*hE, 0.04*hE); g.fill(); g.stroke(); }
+  /* жёлтая стойка у перегородки и у двери */
+  g.strokeStyle = '#e8b400'; g.lineWidth = hE*0.035;
+  for (const x of [SX(3) + 0.3*hE, HKX() + 0.22*hE]){ g.beginPath(); g.moveTo(x, fy - 1.42*hE); g.lineTo(x, fy); g.stroke(); }
+  /* пол */
+  gr = g.createLinearGradient(0, fy - 0.06*hE, 0, H); gr.addColorStop(0, '#7d8590'); gr.addColorStop(1, '#666d78'); g.fillStyle = gr; g.fillRect(0, fy - 0.06*hE, W, H);
+  g.fillStyle = 'rgba(255,255,255,.12)'; for (let i = 0; i < 60; i++) g.fillRect(hash(i)*W, fy + hash(i + 9)*(H - fy), hE*0.02, hE*0.02);
+  g.fillStyle = '#e8b400'; g.fillRect(HKX() - 0.3*hE, fy - 0.06*hE, W, 0.02*hE);
+}
+
+/* ---------- герои и предметы ---------- */
+let emily, abiha, paul, isabel, heike, oma, mann, bus, pole, shelter, sign, signOld, strap, button, display, backs = [];
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'walk', 'jump', 'surprised', 'stopp', 'sit', 'hips', 'give', 'reach', 'laugh', ...Object.keys(POSE.emily)];
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'walk', 'jump', 'sit', 'laugh', ...Object.keys(POSE.abiha)];
+const PP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'sit', 'laugh', ...Object.keys(POSE.paul)];
+const IP = ['idle', 'blink', 'talk', 'wave', 'walk', 'jump', 'sit', 'laugh', ...Object.keys(POSE.isabel)];
+const HP = ['idle', 'blink', 'talk', 'wave'];
+function reseat(){ if (!L.W) return; for (const h of Object.values(T.heroes)) if (h.slot) h.x = h.slot()/L.W; }
+const put = (h, f) => { h.slot = f; h.x = f()/L.W; h.place(); };
+const go = (h, f, ms) => { h.slot = f; const b = h.base, w = h.imgs.walk && b !== 'walk'; if (w) h.set('walk'); return h.walkTo(f()/L.W, ms).then(() => { if (w) h.set(b); }); };
+const tween = (ms, f) => new Promise(res => { const t0 = performance.now(); const step = () => { const u = Math.min(1, (performance.now() - t0)/ms); f(u); if (u < 1) requestAnimationFrame(step); else res(); }; step(); });
+const hsay = async (h, clip, pose = 'talk') => { h.set(pose); await h.say(clip); h.set('idle'); };
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+const pop = (p, ms = 380) => (p.el || p).animate([{transform: 'scale(.2)'}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,1.6,.5,1)'}).finished.catch(() => {});
+const numAt = (left, top) => Object.assign($('#count').style, {left, top});
+const honk = () => { sfx.tone(392, 392, 260, 'square', .08); setTimeout(() => sfx.tone(330, 330, 320, 'square', .08), 260); };
+const engine = ms => sfx.noise(ms, 160, .22);
+const kids = () => [emily, abiha, paul, isabel];
+function clear(){ stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; backs = []; sign = signOld = null; }
+function snow(on){
+  let box = $('#snow');
+  if (!box){ box = document.createElement('div'); box.id = 'snow';
+    for (let i = 0; i < 30; i++){ const f = document.createElement('i'), w = 4 + (i*7 % 6); Object.assign(f.style, {left: (i*29.7 % 100) + '%', width: w + 'px', height: w + 'px', animationDuration: (6 + (i*13 % 7)) + 's', animationDelay: -(i*1.9 % 12) + 's'}); box.appendChild(f); }
+    stage.appendChild(box); }
+  box.hidden = !on;
+}
+/* автобус: px — середина; busOff — сдвиг от центра экрана (в ростах); всегда за детьми, даже когда его надо нажать */
+function makeBus(n, o){ bus = T.prop(BUS(n, o), {px: () => L.W/2 + busOff*L.hE, py: () => ROAD() + 0.03*L.hE, w: BUSW, ratio: 130/300, z: 30}); bus.el.style.setProperty('z-index', '30', 'important'); bus.el.classList.add('tight'); return bus; }
+async function moveBus(to, ms, ease){ const from = busOff; engine(ms*0.8);
+  await tween(ms, u => { const e = ease === 'in' ? u*u : ease === 'out' ? 1 - (1 - u)*(1 - u) : u*u*(3 - 2*u); busOff = from + (to - from)*e; bus.place(); }); }
+const offL = () => -(L.W/L.hE/2 + BUSW/2 + 0.3), offR = () => L.W/L.hE/2 + BUSW/2 + 0.3;
+
+function setup(){
+  clear(); T.place = ''; busOff = offL(); cityOff = 0; numAt('', ''); snow(true);
+  shelter = T.prop(SHELTER, {px: () => 0.4*L.hE, py: () => L.floorY - 0.04*L.hE, w: 1.0, ratio: 220/160, z: 35}); shelter.el.style.pointerEvents = 'none';
+  pole = T.prop(POLE, {px: () => 0.86*L.hE, py: () => L.floorY + 0.02*L.hE, w: 0.34, ratio: 220/50, z: 36}); pole.el.style.pointerEvents = 'none';
+  makeBus(1); bus.el.hidden = true;
+  heike = T.hero('sommer', {h: 1.05, outfit: OUTFIT.sommer, poses: HP}); put(heike, HX0);
+  isabel = T.hero('isabel', {h: 0.68, outfit: OUTFIT.isabel, poses: IP}); put(isabel, () => DX() - 0.5*L.hE);
+  paul = T.hero('paul', {h: 0.7, outfit: OUTFIT.paul, poses: PP}); put(paul, () => DX() + 0.42*L.hE);
+  emily = T.hero('emily', {h: 0.72, outfit: OUTFIT.emily, poses: EP}); put(emily, () => DX() + 0.82*L.hE);
+  abiha = T.hero('abiha', {h: 0.71, outfit: OUTFIT.abiha, poses: AP}); put(abiha, () => DX() + 1.22*L.hE);
+}
+/* сесть в автобусе: голова над сиденьем i, ноги прячутся за спинкой следующего сиденья; пока сидит — рот не двигается (рот нарисован у стоящих поз) */
+function sit(h, i){ const [, ws] = IMG[h.key('sit')], [, , hi] = IMG[h.key('idle')];
+  h.seat = i; h.set('sit'); h.lift = 0.235; put(h, () => SX(i) + L.hE*h.k*ws/hi*(0.5 - HC[h.name])); h.say = (clip, p = play(clip)) => p; }
+function hold(on){ emily.holding = on; if (on){ emily.set('hold'); emily.say = (clip, p = play(clip)) => p; } else { delete emily.say; emily.set('idle'); } }
+function stand(h, f){ delete h.say; h.seat = null; h.lift = 0; h.set('idle'); put(h, f); }
+function setupBus(){
+  clear(); snow(false); cityOff = 0;
+  for (let i = 0; i < 4; i++) backs.push(T.prop(BACK, {px: () => SX(i) - 0.24*L.hE, py: () => L.floorY - 0.16*L.hE, w: 0.14, ratio: 110/30, z: 55}));
+  backs.push(T.prop(PANEL, {px: () => SX(3) + 0.23*L.hE, py: () => L.floorY - 0.02*L.hE, w: 0.14, ratio: 110/30, z: 55}));
+  backs.forEach(b => b.el.style.pointerEvents = 'none');
+  display = T.prop(DISPLAY(0), {px: () => L.W*0.46, py: () => L.floorY - 1.5*L.hE, w: 1.0, ratio: 0.2, z: 40}); display.el.style.pointerEvents = 'none';
+  button = T.prop(BUTTON(false), {px: () => SX(3) + 0.3*L.hE, py: () => L.floorY - 0.74*L.hE, w: 0.17, ratio: 1, z: 41});
+  strap = T.prop(STRAP, {px: () => EX() + 0.177*L.hE, py: () => L.floorY - 0.52*L.hE, w: 0.15, ratio: 6, z: 41});
+  heike = T.hero('sommer', {h: 1.05, outfit: OUTFIT.sommer, poses: HP}); put(heike, HKX);
+  isabel = T.hero('isabel', {h: 0.68, outfit: OUTFIT.isabel, poses: IP}); sit(isabel, 0);
+  paul = T.hero('paul', {h: 0.7, outfit: OUTFIT.paul, poses: PP}); sit(paul, 1);
+  abiha = T.hero('abiha', {h: 0.71, outfit: OUTFIT.abiha, poses: AP}); sit(abiha, 2);
+  emily = T.hero('emily', {h: 0.72, outfit: OUTFIT.emily, poses: EP}); sit(emily, 3);
+  T.place = 'bus'; numAt('72%', '26%');
+}
+function setupPark(){
+  clear(); snow(true); T.place = 'park'; busOff = 0;
+  makeBus(5, {open: true});
+  heike = T.hero('sommer', {h: 1.05, outfit: OUTFIT.sommer, poses: HP}); put(heike, HX0);
+  isabel = T.hero('isabel', {h: 0.68, outfit: OUTFIT.isabel, poses: IP}); put(isabel, () => DX() - 0.45*L.hE);
+  paul = T.hero('paul', {h: 0.7, outfit: OUTFIT.paul, poses: PP}); put(paul, () => DX());
+  abiha = T.hero('abiha', {h: 0.71, outfit: OUTFIT.abiha, poses: AP}); put(abiha, () => DX() + 0.42*L.hE);
+  emily = T.hero('emily', {h: 0.72, outfit: OUTFIT.emily, poses: EP}); put(emily, () => L.W/2 + 1.05*L.hE);
+  [isabel, paul, abiha, emily].forEach(h => h.el.style.opacity = 0);
+}
+/* поездка до следующей остановки: город за окнами едет влево, табличка новой остановки въезжает справа и встаёт над сиденьем 3 */
+async function drive(ms = 1800){
+  const dist = 1.3*L.W, c0 = cityOff;
+  if (signOld) signOld.el.remove(); signOld = sign;
+  const at = {x: c0 + dist + SIGNX()};                     /* где табличка «в мире» (едет вместе с городом) */
+  sign = T.prop(SIGN, {px: () => at.x - cityOff, py: () => L.floorY - 0.76*L.hE, w: 0.3, ratio: 70/50, z: 39});
+  const old = signOld, riders = Object.values(T.heroes).filter(h => h !== emily || !emily.holding);
+  riders.forEach(h => h.el.classList.add('ride')); engine(ms*0.9);
+  await tween(ms, u => { cityOff = c0 + dist*u*u*(3 - 2*u); drawScene(bgc, L.W, L.H, L); sign.place(); if (old) old.place(); });
+  riders.forEach(h => h.el.classList.remove('ride'));
+  if (old){ old.el.remove(); signOld = null; }
+}
+async function countStop(k){
+  if (k === 1) await play('n60_halt');
+  await T.tap([sign], 'n60_halt', 'r60_halt');
+  display.el.innerHTML = DISPLAY(k); pop(display, 300); sfx.ding();
+  showNum(k); await emily.say('e_' + k); await sleep(200); hideNum();
+}
+/* рывок при старте: кто не держится — качается */
+function jolt(){ for (const h of Object.values(T.heroes)) if (!(h === emily && emily.holding) && h.seat == null)
+  h.el.animate([{rotate: '0deg'}, {rotate: '-6deg'}, {rotate: '3deg'}, {rotate: '0deg'}], {duration: 700, easing: 'ease-out'}); }
+
+async function story(){
+  /* ---------- 1. остановка: ждём, считаем автобусы по номерам ---------- */
+  await play('n60_intro');
+  pole.el.classList.add('glow'); await hsay(heike, 's60_fuenf'); pole.el.classList.remove('glow');
+  abiha.set('cold'); abiha.el.classList.add('wobble'); await play('b47_kalt'); abiha.el.classList.remove('wobble'); abiha.set('idle');
+  numAt('50%', '26%');
+  for (let n = 1; n <= 5; n++){
+    bus.el.innerHTML = BUS(n); busOff = offL(); bus.place(); bus.el.hidden = false;
+    await moveBus(0, 1500, 'out');
+    if (n === 1) await play('n60_bus');
+    await T.tap([bus], 'n60_bus', 'r60_bus');
+    showNum(n); await emily.say('e_' + n); await sleep(250); hideNum();
+    if (n < 5){ honk(); await moveBus(offR(), 1300, 'in'); }
+  }
+  numAt('', '');
+  emily.set('jump'); emily.hop(); await T.repeat('e60_kommt'); emily.set('idle');
+  isabel.set('happy'); isabel.hop(); await play('i39_ja'); isabel.set('idle');
+  await T.bone(emily);
+
+  /* ---------- 2. дверь: сначала выходят, потом входят ---------- */
+  bus.el.innerHTML = BUS(5, {open: true}); sfx.whoosh();
+  IMG.mann_idle = svgImg(MANN(), 60, 130);
+  mann = T.hero('mann', {h: 1.0, poses: ['idle']}); put(mann, DX); mann.lift = 0.17; mann.place(); mann.el.style.zIndex = 33;
+  mann.el.animate([{opacity: 0}, {opacity: 1}], {duration: 400});
+  await play('n60_tuer');
+  paul.set('push'); paul.hop(); await play('p60_erster');
+  await go(paul, () => DX() + 0.1*L.hE, 500); paul.set('push');
+  shake(mann.el); sfx.bonk();
+  emily.set('stopp'); await T.repeat('e60_draengeln'); emily.set('idle');
+  paul.el.classList.add('wobble'); shake(mann.el); sfx.bonk(); await sleep(800); paul.el.classList.remove('wobble');
+  await play('n24_fester');
+  { const stop = T.loudness(v => { paul.el.style.translate = `${(v*L.hE*0.07).toFixed(1)}px 0`; });
+    await T.firm('e60_aussteigen', {step: 2}); stop(); paul.el.style.translate = ''; }
+  sfx.whoosh(); paul.face(true); await go(paul, () => DX() + 0.42*L.hE, 500); paul.face(false);
+  paul.set('sorry'); await play('p50_nagut');
+  /* мужчина выходит и уходит */
+  await T.glide(mann, (DX() - 0.2*L.hE)/L.W, 0, 500, 'ease-out'); mann.el.style.zIndex = 51; mann.slot = null;
+  await go(mann, () => -0.6*L.hE, 1400); mann.el.hidden = true;
+  paul.set('idle');
+  await hsay(heike, 's60_richtig'); T.hearts(emily);
+  await T.bone(emily);
+  /* садимся в автобус */
+  for (const h of [isabel, paul, abiha, emily]){ await go(h, DX, 450); h.el.animate([{opacity: 1}, {opacity: 0}], {duration: 250, fill: 'forwards'}); }
+  await go(heike, DX, 700);
+  await T.go('bus', setupBus);
+
+  /* ---------- 3. салон: считаем остановки ---------- */
+  await hsay(heike, 's60_zaehlen');
+  await drive(); await countStop(1);
+  await drive(); await countStop(2);
+  /* ---------- 4. бабушка: уступаем место ---------- */
+  oma = T.hero('oma', {h: 1.0, poses: ['idle', 'sit']}); put(oma, () => L.W + 0.4*L.hE); oma.el.style.zIndex = 52;
+  await go(oma, () => EX() + 0.2*L.hE, 1300);
+  await play('n60_oma');
+  stand(emily, () => SX(3) + 0.42*L.hE); emily.el.style.zIndex = 57; emily.hop(); emily.set('offer');
+  await T.repeat('e60_setzen');
+  await play('n60_oma_danke'); T.hearts(oma);
+  emily.set('idle'); await Promise.all([go(oma, () => SX(3) + 0.115*L.hE, 900), (async () => { await sleep(200); await go(emily, EX, 900); })()]);
+  oma.set('sit'); oma.lift = 0.02; oma.seat = 3; oma.place(); oma.el.style.zIndex = 50;
+  await praise(); await T.bone(emily);
+  /* ---------- 5. держимся за петлю ---------- */
+  await hsay(heike, 's60_fest');
+  await play('n60_griff');
+  await T.tap([strap], 'n60_griff', 'r_tipp_licht');
+  hold(true); sfx.pop();
+  await T.repeat('e60_fest');
+  jolt(); await drive(); await countStop(3);
+  await T.bone(strap);
+  /* ---------- 6. кнопка «стоп» ---------- */
+  await drive(); await countStop(4);
+  await hsay(heike, 's60_knopf');
+  hold(false);
+  await T.tap([button], 's60_knopf', 'r60_knopf');
+  button.el.innerHTML = BUTTON(true); sfx.tone(1200, 1200, 160, 'sine', .2); setTimeout(() => sfx.tone(900, 900, 220, 'sine', .2), 180);
+  await T.repeat('e60_raus');
+  hold(true);
+  await drive(); await countStop(5);
+  await T.bone(emily);
+
+  /* ---------- 7. у парка: спасибо водителю ---------- */
+  await T.go('park', setupPark);
+  for (const h of [isabel, paul, abiha, emily]){ h.el.animate([{opacity: 0}, {opacity: 1}], {duration: 300, fill: 'forwards'}); h.el.style.opacity = 1; h.hop(); await sleep(250); }
+  emily.set('wave'); await T.repeat('e_danke_schoen');
+  bus.el.innerHTML = BUS(5, {wave: true}); honk(); await sleep(900);
+  emily.set('idle'); bus.el.innerHTML = BUS(5); sfx.whoosh(); await sleep(300);
+  await moveBus(offR(), 1600, 'in'); bus.el.hidden = true;
+  await hsay(heike, 's60_lob');
+  sfx.fanfare(); [emily, abiha, paul, isabel].forEach(h => { h.set('jump'); h.hop(); }); heike.set('wave');
+  await play('n60_ende');
+  [emily, abiha, paul, isabel, heike].forEach(h => h.set('idle'));
+}
+T.start(IMG.emily_jump_win[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

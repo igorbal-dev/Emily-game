@@ -14,7 +14,7 @@ for f in sorted(glob.glob('l*.html'), key=lambda f: (f.endswith('src.html'), f))
     m = re.search(r'const SIZE = (\{.*?\});', s); lv_size.update(json.loads(m.group(1)) if m else {})
     m = re.search(r'const SND = (\{.*?\});', s); snd.update(json.loads(m.group(1)) if m else {})
 snd.update(json.load(open('art/voice_new.json')))
-race = json.load(open('art/race_img.json')); race.update(json.load(open('art/talk_img.json')))
+race = json.load(open('art/race_img.json')); talk = json.load(open('art/talk_img.json')); race.update(talk)
 def expand(words):
     out = []
     for w in words:
@@ -28,8 +28,10 @@ for src_f in sorted(glob.glob('m*.src.html')) + sorted(glob.glob('l*.src.html'))
     src = open(src_f).read()
     ik = expand(re.search(r'/\*IMG:(.*?)\*/', src, re.S).group(1).split())
     img = {}
+    lvl = src_f.startswith('l')   # уровни: сначала картинки уровней 0–12 (mark_laugh дома, а не на беговеле из гонок)
     for k in ik:
-        if k in race: img[k] = race[k]
+        if lvl and k.startswith('mark_') and k in lv_img and k in lv_size and k not in talk: img[k] = [lv_img[k], *lv_size[k]]
+        elif k in race: img[k] = race[k]
         elif k in lv_img and k in lv_size: img[k] = [lv_img[k], *lv_size[k]]
         else: raise SystemExit(f'{src_f}: нет картинки {k}')
     used = {k for k in re.findall(r"""play\(\s*['"]([a-z]\w*)['"]""", src) if not k.endswith('_')}

@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised,crouch,laugh,walk}_out emily_crouch abiha_{idle,blink,mouth1,mouth2,wave,peace,walk,jump,laugh}_out isabel_{idle,blink,talk,wave,jump,cry} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised,crouch,laugh,walk,cry}_out emily_crouch abiha_{idle,blink,mouth1,mouth2,wave,peace,walk,jump,laugh}_out isabel_{idle,blink,talk,wave,jump,cry} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
 const SND = __SND__;  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n19_stopp_tipp r19_stopp n19_opt_heike n19_opt_weinen n19_weinen k_laugh i_hihi p_hihi*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
 const SAY = {
@@ -88,7 +88,7 @@ const FLOWER = (stem, n) => `<svg viewBox="0 0 160 100"><g transform="translate(
   `<circle cy="-40" r="16" fill="#ffd34d"/></g></svg>`;
 
 let emily, abiha, isabel, paul, heike, sun, flower, chalks = {}, igreen;
-const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'jump', 'surprised', 'crouch', 'laugh', 'walk'];
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'jump', 'surprised', 'crouch', 'laugh', 'walk', 'cry'];
 const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'walk', 'jump', 'laugh'];
 const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
 const gy = () => L.floorY + L.hE*0.06;             /* «асфальт» перед героями */
@@ -96,7 +96,7 @@ function setup(){
   stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; chalks = {};
   sun = T.prop(SUN(0), {x: 0.42, py: gy, w: 0.9, ratio: 0.5, z: 30}); sun.el.hidden = true;
   flower = T.prop(FLOWER(false, 0), {x: 0.7, py: gy, w: 0.7, ratio: 100/160, z: 30}); flower.el.hidden = true;
-  ['gelb', 'blau', 'gruen', 'rosa', 'rot'].forEach((c, i) => { chalks[c] = T.prop(CHALK(CH[c]), {x: 0.08 + i*0.045, py: () => L.floorY + L.hE*0.08, w: 0.08, ratio: 80/30, z: 60}); chalks[c].el.style.transform = 'rotate(70deg)'; });
+  ['gelb', 'blau', 'gruen', 'rosa', 'rot'].forEach((c, i) => { chalks[c] = T.prop(CHALK(CH[c]), {px: () => L.W*0.06 + L.hE*(0.06 + i*0.23), py: () => L.floorY + L.hE*0.08, w: 0.08, ratio: 80/30, z: 60}); chalks[c].el.style.transform = 'rotate(70deg)'; chalks[c].el.classList.add('tight'); });   /* мелки не внахлёст: нажатие не попадает в соседний */
   igreen = T.prop(CHALK(CH.gruen), {x: 0.9, py: () => L.floorY + L.hE*0.08, w: 0.08, ratio: 80/30, z: 60}); igreen.el.style.transform = 'rotate(70deg)';
   heike = T.hero('sommer', {x: -0.25, h: 1.45, poses: ['idle', 'blink', 'talk', 'wave']});
   isabel = T.hero('isabel', {x: 0.88, h: 0.95, poses: KP});
@@ -148,12 +148,12 @@ async function story(){
   const cards = () => [
     {parts: [{img: 'emily_wave_out', x: 36, h: 70}, {img: 'paul_jump', x: 66, h: 66, rot: 14}, {fx: 'zap', x: 44, y: 34}], clip: 'n26_opt_schubsen', ok: false, bg: '#eef2f6', ground: '#b9b9c2'},
     {parts: [{img: 'emily_wave_out', x: 30, h: 66}, {img: 'sommer_wave', x: 70, h: 86}], clip: 'n19_opt_heike', bg: '#eef2f6', ground: '#b9b9c2'},
-    {parts: [{img: 'emily_crouch_out', x: 40, h: 52}, {fx: 'tears', x: 40, y: 44}, {img: 'paul_jump', x: 72, h: 66}], clip: 'n19_opt_weinen', ok: false, bg: '#eef2f6', ground: '#b9b9c2'}];
+    {parts: [{img: 'emily_cry_out', x: 40, h: 68}, {img: 'paul_jump', x: 72, h: 66}], clip: 'n19_opt_weinen', ok: false, bg: '#eef2f6', ground: '#b9b9c2'}];
   while (true){
     const i = await T.choose(cards(), 'n19_was', 'r19_was');
     if (i === 1) break;
     if (i === 0){ await play('n26_schubsen_nein'); continue; }
-    emily.set('crouch'); T.tears(emily, true); paul.hop(); sfx.bonk(); await play('n19_weinen'); T.tears(emily, false); emily.set('idle');
+    emily.set('cry'); paul.hop(); sfx.bonk(); await play('n19_weinen'); emily.set('idle');
   }
   emily.set('wave'); await T.repeat('e26_heike'); emily.set('idle');
   heike.set('talk'); await heike.walkTo(0.14, 1300);

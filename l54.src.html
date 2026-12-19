@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,cry} abiha_{idle,blink,mouth1,mouth2,wave,cross,peace,walk,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,cry} abiha_{idle,blink,mouth1,mouth2,wave,cross,peace,walk,jump,laugh,think,offended,cry} isabel_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
 const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n35_falsch e20_wuetend b39_ja*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, s — Хайке) */
 const SAY = {
@@ -170,7 +170,7 @@ const P = {left: () => -(BW()/2 + 0.35), right: () => BW()/2 + 0.35, tugL: () =>
   near: () => BW()/2 + 0.18, hand: () => BW()/2 + 0.26, out: () => -(L.W/L.hE/2 + 0.6)};
 let emily, abiha, isabel, heike, board, gold, halfL, halfR, mended, balloon, wut, hands, pens = [], flowers = [];
 const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'cry'];   /* emily_laugh и emily_walk — в куртке, в группе не подходят */
-const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'cross', 'peace', 'walk', 'jump', 'laugh', 'think'];
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'cross', 'peace', 'walk', 'jump', 'laugh', 'think', 'offended'];
 const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
 /* широкие позы (руки в стороны, прыжок) движок вписывает в рамку позы «стоит» и герой сжимается — здесь каждая поза рисуется в своём размере */
 function fitPoses(h){ const [, w0, h0] = IMG[h.key('idle')];
@@ -241,14 +241,14 @@ async function story(){
   S.scribble = true; draw(); shake(board.el); emily.set('surprised');
   await Promise.all([fly(halfL, () => FX() - L.hE*0.32, up(-0.05), 500), fly(halfR, () => FX() + L.hE*0.3, up(-0.07), 500)]);
   await play('n54_kaputt');
-  abiha.set('cross'); await abiha.say('b54_freundin');
+  abiha.set('offended'); await play('b54_freundin');   /* обиделась, отвернулась (Gemini) */
   await go(abiha, P.sulk, 800); abiha.face(false);
   emily.set('cry'); await sleep(600);
 
   /* 3. чувства — словами; злость выдыхаем */
   const cb = {bg: '#fff6e2', ground: '#8fd0c0'};
   await T.choose([
-    {parts: [{img: 'emily_surprised', x: 28, h: 66}, {svg: MAD_BUBBLE, x: 51, y: 6, w: 30, hh: 32}, {img: 'abiha_cross', x: 76, h: 66}, {fx: 'tears', x: 76, y: 36}], clip: 'n54_opt_bloed', ok: false, ...cb},
+    {parts: [{img: 'emily_surprised', x: 28, h: 66}, {svg: MAD_BUBBLE, x: 51, y: 6, w: 30, hh: 32}, {img: 'abiha_cry', x: 76, h: 66}], clip: 'n54_opt_bloed', ok: false, ...cb},
     {parts: [{img: 'emily_cry', x: 28, h: 66}, {svg: SAD_BUBBLE, x: 52, y: 6, w: 30, hh: 32}, {img: 'abiha_think', x: 76, h: 50}], clip: 'n54_opt_sagen', ...cb},
     {parts: [{img: 'emily_talk', x: 34, h: 66}, {fx: 'zap', x: 46, y: 36}, {img: 'abiha_idle', x: 76, h: 66, rot: 20}], clip: 'n54_opt_schubsen', ok: false, ...cb}
   ], 'n19_was', 'r19_was', 'n54_nein');
@@ -293,7 +293,7 @@ async function story(){
 
   /* 6. как делить один карандаш? чиним и рисуем по очереди радугу */
   await T.choose([
-    {parts: [{img: 'emily_idle', x: 28, h: 66}, {svg: GOLD, x: 30, y: 52, w: 40, hh: 11.5}, {img: 'abiha_cross', x: 76, h: 66}, {fx: 'tears', x: 76, y: 36}], clip: 'n54_opt_allein', ok: false, ...cb},
+    {parts: [{img: 'emily_idle', x: 28, h: 66}, {svg: GOLD, x: 30, y: 52, w: 40, hh: 11.5}, {img: 'abiha_cry', x: 76, h: 66}], clip: 'n54_opt_allein', ok: false, ...cb},
     {parts: [{img: 'emily_jump', x: 26, h: 66}, {img: 'abiha_peace', x: 78, h: 66}, {svg: SWAP, x: 52, y: 20, w: 26, hh: 21}, {svg: GOLD, x: 52, y: 54, w: 40, hh: 11.5}], clip: 'n54_opt_abwechseln', ...cb}
   ], 'n19_was', 'r19_was', 'n54_nein');
   await T.repeat('e54_abwechseln');

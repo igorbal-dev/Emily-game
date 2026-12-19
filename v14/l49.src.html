@@ -1,0 +1,245 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Fangen. Уровень 49</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 49 «Fangen» — догонялки во дворе садика: считалка, «Frei!» у дерева, «Nicht schubsen! Nur antippen.», «Stopp, ich brauche eine Pause!», честность («Doch, Isabel. Ich habe es gesehen.»), «Hast du dir wehgetan?». План: LEVELS_PLAN.md -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised,crouch,laugh,walk}_out abiha_{idle,blink,mouth1,mouth2,wave,peace,walk,run,jump,laugh,sit} isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump}*/
+const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht p_fangen p_123 p_krieg p_hab b22_danke k_laugh i_hihi p_hihi*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль) */
+const SAY = {
+  n49_intro: 'Auf dem Hof der Kita. Die Kinder spielen Fangen. Wer fängt?',
+  n49_zaehl: 'Emily zählt aus. Tipp auf das Kind, das leuchtet!',
+  e49_r1: 'Ich und du,',
+  e49_r2: 'Müllers Kuh,',
+  e49_r3: 'Müllers Esel,',
+  e49_r4: 'das bist du!',
+  n49_lauf: 'Paul kommt! Lauf schnell zum Baum! Tipp auf den Baum!',
+  e49_frei: 'Frei!',
+  n49_baum: 'Am Baum ist man frei. Aber nur kurz! Tipp auf den Baum und zähl bis fünf!',
+  p49_dubist: 'Du bist! Du bist!',
+  e49_aua: 'Aua! Nicht so doll, Paul!',
+  n24_fester: 'Das hat nicht geklappt. Sag es noch einmal, mit fester Stimme!',
+  e49_schubsen: 'Paul, nicht schubsen! Nur antippen.',
+  p49_okay: 'Okay. Entschuldigung, Emily.',
+  n49_fang: 'Jetzt fängt Emily! Tipp auf Paul!',
+  e49_dubist: 'Du bist!',
+  e49_pause: 'Stopp, ich brauche eine Pause!',
+  p49_keine: 'Keine Pause! Ich krieg dich!',
+  e49_nein: 'Nein, Paul! Pause ist Pause!',
+  n49_trink: 'Emily macht Pause und trinkt Wasser. Tipp auf die Flasche! Drei Schlucke.',
+  n49_atmen: 'Und jetzt tief einatmen … und ausatmen.',
+  i49_garnicht: 'Gar nicht! Du hast mich nicht berührt!',
+  n49_gesehen: 'Emily hat es genau gesehen. Isabel ist ihre Freundin. Aber Emily sagt die Wahrheit.',
+  e49_doch: 'Doch, Isabel. Ich habe es gesehen.',
+  i49_nagut: 'Na gut. Dann bin ich eben dran.',
+  e49_wieder: 'Ich spiele wieder mit!',
+  n49_faellt: 'Oh! Abiha ist hingefallen. Alle bleiben sofort stehen.',
+  e49_weh: 'Hast du dir wehgetan?',
+  b49_hoch: 'Ein bisschen. Hilfst du mir hoch?',
+  n49_hilf: 'Hilf Abiha hoch! Tipp auf Abiha!',
+  n49_ende: 'Super! Emily hat gesagt: Nicht schubsen! Und: Ich brauche eine Pause. Und sie war ehrlich.',
+  n_lauter: 'Lauter! Sag es mit fester Stimme!',
+  r_lauter: 'Громче! Скажи твёрдо и громко!'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+/* Уровень 49: догонялки во дворе садика. Считалка «Ich und du, Müllers Kuh, Müllers Esel, das bist du!» (нажимаем детей по тактам) — водит Пауль.
+   Бежим к дереву-домику (нажатия) — «Frei!», у дерева можно стоять, пока считаешь до пяти. Пауль пятнает и толкает: шаг 1 «Aua! Nicht so doll, Paul!»,
+   шаг 2 «Paul, nicht schubsen! Nur antippen.». Водит Эмили: ловим бегающего Пауля пальцем, пятнаем легко — «Du bist!».
+   Своя граница: «Stopp, ich brauche eine Pause!» → шаг 2 «Nein, Paul! Pause ist Pause!»; вода (3 глотка), дыхание.
+   Честность: Пауль запятнал Изабель, она спорит — «Doch, Isabel. Ich habe es gesehen.». «Ich spiele wieder mit!». Абиха упала — все стоят: «Hast du dir wehgetan?», помогаем встать. */
+Object.assign(CHUNKS, {
+  e49_aua: ['Aua!', 'Nicht so doll, Paul!'],
+  e49_schubsen: ['Paul, nicht schubsen!', 'Nur antippen.'],
+  e49_pause: ['Stopp, …', 'ich brauche …', 'eine Pause!'],
+  e49_nein: ['Nein, Paul!', 'Pause ist Pause!'],
+  e49_doch: ['Doch, Isabel.', 'Ich habe es gesehen.']
+});
+const LEVEL = 49, FRIENDS = ['paul', 'isabel', 'abiha'];
+const STICKER = '<svg viewBox="0 0 100 100"><path d="M46 96 Q49 70 47 52 H57 Q55 70 60 96 Z" fill="#8a5a2e" stroke="#5e3a18" stroke-width="3" stroke-linejoin="round"/><circle cx="52" cy="34" r="27" fill="#5fae4a" stroke="#3f8a34" stroke-width="3"/><circle cx="30" cy="46" r="15" fill="#5fae4a" stroke="#3f8a34" stroke-width="3"/><circle cx="74" cy="46" r="15" fill="#5fae4a" stroke="#3f8a34" stroke-width="3"/><circle cx="52" cy="38" r="22" fill="#5fae4a"/><rect x="45" y="66" width="14" height="8" rx="2" fill="#ff5a4a" stroke="#c43a2e" stroke-width="2"/><path d="M14 80 q8 -10 16 0 M70 84 q8 -10 16 0" fill="none" stroke="#ff7a59" stroke-width="4" stroke-linecap="round"/></svg>';
+function drawScene(g, W, H, L){ drawYard(g, W, H, L); }
+/* дерево-домик (Freimal): на стволе красная лента — здесь ловить нельзя */
+const TREE = '<svg viewBox="0 0 220 350"><ellipse cx="110" cy="344" rx="70" ry="7" fill="rgba(60,30,10,.18)"/>' +
+  '<path d="M90 346 Q101 262 96 168 L126 168 Q121 262 132 346 Q110 338 90 346 Z" fill="#8a5a2e" stroke="#5e3a18" stroke-width="5" stroke-linejoin="round"/><path d="M106 190 Q109 250 104 318" fill="none" stroke="#6e4522" stroke-width="3" stroke-linecap="round"/>' +
+  '<g fill="#3f8a34"><circle cx="110" cy="92" r="85"/><circle cx="52" cy="132" r="54"/><circle cx="168" cy="132" r="54"/><circle cx="74" cy="56" r="50"/><circle cx="148" cy="56" r="50"/></g>' +
+  '<g fill="#5fae4a"><circle cx="110" cy="92" r="80"/><circle cx="52" cy="132" r="49"/><circle cx="168" cy="132" r="49"/><circle cx="74" cy="56" r="45"/><circle cx="148" cy="56" r="45"/></g>' +
+  '<g fill="#7cc35a" opacity=".8"><circle cx="82" cy="60" r="26"/><circle cx="140" cy="78" r="22"/><circle cx="56" cy="118" r="18"/></g>' +
+  '<g fill="#e3a33a" stroke="#c9822a" stroke-width="2"><ellipse cx="160" cy="120" rx="9" ry="5" transform="rotate(30 160 120)"/><ellipse cx="96" cy="140" rx="9" ry="5" transform="rotate(-20 96 140)"/><ellipse cx="44" cy="92" rx="8" ry="4.5" transform="rotate(50 44 92)"/><ellipse cx="128" cy="30" rx="8" ry="4.5" transform="rotate(-40 128 30)"/></g>' +
+  '<path d="M94 232 Q111 240 128 232 L129 250 Q111 258 93 250 Z" fill="#ff5a4a" stroke="#c43a2e" stroke-width="3" stroke-linejoin="round"/><path d="M126 240 l18 -8 l-2 14 l6 10 l-22 -8 Z" fill="#ff5a4a" stroke="#c43a2e" stroke-width="3" stroke-linejoin="round"/></svg>';
+const BENCH = '<svg viewBox="0 0 200 110"><path d="M26 58 V106 M174 58 V106" stroke="#6e4522" stroke-width="10" stroke-linecap="round"/><path d="M30 8 V58 M170 8 V58" stroke="#6e4522" stroke-width="8" stroke-linecap="round"/>' +
+  '<rect x="10" y="6" width="180" height="15" rx="6" fill="#c98f55" stroke="#8a5a2e" stroke-width="4"/><rect x="10" y="27" width="180" height="15" rx="6" fill="#c98f55" stroke="#8a5a2e" stroke-width="4"/><rect x="4" y="52" width="192" height="17" rx="7" fill="#d9a35f" stroke="#8a5a2e" stroke-width="4"/></svg>';
+/* бутылка с водой: n — сколько глотков осталось (3…0) */
+const BOTTLE = n => `<svg viewBox="0 0 60 126"><rect x="21" y="3" width="18" height="14" rx="4" fill="#ff7a59" stroke="#d65a3b" stroke-width="3"/><path d="M24 17 H36 V26 Q52 32 52 48 V112 Q52 122 42 122 H18 Q8 122 8 112 V48 Q8 32 24 26 Z" fill="#eaf7ff" stroke="#2a5fb0" stroke-width="4" stroke-linejoin="round"/>` +
+  `<path d="M12 ${112 - n*20} H48 V112 Q48 118 42 118 H18 Q12 118 12 112 Z" fill="#5aa8f0"/><path d="M16 50 V100" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="30" cy="74" r="9" fill="#ffd34d" stroke="#d6a21e" stroke-width="2.5"/></svg>`;
+/* палец-указатель считалки */
+const FINGER = '<svg viewBox="0 0 100 100"><path d="M50 92 L22 52 H40 V10 H60 V52 H78 Z" fill="#ffd34d" stroke="#d6a21e" stroke-width="6" stroke-linejoin="round"/></svg>';
+
+let emily, abiha, isabel, paul, tree, bench, bottle, finger;
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'jump', 'surprised', 'crouch', 'laugh', 'walk'];
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'walk', 'run', 'jump', 'laugh', 'sit'];
+const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
+function setup(){
+  stage.querySelectorAll('.char,.prop,.fly').forEach(e => e.remove()); T.heroes = {}; T.props = []; finger = null; hideNum();
+  tree = T.prop(TREE, {x: 0.11, py: () => L.floorY + L.hE*0.03, w: 1.05, ratio: 350/220, z: 20});
+  bench = T.prop(BENCH, {x: 0.9, py: () => L.floorY + L.hE*0.02, w: 0.62, ratio: 0.55, z: 20}); bench.el.hidden = true;
+  bottle = T.prop(BOTTLE(3), {x: 0.9, py: () => L.floorY - L.hE*0.2, w: 0.2, ratio: 2.1, z: 21}); bottle.el.hidden = true; bottle.el.style.transformOrigin = '50% 50%';
+  emily = T.hero('emily', {x: 0.5, outfit: 'out', poses: EP}); emily.el.style.zIndex = 62;   /* светящееся дерево (.tapme, z 60) не должно закрывать Эмили */ fitPoses(emily);
+  abiha = T.hero('abiha', {x: 0.62, poses: AP});
+  isabel = T.hero('isabel', {x: 0.74, h: 0.95, poses: KP});
+  paul = T.hero('paul', {x: 0.86, h: 0.97, poses: KP});
+}
+/* позы Эмили нарисованы в одном масштабе, но картинки разной ширины: не даём широким позам (машет, прыгает) сжиматься в рамке «стоит» */
+function fitPoses(h){ const [, w0, h0] = IMG[h.key('idle')]; for (const [p, im] of Object.entries(h.imgs)){ const [, w, hh] = IMG[h.key(p)]; Object.assign(im.style, {width: (w/w0*100) + '%', height: (hh/h0*100) + '%', left: ((1 - w/w0)*50) + '%'}); } }
+const count = async i => { showNum(i); await emily.say('e_' + i); };
+const center = h => { const st = stage.getBoundingClientRect(), r = h.el.getBoundingClientRect(); return {x: r.left - st.left + r.width/2, top: r.top - st.top, w: r.width, h: r.height}; };
+/* палец считалки над головой ребёнка */
+function pointAt(h){
+  if (!finger){ finger = document.createElement('div'); finger.className = 'fly'; finger.innerHTML = FINGER; stage.appendChild(finger); }
+  const c = center(h), w = L.hE*0.26; Object.assign(finger.style, {left: (c.x - w/2) + 'px', top: Math.max(2, c.top - w*1.05) + 'px', width: w + 'px', height: w + 'px'});
+  finger.animate([{transform: 'translateY(-40%)', opacity: 0}, {transform: 'translateY(8%)', opacity: 1, offset: .6}, {transform: 'none', opacity: 1}], {duration: 380, easing: 'ease-out'});
+}
+/* запыхалась: облачка пара изо рта */
+function puff(h, left){
+  const c = center(h), s = left ? -1 : 1;
+  for (let i = 0; i < 3; i++){ const d = document.createElement('i'), w = L.hE*0.1; d.className = 'fly';
+    Object.assign(d.style, {left: (c.x + s*c.w*0.22 - w/2) + 'px', top: (c.top + c.h*0.4) + 'px', width: w + 'px', height: w + 'px', borderRadius: '50%', background: '#fff', opacity: 0}); stage.appendChild(d);
+    d.animate([{transform: 'translate(0,0) scale(.4)', opacity: .95}, {transform: `translate(${s*L.hE*(0.16 + i*0.09)}px,${-L.hE*0.05*i}px) scale(1.4)`, opacity: 0}], {duration: 900, delay: i*130, easing: 'ease-out'}).finished.then(() => d.remove()).catch(() => d.remove()); }
+}
+const pant = async (h, n = 2) => { for (let i = 0; i < n; i++){ puff(h, h.el.classList.contains('flip')); h.el.animate([{scale: '1'}, {scale: '1.04 1.06'}, {scale: '1'}], {duration: 600}); await sleep(650); } };
+/* Эмили бежит: поза «идёт», смотрит туда, куда бежит */
+async function run(h, x, ms, pose = 'walk'){ const left = x < h.x; h.set(pose); await h.walkTo(x, ms); h.face(left); }
+/* Пауль толкает Эмили (он справа от неё): она отлетает влево */
+async function shove(clip){
+  paul.set('wave'); paul.face(true); await T.glide(paul, emily.x + 0.1, 0, 220, 'ease-in'); sfx.bonk();
+  emily.set('surprised'); T.burst([center(emily).x + center(emily).w*0.3, center(emily).top + center(emily).h*0.45], null, '#ffd34d', 7);
+  emily.el.animate([{rotate: '0deg'}, {rotate: '-12deg'}, {rotate: '0deg'}], {duration: 500});
+  await T.glide(emily, emily.x - 0.045, 0, 300, 'ease-out');
+  paul.set('talk'); await paul.say(clip); paul.set('idle'); paul.face(true);
+}
+/* глоток: бутылка летит ко рту Эмили (она слева от скамейки), вода убывает */
+async function sip(n){
+  const b = bottle.el.getBoundingClientRect(), e = emily.el.getBoundingClientRect();
+  const dx = (e.left + e.width*0.53 + b.height*0.47) - (b.left + b.width/2), dy = (e.top + e.height*0.29 + b.height*0.17) - (b.top + b.height/2), up = `translate(${dx}px,${dy}px) rotate(-70deg)`;
+  await bottle.el.animate([{transform: 'none'}, {transform: up}], {duration: 450, easing: 'ease-out', fill: 'forwards'}).finished.catch(() => {});
+  sfx.tone(260, 420, 170, 'sine', .16); bottle.el.innerHTML = BOTTLE(3 - n); await count(n);
+  await bottle.el.animate([{transform: up}, {transform: 'none'}], {duration: 380, easing: 'ease-in', fill: 'forwards'}).finished.catch(() => {});
+}
+const laughAll = async () => { emily.set('laugh'); abiha.set('laugh'); isabel.set('jump'); paul.set('jump'); [isabel, paul].forEach(h => h.hop());
+  await Promise.all([play('k_laugh'), play('i_hihi'), play('p_hihi')]); [emily, abiha, isabel, paul].forEach(h => h.set('idle')); };
+
+async function story(){
+  /* 1. считалка: кто водит? */
+  await play('n49_intro');
+  await play('n49_zaehl');
+  const row = [emily, abiha, isabel, paul];
+  for (let i = 0; i < 4; i++){
+    await T.tap([row[i]], 'n49_zaehl', 'r_tipp_licht'); pointAt(row[i]); if (i) row[i].hop();
+    await emily.say('e49_r' + (i + 1));
+  }
+  sfx.ding(); paul.set('jump'); paul.hop(); await sleep(500);
+  if (finger){ finger.remove(); finger = null; }
+  paul.set('talk'); await paul.say('p_fangen');
+  /* Пауль считает до трёх — все разбегаются */
+  const cnt = paul.say('p_123'); bench.el.hidden = false; bottle.el.hidden = false;
+  await Promise.all([run(isabel, -0.25, 1500, 'idle'), run(abiha, 1.25, 1300, 'run'), cnt]);
+  paul.set('idle'); paul.face(true);
+  /* 2. бежим к дереву: каждое нажатие — шаг, Пауль догоняет */
+  await play('n49_lauf'); play('p_krieg');
+  const steps = [[0.43, 0.74], [0.36, 0.63], [0.28, 0.53], [0.21, 0.42]];
+  for (const [ex, px] of steps){ await T.tap([tree], 'n49_lauf', 'r_tipp_licht'); await Promise.all([run(emily, ex, 380), run(paul, px, 480, 'idle')]); }
+  emily.face(false); emily.set('wave'); sfx.ding(); tree.el.classList.add('glow');
+  await T.repeat('e49_frei'); emily.set('idle'); tree.el.classList.remove('glow');
+  paul.hop(); await paul.walkTo(0.56, 700); paul.face(true);
+  await play('n49_baum');
+  for (let i = 1; i <= 5; i++){ await T.tap([tree], 'n49_baum', 'r_tipp_licht'); if (i > 3) paul.hop(); await count(i); }
+  hideNum(); await T.bone(tree);
+  /* 3. Эмили выбегает — Пауль пятнает и толкает */
+  await run(emily, 0.36, 600); emily.face(false); emily.set('idle');
+  await shove('p_hab');
+  await T.repeat('e49_aua');
+  await sleep(200); await shove('p49_dubist');
+  await play('n24_fester');
+  await T.firm('e49_schubsen', {who: paul, step: 2, pose: 'wave'});
+  paul.set('talk'); await paul.say('p49_okay'); paul.set('idle');
+  await T.bone(emily);
+  /* 4. теперь водит Эмили: Пауль бегает, ловим пальцем; пятнаем легко */
+  let free = true;
+  const flee = (async () => { paul.face(false); while (free){ for (const x of [0.7, 0.44]){ if (!free) break; await paul.walkTo(x, 1700); } } })();
+  await play('n49_fang');
+  await T.tap([paul], 'n49_fang', 'r_tipp_licht');
+  free = false; const px = center(paul).x/L.W; paul.el.getAnimations().forEach(a => a.cancel()); await flee;
+  paul.x = clamp(px, 0.44, 0.7); paul.place(); paul.face(true);
+  await run(emily, paul.x - 0.11, 700); emily.face(false); emily.set('wave'); sfx.pop(); T.hearts(paul, 1);
+  await T.repeat('e49_dubist'); emily.set('idle'); paul.set('jump'); paul.hop(); await sleep(500); paul.set('idle');
+  /* 5. своя граница: пауза */
+  await pant(emily, 3);
+  emily.set('wave'); await T.repeat('e49_pause');
+  paul.set('talk'); paul.hop(); await paul.say('p49_keine'); paul.set('idle');
+  await play('n24_fester');
+  await T.firm('e49_nein', {who: paul, step: 2, pose: 'wave'});
+  paul.set('talk'); await paul.say('p49_okay'); paul.set('idle');
+  await T.bone(emily);
+  paul.el.style.zIndex = 52; await run(paul, -0.25, 1400, 'idle'); paul.el.style.zIndex = '';
+  await run(emily, 0.76, 900); emily.face(false); emily.set('idle');
+  await play('n49_trink');
+  for (let i = 1; i <= 3; i++){ await T.tap([bottle], 'n49_trink', 'r_tipp_licht'); await sip(i); }
+  hideNum();
+  const at = play('n49_atmen');
+  for (let i = 0; i < 2; i++){ await emily.el.animate([{scale: '1'}, {scale: '1.05 1.08', offset: .45}, {scale: '1'}], {duration: 2000, easing: 'ease-in-out'}).finished.catch(() => {}); puff(emily, true); }
+  await at;
+  /* 6. честность: Пауль запятнал Изабель, она спорит */
+  await Promise.all([run(isabel, 0.46, 1500, 'idle'), (async () => { await sleep(350); await run(paul, 0.34, 1500, 'idle'); })()]);
+  isabel.face(false); paul.face(false); paul.set('wave'); sfx.pop(); T.hearts(isabel, 1);
+  await paul.say('p_hab'); paul.set('idle');
+  isabel.face(true); isabel.set('talk'); isabel.hop(); await isabel.say('i49_garnicht'); isabel.set('idle');
+  emily.set('surprised'); emily.face(true); await play('n49_gesehen'); emily.set('idle');
+  await T.repeat('e49_doch');
+  isabel.face(false); isabel.set('talk'); await isabel.say('i49_nagut'); isabel.set('idle');
+  await T.bone(isabel);
+  emily.face(false); emily.set('jump'); emily.hop(); await T.repeat('e49_wieder'); emily.set('idle');
+  /* 7. Абиха споткнулась — игра останавливается */
+  run(paul, 0.24, 800, 'idle').then(() => paul.face(false));
+  await run(abiha, 0.6, 1200, 'run'); isabel.hop();
+  abiha.face(false); sfx.bonk(); T.burst([center(abiha).x, L.floorY], null, '#cfcfd6', 8);
+  await abiha.el.animate([{rotate: '0deg'}, {rotate: '28deg'}, {rotate: '0deg'}], {duration: 420}).finished.catch(() => {});
+  abiha.set('sit'); T.tears(abiha, true); [emily, isabel, paul].forEach(h => h.set('idle')); emily.set('surprised');
+  await play('n49_faellt');
+  emily.face(true); emily.set('crouch'); await emily.walkTo(0.74, 400); emily.face(true);
+  await T.repeat('e49_weh');
+  await abiha.say('b49_hoch');
+  await T.tap([abiha], 'n49_hilf', 'r_tipp_licht');
+  emily.set('idle'); T.tears(abiha, false); abiha.set('idle'); abiha.hop(); sfx.ding(); T.hearts(abiha);
+  abiha.set('wave'); await abiha.say('b22_danke'); abiha.set('idle');
+  await T.bone(abiha);
+  /* 8. все запыхались и смеются */
+  emily.face(false); pant(emily, 2); pant(isabel, 2); await laughAll();
+  [emily, abiha, isabel, paul].forEach(h => h.set('jump')); await play('n49_ende');
+  [emily, abiha, isabel, paul].forEach(h => h.set('idle'));
+}
+T.start(IMG.emily_jump_out[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>
