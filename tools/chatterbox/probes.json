@@ -8887,6 +8887,556 @@
    ],
    "voice": "narr",
    "text": "Super! Emily hat gewartet, Danke gesagt und Isabel getröstet. Und Isabel hat geteilt!"
+  },
+  {
+   "id": "n46_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Es schneit! Der Hof der Kita ist ganz weiß."
+  },
+  {
+   "id": "e46_bauen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Wollen wir einen Schneemann bauen?"
+  },
+  {
+   "id": "b46_ja",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Au ja! Wir brauchen drei Kugeln."
+  },
+  {
+   "id": "n46_roll",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf die Kugeln! Sie rollen durch den Schnee und werden größer."
+  },
+  {
+   "id": "n46_unten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Welche Kugel kommt nach unten? Tipp darauf!"
+  },
+  {
+   "id": "r46_kugel",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Внизу — самый большой шар, потом средний. Нажми на нужный шар!"
+  },
+  {
+   "id": "e46_gross",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Die große Kugel kommt nach unten."
+  },
+  {
+   "id": "n46_mitte",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und welche Kugel kommt in die Mitte?"
+  },
+  {
+   "id": "n46_steine",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Der Schneemann braucht Knöpfe. Tipp auf die Steine und zähl mit!"
+  },
+  {
+   "id": "n46_ball",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Platsch! Isabel wirft Emily einen Schneeball ins Gesicht."
+  },
+  {
+   "id": "e46_nicht",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Isabel, nicht ins Gesicht!"
+  },
+  {
+   "id": "e46_stopp",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Stopp! Hör auf! Das tut weh."
+  },
+  {
+   "id": "i46_sorry",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Entschuldigung. Ich wollte nur Spaß machen."
+  },
+  {
+   "id": "e46_regel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Schneebälle nur auf die Beine, okay?"
+  },
+  {
+   "id": "i46_okay",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Okay! Nur auf die Beine."
+  },
+  {
+   "id": "p46_kaputt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Ihr habt mich nicht gefragt! Dann mache ich euren Schneemann kaputt!"
+  },
+  {
+   "id": "e46_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein, Paul! Wir haben ihn zusammen gebaut."
+  },
+  {
+   "id": "n46_paul",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Paul ist traurig. Er möchte auch mitspielen."
+  },
+  {
+   "id": "e46_nase",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Willst du die Nase machen?"
+  },
+  {
+   "id": "p46_ja",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Au ja! Wo ist die Möhre?"
+  },
+  {
+   "id": "r46_karotte",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Где морковка? Нажми на неё!"
+  },
+  {
+   "id": "b46_hut",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Und ich habe einen Hut für ihn!"
+  },
+  {
+   "id": "n46_ups",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Ups! Emily stößt gegen den Schneemann. Der Hut fällt runter."
+  },
+  {
+   "id": "e46_hilfe",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Entschuldigung! Ich helfe dir."
+  },
+  {
+   "id": "b46_danke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Nicht schlimm! Setz ihm den Hut wieder auf!"
+  },
+  {
+   "id": "e46_fertig",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Unser Schneemann ist fertig!"
+  },
+  {
+   "id": "s46_toll",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Oh! Was für ein schöner Schneemann!"
+  },
+  {
+   "id": "n46_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat Stopp gesagt, Paul mitspielen lassen und sich entschuldigt."
+  },
+  {
+   "id": "n47_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Es hat geschneit! Emily und Abiha gehen im Park Schlitten fahren."
+  },
+  {
+   "id": "e47_ziehen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Komm, wir ziehen zusammen!"
+  },
+  {
+   "id": "n47_zieh",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Der Schlitten muss den Berg hoch. Tipp auf den Schlitten und zähl die Schritte!"
+  },
+  {
+   "id": "r47_zieh",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Тяни санки в гору! Нажимай на санки и считай шаги!"
+  },
+  {
+   "id": "b47_wer",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Wir sind oben! Wer fährt zuerst?"
+  },
+  {
+   "id": "e47_zuerst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Du zuerst, dann ich."
+  },
+  {
+   "id": "n47_paul",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Halt! Unten steht Paul. Ruf ganz laut: Bahn frei!"
+  },
+  {
+   "id": "e47_bahn",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Bahn frei!"
+  },
+  {
+   "id": "p47_seite",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Oh! Ich gehe zur Seite!"
+  },
+  {
+   "id": "n47_los",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Los geht’s! Tipp auf den Schlitten!"
+  },
+  {
+   "id": "b47_du",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Jetzt bist du dran, Emily!"
+  },
+  {
+   "id": "i47_ich",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Ein Schlitten! Jetzt fahre ich!"
+  },
+  {
+   "id": "e47_unser",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Isabel, das ist unser Schlitten."
+  },
+  {
+   "id": "i47_will",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Ich will aber auch fahren!"
+  },
+  {
+   "id": "e47_frag",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Dann frag bitte! Nicht einfach nehmen."
+  },
+  {
+   "id": "i47_darf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Okay. Darf ich auch mal fahren?"
+  },
+  {
+   "id": "e47_zusammen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ja! Komm, wir fahren zusammen!"
+  },
+  {
+   "id": "n47_vergessen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Oh nein! Emily hat vergessen zu rufen. Und da steht Paul!"
+  },
+  {
+   "id": "p47_hey",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Hey! Pass doch auf!"
+  },
+  {
+   "id": "e47_entsch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Entschuldigung, Paul! Hast du dir wehgetan?"
+  },
+  {
+   "id": "p47_gut",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Nein, alles gut."
+  },
+  {
+   "id": "e47_naechstes",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nächstes Mal rufe ich: Bahn frei!"
+  },
+  {
+   "id": "b47_kalt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Brr! Mir ist kalt."
+  },
+  {
+   "id": "e47_tee",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Möchtest du Tee?"
+  },
+  {
+   "id": "b47_bitte",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Ja, bitte!"
+  },
+  {
+   "id": "n47_becher",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf die Thermoskanne! Jedes Kind bekommt einen Becher Tee."
+  },
+  {
+   "id": "n47_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat laut „Bahn frei!“ gerufen, den Schlitten geteilt und sich entschuldigt."
   }
  ]
 }
