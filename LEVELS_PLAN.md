@@ -107,3 +107,17 @@ Weihnachtsbasteln; Turnhalle-Hindernislauf (очередь и подбадрив
 - Марк ломает башню: шаги 1–3, счёт кубиков, строим вместе.
 
 Проверка на повторы: ни одна идея не повторяет места+игру старых уровней (площадку с горкой/качелями/песочницей и очередь на них — не берём; Леон уже был задирой — новые конфликты с Паулем, Изабель, Марком).
+
+
+## Уровни 43–54 (19.12)
+
+| № | Название | Что происходит | Фразы / счёт |
+|---|---|---|---|
+| 43 | Garderobe | Раздевалка зимой: одеваемся по порядку (куртка, сапоги, шарф, шапка, варежки); Пауль по ошибке надел шапку Эмили — доказываем значком-сердечком; помогаем Абихе с молнией, просим помощи с варежкой | «Paul, das ist meine Mütze. Deine ist blau.», «Doch, Paul! Schau, da ist mein Zeichen!», «Kein Problem! Hier ist deine Mütze.», «Ja, ich helfe dir.», «Abiha, hilfst du mir bitte?» / пары 1–2, до 5 |
+| 44 | Adventskalender | Группа в декабре: адвент-календарь из 24 мешочков — ищем числа, очередь Эмили открывать (Пауль лезет вперёд), делимся печеньем, утешаем Изабель, считаем дни до Рождества, зажигаем свечи на венке | «Ich bin dran!», «Paul, heute bin ich dran.», «Nein, Paul! Du warst gestern dran. Heute bin ich dran.», «Eins für mich, eins für dich.», «Morgen bist du dran, Isabel!», «Advent, Advent, ein Lichtlein brennt!» / числа до 24, счёт до 6 |
+| 49 | Fangen | Двор садика: считалка «Ich und du, Müllers Kuh», домик у дерева, Пауль толкается и не даёт отдохнуть, спор «не задел!», Абиха упала | «Frei!», «Nicht schubsen! Nur antippen.», «Stopp, ich brauche eine Pause!», «Doch, Isabel. Ich habe es gesehen.», «Hast du dir wehgetan?» / до 5, 3 глотка |
+| 50 | Hindernislauf | Спортзал: полоса препятствий (über / durch / unter), очередь, Абиха боится скамейки и падает — Пауль смеётся, Эмили заступается; потом Пауль сам застревает в туннеле | «Du schaffst das, Abiha!», «Ich halte deine Hand.», «Hör auf zu lachen! Das ist nicht nett.», «Versuch es noch mal!» / 5 обручей, 4 медали |
+| 53 | Mittagessen | Обед в садике: накрываем стол, Tischspruch, брокколи (отказаться вежливо или попробовать), добавка; Пауль берёт чужой десерт (шаг 2 → «Frag Heike!»); Эмили пролила воду — извинилась и вытерла | Nein, danke. / Nur ein bisschen, bitte. / Kann ich bitte noch mehr haben? / Guten Appetit! · счёт 1–4 |
+| 54 | Streit | Ссора двух лучших подруг из-за одного блестящего карандаша: «Du bist nicht mehr meine Freundin!»; чувства словами, три вдоха, не говорить плохо о подруге, помириться, меняться по очереди, из каракули — радуга | Das macht mich traurig. / Es tut mir leid. / Wollen wir uns wieder vertragen? / Friede, Freude, Eierkuchen! / Wir wechseln uns ab. · счёт 1–5 |
+
+В работе (черновики, задания — docs/agents/LEVELS_TODO.md): 45 Plätzchen backen, 46 Schneemann, 47 Schlittenfahren, 48 Weihnachtsbaum, 51 Regentag, 52 Wichteln.
