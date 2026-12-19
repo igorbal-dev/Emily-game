@@ -12,7 +12,7 @@
     },
     "text": "Wir gehen raus! Es ist kalt. Zieht euch warm an!",
     "audio_sec": 3.76,
-    "gen_sec": 44.8
+    "gen_sec": 37.2
   },
   {
     "file": "r43_muetze__A__narr_ru.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Где розовая шапка Эмили? Нажми на неё!",
     "audio_sec": 5.52,
-    "gen_sec": 48.4
+    "gen_sec": 38.5
   },
   {
     "file": "b43_hilfe__A__abiha2.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Meine Jacke geht nicht zu. Kannst du mir helfen?",
     "audio_sec": 3.28,
-    "gen_sec": 33.4
+    "gen_sec": 27.2
   },
   {
     "file": "e43_danke__A__emily2.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Danke, Abiha!",
     "audio_sec": 1.28,
-    "gen_sec": 20.8
+    "gen_sec": 16.9
   },
   {
     "file": "s44_kalender__A__heike.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Jeden Tag macht ein Kind ein Säckchen auf. Heute ist der Achtzehnte. Wer ist dran?",
     "audio_sec": 6.64,
-    "gen_sec": 59.0
+    "gen_sec": 44.4
   },
   {
     "file": "e44_zwei__A__emily2.wav",
@@ -87,7 +87,7 @@
     },
     "text": "Oh! Zwei Plätzchen!",
     "audio_sec": 2.48,
-    "gen_sec": 28.5
+    "gen_sec": 23.1
   },
   {
     "file": "n44_noch__A__narr.wav",
@@ -102,7 +102,7 @@
     },
     "text": "Wie viele Säckchen sind noch zu? Tipp und zähl!",
     "audio_sec": 3.6,
-    "gen_sec": 37.5
+    "gen_sec": 29.1
   },
   {
     "file": "n49_zaehl__A__narr.wav",
@@ -117,7 +117,7 @@
     },
     "text": "Emily zählt aus. Tipp auf das Kind, das leuchtet!",
     "audio_sec": 4.84,
-    "gen_sec": 46.5
+    "gen_sec": 35.6
   },
   {
     "file": "p49_dubist__A__paul.wav",
@@ -132,7 +132,7 @@
     },
     "text": "Du bist! Du bist!",
     "audio_sec": 2.0,
-    "gen_sec": 25.1
+    "gen_sec": 20.6
   },
   {
     "file": "e49_nein__A__emily2.wav",
@@ -147,7 +147,7 @@
     },
     "text": "Nein, Paul! Pause ist Pause!",
     "audio_sec": 2.16,
-    "gen_sec": 26.1
+    "gen_sec": 21.2
   },
   {
     "file": "n49_faellt__A__narr.wav",
@@ -162,7 +162,7 @@
     },
     "text": "Oh! Abiha ist hingefallen. Alle bleiben sofort stehen.",
     "audio_sec": 4.04,
-    "gen_sec": 39.5
+    "gen_sec": 31.5
   },
   {
     "file": "s50_seil__A__heike.wav",
@@ -177,7 +177,7 @@
     },
     "text": "Dann unter dem Seil durch!",
     "audio_sec": 3.68,
-    "gen_sec": 36.3
+    "gen_sec": 28.7
   },
   {
     "file": "p50_nagut__A__paul.wav",
@@ -192,7 +192,7 @@
     },
     "text": "Na gut.",
     "audio_sec": 1.12,
-    "gen_sec": 19.2
+    "gen_sec": 16.1
   },
   {
     "file": "p50_haha__A__paul.wav",
@@ -207,7 +207,7 @@
     },
     "text": "Haha! Abiha ist runtergefallen!",
     "audio_sec": 2.72,
-    "gen_sec": 30.0
+    "gen_sec": 24.4
   },
   {
     "file": "p50_danke__A__paul.wav",
@@ -222,7 +222,7 @@
     },
     "text": "Danke, Emily. Entschuldigung, Abiha.",
     "audio_sec": 2.6,
-    "gen_sec": 29.7
+    "gen_sec": 24.0
   },
   {
     "file": "n6_th_tiere__A__narr.wav",
@@ -237,7 +237,7 @@
     },
     "text": "Heute: die Tiere!",
     "audio_sec": 1.4,
-    "gen_sec": 21.6
+    "gen_sec": 17.5
   },
   {
     "file": "n6_vogel__A__narr.wav",
@@ -252,7 +252,7 @@
     },
     "text": "der Vogel",
     "audio_sec": 1.56,
-    "gen_sec": 22.6
+    "gen_sec": 18.1
   },
   {
     "file": "n6_jacke__A__narr.wav",
@@ -267,7 +267,7 @@
     },
     "text": "die Jacke",
     "audio_sec": 1.56,
-    "gen_sec": 22.2
+    "gen_sec": 18.1
   },
   {
     "file": "n7_post__A__narr.wav",
@@ -282,6 +282,126 @@
     },
     "text": "Theo hat Post für dich!",
     "audio_sec": 2.36,
-    "gen_sec": 28.0
+    "gen_sec": 22.6
+  },
+  {
+    "file": "n53_tipp__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp darauf und zähl mit!",
+    "audio_sec": 2.6,
+    "gen_sec": 23.4
+  },
+  {
+    "file": "n53_opt_bisschen__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily probiert ein bisschen.",
+    "audio_sec": 2.32,
+    "gen_sec": 22.3
+  },
+  {
+    "file": "p53_hunger__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich habe aber noch Hunger!",
+    "audio_sec": 2.56,
+    "gen_sec": 23.4
+  },
+  {
+    "file": "b53_nicht_schlimm__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nicht schlimm! Das kann jedem passieren.",
+    "audio_sec": 4.44,
+    "gen_sec": 33.1
+  },
+  {
+    "file": "n54_bild__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf das Bild!",
+    "audio_sec": 1.96,
+    "gen_sec": 20.4
+  },
+  {
+    "file": "n54_opt_schubsen__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily schubst Abiha.",
+    "audio_sec": 1.6,
+    "gen_sec": 18.7
+  },
+  {
+    "file": "e54_leid__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Abiha, es tut mir leid. Ich wollte den Stift nicht kaputt machen.",
+    "audio_sec": 5.56,
+    "gen_sec": 39.0
+  },
+  {
+    "file": "n54_kleben__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Die beiden kleben den Stift. Und aus dem Strich wird ein Regenbogen!",
+    "audio_sec": 4.64,
+    "gen_sec": 34.7
   }
 ]
