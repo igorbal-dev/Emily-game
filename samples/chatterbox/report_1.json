@@ -1,21 +1,6 @@
 [
   {
-    "file": "n45_form__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Welche Form nimmt Emily? Hör gut zu und tipp auf die Form!",
-    "audio_sec": 4.2,
-    "gen_sec": 49.2
-  },
-  {
-    "file": "e45_teilen__A__emily2.wav",
+    "file": "e45_stern__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -25,12 +10,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Das ist nicht fair! Wir teilen.",
-    "audio_sec": 3.44,
-    "gen_sec": 32.9
+    "text": "Ich nehme den Stern.",
+    "audio_sec": 2.6,
+    "gen_sec": 42.2
   },
   {
-    "file": "e45_warten__A__emily2.wav",
+    "file": "r51_was__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Что нужно Эмили в дождь? Нажми!",
+    "audio_sec": 4.24,
+    "gen_sec": 44.2
+  },
+  {
+    "file": "e51_hoer__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -40,12 +40,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Wir müssen warten.",
-    "audio_sec": 2.36,
-    "gen_sec": 25.9
+    "text": "Isabel, hör bitte auf. Ich werde nass!",
+    "audio_sec": 2.68,
+    "gen_sec": 33.0
   },
   {
-    "file": "e45_fair__A__emily2.wav",
+    "file": "r51_wurm__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Нажми на листик, а потом на траву!",
+    "audio_sec": 4.04,
+    "gen_sec": 43.5
+  },
+  {
+    "file": "e51_regenbogen__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,12 +70,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Jeder bekommt zwei. Das ist fair!",
-    "audio_sec": 2.72,
-    "gen_sec": 28.6
+    "text": "Schau mal, ein Regenbogen!",
+    "audio_sec": 2.64,
+    "gen_sec": 32.7
   },
   {
-    "file": "n48_oben__A__narr.wav",
+    "file": "s52_emily__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Und das große grüne Geschenk ist für dich, Emily!",
+    "audio_sec": 3.6,
+    "gen_sec": 39.5
+  },
+  {
+    "file": "n52_raten__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -70,53 +100,23 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Die Kugel kommt nach oben. Tipp oben auf den Baum!",
-    "audio_sec": 3.92,
-    "gen_sec": 38.4
+    "text": "Was ist wohl in Pauls Geschenk? Es ist rund. Tipp auf das richtige Bild!",
+    "audio_sec": 4.72,
+    "gen_sec": 48.4
   },
   {
-    "file": "n48_opt_troesten__A__narr.wav",
+    "file": "b52_gefaellt__A__abiha2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "narr",
+    "voice": "abiha2",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Emily tröstet Paul.",
-    "audio_sec": 2.48,
-    "gen_sec": 27.6
-  },
-  {
-    "file": "n48_zaehl__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Wie viele Kugeln hängen am Baum? Tipp auf die Kugeln und zähl mit!",
-    "audio_sec": 5.08,
-    "gen_sec": 45.2
-  },
-  {
-    "file": "n48_ende__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Super! Emily hat Paul getröstet und Heike gerufen. Und mit Isabel hat sie eine gute Lösung gefunden.",
-    "audio_sec": 6.4,
-    "gen_sec": 53.4
+    "text": "Oh, eine Schneekugel! Das gefällt mir!",
+    "audio_sec": 4.08,
+    "gen_sec": 43.2
   }
 ]
