@@ -9957,6 +9957,556 @@
    ],
    "voice": "narr",
    "text": "Super! Emily hat gesagt: Erst aussteigen lassen! Sie hat der Oma ihren Platz gegeben und sich gut festgehalten."
+  },
+  {
+   "id": "n55_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Es ist Winter. Im Schnee finden die Vögel kein Futter."
+  },
+  {
+   "id": "e55_hunger",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Der Vogel hat Hunger!"
+  },
+  {
+   "id": "s55_helfen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Wir helfen den Vögeln. Hier ist ein Vogelhaus!"
+  },
+  {
+   "id": "e55_koerner",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich streue Körner ins Vogelhaus."
+  },
+  {
+   "id": "n55_koerner",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf die Tüte und zähl mit!"
+  },
+  {
+   "id": "b55_knoedel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Und ich habe Meisenknödel! Die hängen wir an den Baum."
+  },
+  {
+   "id": "s55_leise",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Gleich kommen die Vögel. Jetzt sind wir ganz leise und bewegen uns nicht."
+  },
+  {
+   "id": "e55_psst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Psst! Ganz leise."
+  },
+  {
+   "id": "n55_meise",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Die Meise hat einen gelben Bauch. Wo ist die Meise?"
+  },
+  {
+   "id": "n55_spatz",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Der Spatz ist klein und braun. Wo ist der Spatz?"
+  },
+  {
+   "id": "n55_amsel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Die Amsel ist ganz schwarz. Wo ist die Amsel?"
+  },
+  {
+   "id": "n55_rot",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Das Rotkehlchen hat eine rote Brust. Wo ist das Rotkehlchen?"
+  },
+  {
+   "id": "r55_vogel",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Найди птичку, которую назвали, и нажми на неё!"
+  },
+  {
+   "id": "e55_meise",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich sehe eine Meise!"
+  },
+  {
+   "id": "e55_rot",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich sehe ein Rotkehlchen!"
+  },
+  {
+   "id": "n55_renn",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily freut sich so! Sie rennt zum Vogelhaus. Oh nein! Alle Vögel fliegen weg."
+  },
+  {
+   "id": "e55_schnell",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Oh, das war zu schnell. Jetzt bin ich leise."
+  },
+  {
+   "id": "b55_wieder",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Nicht schlimm. Die Vögel kommen bestimmt wieder."
+  },
+  {
+   "id": "n55_zaehl",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Psst! Die Vögel kommen zurück. Wie viele Vögel sind da? Tipp und zähl!"
+  },
+  {
+   "id": "p55_ball",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Hihi! Ich werfe einen Schneeball nach den Vögeln!"
+  },
+  {
+   "id": "e55_nicht",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, bitte nicht! Die Vögel haben Angst."
+  },
+  {
+   "id": "p55_klein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Ach, nur ein kleiner Schneeball!"
+  },
+  {
+   "id": "e55_ruhe",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein! Lass die Vögel in Ruhe!"
+  },
+  {
+   "id": "e55_streuen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Willst du auch Futter streuen?"
+  },
+  {
+   "id": "p55_ja",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Au ja! Ganz leise."
+  },
+  {
+   "id": "e55_appetit",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Guten Appetit, ihr Vögel!"
+  },
+  {
+   "id": "s55_toll",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Schaut mal, alle Vögel fressen! Ihr wart ganz leise. Toll!"
+  },
+  {
+   "id": "n55_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily war leise, hat die Vögel beschützt und Paul zum Füttern eingeladen."
+  },
+  {
+   "id": "n56_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Heute geht die Kita eislaufen! Zuerst ziehen alle die Schlittschuhe an."
+  },
+  {
+   "id": "n56_rosa",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emilys Schlittschuhe sind rosa. Tipp darauf!"
+  },
+  {
+   "id": "r56_rosa",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Коньки Эмили — розовые. Нажми на них!"
+  },
+  {
+   "id": "n56_offen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Oh! Die Schlittschuhe sind noch offen. Das schafft Emily nicht allein."
+  },
+  {
+   "id": "e56_zumachen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Heike, kannst du mir bitte die Schlittschuhe zumachen?"
+  },
+  {
+   "id": "s56_klar",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Na klar! So, jetzt sind sie fest."
+  },
+  {
+   "id": "e56_glatt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Huch! Das Eis ist glatt!"
+  },
+  {
+   "id": "s56_pinguin",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Schaut mal, ein Pinguin! Der hilft beim Fahren."
+  },
+  {
+   "id": "i56_will",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Den Pinguin will ich!"
+  },
+  {
+   "id": "n56_einer",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily will den Pinguin auch. Aber es gibt nur einen."
+  },
+  {
+   "id": "n56_opt_weg",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily nimmt Isabel den Pinguin weg."
+  },
+  {
+   "id": "e56_erst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Erst du, dann ich. Eine Runde!"
+  },
+  {
+   "id": "n56_runde",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf den Pinguin! Jeder fährt eine Runde. Zähl die Runden!"
+  },
+  {
+   "id": "b56_hilfe",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Hilfe! Ich komme nicht hoch!"
+  },
+  {
+   "id": "e56_helfe",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Komm, ich helfe dir! Halt dich an mir fest!"
+  },
+  {
+   "id": "n56_hoch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf Abiha und hilf ihr hoch!"
+  },
+  {
+   "id": "p56_schnell",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Platz da! Ich bin der Schnellste!"
+  },
+  {
+   "id": "e56_langsam",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, fahr bitte langsam!"
+  },
+  {
+   "id": "e56_kinder",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Langsam! Hier sind kleine Kinder."
+  },
+  {
+   "id": "p56_okay",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Okay, okay. Ich fahre langsam."
+  },
+  {
+   "id": "n56_ups",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Ups! Emily passt nicht auf und stößt gegen Isabel."
+  },
+  {
+   "id": "e56_sorry",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Entschuldigung! Alles okay?"
+  },
+  {
+   "id": "i56_ok",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Ja, alles okay. Nichts passiert."
+  },
+  {
+   "id": "e56_allein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich kann schon allein fahren!"
+  },
+  {
+   "id": "n56_allein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf Emily! Sie fährt eine Runde ganz allein."
+  },
+  {
+   "id": "s56_toll",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Toll, Emily! Du fährst ja ganz allein!"
+  },
+  {
+   "id": "n56_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat um Hilfe gebeten, sich mit Isabel abgewechselt, Abiha geholfen und sich entschuldigt."
   }
  ]
 }
