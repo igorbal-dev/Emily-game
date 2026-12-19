@@ -1,6 +1,21 @@
 [
   {
-    "file": "n45_baum__A__narr.wav",
+    "file": "e48_absicht__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Isabel, das war keine Absicht.",
+    "audio_sec": 4.08,
+    "gen_sec": 60.3
+  },
+  {
+    "file": "n51_pfuetzen__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -10,42 +25,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Der Tannenbaum!",
-    "audio_sec": 2.32,
-    "gen_sec": 45.3
+    "text": "So viele Pfützen! Tipp auf eine Pfütze und zähl mit!",
+    "audio_sec": 4.6,
+    "gen_sec": 23.8
   },
   {
-    "file": "s45_ofen__A__heike.wav",
+    "file": "p51_wurm__A__paul.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "heike",
+    "voice": "paul",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Sieben Plätzchen! Das Blech ist voll. Ab in den Ofen!",
-    "audio_sec": 4.56,
-    "gen_sec": 50.1
+    "text": "Iiih, ein Wurm! Ich trete drauf!",
+    "audio_sec": 4.16,
+    "gen_sec": 47.6
   },
   {
-    "file": "n45_ups__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Emily will Abiha die gelben Streusel geben. Ups! Die Dose fällt um!",
-    "audio_sec": 4.92,
-    "gen_sec": 50.4
-  },
-  {
-    "file": "n45_ende__A__narr.wav",
+    "file": "n51_gelb__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,12 +55,42 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Super! Emily hat geteilt, gewartet und sich entschuldigt.",
-    "audio_sec": 5.08,
-    "gen_sec": 56.0
+    "text": "Tipp auf den gelben Tropfen!",
+    "audio_sec": 2.16,
+    "gen_sec": 15.0
   },
   {
-    "file": "n48_gelb__A__narr.wav",
+    "file": "r52_tipp__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Найди этот подарок: большой или маленький? Какого цвета? Нажми на него!",
+    "audio_sec": 5.32,
+    "gen_sec": 26.7
+  },
+  {
+    "file": "p52_kurz__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nur ganz kurz! Ich bin so neugierig!",
+    "audio_sec": 3.72,
+    "gen_sec": 20.4
+  },
+  {
+    "file": "n52_socken__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -70,38 +100,23 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Und eine gelbe Kugel! Die kommt in die Mitte.",
-    "audio_sec": 3.48,
-    "gen_sec": 40.3
+    "text": "Und in Emilys Geschenk? Oh … Socken.",
+    "audio_sec": 2.96,
+    "gen_sec": 18.1
   },
   {
-    "file": "n48_scherben__A__narr.wav",
+    "file": "e52_frohe__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "narr",
+    "voice": "emily2",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Vorsicht, Scherben! Nicht anfassen! Wir rufen Heike. Tipp auf Heike!",
-    "audio_sec": 4.76,
-    "gen_sec": 52.4
-  },
-  {
-    "file": "i48_okay__A__isabel.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "isabel",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Okay! Abgemacht!",
-    "audio_sec": 2.44,
-    "gen_sec": 73.7
+    "text": "Frohe Weihnachten!",
+    "audio_sec": 1.72,
+    "gen_sec": 13.8
   }
 ]
