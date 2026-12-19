@@ -41,7 +41,7 @@ const SAY = {
   e55_schnell: 'Oh, das war zu schnell. Jetzt bin ich leise.',
   b55_wieder: 'Nicht schlimm. Die Vögel kommen bestimmt wieder.',
   n55_zaehl: 'Psst! Die Vögel kommen zurück. Wie viele Vögel sind da? Tipp und zähl!',
-  p55_ball: 'Hihi! Ich werfe einen Schneeball auf die Vögel!',
+  p55_ball: 'Hihi! Ich werfe einen Schneeball nach den Vögeln!',
   e55_nicht: 'Paul, bitte nicht! Die Vögel haben Angst.',
   p55_klein: 'Ach, nur ein kleiner Schneeball!',
   e55_ruhe: 'Nein! Lass die Vögel in Ruhe!',
@@ -113,7 +113,7 @@ const BCOL = {
   amsel: {b: '#34343c', k: '#2a2a30', h: '#34343c', w: '#4a4a55', s: '#141418', bk: '#ffa31f'},
   rot: {b: '#f4eee4', k: '#927a52', h: '#927a52', w: '#7a6440', s: '#4a3a2a', bk: '#3a3030'}
 };
-function BIRDG(t){ const c = BCOL[t], big = t === 'amsel';
+function BIRDG(t, wings = true){ const c = BCOL[t], big = t === 'amsel';   /* wings: false — без поднятого крыла (наклейка, пакет) */
   return '<path d="M26 42 L25 49 M34 42 L35 49 M21 49 H29 M31 49 H39" stroke="#c98a4a" stroke-width="2.4" stroke-linecap="round"/>' +
     `<path d="M43 25 L${big ? 61 : 58} ${big ? 21 : 21} L${big ? 61 : 58} ${big ? 35 : 31} L44 34 Z" fill="${c.k}" stroke="${c.s}" stroke-width="2" stroke-linejoin="round"/>` +
     `<ellipse cx="30" cy="30" rx="17" ry="13" fill="${c.b}" stroke="${c.s}" stroke-width="2"/>` +
@@ -122,7 +122,7 @@ function BIRDG(t){ const c = BCOL[t], big = t === 'amsel';
     (t === 'meise' ? '<path d="M19 30 Q23 36 25 42" stroke="#2a2a33" stroke-width="4" fill="none" stroke-linecap="round"/>' : '') +
     `<g class="wf"><path d="M25 25 Q37 20 47 28 Q40 36 27 33 Z" fill="${c.w}" stroke="${c.s}" stroke-width="1.6" stroke-linejoin="round"/>` +
     (t === 'meise' ? '<path d="M30 27 Q37 24 43 28" stroke="#fff" stroke-width="2" fill="none"/>' : t === 'spatz' ? '<path d="M31 26 l4 4 M37 25 l3 4 M42 27 l2 3" stroke="#5a3a1e" stroke-width="1.8" stroke-linecap="round"/>' : '') + '</g>' +
-    `<g class="wu"><path d="M27 26 Q27 4 42 -2 Q45 14 40 28 Z" fill="${c.w}" stroke="${c.s}" stroke-width="1.6" stroke-linejoin="round"/></g>` +
+    (wings ? `<g class="wu"><path d="M27 26 Q27 4 42 -2 Q45 14 40 28 Z" fill="${c.w}" stroke="${c.s}" stroke-width="1.6" stroke-linejoin="round"/></g>` : '') +
     `<circle cx="16" cy="19" r="10" fill="${c.h}" stroke="${c.s}" stroke-width="2"/>` +
     (t === 'meise' ? '<ellipse cx="17.5" cy="21.5" rx="5.5" ry="4" fill="#fff"/>' : '') +
     (t === 'spatz' ? '<path d="M8 15 Q16 7 25 15 Q22 19 16 17 Q11 16 8 15 Z" fill="#a8743f"/><ellipse cx="17.5" cy="22" rx="5" ry="3.5" fill="#ece6dc"/><path d="M7 22 Q12 29 18 27 Q14 24 10 21 Z" fill="#3a3030"/>' : '') +
@@ -143,11 +143,11 @@ const FEEDG = n => '<ellipse cx="60" cy="197" rx="24" ry="5" fill="#fff" stroke=
   '<path d="M-3 56 L60 7 L123 56 Z" fill="#c0503c" stroke="#7a2c20" stroke-width="3" stroke-linejoin="round"/>' +
   '<path d="M60 3 L-2 51 Q8 57 17 49 Q27 56 37 44 Q49 51 60 39 Q71 51 83 44 Q93 56 103 49 Q112 57 122 51 Z" fill="#fff" stroke="#c9dcec" stroke-width="2" stroke-linejoin="round"/>';
 const FEEDER = n => `<svg viewBox="0 0 120 200">${FEEDG(n)}</svg>`;
-const STICKER = `<svg viewBox="0 0 100 100"><g transform="translate(17 -2) scale(.55)">${FEEDG(4)}</g><g transform="translate(30 32) scale(.62)">${BIRDG('meise')}</g></svg>`;
+const STICKER = `<svg viewBox="0 0 100 100"><g transform="translate(17 -2) scale(.55)">${FEEDG(4)}</g><g transform="translate(28 22) scale(.62)">${BIRDG('meise', false)}</g></svg>`;
 /* пакет с кормом, мейзенкнёдель (шарик в зелёной сетке на верёвочке), корм на снегу */
 const BAG = '<svg viewBox="0 0 80 100"><path d="M10 24 L70 24 L75 96 Q40 101 5 96 Z" fill="#e2bd84" stroke="#a87c45" stroke-width="3.5" stroke-linejoin="round"/><path d="M10 24 L16 9 L64 9 L70 24" fill="#d1a66a" stroke="#a87c45" stroke-width="3.5" stroke-linejoin="round"/>' +
   '<ellipse cx="40" cy="11" rx="21" ry="5" fill="#9a6a34"/><path d="M26 10 h3 M36 8 h3 M46 11 h3 M32 13 h3" stroke="#f2e3c0" stroke-width="2.4" stroke-linecap="round"/>' +
-  `<circle cx="40" cy="62" r="23" fill="#fff6e2" stroke="#c99a5e" stroke-width="2.5"/><g transform="translate(22 48) scale(.62)">${BIRDG('meise')}</g></svg>`;
+  `<circle cx="40" cy="62" r="23" fill="#fff6e2" stroke="#c99a5e" stroke-width="2.5"/><g transform="translate(22 48) scale(.62)">${BIRDG('meise', false)}</g></svg>`;
 const KH = 0.19*72/40;                               /* высота кнёделя с верёвочкой (в ростах) */
 const KNOED = '<svg viewBox="0 0 40 72"><path d="M20 0 V30" stroke="#9a7a4a" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="49" r="18" fill="#ead49c" stroke="#b08a4a" stroke-width="2.5"/>' +
   '<path d="M11 42 h3 M24 38 h3 M17 50 h3 M28 50 h3 M12 57 h3 M22 60 h3" stroke="#8a5a2e" stroke-width="2.6" stroke-linecap="round"/>' +
