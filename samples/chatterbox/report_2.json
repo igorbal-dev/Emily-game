@@ -12,7 +12,7 @@
     },
     "text": "Meine Jacke.",
     "audio_sec": 2.04,
-    "gen_sec": 40.9
+    "gen_sec": 22.8
   },
   {
     "file": "e43_meine__A__emily2.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Paul, das ist meine Mütze. Deine ist blau.",
     "audio_sec": 3.64,
-    "gen_sec": 43.2
+    "gen_sec": 19.9
   },
   {
     "file": "e43_helfe__A__emily2.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Ja, ich helfe dir.",
     "audio_sec": 2.92,
-    "gen_sec": 99.1
+    "gen_sec": 44.3
   },
   {
     "file": "n43_zaehl__A__narr.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Emily ist warm angezogen! Wie viele Sachen hat sie an? Zähl mit!",
     "audio_sec": 4.32,
-    "gen_sec": 49.5
+    "gen_sec": 21.9
   },
   {
     "file": "n44_achtzehn__A__narr.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Wo ist die Achtzehn? Tipp auf die Achtzehn!",
     "audio_sec": 3.88,
-    "gen_sec": 45.3
+    "gen_sec": 20.4
   },
   {
     "file": "e44_teilen__A__emily2.wav",
@@ -87,7 +87,7 @@
     },
     "text": "Eins für mich, eins für dich.",
     "audio_sec": 2.48,
-    "gen_sec": 33.4
+    "gen_sec": 15.5
   },
   {
     "file": "n44_sechs__A__narr.wav",
@@ -102,7 +102,7 @@
     },
     "text": "Noch sechs Tage bis Weihnachten!",
     "audio_sec": 2.56,
-    "gen_sec": 34.7
+    "gen_sec": 15.9
   },
   {
     "file": "e49_r1__A__emily2.wav",
@@ -116,8 +116,8 @@
       "temperature": 0.8
     },
     "text": "Ich und du,",
-    "audio_sec": 9.8,
-    "gen_sec": 95.7
+    "audio_sec": 1.48,
+    "gen_sec": 53.5
   },
   {
     "file": "e49_aua__A__emily2.wav",
@@ -132,7 +132,7 @@
     },
     "text": "Aua! Nicht so doll, Paul!",
     "audio_sec": 2.4,
-    "gen_sec": 33.5
+    "gen_sec": 15.5
   },
   {
     "file": "n49_trink__A__narr.wav",
@@ -147,7 +147,7 @@
     },
     "text": "Emily macht Pause und trinkt Wasser. Tipp auf die Flasche! Drei Schlucke.",
     "audio_sec": 5.16,
-    "gen_sec": 57.9
+    "gen_sec": 25.9
   },
   {
     "file": "e49_weh__A__emily2.wav",
@@ -162,7 +162,7 @@
     },
     "text": "Hast du dir wehgetan?",
     "audio_sec": 1.64,
-    "gen_sec": 27.8
+    "gen_sec": 13.1
   },
   {
     "file": "s50_reifen__A__heike.wav",
@@ -177,7 +177,7 @@
     },
     "text": "Und zum Schluss in den Reifen springen!",
     "audio_sec": 3.6,
-    "gen_sec": 44.3
+    "gen_sec": 19.9
   },
   {
     "file": "b50_angst__A__abiha2.wav",
@@ -192,7 +192,7 @@
     },
     "text": "Die Bank ist so hoch. Ich habe Angst.",
     "audio_sec": 3.56,
-    "gen_sec": 43.0
+    "gen_sec": 19.4
   },
   {
     "file": "e50_lach__A__emily2.wav",
@@ -207,7 +207,7 @@
     },
     "text": "Paul, lach nicht!",
     "audio_sec": 1.72,
-    "gen_sec": 28.1
+    "gen_sec": 13.4
   },
   {
     "file": "s50_team__A__heike.wav",
@@ -222,7 +222,7 @@
     },
     "text": "Ihr seid ein tolles Team! Jeder bekommt eine Medaille.",
     "audio_sec": 4.36,
-    "gen_sec": 48.6
+    "gen_sec": 22.1
   },
   {
     "file": "n6_th_obst__A__narr.wav",
@@ -237,7 +237,7 @@
     },
     "text": "Heute: das Obst!",
     "audio_sec": 1.2,
-    "gen_sec": 23.6
+    "gen_sec": 11.9
   },
   {
     "file": "n6_fisch__A__narr.wav",
@@ -252,7 +252,7 @@
     },
     "text": "der Fisch",
     "audio_sec": 1.56,
-    "gen_sec": 58.8
+    "gen_sec": 27.7
   },
   {
     "file": "n6_schlitten__A__narr.wav",
@@ -267,7 +267,7 @@
     },
     "text": "der Schlitten",
     "audio_sec": 0.96,
-    "gen_sec": 22.1
+    "gen_sec": 11.0
   },
   {
     "file": "n7_tipp__A__narr.wav",
@@ -282,6 +282,126 @@
     },
     "text": "Mach den Brief auf! Tipp!",
     "audio_sec": 2.52,
-    "gen_sec": 35.1
+    "gen_sec": 16.1
+  },
+  {
+    "file": "s53_spruch__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Der Tisch ist gedeckt. Jetzt kommt unser Tischspruch!",
+    "audio_sec": 3.52,
+    "gen_sec": 20.0
+  },
+  {
+    "file": "n53_igitt_nein__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Igitt sagen wir nicht am Tisch. Das geht auch höflich!",
+    "audio_sec": 3.84,
+    "gen_sec": 21.0
+  },
+  {
+    "file": "e53_frag__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein! Nimm nichts von meinem Teller. Frag Heike!",
+    "audio_sec": 3.44,
+    "gen_sec": 20.2
+  },
+  {
+    "file": "e53_satt__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich bin satt.",
+    "audio_sec": 1.68,
+    "gen_sec": 13.6
+  },
+  {
+    "file": "n54_zaehl__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Abiha malt Blumen. Wie viele sind es? Tipp darauf und zähl!",
+    "audio_sec": 4.4,
+    "gen_sec": 23.0
+  },
+  {
+    "file": "n54_nein__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das macht den Streit nur schlimmer. Noch mal!",
+    "audio_sec": 2.64,
+    "gen_sec": 17.0
+  },
+  {
+    "file": "b54_auch__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Mir tut es auch leid. Du bist doch meine Freundin.",
+    "audio_sec": 5.12,
+    "gen_sec": 24.8
+  },
+  {
+    "file": "s54_toll__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ihr habt euch ganz alleine vertragen. Toll!",
+    "audio_sec": 2.96,
+    "gen_sec": 17.5
   }
 ]
