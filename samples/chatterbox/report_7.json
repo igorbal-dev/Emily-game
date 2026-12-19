@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "file": "e54_gestritten__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein. Abiha ist meine Freundin. Wir haben uns nur gestritten.",
+    "audio_sec": 6.88,
+    "gen_sec": 53.6
+  }
+]
