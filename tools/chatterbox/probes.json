@@ -7137,6 +7137,616 @@
    ],
    "voice": "narr",
    "text": "Alle Briefe sind da! Toll gemacht!"
+  },
+  {
+   "id": "n53_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "In der Kita gibt es Mittagessen. Emily hilft, den Tisch zu decken."
+  },
+  {
+   "id": "s53_teller",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Jeder bekommt einen Teller und einen Löffel."
+  },
+  {
+   "id": "n53_tipp",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp darauf und zähl mit!"
+  },
+  {
+   "id": "s53_spruch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Der Tisch ist gedeckt. Jetzt kommt unser Tischspruch!"
+  },
+  {
+   "id": "e53_piep",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Piep, piep, piep, wir haben uns alle lieb."
+  },
+  {
+   "id": "s53_nudeln",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Möchtest du Nudeln, Emily?"
+  },
+  {
+   "id": "e53_ja",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ja, bitte."
+  },
+  {
+   "id": "s53_brokkoli",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Möchtest du auch Brokkoli?"
+  },
+  {
+   "id": "n53_opt_igitt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily ruft: Igitt!"
+  },
+  {
+   "id": "n53_opt_danke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily sagt: Nein, danke."
+  },
+  {
+   "id": "n53_opt_bisschen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily probiert ein bisschen."
+  },
+  {
+   "id": "n53_igitt_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Igitt sagen wir nicht am Tisch. Das geht auch höflich!"
+  },
+  {
+   "id": "e53_nein_danke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein, danke."
+  },
+  {
+   "id": "e53_bisschen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nur ein bisschen, bitte."
+  },
+  {
+   "id": "e53_mehr",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Kann ich bitte noch mehr haben?"
+  },
+  {
+   "id": "s53_gern",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Na klar! Hier, bitte."
+  },
+  {
+   "id": "s53_nachtisch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Zum Nachtisch gibt es Kuchen!"
+  },
+  {
+   "id": "e53_mein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, das ist mein Nachtisch."
+  },
+  {
+   "id": "p53_hunger",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Ich habe aber noch Hunger!"
+  },
+  {
+   "id": "e53_frag",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein! Nimm nichts von meinem Teller. Frag Heike!"
+  },
+  {
+   "id": "p53_frage",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Heike, kann ich bitte noch mehr haben?"
+  },
+  {
+   "id": "s53_fragst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Na klar, Paul! Schön, dass du fragst."
+  },
+  {
+   "id": "n53_ups",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Ups! Emilys Becher fällt um. Das Wasser läuft über den Tisch!"
+  },
+  {
+   "id": "e53_lappen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Oh! Entschuldigung. Ich hole einen Lappen."
+  },
+  {
+   "id": "n53_wisch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Wisch das Wasser weg! Tipp auf die Pfütze!"
+  },
+  {
+   "id": "r53_wisch",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Вытри воду! Нажимай на лужу!"
+  },
+  {
+   "id": "b53_nicht_schlimm",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Nicht schlimm! Das kann jedem passieren."
+  },
+  {
+   "id": "e53_satt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich bin satt."
+  },
+  {
+   "id": "s53_abraeumen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Stell bitte deinen Teller auf den Wagen."
+  },
+  {
+   "id": "e53_lecker",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Das war lecker!"
+  },
+  {
+   "id": "n53_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily war höflich am Tisch, hat nach mehr gefragt und das Wasser selbst aufgewischt."
+  },
+  {
+   "id": "n54_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily und Abiha sind beste Freundinnen. Heute malen sie zusammen ein großes Bild."
+  },
+  {
+   "id": "n54_gelb",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily malt die Sonne. Tipp auf den gelben Stift!"
+  },
+  {
+   "id": "r54_gelb",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажми на жёлтый карандаш!"
+  },
+  {
+   "id": "n54_bild",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf das Bild!"
+  },
+  {
+   "id": "n54_zaehl",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Abiha malt Blumen. Wie viele sind es? Tipp darauf und zähl!"
+  },
+  {
+   "id": "e54_will",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Oh, der Glitzerstift! Den will ich haben!"
+  },
+  {
+   "id": "b54_will",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Nein, ich! Ich habe ihn zuerst gesehen!"
+  },
+  {
+   "id": "n54_kaputt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Knacks! Der Stift ist kaputt. Und auf dem Bild ist ein dicker Strich."
+  },
+  {
+   "id": "b54_freundin",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Du bist nicht mehr meine Freundin!"
+  },
+  {
+   "id": "n54_opt_bloed",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily schreit: Du bist blöd!"
+  },
+  {
+   "id": "n54_opt_sagen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily sagt, wie es ihr geht."
+  },
+  {
+   "id": "n54_opt_schubsen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily schubst Abiha."
+  },
+  {
+   "id": "n54_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Das macht den Streit nur schlimmer. Noch mal!"
+  },
+  {
+   "id": "e54_traurig",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Das macht mich traurig."
+  },
+  {
+   "id": "n54_atmen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Wütend sein ist okay. Jetzt atmen wir dreimal tief ein und aus. Tipp auf den Ballon!"
+  },
+  {
+   "id": "r54_atmen",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажми на шарик: вдох и выдох. Три раза!"
+  },
+  {
+   "id": "i54_komm",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Komm, spiel mit mir! Abiha ist doof."
+  },
+  {
+   "id": "e54_freundin",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein. Abiha ist meine Freundin. Wir haben nur Streit."
+  },
+  {
+   "id": "i54_okay",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Ach so. Okay!"
+  },
+  {
+   "id": "e54_leid",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Abiha, es tut mir leid. Ich wollte den Stift nicht kaputt machen."
+  },
+  {
+   "id": "b54_auch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Mir tut es auch leid. Du bist doch meine Freundin."
+  },
+  {
+   "id": "e54_vertragen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Wollen wir uns wieder vertragen?"
+  },
+  {
+   "id": "n54_hand",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf die beiden! Sie geben sich die Hand."
+  },
+  {
+   "id": "e54_friede",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Friede, Freude, Eierkuchen!"
+  },
+  {
+   "id": "n54_opt_allein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily nimmt den Stift ganz für sich."
+  },
+  {
+   "id": "n54_opt_abwechseln",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Die beiden wechseln sich ab."
+  },
+  {
+   "id": "e54_abwechseln",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Wir wechseln uns ab. Erst du, dann ich."
+  },
+  {
+   "id": "n54_kleben",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Die beiden kleben den Stift. Und aus dem Strich wird ein Regenbogen!"
+  },
+  {
+   "id": "s54_toll",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Ihr habt euch ganz alleine vertragen. Toll!"
+  },
+  {
+   "id": "n54_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat gesagt, wie es ihr geht, und sich entschuldigt. Ein Streit geht vorbei. Freundinnen bleiben Freundinnen!"
   }
  ]
 }
