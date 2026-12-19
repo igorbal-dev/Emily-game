@@ -1,6 +1,6 @@
 [
   {
-    "file": "e58_montag__A__emily2.wav",
+    "file": "e55_hunger__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -10,42 +10,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Heute ist Montag.",
-    "audio_sec": 2.0,
-    "gen_sec": 39.2
+    "text": "Der Vogel hat Hunger!",
+    "audio_sec": 3.68,
+    "gen_sec": 181.3
   },
   {
-    "file": "n58_mark_nein__A__narr.wav",
+    "file": "r55_vogel__A__narr_ru.wav",
     "model": "mtl",
-    "lang": "de",
+    "lang": "ru",
     "preset": "A",
-    "voice": "narr",
+    "voice": "narr_ru",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Nein! Dann wird Mark auch krank. Wir niesen in den Ellenbogen.",
-    "audio_sec": 4.84,
-    "gen_sec": 50.7
+    "text": "Найди птичку, которую назвали, и нажми на неё!",
+    "audio_sec": 4.52,
+    "gen_sec": 51.7
   },
   {
-    "file": "k58_spielen__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Emmi, spielen!",
-    "audio_sec": 1.4,
-    "gen_sec": 24.3
-  },
-  {
-    "file": "e58_gesund__A__emily2.wav",
+    "file": "e55_ruhe__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,147 +40,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ich bin wieder gesund!",
-    "audio_sec": 2.36,
-    "gen_sec": 74.0
-  },
-  {
-    "file": "n60_tuer__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Die Tür geht auf. Ein Mann will aussteigen.",
-    "audio_sec": 3.16,
-    "gen_sec": 37.2
-  },
-  {
-    "file": "n60_oma__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Eine Oma steigt ein. Aber alle Plätze sind besetzt. Was sagt Emily?",
-    "audio_sec": 4.84,
-    "gen_sec": 50.1
-  },
-  {
-    "file": "e60_raus__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Wir müssen hier aussteigen.",
-    "audio_sec": 2.68,
-    "gen_sec": 34.1
-  },
-  {
-    "file": "b55_knoedel__A__abiha2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "abiha2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Und ich habe Meisenknödel! Die hängen wir an den Baum.",
-    "audio_sec": 4.04,
-    "gen_sec": 45.0
-  },
-  {
-    "file": "e55_meise__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich sehe eine Meise!",
-    "audio_sec": 2.6,
-    "gen_sec": 33.2
-  },
-  {
-    "file": "p55_klein__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ach, nur ein kleiner Schneeball!",
-    "audio_sec": 3.28,
-    "gen_sec": 38.1
-  },
-  {
-    "file": "n56_rosa__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Emilys Schlittschuhe sind rosa. Tipp darauf!",
-    "audio_sec": 3.6,
-    "gen_sec": 40.8
-  },
-  {
-    "file": "n56_einer__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Emily will den Pinguin auch. Aber es gibt nur einen.",
-    "audio_sec": 4.24,
-    "gen_sec": 45.8
-  },
-  {
-    "file": "e56_langsam__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Paul, fahr bitte langsam!",
+    "text": "Nein! Lass die Vögel in Ruhe!",
     "audio_sec": 2.72,
-    "gen_sec": 34.2
+    "gen_sec": 35.7
   },
   {
-    "file": "s56_toll__A__heike.wav",
+    "file": "s56_klar__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -205,8 +55,143 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Toll, Emily! Du fährst ja ganz allein!",
-    "audio_sec": 3.0,
-    "gen_sec": 35.9
+    "text": "Na klar! So, jetzt sind sie fest.",
+    "audio_sec": 2.6,
+    "gen_sec": 33.6
+  },
+  {
+    "file": "p56_schnell__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Platz da! Ich bin der Schnellste!",
+    "audio_sec": 3.36,
+    "gen_sec": 40.6
+  },
+  {
+    "file": "n56_ende__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily hat um Hilfe gebeten, sich mit Isabel abgewechselt, Abiha geholfen und sich entschuldigt.",
+    "audio_sec": 6.6,
+    "gen_sec": 67.7
+  },
+  {
+    "file": "e57_katze__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich bin eine Katze! Miau!",
+    "audio_sec": 2.36,
+    "gen_sec": 32.1
+  },
+  {
+    "file": "n57_fest__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Oh, das tut weh. Sag es Paul mit fester Stimme!",
+    "audio_sec": 3.52,
+    "gen_sec": 41.3
+  },
+  {
+    "file": "r57_geben__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Нажми на друга — дай ему пончик!",
+    "audio_sec": 4.64,
+    "gen_sec": 51.5
+  },
+  {
+    "file": "b59_tiere__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ich mag Tiere. Wo ist ein Buch mit Tieren?",
+    "audio_sec": 4.0,
+    "gen_sec": 46.8
+  },
+  {
+    "file": "e59_zusammen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wollen wir das Buch zusammen anschauen?",
+    "audio_sec": 3.24,
+    "gen_sec": 40.7
+  },
+  {
+    "file": "e59_hierhin__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Oh, das gehört hierhin.",
+    "audio_sec": 2.12,
+    "gen_sec": 31.4
+  },
+  {
+    "file": "n59_ende__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily hat leise gesprochen, das Buch mit Isabel geteilt und es selbst ausgeliehen.",
+    "audio_sec": 6.16,
+    "gen_sec": 63.7
   }
 ]
