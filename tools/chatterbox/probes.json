@@ -5627,6 +5627,1516 @@
    ],
    "voice": "narr",
    "text": "Super! Emily hat gesagt: Wir machen es zusammen. Und zusammen hat es geklappt!"
+  },
+  {
+   "id": "n43_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Es ist Winter. Die Kinder sind in der Garderobe."
+  },
+  {
+   "id": "s43_raus",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Wir gehen raus! Es ist kalt. Zieht euch warm an!"
+  },
+  {
+   "id": "e43_jacke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Meine Jacke."
+  },
+  {
+   "id": "n43_stiefel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt die Stiefel! Tipp auf einen Stiefel!"
+  },
+  {
+   "id": "e43_stiefel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Meine Stiefel."
+  },
+  {
+   "id": "n43_schal",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und der Schal! Wo ist der Schal?"
+  },
+  {
+   "id": "e43_schal",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Mein Schal."
+  },
+  {
+   "id": "r43_tipp",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Что надеваем? Найди эту вещь и нажми на неё!"
+  },
+  {
+   "id": "n43_muetze",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und die Mütze? Emilys Mütze ist rosa. Wo ist sie? Tipp darauf!"
+  },
+  {
+   "id": "r43_muetze",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Где розовая шапка Эмили? Нажми на неё!"
+  },
+  {
+   "id": "e43_meine",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, das ist meine Mütze. Deine ist blau."
+  },
+  {
+   "id": "p43_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Nein, das ist meine!"
+  },
+  {
+   "id": "n43_zeichen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jedes Kind hat ein Zeichen. Emily hat das Herz. Tipp auf das Herz!"
+  },
+  {
+   "id": "r43_zeichen",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "У каждого свой значок. У Эмили — сердечко. Нажми на сердечко!"
+  },
+  {
+   "id": "e43_doch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Doch, Paul! Schau, da ist mein Zeichen!"
+  },
+  {
+   "id": "p43_stimmt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Oh, stimmt! Entschuldigung, Emily."
+  },
+  {
+   "id": "e43_kein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Kein Problem! Hier ist deine Mütze."
+  },
+  {
+   "id": "b43_hilfe",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Meine Jacke geht nicht zu. Kannst du mir helfen?"
+  },
+  {
+   "id": "e43_helfe",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ja, ich helfe dir."
+  },
+  {
+   "id": "n43_zip",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf Abiha! Zieh den Reißverschluss hoch!"
+  },
+  {
+   "id": "r43_zip",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажимай на Абиху — застегни ей молнию!"
+  },
+  {
+   "id": "n43_hand",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt die Handschuhe! Tipp auf einen Handschuh!"
+  },
+  {
+   "id": "n43_schwer",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Oh! Den zweiten Handschuh schafft Emily nicht allein. Sie braucht Hilfe."
+  },
+  {
+   "id": "e43_hilfst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Abiha, hilfst du mir bitte?"
+  },
+  {
+   "id": "b43_klar",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Na klar! Gib mir deine Hand."
+  },
+  {
+   "id": "e43_danke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Danke, Abiha!"
+  },
+  {
+   "id": "n43_zaehl",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily ist warm angezogen! Wie viele Sachen hat sie an? Zähl mit!"
+  },
+  {
+   "id": "e43_fertig",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Fertig! Wir gehen raus!"
+  },
+  {
+   "id": "n43_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat ruhig gesagt: Das ist meine Mütze. Sie hat geholfen und selbst um Hilfe gebeten."
+  },
+  {
+   "id": "n44_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Es ist Dezember. In der Kita hängt ein Adventskalender."
+  },
+  {
+   "id": "n44_fuenf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Wo ist die Fünf? Tipp auf die Fünf!"
+  },
+  {
+   "id": "n44_zehn",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und wo ist die Zehn?"
+  },
+  {
+   "id": "r44_zahl",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Найди это число на мешочке и нажми!"
+  },
+  {
+   "id": "s44_kalender",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Jeden Tag macht ein Kind ein Säckchen auf. Heute ist der Achtzehnte. Wer ist dran?"
+  },
+  {
+   "id": "n44_achtzehn",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Wo ist die Achtzehn? Tipp auf die Achtzehn!"
+  },
+  {
+   "id": "p44_will",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Ich will aufmachen!"
+  },
+  {
+   "id": "e44_heute",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, heute bin ich dran."
+  },
+  {
+   "id": "p44_aber",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Ich will aber!"
+  },
+  {
+   "id": "e44_gestern",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein, Paul! Du warst gestern dran. Heute bin ich dran."
+  },
+  {
+   "id": "p44_gut",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Na gut."
+  },
+  {
+   "id": "n44_auf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt mach das Säckchen auf! Tipp auf die Achtzehn!"
+  },
+  {
+   "id": "e44_zwei",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Oh! Zwei Plätzchen!"
+  },
+  {
+   "id": "e44_teilen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Eins für mich, eins für dich."
+  },
+  {
+   "id": "i44_wann",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Und ich? Wann bin ich dran?"
+  },
+  {
+   "id": "n44_opt_lachen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily lacht Isabel aus."
+  },
+  {
+   "id": "n44_opt_troesten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily tröstet Isabel."
+  },
+  {
+   "id": "n44_lachen_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Auslachen tut weh. Das macht Emily nicht."
+  },
+  {
+   "id": "n44_neunzehn",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Morgen ist der Neunzehnte. Zeig Isabel die Neunzehn!"
+  },
+  {
+   "id": "e44_morgen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Morgen bist du dran, Isabel!"
+  },
+  {
+   "id": "n44_noch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Wie viele Säckchen sind noch zu? Tipp und zähl!"
+  },
+  {
+   "id": "n44_sechs",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Noch sechs Tage bis Weihnachten!"
+  },
+  {
+   "id": "s44_kranz",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Kommt zum Adventskranz! Wir zünden die Kerzen an."
+  },
+  {
+   "id": "n44_kerzen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf die Kerzen und zähl mit!"
+  },
+  {
+   "id": "e44_advent",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Advent, Advent, ein Lichtlein brennt!"
+  },
+  {
+   "id": "s44_gedicht",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Advent, Advent, ein Lichtlein brennt. Erst eins, dann zwei, dann drei, dann vier, dann steht das Christkind vor der Tür."
+  },
+  {
+   "id": "n44_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat gesagt: Heute bin ich dran. Dann hat sie geteilt und Isabel getröstet."
+  },
+  {
+   "id": "n49_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Auf dem Hof der Kita. Die Kinder spielen Fangen. Wer fängt?"
+  },
+  {
+   "id": "n49_zaehl",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily zählt aus. Tipp auf das Kind, das leuchtet!"
+  },
+  {
+   "id": "e49_r1",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich und du,"
+  },
+  {
+   "id": "e49_r2",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Müllers Kuh,"
+  },
+  {
+   "id": "e49_r3",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Müllers Esel,"
+  },
+  {
+   "id": "e49_r4",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "das bist du!"
+  },
+  {
+   "id": "n49_lauf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Paul kommt! Lauf schnell zum Baum! Tipp auf den Baum!"
+  },
+  {
+   "id": "e49_frei",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Frei!"
+  },
+  {
+   "id": "n49_baum",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Am Baum ist man frei. Aber nur kurz! Tipp auf den Baum und zähl bis fünf!"
+  },
+  {
+   "id": "p49_dubist",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Du bist! Du bist!"
+  },
+  {
+   "id": "e49_aua",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Aua! Nicht so doll, Paul!"
+  },
+  {
+   "id": "e49_schubsen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, nicht schubsen! Nur antippen."
+  },
+  {
+   "id": "p49_okay",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Okay. Entschuldigung, Emily."
+  },
+  {
+   "id": "n49_fang",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt fängt Emily! Tipp auf Paul!"
+  },
+  {
+   "id": "e49_dubist",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Du bist!"
+  },
+  {
+   "id": "e49_pause",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Stopp, ich brauche eine Pause!"
+  },
+  {
+   "id": "p49_keine",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Keine Pause! Ich krieg dich!"
+  },
+  {
+   "id": "e49_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein, Paul! Pause ist Pause!"
+  },
+  {
+   "id": "n49_trink",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily macht Pause und trinkt Wasser. Tipp auf die Flasche! Drei Schlucke."
+  },
+  {
+   "id": "n49_atmen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und jetzt tief einatmen … und ausatmen."
+  },
+  {
+   "id": "i49_garnicht",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Gar nicht! Du hast mich nicht berührt!"
+  },
+  {
+   "id": "n49_gesehen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily hat es genau gesehen. Isabel ist ihre Freundin. Aber Emily sagt die Wahrheit."
+  },
+  {
+   "id": "e49_doch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Doch, Isabel. Ich habe es gesehen."
+  },
+  {
+   "id": "i49_nagut",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Na gut. Dann bin ich eben dran."
+  },
+  {
+   "id": "e49_wieder",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich spiele wieder mit!"
+  },
+  {
+   "id": "n49_faellt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Oh! Abiha ist hingefallen. Alle bleiben sofort stehen."
+  },
+  {
+   "id": "e49_weh",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Hast du dir wehgetan?"
+  },
+  {
+   "id": "b49_hoch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Ein bisschen. Hilfst du mir hoch?"
+  },
+  {
+   "id": "n49_hilf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Hilf Abiha hoch! Tipp auf Abiha!"
+  },
+  {
+   "id": "n49_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat gesagt: Nicht schubsen! Und: Ich brauche eine Pause. Und sie war ehrlich."
+  },
+  {
+   "id": "n50_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "In der Turnhalle. Heike hat einen Hindernislauf aufgebaut."
+  },
+  {
+   "id": "s50_bank",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Zuerst über die Bank!"
+  },
+  {
+   "id": "s50_tunnel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Dann durch den Tunnel!"
+  },
+  {
+   "id": "s50_seil",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Dann unter dem Seil durch!"
+  },
+  {
+   "id": "s50_reifen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Und zum Schluss in den Reifen springen!"
+  },
+  {
+   "id": "n50_tipp",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt ist Emily dran. Hör gut zu und tipp auf das richtige Hindernis!"
+  },
+  {
+   "id": "r50_tipp",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Послушай Хайке и нажми на нужное препятствие!"
+  },
+  {
+   "id": "n50_reifen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt liegen viele Reifen da. Wie viele? Tipp auf die Reifen und zähl mit!"
+  },
+  {
+   "id": "s50_anstellen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Jetzt alle zusammen! Bitte hinten anstellen!"
+  },
+  {
+   "id": "p50_erster",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Ich will Erster sein!"
+  },
+  {
+   "id": "e50_anstellen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, hinten anstellen, bitte."
+  },
+  {
+   "id": "p50_nagut",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Na gut."
+  },
+  {
+   "id": "b50_angst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Die Bank ist so hoch. Ich habe Angst."
+  },
+  {
+   "id": "n50_opt_lachen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily lacht Abiha aus."
+  },
+  {
+   "id": "n50_opt_mut",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily macht Abiha Mut."
+  },
+  {
+   "id": "n50_lachen_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Nein! Auslachen tut weh. Abiha braucht Mut. Noch mal!"
+  },
+  {
+   "id": "e50_schaffst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Du schaffst das, Abiha!"
+  },
+  {
+   "id": "e50_hand",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich halte deine Hand."
+  },
+  {
+   "id": "n50_schritt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf Abiha! Schritt für Schritt."
+  },
+  {
+   "id": "p50_haha",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Haha! Abiha ist runtergefallen!"
+  },
+  {
+   "id": "e50_lach",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, lach nicht!"
+  },
+  {
+   "id": "e50_hoerauf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Hör auf zu lachen! Das ist nicht nett."
+  },
+  {
+   "id": "e50_okay",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Alles okay? Versuch es noch mal!"
+  },
+  {
+   "id": "e50_bravo",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Bravo, Abiha!"
+  },
+  {
+   "id": "p50_angst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Hilfe! Hier ist es so dunkel! Ich habe Angst!"
+  },
+  {
+   "id": "n50_paul",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt hat Paul Angst. Lacht Emily jetzt auch? Nein. Sie hilft ihm."
+  },
+  {
+   "id": "e50_auch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Du schaffst das auch, Paul!"
+  },
+  {
+   "id": "p50_danke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Danke, Emily. Entschuldigung, Abiha."
+  },
+  {
+   "id": "s50_team",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Ihr seid ein tolles Team! Jeder bekommt eine Medaille."
+  },
+  {
+   "id": "n50_medaille",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf die Kinder und zähl die Medaillen!"
+  },
+  {
+   "id": "n50_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat Abiha Mut gemacht. Sie hat gesagt: Hör auf zu lachen! Und sie hat auch Paul geholfen."
+  },
+  {
+   "id": "n6_start",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Finde zwei gleiche Karten!"
+  },
+  {
+   "id": "n6_kein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Kein Paar. Such weiter!"
+  },
+  {
+   "id": "n6_alle",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Alle Paare gefunden!"
+  },
+  {
+   "id": "r6_sag",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Повтори слово вслух!"
+  },
+  {
+   "id": "n6_th_tiere",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Heute: die Tiere!"
+  },
+  {
+   "id": "n6_th_obst",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Heute: das Obst!"
+  },
+  {
+   "id": "n6_th_winter",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Heute: Wintersachen!"
+  },
+  {
+   "id": "n6_th_spiel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Heute: Spielsachen!"
+  },
+  {
+   "id": "n6_hund",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Hund"
+  },
+  {
+   "id": "n6_katze",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "die Katze"
+  },
+  {
+   "id": "n6_hase",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Hase"
+  },
+  {
+   "id": "n6_maus",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "die Maus"
+  },
+  {
+   "id": "n6_vogel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Vogel"
+  },
+  {
+   "id": "n6_fisch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Fisch"
+  },
+  {
+   "id": "n6_erdbeere",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "die Erdbeere"
+  },
+  {
+   "id": "n6_kirsche",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "die Kirsche"
+  },
+  {
+   "id": "n6_muetze",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "die Mütze"
+  },
+  {
+   "id": "n6_schal",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Schal"
+  },
+  {
+   "id": "n6_handschuh",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Handschuh"
+  },
+  {
+   "id": "n6_stiefel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Stiefel"
+  },
+  {
+   "id": "n6_jacke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "die Jacke"
+  },
+  {
+   "id": "n6_schlitten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Schlitten"
+  },
+  {
+   "id": "n6_ball",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Ball"
+  },
+  {
+   "id": "n6_auto",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "das Auto"
+  },
+  {
+   "id": "n6_puppe",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "die Puppe"
+  },
+  {
+   "id": "n6_teddy",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Teddy"
+  },
+  {
+   "id": "n6_buch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "das Buch"
+  },
+  {
+   "id": "n6_roller",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "der Roller"
+  },
+  {
+   "id": "n7_post",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Theo hat Post für dich!"
+  },
+  {
+   "id": "n7_tipp",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Mach den Brief auf! Tipp!"
+  },
+  {
+   "id": "r7_tipp",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажми на письмо!"
+  },
+  {
+   "id": "n7_sag",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Was sagt Emily? Sag es nach!"
+  },
+  {
+   "id": "n7_noch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Noch ein Brief!"
+  },
+  {
+   "id": "n7_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Alle Briefe sind da! Toll gemacht!"
   }
  ]
 }
