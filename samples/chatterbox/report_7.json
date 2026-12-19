@@ -1,36 +1,6 @@
 [
   {
-    "file": "e51_platsch__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Platsch!",
-    "audio_sec": 1.6,
-    "gen_sec": 34.7
-  },
-  {
-    "file": "e51_lebt__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!",
-    "audio_sec": 4.12,
-    "gen_sec": 43.3
-  },
-  {
-    "file": "n51_gruen__A__narr.wav",
+    "file": "n58_decke__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -40,12 +10,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Tipp auf den grünen Tropfen!",
-    "audio_sec": 2.32,
-    "gen_sec": 30.1
+    "text": "Tipp auf die Decke! Dann wird Emily schön warm.",
+    "audio_sec": 3.92,
+    "gen_sec": 32.8
   },
   {
-    "file": "e52_paul__A__emily2.wav",
+    "file": "e58_do__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,27 +25,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Das ist für dich, Paul!",
-    "audio_sec": 1.68,
-    "gen_sec": 25.7
+    "text": "Donnerstag!",
+    "audio_sec": 0.84,
+    "gen_sec": 12.7
   },
   {
-    "file": "e52_zurueck__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nein! Leg es bitte zurück. Wir machen alle zusammen auf.",
-    "audio_sec": 4.0,
-    "gen_sec": 42.4
-  },
-  {
-    "file": "n52_opt_baeh__A__narr.wav",
+    "file": "n58_theo__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -85,72 +40,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Emily ruft: Bäh, Socken!",
-    "audio_sec": 2.84,
-    "gen_sec": 33.8
+    "text": "Theo bringt Emily seine Spielsachen. Tipp auf Theo und zähl!",
+    "audio_sec": 4.64,
+    "gen_sec": 27.2
   },
   {
-    "file": "n52_ende__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Super! Emily hat gewartet, Danke gesagt und Isabel getröstet. Und Isabel hat geteilt!",
-    "audio_sec": 7.2,
-    "gen_sec": 65.9
-  },
-  {
-    "file": "n46_mitte__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Und welche Kugel kommt in die Mitte?",
-    "audio_sec": 2.64,
-    "gen_sec": 32.2
-  },
-  {
-    "file": "p46_kaputt__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ihr habt mich nicht gefragt! Dann mache ich euren Schneemann kaputt!",
-    "audio_sec": 3.96,
-    "gen_sec": 42.4
-  },
-  {
-    "file": "e46_hilfe__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Entschuldigung! Ich helfe dir.",
-    "audio_sec": 4.04,
-    "gen_sec": 42.7
-  },
-  {
-    "file": "r47_zieh__A__narr_ru.wav",
+    "file": "r60_bus__A__narr_ru.wav",
     "model": "mtl",
     "lang": "ru",
     "preset": "A",
@@ -160,38 +55,38 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Тяни санки в гору! Нажимай на санки и считай шаги!",
-    "audio_sec": 4.92,
-    "gen_sec": 49.4
+    "text": "Нажми на автобус! Какой у него номер?",
+    "audio_sec": 3.96,
+    "gen_sec": 24.2
   },
   {
-    "file": "i47_ich__A__isabel.wav",
+    "file": "n60_halt__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "isabel",
+    "voice": "narr",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ein Schlitten! Jetzt fahre ich!",
-    "audio_sec": 2.72,
-    "gen_sec": 33.0
+    "text": "Der Bus hält. Tipp auf das Schild und zähl!",
+    "audio_sec": 3.48,
+    "gen_sec": 22.2
   },
   {
-    "file": "e47_entsch__A__emily2.wav",
+    "file": "s60_knopf__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "emily2",
+    "voice": "heike",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Entschuldigung, Paul! Hast du dir wehgetan?",
-    "audio_sec": 2.72,
-    "gen_sec": 32.8
+    "text": "Die nächste Haltestelle ist unsere. Emily, drück bitte auf den Stopp-Knopf!",
+    "audio_sec": 4.64,
+    "gen_sec": 27.5
   }
 ]
