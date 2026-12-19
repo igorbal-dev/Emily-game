@@ -9437,6 +9437,526 @@
    ],
    "voice": "narr",
    "text": "Super! Emily hat laut „Bahn frei!“ gerufen, den Schlitten geteilt und sich entschuldigt."
+  },
+  {
+   "id": "n58_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Oh je! Emily ist krank. Sie bleibt heute zu Hause im Bett."
+  },
+  {
+   "id": "e58_montag",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Heute ist Montag."
+  },
+  {
+   "id": "n58_fieber",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Mama misst Fieber. Tipp auf das Thermometer und zähl bis zehn!"
+  },
+  {
+   "id": "r58_fieber",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Мама меряет температуру. Нажимай на градусник и считай до десяти!"
+  },
+  {
+   "id": "n58_piep",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Piep, piep! Emily hat Fieber. Mama fragt: Was tut dir weh?"
+  },
+  {
+   "id": "e58_hals",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich habe Halsschmerzen."
+  },
+  {
+   "id": "e58_kalt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Mir ist kalt."
+  },
+  {
+   "id": "n58_decke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf die Decke! Dann wird Emily schön warm."
+  },
+  {
+   "id": "n58_niesen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Oh! Emily muss niesen. Wohin niest sie? Tipp auf ein Bild!"
+  },
+  {
+   "id": "n58_mark_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Nein! Dann wird Mark auch krank. Wir niesen in den Ellenbogen."
+  },
+  {
+   "id": "e58_niese",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich niese in den Ellenbogen."
+  },
+  {
+   "id": "n58_tuch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und jetzt die Nase putzen! Tipp auf die Taschentücher!"
+  },
+  {
+   "id": "n58_kalender",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Ein neuer Tag! Tipp auf den Kalender!"
+  },
+  {
+   "id": "e58_di",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Dienstag!"
+  },
+  {
+   "id": "e58_mi",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Mittwoch!"
+  },
+  {
+   "id": "e58_do",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Donnerstag!"
+  },
+  {
+   "id": "e58_fr",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Freitag!"
+  },
+  {
+   "id": "k58_spielen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Emmi, spielen!"
+  },
+  {
+   "id": "n58_mark",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Mark will kuscheln und spielen. Aber Emily ist krank!"
+  },
+  {
+   "id": "e58_nah",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Mark, nicht so nah. Ich bin krank."
+  },
+  {
+   "id": "e58_anstecken",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich will dich nicht anstecken. Später spielen wir!"
+  },
+  {
+   "id": "k58_teddy",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Emmi! Teddy! Für dich!"
+  },
+  {
+   "id": "e58_lieb",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Danke, Mark! Das ist lieb."
+  },
+  {
+   "id": "n58_theo",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Theo bringt Emily seine Spielsachen. Tipp auf Theo und zähl!"
+  },
+  {
+   "id": "r58_theo",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Тео приносит Эмили свои игрушки. Нажимай на Тео и считай!"
+  },
+  {
+   "id": "e58_gesund",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich bin wieder gesund!"
+  },
+  {
+   "id": "e58_jetzt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Komm, Mark! Jetzt spielen wir!"
+  },
+  {
+   "id": "n58_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat gesagt, was ihr wehtut. Sie hat in den Ellenbogen geniest und Mark nicht angesteckt."
+  },
+  {
+   "id": "n60_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Die Kita macht einen Ausflug. Alle warten an der Haltestelle auf den Bus."
+  },
+  {
+   "id": "s60_fuenf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Wir fahren mit dem Bus Nummer fünf. Passt gut auf!"
+  },
+  {
+   "id": "n60_bus",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Da kommt ein Bus! Tipp auf den Bus! Welche Nummer hat er?"
+  },
+  {
+   "id": "r60_bus",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажми на автобус! Какой у него номер?"
+  },
+  {
+   "id": "e60_kommt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Unser Bus kommt!"
+  },
+  {
+   "id": "n60_tuer",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Die Tür geht auf. Ein Mann will aussteigen."
+  },
+  {
+   "id": "p60_erster",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Ich will als Erster rein!"
+  },
+  {
+   "id": "e60_draengeln",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, nicht drängeln!"
+  },
+  {
+   "id": "e60_aussteigen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Erst aussteigen lassen!"
+  },
+  {
+   "id": "s60_richtig",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Richtig, Emily! Erst aussteigen, dann einsteigen."
+  },
+  {
+   "id": "s60_zaehlen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Wir fahren fünf Haltestellen. Zählt mit!"
+  },
+  {
+   "id": "n60_halt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Der Bus hält. Tipp auf das Schild und zähl!"
+  },
+  {
+   "id": "r60_halt",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Автобус остановился! Нажми на табличку остановки и считай!"
+  },
+  {
+   "id": "n60_oma",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Eine Oma steigt ein. Aber alle Plätze sind besetzt. Was sagt Emily?"
+  },
+  {
+   "id": "e60_setzen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Möchten Sie sich setzen?"
+  },
+  {
+   "id": "n60_oma_danke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Danke, wie nett!"
+  },
+  {
+   "id": "s60_fest",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Emily, halt dich gut fest! Der Bus fährt gleich los."
+  },
+  {
+   "id": "n60_griff",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Wo kann Emily sich festhalten? Tipp darauf!"
+  },
+  {
+   "id": "e60_fest",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich halte mich fest."
+  },
+  {
+   "id": "s60_knopf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Die nächste Haltestelle ist unsere. Emily, drück bitte auf den Stopp-Knopf!"
+  },
+  {
+   "id": "r60_knopf",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажми на красную кнопку «Стоп»!"
+  },
+  {
+   "id": "e60_raus",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Wir müssen hier aussteigen."
+  },
+  {
+   "id": "s60_lob",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Toll gemacht, Kinder! Und Emily hat der Oma geholfen."
+  },
+  {
+   "id": "n60_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat gesagt: Erst aussteigen lassen! Sie hat der Oma ihren Platz gegeben und sich gut festgehalten."
   }
  ]
 }
