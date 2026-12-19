@@ -12,7 +12,7 @@
     },
     "text": "Meine Stiefel.",
     "audio_sec": 2.16,
-    "gen_sec": 41.8
+    "gen_sec": 30.0
   },
   {
     "file": "n43_zeichen__A__narr.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Jedes Kind hat ein Zeichen. Emily hat das Herz. Tipp auf das Herz!",
     "audio_sec": 4.96,
-    "gen_sec": 54.3
+    "gen_sec": 30.3
   },
   {
     "file": "r43_zip__A__narr_ru.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Нажимай на Абиху — застегни ей молнию!",
     "audio_sec": 4.16,
-    "gen_sec": 47.9
+    "gen_sec": 26.1
   },
   {
     "file": "n43_ende__A__narr.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Super! Emily hat ruhig gesagt: Das ist meine Mütze. Sie hat geholfen und selbst um Hilfe gebeten.",
     "audio_sec": 6.12,
-    "gen_sec": 64.3
+    "gen_sec": 34.4
   },
   {
     "file": "e44_heute__A__emily2.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Paul, heute bin ich dran.",
     "audio_sec": 3.56,
-    "gen_sec": 108.6
+    "gen_sec": 58.4
   },
   {
     "file": "n44_opt_lachen__A__narr.wav",
@@ -87,7 +87,7 @@
     },
     "text": "Emily lacht Isabel aus.",
     "audio_sec": 1.96,
-    "gen_sec": 29.8
+    "gen_sec": 17.8
   },
   {
     "file": "n44_kerzen__A__narr.wav",
@@ -102,7 +102,7 @@
     },
     "text": "Tipp auf die Kerzen und zähl mit!",
     "audio_sec": 2.04,
-    "gen_sec": 30.5
+    "gen_sec": 18.1
   },
   {
     "file": "e49_r3__A__emily2.wav",
@@ -117,7 +117,7 @@
     },
     "text": "Müllers Esel,",
     "audio_sec": 1.76,
-    "gen_sec": 27.9
+    "gen_sec": 16.7
   },
   {
     "file": "p49_okay__A__paul.wav",
@@ -132,7 +132,7 @@
     },
     "text": "Okay. Entschuldigung, Emily.",
     "audio_sec": 2.64,
-    "gen_sec": 34.9
+    "gen_sec": 20.2
   },
   {
     "file": "i49_garnicht__A__isabel.wav",
@@ -147,7 +147,7 @@
     },
     "text": "Gar nicht! Du hast mich nicht berührt!",
     "audio_sec": 2.8,
-    "gen_sec": 36.2
+    "gen_sec": 20.5
   },
   {
     "file": "n49_hilf__A__narr.wav",
@@ -162,7 +162,7 @@
     },
     "text": "Hilf Abiha hoch! Tipp auf Abiha!",
     "audio_sec": 3.28,
-    "gen_sec": 41.1
+    "gen_sec": 22.6
   },
   {
     "file": "r50_tipp__A__narr_ru.wav",
@@ -177,7 +177,7 @@
     },
     "text": "Послушай Хайке и нажми на нужное препятствие!",
     "audio_sec": 5.72,
-    "gen_sec": 60.9
+    "gen_sec": 32.7
   },
   {
     "file": "n50_opt_mut__A__narr.wav",
@@ -192,7 +192,7 @@
     },
     "text": "Emily macht Abiha Mut.",
     "audio_sec": 2.04,
-    "gen_sec": 30.5
+    "gen_sec": 17.5
   },
   {
     "file": "e50_okay__A__emily2.wav",
@@ -207,7 +207,7 @@
     },
     "text": "Alles okay? Versuch es noch mal!",
     "audio_sec": 2.52,
-    "gen_sec": 35.1
+    "gen_sec": 19.7
   },
   {
     "file": "n50_ende__A__narr.wav",
@@ -222,7 +222,7 @@
     },
     "text": "Super! Emily hat Abiha Mut gemacht. Sie hat gesagt: Hör auf zu lachen! Und sie hat auch Paul geholfen.",
     "audio_sec": 6.44,
-    "gen_sec": 67.8
+    "gen_sec": 36.4
   },
   {
     "file": "n6_th_spiel__A__narr.wav",
@@ -237,7 +237,7 @@
     },
     "text": "Heute: Spielsachen!",
     "audio_sec": 1.76,
-    "gen_sec": 27.8
+    "gen_sec": 16.5
   },
   {
     "file": "n6_kirsche__A__narr.wav",
@@ -252,7 +252,7 @@
     },
     "text": "die Kirsche",
     "audio_sec": 2.2,
-    "gen_sec": 31.0
+    "gen_sec": 18.2
   },
   {
     "file": "n6_auto__A__narr.wav",
@@ -267,7 +267,7 @@
     },
     "text": "das Auto",
     "audio_sec": 1.12,
-    "gen_sec": 22.9
+    "gen_sec": 14.3
   },
   {
     "file": "n7_sag__A__narr.wav",
@@ -282,6 +282,111 @@
     },
     "text": "Was sagt Emily? Sag es nach!",
     "audio_sec": 3.08,
-    "gen_sec": 39.7
+    "gen_sec": 22.0
+  },
+  {
+    "file": "s53_nudeln__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Möchtest du Nudeln, Emily?",
+    "audio_sec": 2.12,
+    "gen_sec": 17.6
+  },
+  {
+    "file": "e53_bisschen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nur ein bisschen, bitte.",
+    "audio_sec": 1.88,
+    "gen_sec": 17.6
+  },
+  {
+    "file": "s53_fragst__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Na klar, Paul! Schön, dass du fragst.",
+    "audio_sec": 3.84,
+    "gen_sec": 25.0
+  },
+  {
+    "file": "e53_lecker__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das war lecker!",
+    "audio_sec": 1.52,
+    "gen_sec": 15.7
+  },
+  {
+    "file": "b54_will__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein, ich! Ich habe ihn zuerst gesehen!",
+    "audio_sec": 3.8,
+    "gen_sec": 24.8
+  },
+  {
+    "file": "n54_atmen__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wütend sein ist okay. Jetzt atmen wir dreimal tief ein und aus. Tipp auf den Ballon!",
+    "audio_sec": 6.24,
+    "gen_sec": 35.2
+  },
+  {
+    "file": "n54_hand__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf die beiden! Sie geben sich die Hand.",
+    "audio_sec": 3.56,
+    "gen_sec": 23.9
   }
 ]
