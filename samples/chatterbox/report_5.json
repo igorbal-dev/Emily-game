@@ -12,7 +12,7 @@
     },
     "text": "Und der Schal! Wo ist der Schal?",
     "audio_sec": 2.2,
-    "gen_sec": 32.1
+    "gen_sec": 32.7
   },
   {
     "file": "r43_zeichen__A__narr_ru.wav",
@@ -27,7 +27,7 @@
     },
     "text": "У каждого свой значок. У Эмили — сердечко. Нажми на сердечко!",
     "audio_sec": 5.6,
-    "gen_sec": 44.2
+    "gen_sec": 45.0
   },
   {
     "file": "n43_hand__A__narr.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Jetzt die Handschuhe! Tipp auf einen Handschuh!",
     "audio_sec": 3.8,
-    "gen_sec": 32.7
+    "gen_sec": 33.8
   },
   {
     "file": "n44_intro__A__narr.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Es ist Dezember. In der Kita hängt ein Adventskalender.",
     "audio_sec": 4.08,
-    "gen_sec": 33.8
+    "gen_sec": 35.7
   },
   {
     "file": "p44_aber__A__paul.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Ich will aber!",
     "audio_sec": 1.4,
-    "gen_sec": 19.1
+    "gen_sec": 19.3
   },
   {
     "file": "n44_opt_troesten__A__narr.wav",
@@ -87,7 +87,7 @@
     },
     "text": "Emily tröstet Isabel.",
     "audio_sec": 2.56,
-    "gen_sec": 25.1
+    "gen_sec": 26.6
   },
   {
     "file": "e44_advent__A__emily2.wav",
@@ -102,7 +102,7 @@
     },
     "text": "Advent, Advent, ein Lichtlein brennt!",
     "audio_sec": 3.84,
-    "gen_sec": 33.0
+    "gen_sec": 33.9
   },
   {
     "file": "e49_r4__A__emily2.wav",
@@ -117,7 +117,7 @@
     },
     "text": "das bist du!",
     "audio_sec": 1.76,
-    "gen_sec": 20.9
+    "gen_sec": 21.4
   },
   {
     "file": "n49_fang__A__narr.wav",
@@ -132,7 +132,7 @@
     },
     "text": "Jetzt fängt Emily! Tipp auf Paul!",
     "audio_sec": 2.68,
-    "gen_sec": 26.3
+    "gen_sec": 26.8
   },
   {
     "file": "n49_gesehen__A__narr.wav",
@@ -147,7 +147,7 @@
     },
     "text": "Emily hat es genau gesehen. Isabel ist ihre Freundin. Aber Emily sagt die Wahrheit.",
     "audio_sec": 6.32,
-    "gen_sec": 47.5
+    "gen_sec": 47.4
   },
   {
     "file": "n49_ende__A__narr.wav",
@@ -162,7 +162,7 @@
     },
     "text": "Super! Emily hat gesagt: Nicht schubsen! Und: Ich brauche eine Pause. Und sie war ehrlich.",
     "audio_sec": 6.28,
-    "gen_sec": 50.2
+    "gen_sec": 47.4
   },
   {
     "file": "n50_reifen__A__narr.wav",
@@ -177,7 +177,7 @@
     },
     "text": "Jetzt liegen viele Reifen da. Wie viele? Tipp auf die Reifen und zähl mit!",
     "audio_sec": 5.56,
-    "gen_sec": 48.8
+    "gen_sec": 42.8
   },
   {
     "file": "n50_lachen_nein__A__narr.wav",
@@ -192,7 +192,7 @@
     },
     "text": "Nein! Auslachen tut weh. Abiha braucht Mut. Noch mal!",
     "audio_sec": 5.32,
-    "gen_sec": 47.6
+    "gen_sec": 41.9
   },
   {
     "file": "e50_bravo__A__emily2.wav",
@@ -207,7 +207,7 @@
     },
     "text": "Bravo, Abiha!",
     "audio_sec": 1.6,
-    "gen_sec": 22.2
+    "gen_sec": 19.8
   },
   {
     "file": "n6_start__A__narr.wav",
@@ -222,7 +222,7 @@
     },
     "text": "Finde zwei gleiche Karten!",
     "audio_sec": 2.04,
-    "gen_sec": 70.1
+    "gen_sec": 62.1
   },
   {
     "file": "n6_hund__A__narr.wav",
@@ -237,7 +237,7 @@
     },
     "text": "der Hund",
     "audio_sec": 1.56,
-    "gen_sec": 21.9
+    "gen_sec": 19.7
   },
   {
     "file": "n6_muetze__A__narr.wav",
@@ -252,7 +252,7 @@
     },
     "text": "die Mütze",
     "audio_sec": 2.2,
-    "gen_sec": 25.8
+    "gen_sec": 23.0
   },
   {
     "file": "n6_puppe__A__narr.wav",
@@ -267,7 +267,7 @@
     },
     "text": "die Puppe",
     "audio_sec": 1.64,
-    "gen_sec": 22.4
+    "gen_sec": 20.3
   },
   {
     "file": "n7_noch__A__narr.wav",
@@ -282,6 +282,111 @@
     },
     "text": "Noch ein Brief!",
     "audio_sec": 0.96,
-    "gen_sec": 18.0
+    "gen_sec": 16.4
+  },
+  {
+    "file": "e53_ja__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ja, bitte.",
+    "audio_sec": 1.8,
+    "gen_sec": 21.8
+  },
+  {
+    "file": "e53_mehr__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Kann ich bitte noch mehr haben?",
+    "audio_sec": 2.12,
+    "gen_sec": 24.2
+  },
+  {
+    "file": "n53_ups__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ups! Emilys Becher fällt um. Das Wasser läuft über den Tisch!",
+    "audio_sec": 4.04,
+    "gen_sec": 36.1
+  },
+  {
+    "file": "n53_ende__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily war höflich am Tisch, hat nach mehr gefragt und das Wasser selbst aufgewischt.",
+    "audio_sec": 5.96,
+    "gen_sec": 48.2
+  },
+  {
+    "file": "n54_kaputt__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Knacks! Der Stift ist kaputt. Und auf dem Bild ist ein dicker Strich.",
+    "audio_sec": 4.72,
+    "gen_sec": 40.2
+  },
+  {
+    "file": "r54_atmen__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Нажми на шарик: вдох и выдох. Три раза!",
+    "audio_sec": 4.68,
+    "gen_sec": 40.2
+  },
+  {
+    "file": "e54_friede__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Friede, Freude, Eierkuchen!",
+    "audio_sec": 2.64,
+    "gen_sec": 28.4
   }
 ]
