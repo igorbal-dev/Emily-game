@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised}_shoes emily_laugh abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,cry}_shoes emily_laugh abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
 const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n19_opt_heike n19_opt_weinen n19_weinen*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
 const SAY = {
@@ -122,7 +122,7 @@ async function story(){
   const cards = () => [
     {parts: [{img: 'emily_laugh', x: 34, h: 70}, {svg: DOLL, x: 66, y: 60, w: 18, hh: 24}, {fx: 'zap', x: 50, y: 40}], clip: 'n34_opt_puppe', ok: false, bg: '#fff1c9', ground: '#c98f55'},
     {parts: [{img: 'emily_wave_shoes', x: 30, h: 66}, {img: 'sommer_wave', x: 70, h: 86}], clip: 'n19_opt_heike', bg: '#fff1c9', ground: '#c98f55'},
-    {parts: [{img: 'emily_surprised_shoes', x: 40, h: 62}, {fx: 'tears', x: 40, y: 34}, {img: 'isabel_idle', x: 74, h: 66}], clip: 'n19_opt_weinen', ok: false, bg: '#fff1c9', ground: '#c98f55'}];
+    {parts: [{img: 'emily_cry_shoes', x: 40, h: 66}, {img: 'isabel_idle', x: 74, h: 66}], clip: 'n19_opt_weinen', ok: false, bg: '#fff1c9', ground: '#c98f55'}];
   while (true){
     const i = await T.choose(cards(), 'n19_was', 'r19_was');
     if (i === 1) break;

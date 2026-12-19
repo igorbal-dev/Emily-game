@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised}_shoes emily_laugh abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh} isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised}_shoes emily_laugh abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh} isabel_{idle,blink,talk,wave,jump,cry} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
 const SND = __SND__;  /*SND: e_{1..6} e_10 e_18 e_19 a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n24_fester e28_ich_dran p35_danke i40_juhu n_lauter r_lauter*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, i — Изабель, p — Пауль, s — Хайке) */
 const SAY = {
@@ -150,7 +150,7 @@ function setup(){
     p.n = n; p.open = n < TODAY; p.el.style.transformOrigin = '50% 0'; bags.push(p); }
   heike = T.hero('sommer', {x: 0.93, h: 1.1, poses: ['idle', 'blink', 'talk', 'wave']}); heike.face(true);
   abiha = T.hero('abiha', {x: 0.09, h: HS, poses: AP});
-  isabel = T.hero('isabel', {x: 0.79, h: HS*0.95, poses: KP}); isabel.face(true);
+  isabel = T.hero('isabel', {x: 0.79, h: HS*0.95, poses: [...KP, 'cry']}); isabel.face(true);
   paul = T.hero('paul', {x: 0.65, h: HS*0.97, poses: KP}); paul.face(true);
   emily = T.hero('emily', {x: 0.23, h: HS, outfit: 'shoes', poses: EP}); emily.el.style.zIndex = 52;
 }
@@ -222,14 +222,14 @@ async function story(){
   await T.bone(paul);
 
   /* 4. Изабель грустит: её день ещё не пришёл */
-  isabel.set('talk'); await isabel.walkTo(0.42, 900); isabel.face(true); T.tears(isabel, true); await isabel.say('i44_wann'); isabel.set('idle');
+  isabel.set('talk'); await isabel.walkTo(0.42, 900); isabel.face(true); isabel.set('cry'); await play('i44_wann');
   const cards = () => [
-    {parts: [{img: 'emily_laugh', x: 30, h: 68}, {img: 'isabel_idle', x: 72, h: 66}, {fx: 'tears', x: 71, y: 34}], clip: 'n44_opt_lachen', ok: false, bg: '#fff1c9', ground: '#c98f55'},
+    {parts: [{img: 'emily_laugh', x: 30, h: 68}, {img: 'isabel_cry', x: 72, h: 66}], clip: 'n44_opt_lachen', ok: false, bg: '#fff1c9', ground: '#c98f55'},
     {parts: [{img: 'emily_wave_shoes', x: 32, h: 70}, {img: 'isabel_wave', x: 70, h: 66}, {fx: 'hearts', x: 50, y: 16}], clip: 'n44_opt_troesten', bg: '#fff1c9', ground: '#c98f55'}];
   await T.choose(cards(), 'n19_was', 'r19_was', 'n44_lachen_nein');
   const b19 = await findNum(TODAY + 1, 'n44_neunzehn'); b19.el.classList.add('today'); await emily.say('e_19');
   emily.set('wave'); await T.repeat('e44_morgen'); emily.set('idle');
-  T.tears(isabel, false); isabel.set('jump'); isabel.hop(); await isabel.say('i40_juhu'); isabel.set('idle'); T.hearts(isabel);
+  isabel.set('jump'); isabel.hop(); await isabel.say('i40_juhu'); isabel.set('idle'); T.hearts(isabel);
   b19.el.classList.remove('today');
   await isabel.walkTo(0.79, 800); isabel.face(true);
   await T.bone(isabel);

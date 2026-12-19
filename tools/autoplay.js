@@ -5,6 +5,7 @@ const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const levels = process.argv.slice(2).length ? process.argv.slice(2) : ['0','1','2','3','4','5','6','7','8','9','10','11','12'];
 const SPEED = +(process.env.SPEED || 6), LIMIT = +(process.env.LIMIT || 300000);
+const FAKEMIC = process.env.FAKEMIC ? process.env.FAKEMIC !== '0' : process.platform === 'darwin';
 
 const INIT = `(() => {
   const F = ${SPEED};
@@ -23,6 +24,13 @@ const INIT = `(() => {
   st.textContent = '*{animation-duration:.05s!important;transition-duration:.01s!important}';
   addEventListener('DOMContentLoaded', () => document.head.appendChild(st));
   window.__errors = []; window.__tts = {};
+  /* Mac: настоящий getUserMedia в безголовом Chromium виснет — «микрофон» из генератора: тон 0,6 с, тишина 1,2 с (FAKEMIC=0 — отключить) */
+  if (${FAKEMIC} && navigator.mediaDevices) navigator.mediaDevices.getUserMedia = async () => {
+    const ac = new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), d = ac.createMediaStreamDestination();
+    g.gain.value = 0; o.frequency.value = 300; o.connect(g); g.connect(d); o.start();
+    const t0 = ac.currentTime + 0.3; for (let i = 0; i < 3000; i++){ g.gain.setValueAtTime(0.6, t0 + i*1.8); g.gain.setValueAtTime(0, t0 + i*1.8 + 0.6); }
+    return d.stream;
+  };
   addEventListener('load', () => { const o = window.play; if (typeof o !== 'function') return; window.play = function(n){ try { if (!SND[n] && typeof TEXT !== 'undefined' && TEXT[n]) window.__tts[n] = TEXT[n][0]; } catch(e){} return o.apply(this, arguments); }; });
   addEventListener('error', e => window.__errors.push(String(e.message)));
   addEventListener('unhandledrejection', e => window.__errors.push('rej: ' + String(e.reason && (e.reason.stack || e.reason))));

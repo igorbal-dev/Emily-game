@@ -105,7 +105,9 @@ class THero {
     stage.appendChild(this.el); this.place(); this.blink();
     this.el.addEventListener('pointerdown', e => { if (T.onTap(this.el)) e.preventDefault(); });
   }
-  key(p){ const k = `${this.name}_${p}${this.outfit ? '_' + this.outfit : ''}`; return IMG[k] ? k : `${this.name}_${p}`; }
+  /* 'win' — зимний наряд (шапка, шарф; картинки из Gemini, tools/gemini_game.py): позы, которой нет зимой, — «стоит» зимой, не в другой одежде */
+  key(p){ const k = `${this.name}_${p}${this.outfit ? '_' + this.outfit : ''}`; if (IMG[k]) return k;
+    if (this.outfit === 'win' && IMG[`${this.name}_idle_win`]) return `${this.name}_idle_win`; return `${this.name}_${p}`; }
   size(){ const [, w, h] = IMG[this.key('idle')]; const hh = L.hE*this.k*(1 - this.d*0.25); return {w: hh*w/h, h: hh}; }
   place(){ const s = this.size(), base = L.floorY - (L.floorY - L.H*0.55)*this.d - L.hE*this.lift;
     Object.assign(this.el.style, {left: (L.W*this.x - s.w/2) + 'px', top: (base - s.h) + 'px', width: s.w + 'px', height: s.h + 'px'}); }

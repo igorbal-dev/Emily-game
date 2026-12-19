@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised}_shoes emily_{idle,blink,mouth1,mouth2,wave,jump,surprised,laugh,walk}_out emily_laugh abiha_{idle,blink,mouth1,mouth2,wave,peace,walk,jump,laugh}_out isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised}_shoes emily_{idle,blink,mouth1,mouth2,wave,jump,surprised,laugh,walk}_out emily_laugh abiha_{idle,blink,mouth1,mouth2,wave,peace,walk,jump,laugh}_out isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,cry,jump} sommer_{idle,blink,talk,wave}*/
 const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
 const SAY = {
@@ -142,7 +142,7 @@ function setup(){
   [0.42, 0.58].forEach(x => { const w = T.prop(WECK(), {x, py: () => L.floorY - L.hE*0.37, w: 0.3, ratio: 100/80, z: 36}); w.el.hidden = true; wecks.push(w); });
   heike = T.hero('sommer', {x: 0.1, h: 1.45, poses: ['idle', 'blink', 'talk', 'wave']});
   isabel = T.hero('isabel', {x: 0.8, h: 0.95, poses: KP});
-  paul = T.hero('paul', {x: 0.68, h: 0.97, poses: KP});
+  paul = T.hero('paul', {x: 0.68, h: 0.97, poses: [...KP, 'cry']});
   abiha = T.hero('abiha', {x: 1.2, outfit: 'out', poses: AP});
   emily = T.hero('emily', {x: 0.22, outfit: 'shoes', poses: EP});
 }
@@ -180,15 +180,15 @@ async function story(){
   await T.bone(emily);
 
   /* фонарик Пауля порвался — посмеяться или взять с собой? */
-  hold(paul, null, TORN); T.tears(paul, true);
-  await paul.say('p24_kaputt');
+  hold(paul, null, TORN); paul.set('cry');
+  await play('p24_kaputt');
   const cards = () => [
-    {parts: [{img: 'emily_laugh', x: 30, h: 70}, {img: 'paul_idle', x: 70, h: 66}, {fx: 'tears', x: 69, y: 34}], clip: 'n24_opt_lachen', bg: '#fff8e8', ground: '#c98f55'},
+    {parts: [{img: 'emily_laugh', x: 30, h: 70}, {img: 'paul_cry', x: 70, h: 66}], clip: 'n24_opt_lachen', bg: '#fff8e8', ground: '#c98f55'},
     {parts: [{img: 'emily_wave_shoes', x: 34, h: 70}, {img: 'paul_jump', x: 68, h: 66}, {fx: 'hearts', x: 48, y: 18}], clip: 'n24_opt_zusammen', bg: '#fff8e8', ground: '#c98f55'}];
   while ((await T.choose(cards(), 'n19_was', 'r19_was')) === 0) await play('n24_lachen_nein');
   await emily.walkTo(0.48, 600);
   await T.repeat('e24_zusammen');
-  T.tears(paul, false); paul.set('jump'); paul.hop();
+  paul.set('jump'); paul.hop();
   heike.set('talk'); await heike.walkTo(0.74, 900); hold(paul, rest[1]); tl[rest[1]].el.hidden = true; await heike.say('s24_neue'); heike.set('idle');
   paul.set('talk'); await paul.say('p24_danke'); paul.set('idle');
   await T.repeat('e24_freunde');

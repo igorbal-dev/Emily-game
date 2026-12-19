@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised}_shoes emily_laugh paul_{idle,blink,talk,wave,jump}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,cry}_shoes emily_laugh paul_{idle,blink,talk,wave,jump}*/
 const SND = __SND__;  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n19_weinen*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, p — Пауль) */
 const SAY = {
@@ -80,7 +80,7 @@ const DICE = n => { const P = {1: [[50, 50]], 2: [[30, 30], [70, 70]], 3: [[28, 
   return `<svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="18" fill="#fff" stroke="#2f80ed" stroke-width="6"/>${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#ff5a4a"/>`).join('')}</svg>`; };
 const PIECE = c => `<svg viewBox="0 0 60 80"><circle cx="30" cy="20" r="16" fill="${c[0]}" stroke="${c[1]}" stroke-width="4"/><path d="M14 76 Q18 40 30 36 Q42 40 46 76 Z" fill="${c[0]}" stroke="${c[1]}" stroke-width="4"/></svg>`;
 let emily, paul, board, dice, pe, pp, posE = 0, posP = 0;
-const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised'];
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'cry'];
 const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
 const BW = 2.0;                                   /* ширина доски в ростах героя */
 const BX = () => L.W*0.5, BB = () => L.floorY - L.hE*0.62, BH = () => L.hE*BW*220/640;
@@ -115,14 +115,14 @@ async function story(){
   await turnE(4); await turnP(3);
   await turnE(3); await turnP(4);
   paul.set('jump'); paul.hop(); sfx.fanfare(); await paul.say('p36_gewonnen'); paul.set('idle');
-  emily.set('surprised'); T.tears(emily, true);
+  emily.set('cry');
   await play('n36_traurig');
   const cards = () => [
     {parts: [{img: 'emily_wave_shoes', x: 32, h: 70}, {svg: DICE(6), x: 62, y: 20, w: 18, hh: 24}, {fx: 'zap', x: 46, y: 30}], clip: 'n36_opt_werfen', ok: false, bg: '#fff1c9', ground: '#c98f55'},
-    {parts: [{img: 'emily_surprised_shoes', x: 40, h: 62}, {fx: 'tears', x: 40, y: 34}, {img: 'paul_jump', x: 74, h: 66}], clip: 'n19_opt_weinen', ok: false, bg: '#fff1c9', ground: '#c98f55'},
+    {parts: [{img: 'emily_cry_shoes', x: 40, h: 66}, {img: 'paul_jump', x: 74, h: 66}], clip: 'n19_opt_weinen', ok: false, bg: '#fff1c9', ground: '#c98f55'},
     {parts: [{img: 'emily_idle_shoes', x: 32, h: 70}, {img: 'paul_wave', x: 68, h: 66}, {fx: 'hearts', x: 50, y: 14}], clip: 'n36_opt_gut', bg: '#fff1c9', ground: '#c98f55'}];
   while (true){ const i = await T.choose(cards(), 'n19_was', 'r19_was'); if (i === 2) break; await play(i === 0 ? 'n36_werfen_nein' : 'n19_weinen'); }
-  T.tears(emily, false); emily.set('idle');
+  emily.set('idle');
   await T.repeat('e36_gut');
   await T.repeat('e36_aetsch');
   paul.set('talk'); await paul.say('p36_stimmt'); paul.set('idle'); T.hearts(paul);

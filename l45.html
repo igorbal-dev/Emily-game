@@ -1,6 +1,6 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Plätzchen backen. Уровень 45</title>
 <link rel="stylesheet" href="js/mini.css">
-<!-- Уровень 45 «Plätzchen backen» — печём рождественское печенье в садике: формочки (Herz, Stern, Tannenbaum), Пауль забрал все формочки — «Gib mir bitte eine ab.»; горячий противень — «Wir müssen warten.» (считаем до 10); посыпка по цветам; Эмили нечаянно рассыпала — «Das war keine Absicht.»; делим поровну — «Jeder bekommt zwei. Das ist fair!» -->
+<!-- Уровень 45 «Plätzchen backen» — печём рождественское печенье в садике: формочки (Herz, Stern, Tannenbaum, Mond), считаем печенье (7); Пауль забрал все формочки — «Paul, darf ich bitte den Stern haben?» → шаг 2 «Das ist nicht fair! Wir teilen.»; горячий противень — «Wir müssen warten.» (считаем до 10); посыпка по цветам; Эмили нечаянно рассыпала — «Entschuldigung, Abiha! Das war keine Absicht.»; делим поровну — «Jeder bekommt zwei. Das ist fair!», последнее — «Das ist für dich, Heike!». План: docs/agents/LEVELS_TODO.md -->
 </head><body>
 <div id="stage">
   <canvas id="bg" aria-hidden="true"></canvas>
@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = {"emily_idle_shoes": ["assets/img/f3c638bc729d.webp", 208, 407], "emily_blink_shoes": ["assets/img/0f33b1ccf809.webp", 208, 407], "emily_mouth1_shoes": ["assets/img/3b7a1bb44669.webp", 208, 407], "emily_mouth2_shoes": ["assets/img/349db2cdaea9.webp", 208, 407], "emily_talk_shoes": ["assets/img/d3e54ca225ed.webp", 270, 413], "emily_wave_shoes": ["assets/img/2ab85334263f.webp", 252, 394], "emily_jump_shoes": ["assets/img/31f33a5548ba.webp", 279, 346], "emily_surprised_shoes": ["assets/img/b65576956668.webp", 208, 407], "emily_laugh": ["assets/img/919bf61cad53.webp", 232, 399], "abiha_idle": ["assets/img/fa848f76752c.webp", 252, 361], "abiha_blink": ["assets/img/80c0b58f8e9f.webp", 252, 361], "abiha_mouth1": ["assets/img/d3289978defd.webp", 252, 361], "abiha_mouth2": ["assets/img/3569203761d0.webp", 252, 361], "abiha_wave": ["assets/img/3d7524d2c8fa.webp", 252, 361], "abiha_peace": ["assets/img/540be744bd81.webp", 252, 361], "abiha_jump": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_laugh": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_think": ["assets/img/fe368e6c3218.webp", 252, 361], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "paul_jump": ["assets/img/5d83645ea6ea.svg", 240, 420], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised}_shoes emily_laugh abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh,think} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = {"emily_idle_shoes": ["assets/img/f3c638bc729d.webp", 208, 407], "emily_blink_shoes": ["assets/img/0f33b1ccf809.webp", 208, 407], "emily_mouth1_shoes": ["assets/img/3b7a1bb44669.webp", 208, 407], "emily_mouth2_shoes": ["assets/img/349db2cdaea9.webp", 208, 407], "emily_talk_shoes": ["assets/img/d3e54ca225ed.webp", 270, 413], "emily_wave_shoes": ["assets/img/2ab85334263f.webp", 252, 394], "emily_jump_shoes": ["assets/img/31f33a5548ba.webp", 279, 346], "emily_surprised_shoes": ["assets/img/b65576956668.webp", 208, 407], "abiha_idle": ["assets/img/fa848f76752c.webp", 252, 361], "abiha_blink": ["assets/img/80c0b58f8e9f.webp", 252, 361], "abiha_mouth1": ["assets/img/d3289978defd.webp", 252, 361], "abiha_mouth2": ["assets/img/3569203761d0.webp", 252, 361], "abiha_wave": ["assets/img/3d7524d2c8fa.webp", 252, 361], "abiha_peace": ["assets/img/540be744bd81.webp", 252, 361], "abiha_jump": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_laugh": ["assets/img/4cfb6296447d.webp", 252, 361], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "paul_jump": ["assets/img/5d83645ea6ea.svg", 240, 420], "paul_pull": ["assets/img/d61425df56cc.webp", 224, 389], "paul_angry": ["assets/img/b76850874976.webp", 168, 392], "paul_give": ["assets/img/3c2bbf242178.webp", 258, 394], "emily_hips_shoes": ["assets/img/87f25023d9b7.webp", 216, 408], "emily_sorry_shoes": ["assets/img/0599ec7a6b0c.webp", 225, 416], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised}_shoes abiha_{idle,blink,mouth1,mouth2,wave,peace,jump,laugh} paul_{idle,blink,talk,wave,jump,pull,angry,give} emily_{hips,sorry}_shoes sommer_{idle,blink,talk,wave}*/
 const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_10": "assets/snd/46a8ffbe7b43.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "e_6": "assets/snd/f1d18f32c4f6.mp3", "e_7": "assets/snd/ce569c9a5108.mp3", "e_8": "assets/snd/ee98e8bfbe63.mp3", "e_9": "assets/snd/742279368294.mp3", "e_danke": "assets/snd/46d2c9e33597.mp3", "n19_was": "assets/snd/a410e8e1a1bc.mp3", "n24_fester": "assets/snd/62af96e91cb6.mp3", "n35_falsch": "assets/snd/82f97ebe2f1f.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "r19_was": "assets/snd/b08bdfeafaf6.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3"};  /*SND: e_{1..10} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was e_danke n35_falsch*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, p — Пауль, s — Хайке) */
 const SAY = {
@@ -32,8 +32,8 @@ const SAY = {
   e45_darf: 'Paul, darf ich bitte den Stern haben?',
   p45_nein: 'Nein! Ich brauche alle!',
   n24_fester: 'Das hat nicht geklappt. Sag es noch einmal, mit fester Stimme!',
-  e45_teilen: 'Paul, du hast alle Formen! Gib mir bitte eine ab.',
-  p45_okay: 'Na gut. Wir teilen. Hier ist der Stern.',
+  e45_teilen: 'Das ist nicht fair! Wir teilen.',
+  p45_okay: 'Okay. Hier, der Stern.',
   e45_stern: 'Ich nehme den Stern.',
   n45_mehr: 'Das Blech ist noch nicht voll. Tipp auf die Formen und zähl mit!',
   s45_ofen: 'Sieben Plätzchen! Das Blech ist voll. Ab in den Ofen!',
@@ -52,7 +52,7 @@ const SAY = {
   n45_eins: 'Ein Plätzchen ist noch übrig. Für wen ist es?',
   e45_heike: 'Das ist für dich, Heike!',
   s45_danke: 'Oh, danke schön! Mmm, lecker!',
-  n45_ende: 'Super! Emily hat geteilt, gewartet und Entschuldigung gesagt.',
+  n45_ende: 'Super! Emily hat geteilt, gewartet und sich entschuldigt.',
   n_lauter: 'Lauter! Sag es mit fester Stimme!',
   r_lauter: 'Громче! Скажи твёрдо и громко!'
 };
@@ -65,18 +65,30 @@ const SAY = {
 <script>
 Object.assign(CHUNKS, {
   e45_darf: ['Paul, …', 'darf ich bitte …', 'den Stern haben?'],
-  e45_teilen: ['Paul, …', 'du hast alle Formen!', 'Gib mir bitte eine ab.'],
+  e45_teilen: ['Das ist nicht fair!', 'Wir teilen.'],
   e45_stern: ['Ich nehme …', 'den Stern.'],
   e45_absicht: ['Entschuldigung, Abiha!', 'Das war keine Absicht.'],
   e45_fair: ['Jeder bekommt zwei.', 'Das ist fair!']
 });
 /* Уровень 45: кухня садика перед Рождеством, большой стол (дети стоят за столом), противень, духовка.
    1. Формочки: ведущая называет (Herz, Stern, Tannenbaum) — нажимаем нужную, печенье ложится на противень, считаем (до 7).
-   2. Пауль сгрёб все формочки: шаг 1 «Paul, darf ich bitte den Stern haben?» — «Nein! Ich brauche alle!» — шаг 2 «Paul, du hast alle Formen! Gib mir bitte eine ab.» — отдаёт.
+   2. Пауль сгрёб все формочки: шаг 1 «Paul, darf ich bitte den Stern haben?» — «Nein! Ich brauche alle!» — шаг 2 (T.firm) «Das ist nicht fair! Wir teilen.» — «Okay. Hier, der Stern.» — «Danke!».
    3. Противень из духовки горячий: карточки (схватить сразу / подождать), «Wir müssen warten.», нажимаем на таймер — считаем до 10.
    4. Посыпка: красная, зелёная (нажать баночку нужного цвета). Эмили нечаянно опрокинула жёлтую: «Entschuldigung, Abiha! Das war keine Absicht.» — помогаем собрать.
    5. Делим поровну: по два каждому («Jeder bekommt zwei. Das ist fair!»), седьмое — Хайке: «Das ist für dich, Heike!». */
 const LEVEL = 45, FRIENDS = ['paul', 'abiha'];
+/* Позы героев в одном месте. Где картинки эмоции ещё нет — заглушка (STUB): стоит обычная поза.
+   Когда появится картинка: добавить ключ в список IMG вверху (например abiha_sad) и вписать позу сюда ('sad').
+   Шаг 2 лестницы (T.firm) сам ставит Эмили позу 'hips' (руки в боки) — она подключена в EP. */
+const POSE = {
+  paul_grab: 'pull',      /* Пауль тянет все формочки к себе */
+  paul_no: 'angry',       /* «Nein! Ich brauche alle!» */
+  paul_give: 'give',      /* протягивает Эмили звезду */
+  emily_sorry: 'sorry',   /* «Entschuldigung, Abiha! Das war keine Absicht.» */
+  abiha_sad: 'idle',      /*STUB: Абиха огорчена — её посыпка рассыпалась (уголки рта вниз, руки опущены)*/
+  heike_warn: 'talk',     /*STUB: Хайке предупреждает «Vorsicht, heiß!» — поднятый указательный палец*/
+  emily_grab: 'wave'      /*STUB (только на карточке): Эмили тянет руку к горячему печенью*/
+};
 const STARP = (() => { let d = ''; for (let i = 0; i < 10; i++){ const a = -Math.PI/2 + i*Math.PI/5, r = i % 2 ? 21 : 46; d += (i ? 'L' : 'M') + (50 + Math.cos(a)*r).toFixed(1) + ' ' + (54 + Math.sin(a)*r).toFixed(1); } return d + 'Z'; })();
 const SHAPE = {
   stern: STARP,
@@ -172,13 +184,15 @@ const HOME = {stern: -1.16, herz: -0.86, mond: 0.86, baum: 1.16}, TOOLV = -0.04;
 const KID = {emily: -0.72, abiha: 0.05, paul: 0.78}, LIFT = 0.13;   /* дети стоят за столом на приступке — чтобы были видны плечи и руки */
 const sideU = () => Math.min(half() - 0.33, 1.75);
 let emily, abiha, paul, heike, table, sheet, oven, timer, steam, cutters = {}, jars = {}, cookies = [], plates = {};
-const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised'];
-const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'jump', 'laugh', 'think'];
-const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
+const poses = (base, ...extra) => [...new Set([...base, ...extra])];
+const EP = poses(['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'hips'], POSE.emily_grab, POSE.emily_sorry);
+const AP = poses(['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'jump', 'laugh'], POSE.abiha_sad);
+const KP = poses(['idle', 'blink', 'talk', 'wave', 'jump'], POSE.paul_grab, POSE.paul_no, POSE.paul_give);
+const HP = poses(['idle', 'blink', 'talk', 'wave'], POSE.heike_warn);
 function setup(){
   stage.querySelectorAll('.char,.prop,.fly45').forEach(e => e.remove()); T.heroes = {}; T.props = []; cutters = {}; jars = {}; cookies = []; plates = {}; steam = null;
   oven = T.prop(OVEN(false), {px: () => cx(sideU()), py: () => gy(0), w: 0.58, ratio: 1.5, z: 30});
-  heike = T.hero('sommer', {h: 1.4, poses: ['idle', 'blink', 'talk', 'wave']}); hu(heike, -sideU() + 0.02);
+  heike = T.hero('sommer', {h: 1.4, poses: HP}); hu(heike, -sideU() + 0.02);
   emily = T.hero('emily', {outfit: 'shoes', poses: EP, lift: LIFT}); hu(emily, KID.emily);
   abiha = T.hero('abiha', {poses: AP, lift: LIFT}); hu(abiha, KID.abiha);
   paul = T.hero('paul', {h: 0.97, poses: KP, lift: LIFT}); hu(paul, KID.paul); paul.face(true);
@@ -188,6 +202,7 @@ function setup(){
   timer = P(TIMER(0), 1.0, -0.02, 0.4, {ratio: 1.06, z: 57}); timer.el.hidden = true;
   [['rot', -1.16], ['gelb', -0.86], ['gruen', 1.0]].forEach(([c, u]) => { jars[c] = P(JAR(c), u, -0.02, 0.27, {ratio: 1.4, z: 57}); jars[c].c = c; jars[c].home = u; jars[c].el.hidden = true; });
   Object.entries(KID).forEach(([k, u]) => { plates[k] = P(PLATE, u, -0.4, 0.46, {ratio: 0.3, z: 53}); plates[k].el.hidden = true; });
+  $('#count').style.top = '20%';   /* число счёта — выше головы Абихи */
 }
 /* печенье на противне — дочерний элемент противня (едет в духовку вместе с ним) */
 function addCookie(s){
@@ -248,15 +263,15 @@ async function story(){
   await play('n45_form');
   await ask('herz'); await cut(cutters.herz); await count(1);
   /* 2. Пауль забрал все формочки */
-  sfx.whoosh(); paul.set('jump');
+  sfx.whoosh(); paul.set(POSE.paul_grab);
   await Promise.all(Object.values(cutters).map((c, i) => fly(c, KID.paul + (i - 1.5)*0.21, -0.37 + (i % 2)*0.06, 500)));
   paul.set('idle'); emily.set('surprised'); await play('n45_paul'); emily.set('idle');
   await T.repeat('e45_darf');
-  paul.set('talk'); await paul.say('p45_nein'); paul.set('idle'); paul.hop();
+  paul.set(POSE.paul_no); await paul.say('p45_nein'); paul.hop();   /* сердится, пока Эмили не скажет твёрдо */
   await play('n24_fester');
-  /* T.firm в конце ставит обидчика на пол (lift = 0) — Пауль остаётся на приступке */
-  await T.firm('e45_teilen', {who: {el: paul.el, get x(){ return paul.x; }, set x(v){ paul.x = v; }, get lift(){ return paul.lift; }, set lift(v){}, place: () => paul.place()}, step: 2});
-  paul.set('talk'); await paul.say('p45_okay'); paul.set('idle');
+  /* T.firm в конце ставит обидчика на пол (lift = 0) и отодвигает — Пауль остаётся на приступке и за столом (не дальше края стола) */
+  await T.firm('e45_teilen', {who: {el: paul.el, get x(){ return paul.x; }, set x(v){ paul.x = Math.min(v, U(KID.paul + 0.22)); }, get lift(){ return paul.lift; }, set lift(v){}, place: () => paul.place()}, step: 2});
+  paul.set(POSE.paul_give); await paul.say('p45_okay'); paul.set('idle');
   sfx.pop(); await Promise.all([walkU(paul, KID.paul, 500).then(() => paul.face(true)), ...Object.values(cutters).map(c => fly(c, HOME[c.s], TOOLV, 500))]);
   await T.repeat('e_danke'); T.hearts(paul);
   await T.bone(emily);
@@ -278,10 +293,10 @@ async function story(){
   steam = document.createElement('div'); steam.className = 'steam45'; steam.innerHTML = STEAM; sheet.el.appendChild(steam);
   sheet.el.hidden = false; await sheet.el.animate([{transform: to(), opacity: 0}, {transform: to(), opacity: 1, offset: .15}, {transform: 'none', opacity: 1}], {duration: 800, easing: 'ease-out'}).finished.catch(() => {});
   oven.el.innerHTML = OVEN(false);
-  heike.set('talk'); await heike.say('s45_heiss'); heike.set('idle');
+  heike.set(POSE.heike_warn); await heike.say('s45_heiss'); heike.set('idle');
   const card = (parts, clip, ok) => ({parts, clip, ok, bg: '#fff1c9', ground: '#f4cd98'});
   await T.choose([
-    card([{img: 'emily_wave_shoes', x: 26, h: 72}, {svg: CARDTRAY(true), x: 68, y: 44, w: 52, hh: 36}, {fx: 'zap', x: 40, y: 44}], 'n45_opt_sofort', false),
+    card([{img: `emily_${POSE.emily_grab}_shoes`, x: 26, h: 72}, {svg: CARDTRAY(true), x: 68, y: 44, w: 52, hh: 36}, {fx: 'zap', x: 40, y: 44}], 'n45_opt_sofort', false),
     card([{img: 'emily_idle_shoes', x: 26, h: 72}, {svg: CARDTRAY(true), x: 68, y: 44, w: 52, hh: 36}, {svg: TIMER(3), x: 70, y: 6, w: 24, hh: 34}], 'n45_opt_warten')], 'n19_was', 'r19_was', 's45_heiss');
   await T.repeat('e45_warten');
   await popIn(timer); await play('n45_uhr');
@@ -302,8 +317,8 @@ async function story(){
   yj.el.style.transition = 'transform .25s ease-in'; yj.el.style.transform = 'rotate(96deg)'; sfx.bonk(); await sleep(250);
   T.burst([cx(-0.3), gy(SV - SH)], [cx(0.1), gy(SV - SH + 0.02)], SPC.gelb, 18); sfx.clink();
   const piles = [-0.14, 0.2, 0.54].map((u, i) => { const p = P(SPILL, u, SV - SH + 0.09 + (i % 2)*0.05, 0.36, {ratio: 0.5, z: 58}); popIn(p); return p; });
-  emily.set('surprised'); abiha.set('think'); await pn; await sleep(300);
-  emily.set('idle'); await T.repeat('e45_absicht');
+  emily.set('surprised'); abiha.set(POSE.abiha_sad); await pn; await sleep(300);
+  emily.set(POSE.emily_sorry); await T.repeat('e45_absicht'); emily.set('idle');
   abiha.set('idle'); await abiha.say('b45_schlimm');
   let left = [...piles];
   while (left.length){ const el = await T.tap(left, 'b45_schlimm', 'r_tipp_licht'); const p = left.find(x => x.el === el); left = left.filter(x => x !== p);
@@ -334,6 +349,7 @@ async function story(){
   await T.bone(heike);
   [emily, abiha, paul].forEach(h => h.set('jump')); await play('n45_ende');
   [emily, abiha, paul].forEach(h => h.set('idle')); heike.set('idle');
+  $('#count').style.top = '';
 }
 T.start(IMG.emily_wave_shoes[0], setup);
 setup();

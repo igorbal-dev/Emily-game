@@ -18,7 +18,7 @@
   <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
 </div>
 <script>
-const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised} abiha_{idle,blink,mouth1,mouth2,wave,cross,peace,walk,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,cry} abiha_{idle,blink,mouth1,mouth2,wave,cross,peace,walk,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
 const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n35_falsch e20_wuetend b39_ja*/
 /* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, s — Хайке) */
 const SAY = {
@@ -169,7 +169,7 @@ const xf = f => (FX() + f()*L.hE)/L.W;                    /* место геро
 const P = {left: () => -(BW()/2 + 0.35), right: () => BW()/2 + 0.35, tugL: () => -0.36, tugR: () => 0.36, sulk: () => BW()/2 + 0.64,
   near: () => BW()/2 + 0.18, hand: () => BW()/2 + 0.26, out: () => -(L.W/L.hE/2 + 0.6)};
 let emily, abiha, isabel, heike, board, gold, halfL, halfR, mended, balloon, wut, hands, pens = [], flowers = [];
-const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised'];   /* emily_laugh и emily_walk — в куртке, в группе не подходят */
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'cry'];   /* emily_laugh и emily_walk — в куртке, в группе не подходят */
 const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'cross', 'peace', 'walk', 'jump', 'laugh', 'think'];
 const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
 /* широкие позы (руки в стороны, прыжок) движок вписывает в рамку позы «стоит» и герой сжимается — здесь каждая поза рисуется в своём размере */
@@ -243,13 +243,13 @@ async function story(){
   await play('n54_kaputt');
   abiha.set('cross'); await abiha.say('b54_freundin');
   await go(abiha, P.sulk, 800); abiha.face(false);
-  T.tears(emily, true); emily.set('idle'); await sleep(600);
+  emily.set('cry'); await sleep(600);
 
   /* 3. чувства — словами; злость выдыхаем */
   const cb = {bg: '#fff6e2', ground: '#8fd0c0'};
   await T.choose([
     {parts: [{img: 'emily_surprised', x: 28, h: 66}, {svg: MAD_BUBBLE, x: 51, y: 6, w: 30, hh: 32}, {img: 'abiha_cross', x: 76, h: 66}, {fx: 'tears', x: 76, y: 36}], clip: 'n54_opt_bloed', ok: false, ...cb},
-    {parts: [{img: 'emily_idle', x: 28, h: 66}, {fx: 'tears', x: 28, y: 36}, {svg: SAD_BUBBLE, x: 52, y: 6, w: 30, hh: 32}, {img: 'abiha_think', x: 76, h: 50}], clip: 'n54_opt_sagen', ...cb},
+    {parts: [{img: 'emily_cry', x: 28, h: 66}, {svg: SAD_BUBBLE, x: 52, y: 6, w: 30, hh: 32}, {img: 'abiha_think', x: 76, h: 50}], clip: 'n54_opt_sagen', ...cb},
     {parts: [{img: 'emily_talk', x: 34, h: 66}, {fx: 'zap', x: 46, y: 36}, {img: 'abiha_idle', x: 76, h: 66, rot: 20}], clip: 'n54_opt_schubsen', ok: false, ...cb}
   ], 'n19_was', 'r19_was', 'n54_nein');
   await T.repeat('e54_traurig');
@@ -263,7 +263,7 @@ async function story(){
     emily.el.animate([{transform: 'none'}, {transform: 'scale(1.05,1.06)'}, {transform: 'none'}], {duration: 2300, easing: 'ease-in-out'});
     await balloon.el.animate([{transform: 'scale(.62)'}, {transform: 'scale(1.08)'}], {duration: 1000, easing: 'ease-in-out'}).finished.catch(() => {});
     balloon.el.style.transform = 'scale(1.08)'; await count(i);
-    sfx.noise(1200, 300, .08); wut.el.style.transition = 'transform 1s'; wut.el.style.transform = `scale(${[0.7, 0.4, 0][i - 1]})`; if (i === 2) T.tears(emily, false);
+    sfx.noise(1200, 300, .08); wut.el.style.transition = 'transform 1s'; wut.el.style.transform = `scale(${[0.7, 0.4, 0][i - 1]})`; if (i === 2) emily.set('idle');
     await balloon.el.animate([{transform: 'scale(1.08)'}, {transform: 'scale(.62)'}], {duration: 1000, easing: 'ease-in-out'}).finished.catch(() => {});
     balloon.el.style.transform = 'scale(.62)';
   }

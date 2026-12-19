@@ -22,6 +22,8 @@ SHEETS = {
     'emily_emotions': (4, 2, ['stopp', 'hips', 'sorry', 'cry', 'stick', 'ballet', 'think', 'cold']),
     'emily_winter': (4, 2, ['idle', 'talk', 'wave', 'walk', 'run', 'jump', 'stopp', 'sit']),
     'heike_outdoor': (4, 1, ['idle', 'talk', 'wave', 'crouch']),
+    'emily_winter_faces': (4, 1, ['idle', 'blink', 'mouth1', 'mouth2']),
+    'abiha_winter_faces': (4, 1, ['idle', 'blink', 'mouth1', 'mouth2']),
     'abiha_winter': (4, 2, ['idle', 'wave', 'run', 'jump', 'sit', 'push', 'crouch', 'walk']),
 }
 
