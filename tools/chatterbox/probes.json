@@ -8327,6 +8327,566 @@
    ],
    "voice": "narr",
    "text": "Super! Emily hat Paul getröstet und Heike gerufen. Und mit Isabel hat sie eine gute Lösung gefunden."
+  },
+  {
+   "id": "s51_anziehen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Es regnet! Wir gehen trotzdem raus. Zieht eure Gummistiefel und Regenjacken an!"
+  },
+  {
+   "id": "n51_was",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Was braucht Emily im Regen? Tipp darauf!"
+  },
+  {
+   "id": "r51_was",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Что нужно Эмили в дождь? Нажми!"
+  },
+  {
+   "id": "n51_falsch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Das ist für die Sonne. Was brauchst du im Regen?"
+  },
+  {
+   "id": "e51_stiefel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich brauche Gummistiefel."
+  },
+  {
+   "id": "e51_schirm",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich brauche einen Regenschirm."
+  },
+  {
+   "id": "n51_pfuetzen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "So viele Pfützen! Tipp auf eine Pfütze und zähl mit!"
+  },
+  {
+   "id": "e51_platsch",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Platsch!"
+  },
+  {
+   "id": "b51_nass",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Brr! Ich habe keinen Schirm. Ich werde ganz nass!"
+  },
+  {
+   "id": "e51_komm",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Komm unter meinen Schirm!"
+  },
+  {
+   "id": "e51_hoer",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Isabel, hör bitte auf. Ich werde nass!"
+  },
+  {
+   "id": "i51_lustig",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Das ist doch lustig!"
+  },
+  {
+   "id": "e51_nicht",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein! Ich will das nicht. Spritz mich nicht nass!"
+  },
+  {
+   "id": "i51_okay",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Okay. Entschuldigung, Emily."
+  },
+  {
+   "id": "p51_wurm",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Iiih, ein Wurm! Ich trete drauf!"
+  },
+  {
+   "id": "e51_lebt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!"
+  },
+  {
+   "id": "e51_gras",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Wir bringen ihn ins Gras."
+  },
+  {
+   "id": "n51_blatt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf das Blatt und dann auf das Gras!"
+  },
+  {
+   "id": "r51_wurm",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажми на листик, а потом на траву!"
+  },
+  {
+   "id": "p51_tschuess",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Okay … Tschüss, Wurm!"
+  },
+  {
+   "id": "n51_sonne",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Der Regen hört auf. Die Sonne kommt raus!"
+  },
+  {
+   "id": "n51_rot",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf den roten Tropfen!"
+  },
+  {
+   "id": "n51_gelb",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf den gelben Tropfen!"
+  },
+  {
+   "id": "n51_gruen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf den grünen Tropfen!"
+  },
+  {
+   "id": "n51_blau",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Tipp auf den blauen Tropfen!"
+  },
+  {
+   "id": "r51_farbe",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Нажми на капельку нужного цвета!"
+  },
+  {
+   "id": "e51_regenbogen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Schau mal, ein Regenbogen!"
+  },
+  {
+   "id": "n51_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat ihren Schirm geteilt, Nein gesagt und den Regenwurm gerettet."
+  },
+  {
+   "id": "n52_intro",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Heute ist Wichteln in der Kita! Jedes Kind hat ein kleines Geschenk mitgebracht. Emily hilft beim Verteilen."
+  },
+  {
+   "id": "s52_paul",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Das große rote Geschenk ist für Paul."
+  },
+  {
+   "id": "r52_tipp",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Найди этот подарок: большой или маленький? Какого цвета? Нажми на него!"
+  },
+  {
+   "id": "e52_paul",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Das ist für dich, Paul!"
+  },
+  {
+   "id": "s52_isabel",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Das kleine rote Geschenk ist für Isabel."
+  },
+  {
+   "id": "s52_abiha",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Das kleine grüne Geschenk ist für Abiha. Das ist von dir, Emily!"
+  },
+  {
+   "id": "s52_emily",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Und das große grüne Geschenk ist für dich, Emily!"
+  },
+  {
+   "id": "s52_warten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "heike",
+   "text": "Gleich machen wir alle zusammen auf. Ich mache noch schnell die Lichter an."
+  },
+  {
+   "id": "p52_was",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Was ist denn da drin? Ich mach mal auf!"
+  },
+  {
+   "id": "e52_mein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Paul, das ist mein Geschenk. Bitte nicht aufmachen."
+  },
+  {
+   "id": "p52_kurz",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "paul",
+   "text": "Nur ganz kurz! Ich bin so neugierig!"
+  },
+  {
+   "id": "e52_zurueck",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Nein! Leg es bitte zurück. Wir machen alle zusammen auf."
+  },
+  {
+   "id": "i52_unfair",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Das ist unfair! Paul hat ein größeres!"
+  },
+  {
+   "id": "e52_klein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Klein ist auch schön. Schau mal rein!"
+  },
+  {
+   "id": "n52_raten",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Was ist wohl in Pauls Geschenk? Es ist rund. Tipp auf das richtige Bild!"
+  },
+  {
+   "id": "r52_raten",
+   "model": "mtl",
+   "lang": "ru",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr_ru",
+   "text": "Подарок Пауля круглый. Что там внутри? Нажми на картинку!"
+  },
+  {
+   "id": "e52_ball",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Ich glaube, das ist ein Ball!"
+  },
+  {
+   "id": "n52_auf",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Jetzt machen alle zusammen auf! Tipp auf dein Geschenk und zähl: eins, zwei, drei!"
+  },
+  {
+   "id": "n52_socken",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Und in Emilys Geschenk? Oh … Socken."
+  },
+  {
+   "id": "n52_opt_baeh",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily ruft: Bäh, Socken!"
+  },
+  {
+   "id": "n52_opt_danke",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Emily sagt: Danke schön!"
+  },
+  {
+   "id": "n52_baeh_nein",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Bäh sagen wir nicht, das macht traurig. Für ein Geschenk sagen wir Danke!"
+  },
+  {
+   "id": "b52_gefaellt",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "abiha2",
+   "text": "Oh, eine Schneekugel! Das gefällt mir!"
+  },
+  {
+   "id": "e52_freut",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Das freut mich!"
+  },
+  {
+   "id": "n52_sticker",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Wie viele Sticker sind es? Tipp und zähl!"
+  },
+  {
+   "id": "i52_teilen",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "isabel",
+   "text": "Sechs Sticker! Ich teile mit euch!"
+  },
+  {
+   "id": "e52_frohe",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "emily2",
+   "text": "Frohe Weihnachten!"
+  },
+  {
+   "id": "n52_ende",
+   "model": "mtl",
+   "lang": "de",
+   "presets": [
+    "A"
+   ],
+   "voice": "narr",
+   "text": "Super! Emily hat gewartet, Danke gesagt und Isabel getröstet. Und Isabel hat geteilt!"
   }
  ]
 }
