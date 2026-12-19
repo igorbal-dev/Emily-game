@@ -68,9 +68,9 @@ async function dragTry(page){
     const page = await ctx.newPage();
     const errs = [];
     page.on('pageerror', e => errs.push(String(e.message)));
-    page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
-    page.on('requestfailed', r => errs.push('404/failed: ' + r.url()));
-    page.on('response', r => { if (r.status() >= 400) errs.push(r.status() + ' ' + r.url()); });
+    page.on('console', m => { if (m.type() === 'error' && !/status of 404/.test(m.text())) errs.push('console: ' + m.text()); });
+    page.on('requestfailed', r => { if (r.method() !== 'HEAD') errs.push('404/failed: ' + r.url()); });
+    page.on('response', r => { if (r.status() >= 400 && r.request().method() !== 'HEAD') errs.push(r.status() + ' ' + r.url()); });   /* HEAD — проверка «есть ли следующий уровень» (js/common.js) */
     await page.addInitScript(INIT);
     if (process.env.DEV) await page.addInitScript(() => localStorage.setItem('emily-dev', '1'));   /* DEV=1 — режим разработчика: закрытые уровни открыты */
     await page.goto(BASE + 'l' + lv + '.html');
