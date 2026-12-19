@@ -1,6 +1,6 @@
 [
   {
-    "file": "n58_intro__A__narr.wav",
+    "file": "n55_intro__A__narr.wav",
     "model": "mtl",
     "lang": "ru",
     "preset": "A",
@@ -10,12 +10,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Oh je! Emily ist krank. Sie bleibt heute zu Hause im Bett.",
+    "text": "Es ist Winter. Im Schnee finden die Vögel kein Futter.",
     "audio_sec": 4.68,
-    "gen_sec": 59.2
+    "gen_sec": 32.2
   },
   {
-    "file": "n58_niesen__A__narr.wav",
+    "file": "n55_rot__A__narr.wav",
     "model": "mtl",
     "lang": "ru",
     "preset": "A",
@@ -25,162 +25,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Oh! Emily muss niesen. Wohin niest sie? Tipp auf ein Bild!",
-    "audio_sec": 4.2,
-    "gen_sec": 45.4
+    "text": "Das Rotkehlchen hat eine rote Brust. Wo ist das Rotkehlchen?",
+    "audio_sec": 4.88,
+    "gen_sec": 23.9
   },
   {
-    "file": "e58_fr__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Freitag!",
-    "audio_sec": 0.88,
-    "gen_sec": 19.7
-  },
-  {
-    "file": "r58_theo__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Тео приносит Эмили свои игрушки. Нажимай на Тео и считай!",
-    "audio_sec": 5.44,
-    "gen_sec": 53.8
-  },
-  {
-    "file": "e60_kommt__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Unser Bus kommt!",
-    "audio_sec": 2.2,
-    "gen_sec": 29.5
-  },
-  {
-    "file": "r60_halt__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Автобус остановился! Нажми на табличку остановки и считай!",
-    "audio_sec": 6.12,
-    "gen_sec": 59.7
-  },
-  {
-    "file": "r60_knopf__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Нажми на красную кнопку «Стоп»!",
-    "audio_sec": 4.52,
-    "gen_sec": 48.4
-  },
-  {
-    "file": "n55_koerner__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Tipp auf die Tüte und zähl mit!",
-    "audio_sec": 2.48,
-    "gen_sec": 32.3
-  },
-  {
-    "file": "r55_vogel__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Найди птичку, которую назвали, и нажми на неё!",
-    "audio_sec": 4.52,
-    "gen_sec": 48.1
-  },
-  {
-    "file": "e55_nicht__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Paul, bitte nicht! Die Vögel haben Angst.",
-    "audio_sec": 2.68,
-    "gen_sec": 34.0
-  },
-  {
-    "file": "n56_intro__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Heute geht die Kita eislaufen! Zuerst ziehen alle die Schlittschuhe an.",
-    "audio_sec": 4.64,
-    "gen_sec": 49.6
-  },
-  {
-    "file": "i56_will__A__isabel.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "isabel",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Den Pinguin will ich!",
-    "audio_sec": 1.92,
-    "gen_sec": 28.2
-  },
-  {
-    "file": "p56_schnell__A__paul.wav",
+    "file": "p55_klein__A__paul.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -190,12 +40,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Platz da! Ich bin der Schnellste!",
-    "audio_sec": 3.36,
-    "gen_sec": 38.8
+    "text": "Ach, nur ein kleiner Schneeball!",
+    "audio_sec": 3.28,
+    "gen_sec": 18.2
   },
   {
-    "file": "n56_allein__A__narr.wav",
+    "file": "e56_zumachen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Heike, kannst du mir bitte die Schlittschuhe zumachen?",
+    "audio_sec": 3.92,
+    "gen_sec": 20.4
+  },
+  {
+    "file": "n56_hoch__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -205,8 +70,128 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Tipp auf Emily! Sie fährt eine Runde ganz allein.",
-    "audio_sec": 3.56,
-    "gen_sec": 40.6
+    "text": "Tipp auf Abiha und hilf ihr hoch!",
+    "audio_sec": 2.24,
+    "gen_sec": 14.8
+  },
+  {
+    "file": "s56_toll__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Toll, Emily! Du fährst ja ganz allein!",
+    "audio_sec": 3.0,
+    "gen_sec": 17.5
+  },
+  {
+    "file": "s57_emily__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Und du, Emily? Dein Tier hat spitze Ohren und macht Miau. Tipp darauf!",
+    "audio_sec": 5.6,
+    "gen_sec": 26.2
+  },
+  {
+    "file": "p57_doof__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Haha! Eine Katze! Katzen sind doof!",
+    "audio_sec": 3.84,
+    "gen_sec": 20.0
+  },
+  {
+    "file": "s57_verteilen__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Sechs Pfannkuchen! Jedes Kind bekommt einen. Emily, verteilst du sie?",
+    "audio_sec": 5.0,
+    "gen_sec": 24.0
+  },
+  {
+    "file": "e59_leise__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Hier sprechen wir leise.",
+    "audio_sec": 2.44,
+    "gen_sec": 15.8
+  },
+  {
+    "file": "n59_ziehen_nein__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Oh nein! So geht das Buch kaputt. Noch mal!",
+    "audio_sec": 3.64,
+    "gen_sec": 19.6
+  },
+  {
+    "file": "b59_falsch__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily, das ist ein Dino-Buch. Das gehört nicht zu den Autos!",
+    "audio_sec": 4.16,
+    "gen_sec": 21.5
+  },
+  {
+    "file": "n59_zuhause__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Mark will die Dinos sehen. Tipp auf das Buch und blättere um!",
+    "audio_sec": 3.92,
+    "gen_sec": 20.3
   }
 ]
