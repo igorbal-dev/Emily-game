@@ -12,7 +12,7 @@
     },
     "text": "Ich habe Halsschmerzen.",
     "audio_sec": 2.72,
-    "gen_sec": 44.3
+    "gen_sec": 36.0
   },
   {
     "file": "e58_di__A__emily2.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Dienstag!",
     "audio_sec": 1.16,
-    "gen_sec": 22.4
+    "gen_sec": 18.3
   },
   {
     "file": "k58_teddy__A__emily2.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Emmi! Teddy! Für dich!",
     "audio_sec": 2.08,
-    "gen_sec": 29.2
+    "gen_sec": 24.3
   },
   {
     "file": "s60_fuenf__A__heike.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Wir fahren mit dem Bus Nummer fünf. Passt gut auf!",
     "audio_sec": 4.0,
-    "gen_sec": 43.3
+    "gen_sec": 36.6
   },
   {
     "file": "s60_richtig__A__heike.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Richtig, Emily! Erst aussteigen, dann einsteigen.",
     "audio_sec": 4.72,
-    "gen_sec": 48.3
+    "gen_sec": 39.7
   },
   {
     "file": "n60_griff__A__narr.wav",
@@ -87,6 +87,111 @@
     },
     "text": "Wo kann Emily sich festhalten? Tipp darauf!",
     "audio_sec": 3.56,
-    "gen_sec": 40.0
+    "gen_sec": 32.7
+  },
+  {
+    "file": "e55_hunger__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Der Vogel hat Hunger!",
+    "audio_sec": 3.68,
+    "gen_sec": 128.4
+  },
+  {
+    "file": "n55_spatz__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Der Spatz ist klein und braun. Wo ist der Spatz?",
+    "audio_sec": 3.32,
+    "gen_sec": 32.0
+  },
+  {
+    "file": "b55_wieder__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nicht schlimm. Die Vögel kommen bestimmt wieder.",
+    "audio_sec": 4.64,
+    "gen_sec": 41.0
+  },
+  {
+    "file": "e55_appetit__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Guten Appetit, ihr Vögel!",
+    "audio_sec": 2.4,
+    "gen_sec": 26.5
+  },
+  {
+    "file": "s56_klar__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Na klar! So, jetzt sind sie fest.",
+    "audio_sec": 2.6,
+    "gen_sec": 27.7
+  },
+  {
+    "file": "b56_hilfe__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Hilfe! Ich komme nicht hoch!",
+    "audio_sec": 2.4,
+    "gen_sec": 25.7
+  },
+  {
+    "file": "e56_sorry__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Entschuldigung! Alles okay?",
+    "audio_sec": 2.2,
+    "gen_sec": 24.4
   }
 ]
