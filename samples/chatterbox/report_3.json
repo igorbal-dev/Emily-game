@@ -1,51 +1,6 @@
 [
   {
-    "file": "e45_heike__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Das ist für dich, Heike!",
-    "audio_sec": 1.56,
-    "gen_sec": 22.3
-  },
-  {
-    "file": "e51_stiefel__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich brauche Gummistiefel.",
-    "audio_sec": 2.28,
-    "gen_sec": 15.5
-  },
-  {
-    "file": "e51_nicht__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nein! Ich will das nicht. Spritz mich nicht nass!",
-    "audio_sec": 3.72,
-    "gen_sec": 20.4
-  },
-  {
-    "file": "n51_sonne__A__narr.wav",
+    "file": "n51_falsch__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,12 +10,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Der Regen hört auf. Die Sonne kommt raus!",
-    "audio_sec": 3.08,
-    "gen_sec": 18.2
+    "text": "Das ist für die Sonne. Was brauchst du im Regen?",
+    "audio_sec": 3.04,
+    "gen_sec": 27.9
   },
   {
-    "file": "n52_intro__A__narr.wav",
+    "file": "i51_lustig__A__isabel.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -70,12 +25,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Heute ist Wichteln in der Kita! Jedes Kind hat ein kleines Geschenk mitgebracht. Emily hilft beim Verteilen.",
-    "audio_sec": 7.08,
-    "gen_sec": 32.4
+    "text": "Das ist doch lustig!",
+    "audio_sec": 3.28,
+    "gen_sec": 19.2
   },
   {
-    "file": "p52_was__A__paul.wav",
+    "file": "p51_tschuess__A__paul.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -85,27 +40,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Was ist denn da drin? Ich mach mal auf!",
-    "audio_sec": 2.56,
-    "gen_sec": 16.7
+    "text": "Okay … Tschüss, Wurm!",
+    "audio_sec": 1.96,
+    "gen_sec": 15.0
   },
   {
-    "file": "e52_ball__A__emily2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "emily2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Ich glaube, das ist ein Ball!",
-    "audio_sec": 1.88,
-    "gen_sec": 14.0
-  },
-  {
-    "file": "n52_sticker__A__narr.wav",
+    "file": "n51_ende__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -115,8 +55,158 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Wie viele Sticker sind es? Tipp und zähl!",
-    "audio_sec": 3.4,
-    "gen_sec": 19.4
+    "text": "Super! Emily hat ihren Schirm geteilt, Nein gesagt und den Regenwurm gerettet.",
+    "audio_sec": 4.96,
+    "gen_sec": 26.6
+  },
+  {
+    "file": "s52_warten__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Gleich machen wir alle zusammen auf. Ich mache noch schnell die Lichter an.",
+    "audio_sec": 4.92,
+    "gen_sec": 25.7
+  },
+  {
+    "file": "r52_raten__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Подарок Пауля круглый. Что там внутри? Нажми на картинку!",
+    "audio_sec": 4.6,
+    "gen_sec": 25.6
+  },
+  {
+    "file": "e52_freut__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das freut mich!",
+    "audio_sec": 1.4,
+    "gen_sec": 13.4
+  },
+  {
+    "file": "n46_roll__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf die Kugeln! Sie rollen durch den Schnee und werden größer.",
+    "audio_sec": 4.56,
+    "gen_sec": 24.9
+  },
+  {
+    "file": "e46_stopp__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Stopp! Hör auf! Das tut weh.",
+    "audio_sec": 3.68,
+    "gen_sec": 21.1
+  },
+  {
+    "file": "p46_ja__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Au ja! Wo ist die Möhre?",
+    "audio_sec": 3.64,
+    "gen_sec": 21.4
+  },
+  {
+    "file": "n46_ende__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily hat Stopp gesagt, Paul mitspielen lassen und sich entschuldigt.",
+    "audio_sec": 4.48,
+    "gen_sec": 23.3
+  },
+  {
+    "file": "e47_bahn__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Bahn frei!",
+    "audio_sec": 0.96,
+    "gen_sec": 11.2
+  },
+  {
+    "file": "i47_darf__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Okay. Darf ich auch mal fahren?",
+    "audio_sec": 2.88,
+    "gen_sec": 17.9
+  },
+  {
+    "file": "e47_tee__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Möchtest du Tee?",
+    "audio_sec": 1.32,
+    "gen_sec": 12.8
   }
 ]
