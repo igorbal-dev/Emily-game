@@ -12,7 +12,7 @@
     },
     "text": "Что надеваем? Найди эту вещь и нажми на неё!",
     "audio_sec": 4.28,
-    "gen_sec": 47.3
+    "gen_sec": 58.1
   },
   {
     "file": "p43_stimmt__A__paul.wav",
@@ -27,7 +27,7 @@
     },
     "text": "Oh, stimmt! Entschuldigung, Emily.",
     "audio_sec": 3.16,
-    "gen_sec": 30.6
+    "gen_sec": 37.5
   },
   {
     "file": "e43_hilfst__A__emily2.wav",
@@ -42,7 +42,7 @@
     },
     "text": "Abiha, hilfst du mir bitte?",
     "audio_sec": 2.4,
-    "gen_sec": 26.6
+    "gen_sec": 31.6
   },
   {
     "file": "n44_zehn__A__narr.wav",
@@ -57,7 +57,7 @@
     },
     "text": "Und wo ist die Zehn?",
     "audio_sec": 2.24,
-    "gen_sec": 26.4
+    "gen_sec": 30.7
   },
   {
     "file": "p44_gut__A__paul.wav",
@@ -72,7 +72,7 @@
     },
     "text": "Na gut.",
     "audio_sec": 1.12,
-    "gen_sec": 20.1
+    "gen_sec": 22.3
   },
   {
     "file": "n44_neunzehn__A__narr.wav",
@@ -87,7 +87,7 @@
     },
     "text": "Morgen ist der Neunzehnte. Zeig Isabel die Neunzehn!",
     "audio_sec": 4.12,
-    "gen_sec": 40.6
+    "gen_sec": 44.7
   },
   {
     "file": "n44_ende__A__narr.wav",
@@ -102,7 +102,7 @@
     },
     "text": "Super! Emily hat gesagt: Heute bin ich dran. Dann hat sie geteilt und Isabel getröstet.",
     "audio_sec": 5.84,
-    "gen_sec": 50.1
+    "gen_sec": 57.5
   },
   {
     "file": "e49_frei__A__emily2.wav",
@@ -117,7 +117,7 @@
     },
     "text": "Frei!",
     "audio_sec": 0.72,
-    "gen_sec": 16.2
+    "gen_sec": 19.2
   },
   {
     "file": "e49_pause__A__emily2.wav",
@@ -132,7 +132,7 @@
     },
     "text": "Stopp, ich brauche eine Pause!",
     "audio_sec": 2.04,
-    "gen_sec": 24.6
+    "gen_sec": 28.8
   },
   {
     "file": "i49_nagut__A__isabel.wav",
@@ -147,7 +147,7 @@
     },
     "text": "Na gut. Dann bin ich eben dran.",
     "audio_sec": 3.48,
-    "gen_sec": 34.4
+    "gen_sec": 39.6
   },
   {
     "file": "s50_bank__A__heike.wav",
@@ -162,7 +162,7 @@
     },
     "text": "Zuerst über die Bank!",
     "audio_sec": 1.68,
-    "gen_sec": 21.5
+    "gen_sec": 25.7
   },
   {
     "file": "p50_erster__A__paul.wav",
@@ -177,7 +177,7 @@
     },
     "text": "Ich will Erster sein!",
     "audio_sec": 2.4,
-    "gen_sec": 26.4
+    "gen_sec": 31.4
   },
   {
     "file": "e50_hand__A__emily2.wav",
@@ -192,7 +192,7 @@
     },
     "text": "Ich halte deine Hand.",
     "audio_sec": 3.12,
-    "gen_sec": 30.8
+    "gen_sec": 36.8
   },
   {
     "file": "n50_paul__A__narr.wav",
@@ -207,7 +207,7 @@
     },
     "text": "Jetzt hat Paul Angst. Lacht Emily jetzt auch? Nein. Sie hilft ihm.",
     "audio_sec": 1.52,
-    "gen_sec": 21.0
+    "gen_sec": 25.1
   },
   {
     "file": "n6_alle__A__narr.wav",
@@ -222,7 +222,7 @@
     },
     "text": "Alle Paare gefunden!",
     "audio_sec": 2.16,
-    "gen_sec": 24.7
+    "gen_sec": 30.4
   },
   {
     "file": "n6_hase__A__narr.wav",
@@ -237,7 +237,7 @@
     },
     "text": "der Hase",
     "audio_sec": 1.68,
-    "gen_sec": 91.8
+    "gen_sec": 108.0
   },
   {
     "file": "n6_handschuh__A__narr.wav",
@@ -252,7 +252,7 @@
     },
     "text": "der Handschuh",
     "audio_sec": 1.84,
-    "gen_sec": 57.5
+    "gen_sec": 68.1
   },
   {
     "file": "n6_buch__A__narr.wav",
@@ -267,6 +267,126 @@
     },
     "text": "das Buch",
     "audio_sec": 1.44,
-    "gen_sec": 20.5
+    "gen_sec": 24.4
+  },
+  {
+    "file": "n53_intro__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "In der Kita gibt es Mittagessen. Emily hilft, den Tisch zu decken.",
+    "audio_sec": 4.6,
+    "gen_sec": 48.8
+  },
+  {
+    "file": "n53_opt_igitt__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily ruft: Igitt!",
+    "audio_sec": 2.16,
+    "gen_sec": 29.3
+  },
+  {
+    "file": "s53_nachtisch__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Zum Nachtisch gibt es Kuchen!",
+    "audio_sec": 2.64,
+    "gen_sec": 33.2
+  },
+  {
+    "file": "n53_wisch__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Wisch das Wasser weg! Tipp auf die Pfütze!",
+    "audio_sec": 3.36,
+    "gen_sec": 38.9
+  },
+  {
+    "file": "n54_gelb__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily malt die Sonne. Tipp auf den gelben Stift!",
+    "audio_sec": 3.64,
+    "gen_sec": 41.4
+  },
+  {
+    "file": "n54_opt_bloed__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily schreit: Du bist blöd!",
+    "audio_sec": 2.92,
+    "gen_sec": 35.6
+  },
+  {
+    "file": "e54_freundin__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein. Abiha ist meine Freundin. Wir haben nur Streit.",
+    "audio_sec": 4.36,
+    "gen_sec": 47.4
+  },
+  {
+    "file": "n54_opt_abwechseln__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Die beiden wechseln sich ab.",
+    "audio_sec": 2.24,
+    "gen_sec": 30.5
   }
 ]
