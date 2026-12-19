@@ -1,21 +1,51 @@
 [
   {
-    "file": "r45_hoer__A__narr_ru.wav",
+    "file": "n45_rot__A__narr.wav",
     "model": "mtl",
-    "lang": "ru",
+    "lang": "de",
     "preset": "A",
-    "voice": "narr_ru",
+    "voice": "narr",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Послушай и нажми на то, что назвали!",
-    "audio_sec": 4.4,
-    "gen_sec": 37.0
+    "text": "Jetzt kommen Streusel drauf. Zuerst die roten Streusel!",
+    "audio_sec": 4.0,
+    "gen_sec": 43.2
   },
   {
-    "file": "p45_okay__A__paul.wav",
+    "file": "n51_falsch__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das ist für die Sonne. Was brauchst du im Regen?",
+    "audio_sec": 3.04,
+    "gen_sec": 29.3
+  },
+  {
+    "file": "i51_lustig__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Das ist doch lustig!",
+    "audio_sec": 3.28,
+    "gen_sec": 30.3
+  },
+  {
+    "file": "p51_tschuess__A__paul.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -25,27 +55,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Okay. Hier, der Stern.",
-    "audio_sec": 2.88,
-    "gen_sec": 20.6
-  },
-  {
-    "file": "n45_uhr__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Tipp auf die Uhr und zähl bis zehn!",
-    "audio_sec": 3.36,
+    "text": "Okay … Tschüss, Wurm!",
+    "audio_sec": 1.96,
     "gen_sec": 22.8
   },
   {
-    "file": "n45_eins__A__narr.wav",
+    "file": "n51_ende__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,12 +70,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Ein Plätzchen ist noch übrig. Für wen ist es?",
-    "audio_sec": 2.92,
-    "gen_sec": 21.6
+    "text": "Super! Emily hat ihren Schirm geteilt, Nein gesagt und den Regenwurm gerettet.",
+    "audio_sec": 4.96,
+    "gen_sec": 39.9
   },
   {
-    "file": "r48_wo__A__narr_ru.wav",
+    "file": "s52_warten__A__heike.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "heike",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Gleich machen wir alle zusammen auf. Ich mache noch schnell die Lichter an.",
+    "audio_sec": 4.92,
+    "gen_sec": 39.3
+  },
+  {
+    "file": "r52_raten__A__narr_ru.wav",
     "model": "mtl",
     "lang": "ru",
     "preset": "A",
@@ -70,27 +100,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Куда вешаем шарик? Послушай и нажми на это место на ёлке!",
-    "audio_sec": 5.76,
-    "gen_sec": 33.0
+    "text": "Подарок Пауля круглый. Что там внутри? Нажми на картинку!",
+    "audio_sec": 4.6,
+    "gen_sec": 37.4
   },
   {
-    "file": "n48_nein__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Paul ist schon traurig. Das war keine Absicht. Noch mal!",
-    "audio_sec": 4.24,
-    "gen_sec": 26.5
-  },
-  {
-    "file": "e48_hochheben__A__emily2.wav",
+    "file": "e52_freut__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -100,8 +115,8 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Heike, kannst du mich bitte hochheben?",
-    "audio_sec": 3.48,
-    "gen_sec": 23.1
+    "text": "Das freut mich!",
+    "audio_sec": 1.4,
+    "gen_sec": 18.7
   }
 ]
