@@ -1,0 +1,284 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Hindernislauf. Уровень 50</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 50 «Hindernislauf» — полоса препятствий в спортзале: über / durch / unter, очередь («hinten anstellen»), подбадриваем («Du schaffst das, Abiha!») и заступаемся за подругу («Hör auf zu lachen! Das ist nicht nett.»), считаем обручи и медали. План: LEVELS_PLAN.md -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = {"emily_idle": ["assets/img/c64929b2d467.webp", 208, 407], "emily_blink": ["assets/img/bb16d273f7a0.webp", 208, 407], "emily_mouth1": ["assets/img/b6fea28bbe9b.webp", 208, 407], "emily_mouth2": ["assets/img/159e6b3f3df4.webp", 208, 407], "emily_talk": ["assets/img/d36ef0e49481.webp", 270, 413], "emily_wave": ["assets/img/1fdaea62d38d.webp", 252, 394], "emily_jump": ["assets/img/7b1a90a6eb6d.webp", 279, 346], "emily_surprised": ["assets/img/080d300a6733.webp", 208, 407], "abiha_idle": ["assets/img/fa848f76752c.webp", 252, 361], "abiha_blink": ["assets/img/80c0b58f8e9f.webp", 252, 361], "abiha_mouth1": ["assets/img/d3289978defd.webp", 252, 361], "abiha_mouth2": ["assets/img/3569203761d0.webp", 252, 361], "abiha_wave": ["assets/img/3d7524d2c8fa.webp", 252, 361], "abiha_peace": ["assets/img/540be744bd81.webp", 252, 361], "abiha_walk": ["assets/img/fffa865249e2.webp", 252, 361], "abiha_jump": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_laugh": ["assets/img/4cfb6296447d.webp", 252, 361], "abiha_sit": ["assets/img/cb1193d78e14.webp", 252, 361], "abiha_think": ["assets/img/fe368e6c3218.webp", 252, 361], "isabel_idle": ["assets/img/7961dcd89080.svg", 240, 420], "isabel_blink": ["assets/img/c5a76f73e7d4.svg", 240, 420], "isabel_talk": ["assets/img/baef4844e6b3.svg", 240, 420], "isabel_wave": ["assets/img/288d5ba24e38.svg", 240, 420], "isabel_jump": ["assets/img/0127eade7189.svg", 240, 420], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "paul_jump": ["assets/img/5d83645ea6ea.svg", 240, 420], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised} abiha_{idle,blink,mouth1,mouth2,wave,peace,walk,jump,laugh,sit,think} isabel_{idle,blink,talk,wave,jump} paul_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "b22_danke": "assets/snd/9396131538db.mp3", "b27_okay": "assets/snd/3f3289934ea1.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "n19_was": "assets/snd/a410e8e1a1bc.mp3", "n24_fester": "assets/snd/62af96e91cb6.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "p_hihi": "assets/snd/cb778e712f38.mp3", "r19_was": "assets/snd/b08bdfeafaf6.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3"};  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was p_hihi b22_danke b27_okay*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, p — Пауль, s — Хайке) */
+const SAY = {
+  n50_intro: 'In der Turnhalle. Heike hat einen Hindernislauf aufgebaut.',
+  s50_bank: 'Zuerst über die Bank!',
+  s50_tunnel: 'Dann durch den Tunnel!',
+  s50_seil: 'Dann unter dem Seil durch!',
+  s50_reifen: 'Und zum Schluss in den Reifen springen!',
+  n50_tipp: 'Jetzt ist Emily dran. Hör gut zu und tipp auf das richtige Hindernis!',
+  r50_tipp: 'Послушай Хайке и нажми на нужное препятствие!',
+  n50_reifen: 'Jetzt liegen viele Reifen da. Wie viele? Tipp auf die Reifen und zähl mit!',
+  s50_anstellen: 'Jetzt alle zusammen! Bitte hinten anstellen!',
+  p50_erster: 'Ich will Erster sein!',
+  e50_anstellen: 'Paul, hinten anstellen, bitte.',
+  p50_nagut: 'Na gut.',
+  b50_angst: 'Die Bank ist so hoch. Ich habe Angst.',
+  n50_opt_lachen: 'Emily lacht Abiha aus.',
+  n50_opt_mut: 'Emily macht Abiha Mut.',
+  n50_lachen_nein: 'Nein! Auslachen tut weh. Abiha braucht Mut. Noch mal!',
+  e50_schaffst: 'Du schaffst das, Abiha!',
+  e50_hand: 'Ich halte deine Hand.',
+  n50_schritt: 'Tipp auf Abiha! Schritt für Schritt.',
+  p50_haha: 'Haha! Abiha ist runtergefallen!',
+  e50_lach: 'Paul, lach nicht!',
+  n24_fester: 'Das hat nicht geklappt. Sag es noch einmal, mit fester Stimme!',
+  e50_hoerauf: 'Hör auf zu lachen! Das ist nicht nett.',
+  e50_okay: 'Alles okay? Versuch es noch mal!',
+  e50_bravo: 'Bravo, Abiha!',
+  p50_angst: 'Hilfe! Hier ist es so dunkel! Ich habe Angst!',
+  n50_paul: 'Jetzt hat Paul Angst. Lacht Emily jetzt auch? Nein. Sie hilft ihm.',
+  e50_auch: 'Du schaffst das auch, Paul!',
+  p50_danke: 'Danke, Emily. Entschuldigung, Abiha.',
+  s50_team: 'Ihr seid ein tolles Team! Jeder bekommt eine Medaille.',
+  n50_medaille: 'Tipp auf die Kinder und zähl die Medaillen!',
+  n50_ende: 'Super! Emily hat Abiha Mut gemacht. Sie hat gesagt: Hör auf zu lachen! Und sie hat auch Paul geholfen.',
+  n_lauter: 'Lauter! Sag es mit fester Stimme!',
+  r_lauter: 'Громче! Скажи твёрдо и громко!'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+/* Уровень 50: полоса препятствий в спортзале. Хайке: «Zuerst über die Bank, dann durch den Tunnel, dann unter dem Seil durch, zum Schluss in den Reifen springen» —
+   слушаем и нажимаем нужное препятствие, Эмили проходит. Пять обручей — прыгаем и считаем. Очередь: «Paul, hinten anstellen, bitte.».
+   Абиха боится скамейки: карточки (посмеяться / подбодрить), «Du schaffst das, Abiha!», «Ich halte deine Hand.» — шаги по скамейке (нажатия), она срывается.
+   Пауль смеётся — заступаемся за подругу: шаг 1 «Paul, lach nicht!», шаг 2 «Hör auf zu lachen! Das ist nicht nett.». «Alles okay? Versuch es noch mal!» — получилось, «Bravo, Abiha!».
+   Пауль сам боится в туннеле — Эмили не смеётся: «Du schaffst das auch, Paul!». Медали: считаем детей (4). */
+Object.assign(CHUNKS, {
+  e50_anstellen: ['Paul, …', 'hinten anstellen, bitte.'],
+  e50_schaffst: ['Du schaffst das, …', 'Abiha!'],
+  e50_hand: ['Ich halte …', 'deine Hand.'],
+  e50_hoerauf: ['Hör auf zu lachen!', 'Das ist nicht nett.'],
+  e50_okay: ['Alles okay?', 'Versuch es noch mal!'],
+  e50_auch: ['Du schaffst das …', 'auch, Paul!']
+});
+const LEVEL = 50, FRIENDS = ['paul', 'isabel', 'abiha'];
+const MEDAL = '<svg viewBox="0 0 60 90"><path d="M14 2 L30 44 L46 2" fill="none" stroke="#2f80ed" stroke-width="10" stroke-linejoin="round"/><path d="M14 2 L30 44" stroke="#ff5a4a" stroke-width="4"/><circle cx="30" cy="62" r="24" fill="#ffd34d" stroke="#d6a21e" stroke-width="5"/><path d="M30 46 l4.6 10.2 l11 1.2 l-8.2 7.6 l2.3 11 l-9.7 -5.6 l-9.7 5.6 l2.3 -11 l-8.2 -7.6 l11 -1.2 Z" fill="#fff7c9" stroke="#d6a21e" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+const STICKER = '<svg viewBox="0 0 100 100"><path d="M28 4 L50 46 L72 4" fill="none" stroke="#2f80ed" stroke-width="14" stroke-linejoin="round"/><path d="M28 4 L50 46" stroke="#ff5a4a" stroke-width="5"/><circle cx="50" cy="66" r="30" fill="#ffd34d" stroke="#d6a21e" stroke-width="5"/><path d="M50 46 l5.8 12.8 l13.8 1.5 l-10.3 9.5 l2.9 13.8 l-12.2 -7 l-12.2 7 l2.9 -13.8 l-10.3 -9.5 l13.8 -1.5 Z" fill="#fff7c9" stroke="#d6a21e" stroke-width="3" stroke-linejoin="round"/></svg>';
+/* спортзал (как в уровне 12): стена с высокими окнами, шведская стенка, маты, деревянный пол с разметкой */
+function drawScene(g, W, H, L){
+  const fy = L.floorY, hE = L.hE, hz = fy - hE*0.95, lw = Math.max(2, hE*0.012);
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  g.fillStyle = '#eaf4ff'; g.fillRect(0, 0, W, hz);
+  g.fillStyle = '#cfe3f7'; g.fillRect(0, hz*0.62, W, hz*0.38); g.fillStyle = '#9fc3e6'; g.fillRect(0, hz*0.62, W, lw*1.2);
+  for (let i = 0; i < 5; i++){ const w = Math.min(hE*0.5, W*0.11), x = W*(0.27 + i*0.15), y = hz*0.08, h = hz*0.4;
+    g.fillStyle = '#fff'; rr(x - 4, y - 4, w + 8, h + 8, 6); g.fill();
+    const sk = g.createLinearGradient(0, y, 0, y + h); sk.addColorStop(0, '#8fd0ff'); sk.addColorStop(1, '#d9f1ff'); g.fillStyle = sk; g.fillRect(x, y, w, h);
+    g.strokeStyle = '#fff'; g.lineWidth = lw; g.beginPath(); g.moveTo(x + w/2, y); g.lineTo(x + w/2, y + h); g.moveTo(x, y + h/2); g.lineTo(x + w, y + h/2); g.stroke(); }
+  { const x0 = W*0.02, wb = Math.min(hE*0.75, W*0.18), top = hz*0.1, bot = hz + hE*0.02;      /* шведская стенка */
+    g.fillStyle = '#d9a35f'; g.strokeStyle = '#a8703f'; g.lineWidth = lw*0.8;
+    for (const x of [x0, x0 + wb*0.5, x0 + wb]){ rr(x - hE*0.025, top, hE*0.05, bot - top, 4); g.fill(); g.stroke(); }
+    for (let y = top + hE*0.08; y < bot - hE*0.04; y += hE*0.09){ g.fillStyle = '#e8b878'; rr(x0, y, wb, hE*0.026, 3); g.fill(); g.stroke(); } }
+  const fl = g.createLinearGradient(0, hz, 0, H); fl.addColorStop(0, '#f3c88b'); fl.addColorStop(1, '#e6ad66'); g.fillStyle = fl; g.fillRect(0, hz, W, H - hz);
+  g.strokeStyle = 'rgba(160,100,40,.22)'; g.lineWidth = lw*0.6;
+  for (let r = 1; r < 9; r++){ const y = hz + (H - hz)*Math.pow(r/9, 1.25); g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  g.strokeStyle = 'rgba(255,122,89,.75)'; g.lineWidth = lw*1.2; g.beginPath(); g.ellipse(W*0.5, hz + (fy - hz)*0.5, W*0.2, (fy - hz)*0.2, 0, 0, 7); g.stroke();
+  g.strokeStyle = 'rgba(90,168,240,.8)'; g.beginPath(); g.moveTo(0, hz + (H - hz)*0.16); g.lineTo(W, hz + (H - hz)*0.16); g.stroke();
+  { const mx = W*0.84, my = hz - hE*0.01;                                                      /* синие маты у стены */
+    for (let i = 0; i < 2; i++){ g.fillStyle = i ? '#4a8ff0' : '#5aa8f0'; g.strokeStyle = '#2f6ac4'; g.lineWidth = lw*0.8; rr(mx - i*hE*0.06, my - hE*0.11 - i*hE*0.1, hE*0.75, hE*0.11, 6); g.fill(); g.stroke(); } }
+  g.fillStyle = '#fff7ec'; g.fillRect(0, hz - hE*0.03, W, hE*0.03);
+}
+/* препятствия */
+const BANK = '<svg viewBox="0 0 300 108"><ellipse cx="150" cy="103" rx="140" ry="5" fill="rgba(60,30,10,.16)"/><path d="M40 28 L26 102 H52 L60 28 Z M260 28 L274 102 H248 L240 28 Z" fill="#d9a35f" stroke="#a8703f" stroke-width="5" stroke-linejoin="round"/><rect x="44" y="64" width="212" height="14" rx="6" fill="#e8b878" stroke="#a8703f" stroke-width="4"/><rect x="4" y="4" width="292" height="27" rx="9" fill="#f0c88c" stroke="#a8703f" stroke-width="5"/><path d="M16 13 H284" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>';
+const TUNNEL = '<svg viewBox="0 0 260 180"><defs><clipPath id="tun"><rect x="22" y="12" width="230" height="160" rx="62"/></clipPath></defs><ellipse cx="136" cy="174" rx="112" ry="5" fill="rgba(60,30,10,.16)"/>' +
+  '<g clip-path="url(#tun)"><rect x="20" y="10" width="60" height="164" fill="#ff7a59"/><rect x="80" y="10" width="46" height="164" fill="#ffd34d"/><rect x="126" y="10" width="46" height="164" fill="#32b67a"/><rect x="172" y="10" width="46" height="164" fill="#5aa8f0"/><rect x="218" y="10" width="40" height="164" fill="#9b6bff"/><path d="M40 34 Q136 14 240 34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".35"/></g>' +
+  '<rect x="22" y="12" width="230" height="160" rx="62" fill="none" stroke="#5b4a8a" stroke-width="5"/><path d="M80 14 V170 M126 12 V172 M172 12 V172 M218 16 V168" stroke="#5b4a8a" stroke-width="4" opacity=".55"/>' +
+  '<ellipse cx="46" cy="92" rx="26" ry="72" fill="#3a2a4a" stroke="#5b4a8a" stroke-width="5"/></svg>';
+const EYES = '<svg viewBox="0 0 60 30"><ellipse cx="16" cy="15" rx="10" ry="12" fill="#fff"/><ellipse cx="44" cy="15" rx="10" ry="12" fill="#fff"/><circle cx="18" cy="17" r="5" fill="#333"/><circle cx="46" cy="17" r="5" fill="#333"/></svg>';
+const SEIL = '<svg viewBox="0 0 200 280"><ellipse cx="22" cy="272" rx="20" ry="6" fill="#7d8ea3"/><ellipse cx="178" cy="272" rx="20" ry="6" fill="#7d8ea3"/><path d="M22 270 V22 M178 270 V22" stroke="#4a8ff0" stroke-width="11" stroke-linecap="round"/><path d="M22 270 V22 M178 270 V22" stroke="#9cc8ff" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="20" r="9" fill="#ffd34d" stroke="#d6a21e" stroke-width="3"/><circle cx="178" cy="20" r="9" fill="#ffd34d" stroke="#d6a21e" stroke-width="3"/>' +
+  '<path d="M22 78 Q100 98 178 78" fill="none" stroke="#c43a2e" stroke-width="9" stroke-linecap="round"/><path d="M22 78 Q100 98 178 78" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="butt" stroke-dasharray="9 13" opacity=".85"/></svg>';
+const HC = [['#ff5a4a', '#c43a2e'], ['#ffd34d', '#d6a21e'], ['#32b67a', '#22905a'], ['#4a8ff0', '#2a5fb0'], ['#b06bff', '#7a3fc4']];
+const HOOP = (c, lit) => `<svg viewBox="0 0 200 70"><ellipse cx="100" cy="36" rx="88" ry="25" fill="${lit ? c[0] : 'none'}" fill-opacity=".28"/><ellipse cx="100" cy="36" rx="88" ry="25" fill="none" stroke="${c[1]}" stroke-width="15"/><ellipse cx="100" cy="34" rx="88" ry="25" fill="none" stroke="${c[0]}" stroke-width="11"/><path d="M34 22 Q70 8 110 9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>`;
+
+let emily, abiha, isabel, paul, heike, hoops = [], eyes;
+const P = {};
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised'];
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'peace', 'walk', 'jump', 'laugh', 'sit', 'think'];
+const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
+const ORDER = ['bank', 'tunnel', 'seil', 'reifen'];
+const HX = [0.24, 0.39, 0.54, 0.69, 0.84];
+/* «виды» зала: A — вся полоса, B — пять обручей, C — скамейка и туннель крупнее (очередь слева), D — награждение. [x, ширина] */
+const V = {A: {bank: [0.29, 0.75], tunnel: [0.52, 0.65], seil: [0.73, 0.55], reifen: [0.91, 0.42]}, B: {}, C: {bank: [0.57, 0.85], tunnel: [0.85, 0.58]}, D: {}};
+function view(v){
+  for (const k of ORDER){ const c = V[v][k]; P[k].el.hidden = !c; if (c){ P[k].o.x = c[0]; P[k].o.w = c[1]; } }
+  hoops.forEach(h => h.el.hidden = v !== 'B');
+}
+const gy = () => L.floorY + L.hE*0.03;
+function setup(){
+  stage.querySelectorAll('.char,.prop,.fly').forEach(e => e.remove()); T.heroes = {}; T.props = []; hideNum();
+  P.bank = T.prop(BANK, {x: 0.29, py: gy, w: 0.75, ratio: 108/300, z: 30});
+  P.tunnel = T.prop(TUNNEL, {x: 0.52, py: gy, w: 0.65, ratio: 180/260, z: 30});
+  P.seil = T.prop(SEIL, {x: 0.73, py: gy, w: 0.55, ratio: 1.4, z: 55});
+  P.reifen = T.prop(HOOP(HC[0]), {x: 0.91, py: () => L.floorY + L.hE*0.07, w: 0.42, ratio: 0.35, z: 30});
+  hoops = HX.map((x, i) => T.prop(HOOP(HC[i]), {x, py: () => L.floorY + L.hE*0.07, w: 0.42, ratio: 0.35, z: 30}));
+  eyes = T.prop(EYES, {px: () => L.W*P.tunnel.o.x - L.hE*P.tunnel.o.w*0.41, py: () => L.floorY - L.hE*P.tunnel.o.w*0.36, w: 0.1, ratio: 0.5, z: 57}); eyes.el.hidden = true; eyes.el.style.pointerEvents = 'none';
+  view('A');
+  heike = T.hero('sommer', {x: 0.41, d: 0.55, h: 1.45, poses: ['idle', 'blink', 'talk', 'wave']}); heike.el.style.zIndex = 20;
+  abiha = T.hero('abiha', {x: -0.3, poses: AP});
+  isabel = T.hero('isabel', {x: -0.3, h: 0.95, poses: KP});
+  paul = T.hero('paul', {x: -0.3, h: 0.97, poses: KP});
+  emily = T.hero('emily', {x: 0.08, poses: EP}); emily.el.style.zIndex = 52;
+}
+const count = async i => { showNum(i); await emily.say('e_' + i); };
+const half = k => P[k].o.w*L.hE/L.W/2;                       /* половина ширины препятствия в долях экрана */
+const top = k => P[k].o.w*P[k].o.ratio*0.9;                  /* высота препятствия в ростах */
+const squash = (h, k) => { h.el.style.transition = 'scale .18s'; h.el.style.scale = k === 1 ? '' : `1 ${k}`; };
+const wiggle = el => el.animate([{rotate: '0deg'}, {rotate: '-3deg'}, {rotate: '3deg'}, {rotate: '0deg'}], {duration: 320});
+/* прыжок дугой в новую точку (x — доля ширины, lift — высота над полом в ростах) */
+async function jumpTo(h, x, lift = 0, ms = 450, up = 0.28){
+  const r0 = h.el.getBoundingClientRect(); h.x = x; h.lift = lift; h.place(); const r1 = h.el.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top;
+  await h.el.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: `translate(${dx/2}px,${Math.min(dy, 0) - L.hE*up}px)`}, {transform: 'none'}], {duration: ms, easing: 'ease-in-out'}).finished.catch(() => {});
+}
+const DO = {
+  async bank(h = emily){ const c = P.bank.o.x, hw = half('bank');
+    await h.walkTo(c - hw - 0.035, 500); h.set('jump'); await jumpTo(h, c - hw*0.72, top('bank'), 380); h.set('idle');
+    await h.walkTo(c + hw*0.72, 900); h.set('jump'); await jumpTo(h, c + hw + 0.04, 0, 420); h.set('idle'); sfx.ding(); },
+  async tunnel(h = emily){ const c = P.tunnel.o.x, hw = half('tunnel');
+    await h.walkTo(c - hw - 0.04, 450); P.tunnel.el.style.zIndex = 56; squash(h, 0.4); await sleep(200);
+    await h.walkTo(c, 600); wiggle(P.tunnel.el); sfx.whoosh(); await h.walkTo(c + hw + 0.045, 700); squash(h, 1); await sleep(200); P.tunnel.el.style.zIndex = 30; sfx.ding(); },
+  async seil(h = emily){ const c = P.seil.o.x, hw = half('seil');
+    await h.walkTo(c - hw - 0.03, 450); squash(h, 0.5); await sleep(200); await h.walkTo(c + hw + 0.03, 900); squash(h, 1); await sleep(200); sfx.ding(); },
+  async reifen(h = emily){ const c = P.reifen.o.x, hw = half('reifen');
+    await h.walkTo(c - hw - 0.05, 450); h.set('jump'); await jumpTo(h, c, 0, 520, 0.38); P.reifen.el.innerHTML = HOOP(HC[0], true); sfx.fanfare(); await sleep(700); h.set('idle'); }
+};
+function medal(h){
+  const m = document.createElement('i'); m.className = 'medal'; m.innerHTML = MEDAL;
+  Object.assign(m.style, {position: 'absolute', left: '36%', top: h === heike ? '30%' : '49%', width: '28%', aspectRatio: '60/90'}); h.body.appendChild(m);
+  m.animate([{transform: 'translateY(-60%) scale(.3)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 450, easing: 'cubic-bezier(.3,1.5,.5,1)'});
+}
+/* точка на скамейке (вид C): f = 0 — левый край, 1 — правый */
+const bx = f => P.bank.o.x + (f - 0.5)*2*half('bank')*0.82;
+const lead = () => 0.42*L.hE/L.W;                           /* Эмили идёт чуть впереди и держит Абиху за руку */
+
+async function story(){
+  /* 1. Хайке показывает полосу, потом Эмили: слушаем и нажимаем препятствие */
+  await play('n50_intro');
+  heike.set('talk');
+  for (const k of ORDER){ P[k].el.classList.add('glow'); await heike.say('s50_' + k); P[k].el.classList.remove('glow'); await sleep(250); }
+  heike.set('idle');
+  await play('n50_tipp');
+  for (const k of ORDER){
+    heike.set('talk'); await heike.say('s50_' + k); heike.set('idle');
+    while (true){
+      const el = await T.tap(ORDER.map(o => P[o]), 's50_' + k, 'r50_tipp'); if (el === P[k].el) break;
+      sfx.bonk(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); heike.set('talk'); await heike.say('s50_' + k); heike.set('idle');
+    }
+    await DO[k]();
+  }
+  heike.set('wave'); await praise(); heike.set('idle');
+  /* 2. пять обручей: прыгаем и считаем */
+  await T.go('B', () => { view('B'); emily.x = 0.08; emily.set('idle'); P.reifen.el.innerHTML = HOOP(HC[0]); });
+  await play('n50_reifen');
+  for (let i = 1; i <= 5; i++){
+    await T.tap([hoops[i - 1]], 'n50_reifen', 'r_tipp_licht'); emily.set('jump'); await jumpTo(emily, HX[i - 1], 0, 420, 0.32);
+    hoops[i - 1].el.innerHTML = HOOP(HC[i - 1], true); emily.set('idle'); await count(i);
+  }
+  hideNum(); emily.set('jump'); emily.hop(); await praise(); emily.set('idle'); await T.bone(emily);
+  /* 3. очередь: Пауль лезет вперёд */
+  await T.go('C', () => { view('C'); heike.x = 0.73; emily.x = 0.27; abiha.x = 0.37; isabel.x = 0.17; paul.x = -0.3; abiha.el.style.zIndex = 51; });
+  heike.set('talk'); await heike.say('s50_anstellen'); heike.set('idle');
+  paul.el.style.zIndex = 53; await paul.walkTo(0.46, 1500); abiha.set('think'); emily.set('surprised');
+  paul.set('talk'); await paul.say('p50_erster'); paul.set('idle'); emily.set('idle');
+  await T.repeat('e50_anstellen');
+  paul.set('talk'); await paul.say('p50_nagut'); paul.set('idle'); await paul.walkTo(0.07, 1300); paul.el.style.zIndex = '';
+  /* 4. Абиха боится идти по скамейке */
+  abiha.set('walk'); await abiha.walkTo(bx(0) - 0.05, 500); abiha.set('think'); await abiha.say('b50_angst');
+  const C = {bg: '#eaf4ff', ground: '#eebd7a'};
+  const cards = () => [
+    Object.assign({parts: [{img: 'emily_jump', x: 30, h: 62}, {img: 'abiha_think', x: 70, h: 62}, {fx: 'tears', x: 70, y: 40}, {fx: 'zap', x: 43, y: 30}], clip: 'n50_opt_lachen', ok: false}, C),
+    Object.assign({parts: [{img: 'emily_wave', x: 32, h: 66}, {img: 'abiha_idle', x: 68, h: 62}, {fx: 'hearts', x: 46, y: 16}], clip: 'n50_opt_mut'}, C)];
+  while ((await T.choose(cards(), 'n19_was', 'r19_was')) === 0) await play('n50_lachen_nein');
+  await emily.walkTo(bx(0.12) + lead(), 900); emily.face(true); emily.set('wave');
+  await T.repeat('e50_schaffst'); emily.set('idle');
+  await T.repeat('e50_hand');
+  abiha.set('wave'); await abiha.say('b22_danke'); abiha.set('jump'); await jumpTo(abiha, bx(0.12), top('bank'), 420); abiha.set('idle'); sfx.pop();
+  /* шаг за шагом; на третьем шаге Абиха срывается */
+  const step = async f => { abiha.set('walk'); await Promise.all([abiha.walkTo(bx(f), 600), emily.walkTo(bx(f) + lead(), 600)]); emily.face(true); abiha.set('idle'); sfx.pop(); };
+  await play('n50_schritt');
+  for (let i = 1; i <= 2; i++){ await T.tap([abiha], 'n50_schritt', 'r_tipp_licht'); await step([0.38, 0.64][i - 1]); await count(i); }
+  await T.tap([abiha], 'n50_schritt', 'r_tipp_licht'); hideNum();
+  abiha.el.classList.add('wobble'); sfx.tone(700, 300, 500, 'sine', .15); await sleep(700); abiha.el.classList.remove('wobble');
+  abiha.set('sit'); sfx.bonk(); await T.glide(abiha, abiha.x, 0, 300, 'ease-in'); T.burst([L.W*abiha.x, L.floorY], null, '#f3e3c0', 8); T.tears(abiha, true); emily.set('surprised');
+  /* Пауль смеётся — заступаемся за подругу */
+  paul.el.style.zIndex = 53; await Promise.all([paul.walkTo(0.31, 800), isabel.walkTo(0.07, 800)]);
+  paul.set('jump'); paul.hop(); await play('p_hihi'); await paul.say('p50_haha'); emily.set('idle');
+  await T.repeat('e50_lach');
+  paul.hop(); await play('p_hihi'); paul.hop();
+  await play('n24_fester');
+  await T.firm('e50_hoerauf', {who: paul, step: 2, dir: -1, pose: 'wave'});
+  paul.set('idle'); emily.face(true); await T.bone(emily);
+  await T.repeat('e50_okay');
+  T.tears(abiha, false); abiha.set('idle'); abiha.hop(); await sleep(500);
+  abiha.set('walk'); await Promise.all([abiha.walkTo(bx(0) - 0.05, 800), emily.walkTo(bx(0.12) + lead(), 800)]); emily.face(true);
+  abiha.set('jump'); await jumpTo(abiha, bx(0.12), top('bank'), 420); abiha.set('idle');
+  for (let i = 1; i <= 4; i++){
+    await T.tap([abiha], 'n50_schritt', 'r_tipp_licht');
+    if (i < 4) await step([0.38, 0.64, 0.9][i - 1]);
+    else { await emily.walkTo(bx(1) + lead() + 0.06, 400); emily.face(true); abiha.set('jump'); await jumpTo(abiha, bx(1) + 0.05, 0, 450); }
+    await count(i);
+  }
+  hideNum(); sfx.fanfare(); T.hearts(abiha); isabel.set('jump'); isabel.hop(); heike.set('wave'); emily.set('jump');
+  await T.repeat('e50_bravo'); [emily, abiha, isabel, heike].forEach(h => h.set('idle'));
+  await T.bone(abiha);
+  /* 5. Пауль застрял в туннеле: Эмили не смеётся, а подбадривает */
+  await Promise.all([(async () => { abiha.set('walk'); await abiha.walkTo(0.3, 1300); abiha.set('idle'); })(), (async () => { await sleep(300); await emily.walkTo(0.19, 1500); })()]);
+  await DO.bank(paul);
+  const tc = P.tunnel.o.x, thw = half('tunnel');
+  await paul.walkTo(tc - thw - 0.04, 400); P.tunnel.el.style.zIndex = 56; squash(paul, 0.4); await sleep(200); await paul.walkTo(tc - thw*0.2, 500);
+  wiggle(P.tunnel.el); eyes.el.hidden = false; sfx.bonk();
+  const sh = setInterval(() => wiggle(P.tunnel.el), 700); await play('p50_angst'); clearInterval(sh);
+  await play('n50_paul');
+  await emily.walkTo(tc - thw - 0.07, 1500); emily.set('wave');
+  await T.repeat('e50_auch'); emily.set('idle');
+  for (let i = 1; i <= 3; i++){ await T.tap([P.tunnel], 's50_tunnel', 'r_tipp_licht'); if (i === 1) eyes.el.hidden = true; wiggle(P.tunnel.el); sfx.pop(); await paul.walkTo(tc - thw*0.2 + i*thw*0.3, 400); }
+  await paul.walkTo(tc + thw + 0.06, 500); squash(paul, 1); await sleep(200); P.tunnel.el.style.zIndex = 30; sfx.ding();
+  paul.set('jump'); paul.hop(); await paul.walkTo(tc, 600); paul.face(true);
+  paul.set('talk'); await paul.say('p50_danke'); paul.set('idle');
+  abiha.set('wave'); await abiha.say('b27_okay'); abiha.set('idle'); T.hearts(paul);
+  await T.bone(paul);
+  /* 6. все прошли: медали */
+  await T.go('D', () => { view('D'); heike.d = 0; heike.x = 0.1; heike.el.style.zIndex = 45; emily.x = 0.32; abiha.x = 0.47; isabel.x = 0.62; paul.x = 0.77; paul.face(false); emily.face(false); paul.el.style.zIndex = ''; });
+  heike.set('talk'); await heike.say('s50_team'); heike.set('idle');
+  await play('n50_medaille');
+  const kids = [emily, abiha, isabel, paul];
+  for (let i = 1; i <= 4; i++){
+    const el = await T.tap(kids.filter(h => !h.medal), 'n50_medaille', 'r_tipp_licht'), h = kids.find(k => k.el === el);
+    h.medal = true; medal(h); sfx.ding(); h.set('jump'); h.hop(); await count(i); h.set('idle');
+  }
+  hideNum(); await T.bone(emily);
+  [emily, abiha, isabel, paul].forEach(h => h.set('jump')); heike.set('wave'); await play('n50_ende');
+  [emily, abiha, isabel, paul, heike].forEach(h => h.set('idle'));
+}
+T.start(IMG.emily_jump[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

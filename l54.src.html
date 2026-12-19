@@ -1,0 +1,323 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Streit. Уровень 54</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 54 «Streit» — ссора с лучшей подругой: рисуем вместе, обе хотят один блестящий карандаш, «Du bist nicht mehr meine Freundin!»; чувства словами («Das macht mich traurig.», «Ich bin wütend.»), три вдоха, «Abiha ist meine Freundin. Wir haben nur Streit.», мириться («Es tut mir leid.», «Wollen wir uns wieder vertragen?», «Friede, Freude, Eierkuchen!»), «Wir wechseln uns ab.» -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = __IMG__;  /*IMG: emily_{idle,blink,mouth1,mouth2,talk,wave,jump,surprised,laugh,walk} abiha_{idle,blink,mouth1,mouth2,wave,cross,peace,walk,jump,laugh,think} isabel_{idle,blink,talk,wave,jump} sommer_{idle,blink,talk,wave}*/
+const SND = __SND__;  /*SND: e_{1..5} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht n19_was r19_was n35_falsch e20_wuetend b39_ja*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, s — Хайке) */
+const SAY = {
+  n54_intro: 'Emily und Abiha sind beste Freundinnen. Heute malen sie zusammen ein großes Bild.',
+  n54_gelb: 'Emily malt die Sonne. Tipp auf den gelben Stift!',
+  r54_gelb: 'Нажми на жёлтый карандаш!',
+  n54_bild: 'Tipp auf das Bild!',
+  n54_zaehl: 'Abiha malt Blumen. Wie viele sind es? Tipp darauf und zähl!',
+  e54_will: 'Oh, der Glitzerstift! Den will ich haben!',
+  b54_will: 'Nein, ich! Ich habe ihn zuerst gesehen!',
+  n54_kaputt: 'Knacks! Der Stift ist kaputt. Und auf dem Bild ist ein dicker Strich.',
+  b54_freundin: 'Du bist nicht mehr meine Freundin!',
+  n54_opt_bloed: 'Emily schreit: Du bist blöd!',
+  n54_opt_sagen: 'Emily sagt, wie es ihr geht.',
+  n54_opt_schubsen: 'Emily schubst Abiha.',
+  n54_nein: 'Das macht den Streit nur schlimmer. Noch mal!',
+  e54_traurig: 'Das macht mich traurig.',
+  n54_atmen: 'Wütend sein ist okay. Jetzt atmen wir dreimal tief ein und aus. Tipp auf den Ballon!',
+  r54_atmen: 'Нажми на шарик: вдох и выдох. Три раза!',
+  i54_komm: 'Komm, spiel mit mir! Abiha ist doof.',
+  e54_freundin: 'Nein. Abiha ist meine Freundin. Wir haben nur Streit.',
+  i54_okay: 'Ach so. Okay!',
+  e54_leid: 'Abiha, es tut mir leid. Ich wollte den Stift nicht kaputt machen.',
+  b54_auch: 'Mir tut es auch leid. Du bist doch meine Freundin.',
+  e54_vertragen: 'Wollen wir uns wieder vertragen?',
+  n54_hand: 'Tipp auf die beiden! Sie geben sich die Hand.',
+  e54_friede: 'Friede, Freude, Eierkuchen!',
+  n54_opt_allein: 'Emily nimmt den Stift ganz für sich.',
+  n54_opt_abwechseln: 'Die beiden wechseln sich ab.',
+  e54_abwechseln: 'Wir wechseln uns ab. Erst du, dann ich.',
+  n54_kleben: 'Die beiden kleben den Stift. Und aus dem Strich wird ein Regenbogen!',
+  s54_toll: 'Ihr habt euch ganz alleine vertragen. Toll!',
+  n54_ende: 'Super! Emily hat gesagt, wie es ihr geht, und sich entschuldigt. Ein Streit geht vorbei. Freundinnen bleiben Freundinnen!'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+Object.assign(CHUNKS, {
+  e54_traurig: ['Das macht mich …', 'traurig.'],
+  e54_freundin: ['Nein. Abiha ist …', 'meine Freundin.', 'Wir haben …', 'nur Streit.'],
+  e54_leid: ['Abiha, …', 'es tut mir leid.', 'Ich wollte den Stift …', 'nicht kaputt machen.'],
+  e54_vertragen: ['Wollen wir uns …', 'wieder vertragen?'],
+  e54_friede: ['Friede, …', 'Freude, …', 'Eierkuchen!'],
+  e54_abwechseln: ['Wir wechseln uns ab.', 'Erst du, …', 'dann ich.']
+});
+/* Уровень 54: ссора двух лучших подруг (обе немного неправы) — спокойный голос, без лестницы настойчивости.
+   1. Рисуем вместе: жёлтый карандаш (выбор цвета), солнце (3 нажатия), Абиха рисует цветы — считаем (1–5).
+   2. Один блестящий карандаш: тянут — ломается, на картине каракуля. Абиха: «Du bist nicht mehr meine Freundin!»
+   3. Карточки (обозвать / толкнуть — мягко неверно / сказать, что чувствуешь) → «Das macht mich traurig.», «Ich bin wütend.»; три вдоха (шарик, считаем 1–3).
+   4. Изабель: «Abiha ist doof.» — «Nein. Abiha ist meine Freundin. Wir haben nur Streit.»
+   5. «Abiha, es tut mir leid. …» — «Mir tut es auch leid.» — «Wollen wir uns wieder vertragen?» — нажимаем: дают руки; «Friede, Freude, Eierkuchen!»
+   6. Карточки (взять себе / по очереди) → «Wir wechseln uns ab. Erst du, dann ich.»; чинят карандаш, из каракули по очереди рисуют радугу. Хайке выглядывает из-за мольберта. */
+const LEVEL = 54, FRIENDS = ['abiha', 'isabel'];
+const STICKER = '<svg viewBox="0 0 100 100"><path d="M10 64 A40 40 0 0 1 90 64" fill="none" stroke="#e2483a" stroke-width="7"/><path d="M17 64 A33 33 0 0 1 83 64" fill="none" stroke="#ffd34d" stroke-width="7"/><path d="M24 64 A26 26 0 0 1 76 64" fill="none" stroke="#4cc26b" stroke-width="7"/><path d="M31 64 A19 19 0 0 1 69 64" fill="none" stroke="#4a8ff0" stroke-width="7"/><path d="M50 94 C24 76 22 56 36 51 C44 48 50 55 50 59 C50 55 56 48 64 51 C78 56 76 76 50 94 Z" fill="#ff6b8a" stroke="#d6476a" stroke-width="4"/><path d="M40 60 L60 82" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/><path d="M45 62 l-4 4 M51 69 l-4 4 M57 76 l-4 4" stroke="#d6476a" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/* ---------- фон: уголок для рисования (стена, окно, рисунки на верёвочке, полка с красками) ---------- */
+function drawScene(g, W, H, L){
+  const fy = L.floorY, hE = L.hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, fy); gr.addColorStop(0, '#fff6e2'); gr.addColorStop(1, '#ffe7bf'); g.fillStyle = gr; g.fillRect(0, 0, W, fy);
+  /* окно слева */
+  { const x = W*0.13 - hE*0.38, y = fy - hE*1.7, w = hE*0.76, h = hE*0.58;
+    gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#8fd3ff'); gr.addColorStop(1, '#dff3ff'); g.fillStyle = gr; g.fillRect(x, y, w, h);
+    g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.ellipse(x + w*0.3, y + h*0.35, w*0.2, h*0.12, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x + w*0.72, y + h*0.55, w*0.16, h*0.1, 0, 0, 7); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = hE*0.045; g.strokeRect(x, y, w, h); g.lineWidth = hE*0.03; g.beginPath(); g.moveTo(x + w/2, y); g.lineTo(x + w/2, y + h); g.stroke();
+    g.fillStyle = '#e8904a'; g.fillRect(x - hE*0.06, y + h, w + hE*0.12, hE*0.05); }
+  /* полка с красками и карандашами справа */
+  { const sx = W*0.88, y1 = fy - hE*1.18, y2 = fy - hE*1.58;
+    g.fillStyle = '#e8904a'; g.fillRect(sx - hE*0.42, y1, hE*0.84, hE*0.06); g.fillRect(sx - hE*0.42, y2, hE*0.84, hE*0.06);
+    [['#ff7a59', -0.28], ['#ffd34d', -0.09], ['#32b67a', 0.1], ['#2f80ed', 0.29]].forEach(([c, dx]) => { g.fillStyle = c; g.beginPath(); g.roundRect(sx + hE*dx - hE*0.07, y1 - hE*0.17, hE*0.14, hE*0.17, hE*0.03); g.fill(); g.fillStyle = '#fff'; g.fillRect(sx + hE*dx - hE*0.07, y1 - hE*0.12, hE*0.14, hE*0.035); });
+    g.fillStyle = '#b38bff'; g.beginPath(); g.roundRect(sx - hE*0.3, y2 - hE*0.2, hE*0.2, hE*0.2, hE*0.03); g.fill();
+    [['#e2483a', -0.26, -0.12], ['#ffd34d', -0.2, 0], ['#4a8ff0', -0.14, 0.14]].forEach(([c, dx, a]) => { g.save(); g.translate(sx + hE*dx, y2 - hE*0.18); g.rotate(a); g.fillStyle = c; g.fillRect(-hE*0.018, -hE*0.2, hE*0.036, hE*0.22); g.restore(); });
+    g.fillStyle = '#ff9fbf'; g.beginPath(); g.arc(sx + hE*0.18, y2 - hE*0.11, hE*0.11, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.arc(sx + hE*0.14, y2 - hE*0.15, hE*0.035, 0, 7); g.fill(); }
+  /* верёвочка с детскими рисунками */
+  const by0 = Math.max(hE*0.05, fy - hE*2.05), n = Math.max(4, Math.round(W/(hE*0.62)));
+  g.strokeStyle = '#c9a77a'; g.lineWidth = hE*0.012; g.beginPath(); g.moveTo(0, by0); g.quadraticCurveTo(W/2, by0 + hE*0.12, W, by0); g.stroke();
+  const tint = ['#ff9fbf', '#9be08a', '#8fd3ff', '#ffd34d', '#b38bff', '#ff9a7a'];
+  for (let i = 0; i < n; i++){ const t = (i + 0.5)/n, x = t*W, y = by0 + hE*0.12*2*t*(1 - t) + hE*0.02, w = hE*0.28, h = hE*0.2;
+    g.save(); g.translate(x, y); g.rotate((i % 2 ? 1 : -1)*0.05); g.fillStyle = '#fff'; g.strokeStyle = '#e6dccd'; g.lineWidth = hE*0.01; g.fillRect(-w/2, 0, w, h); g.strokeRect(-w/2, 0, w, h);
+    g.fillStyle = tint[i % 6]; g.beginPath(); g.arc(-w*0.15, h*0.55, h*0.24, 0, 7); g.fill(); g.fillStyle = tint[(i + 2) % 6]; g.fillRect(w*0.08, h*0.35, w*0.26, h*0.42);
+    g.fillStyle = '#e8904a'; g.fillRect(-hE*0.012, -hE*0.025, hE*0.024, hE*0.06); g.restore(); }
+  /* панель, пол, коврик */
+  g.fillStyle = '#ffd9a0'; g.fillRect(0, fy - hE*0.6, W, hE*0.6); g.fillStyle = '#f2bd7a'; g.fillRect(0, fy - hE*0.6, W, hE*0.04);
+  gr = g.createLinearGradient(0, fy - hE*0.06, 0, H); gr.addColorStop(0, '#c98f55'); gr.addColorStop(1, '#b57c44'); g.fillStyle = gr; g.fillRect(0, fy - hE*0.06, W, H - fy + hE*0.06);
+  g.fillStyle = '#8fd0c0'; g.beginPath(); g.ellipse(W*0.5, fy + hE*0.03, Math.min(W*0.47, hE*1.7), hE*0.13, 0, 0, 7); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = hE*0.02; g.setLineDash([hE*0.05, hE*0.04]); g.beginPath(); g.ellipse(W*0.5, fy + hE*0.03, Math.min(W*0.45, hE*1.6), hE*0.1, 0, 0, 7); g.stroke(); g.setLineDash([]);
+  reseat();
+}
+
+/* ---------- мольберт с картиной: состояние S, перерисовывается кодом ---------- */
+const S = {sun: 0, scribble: false, rainbow: 0, star: false};
+const RB = ['#e2483a', '#ff9a3c', '#ffd34d', '#4cc26b', '#4a8ff0', '#9b6bff'];
+const SCR = (() => { let d = ''; for (let k = 0; k <= 16; k++){ const a = Math.PI*(1.08 + 0.84*k/16), r = k % 2 ? 111 : 96; d += (k ? ' L' : 'M') + (150 + r*Math.cos(a)).toFixed(1) + ' ' + (154 + r*Math.sin(a)).toFixed(1); } return d; })();
+const STAR = (x, y, r, c = '#ffd34d', d = '#d6a21e') => { let p = ''; for (let k = 0; k < 10; k++){ const a = -Math.PI/2 + k*Math.PI/5, q = k % 2 ? r*0.45 : r; p += (k ? 'L' : 'M') + (x + q*Math.cos(a)).toFixed(1) + ' ' + (y + q*Math.sin(a)).toFixed(1); } return `<path d="${p}Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/>`; };
+function PIC(){
+  let s = '<svg viewBox="0 0 300 230"><path d="M58 186 L38 226 M242 186 L262 226 M150 190 V224" stroke="#b8803a" stroke-width="9" stroke-linecap="round"/>' +
+    '<rect x="4" y="2" width="292" height="190" rx="9" fill="#eeb672" stroke="#b8803a" stroke-width="4"/><rect x="14" y="10" width="272" height="172" rx="3" fill="#fffdf6" stroke="#e6dccd" stroke-width="2"/>' +
+    '<clipPath id="pp"><rect x="14" y="10" width="272" height="172" rx="3"/></clipPath><g clip-path="url(#pp)">' +
+    '<path d="M14 157 q17 -9 34 0 t34 0 t34 0 t34 0 t34 0 t34 0 t34 0 t34 0 V182 H14 Z" fill="#b5e69a" stroke="#6dbb4f" stroke-width="2.5" stroke-linejoin="round"/>';
+  if (S.scribble) s += `<path d="${SCR}" fill="none" stroke="#b8962a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (let i = 0; i < S.rainbow; i++){ const r = 118 - i*6; s += `<path d="M${150 - r} 155 A${r} ${r} 0 0 1 ${150 + r} 155" fill="none" stroke="${RB[i]}" stroke-width="6.6"/>`; }
+  if (S.rainbow >= 6) s += [[70, 92], [112, 52], [150, 42], [192, 54], [232, 94], [90, 70], [212, 72]].map(([x, y]) => STAR(x, y, 5, '#fff', '#ffe9a0')).join('');
+  s += '<rect x="112" y="102" width="76" height="56" fill="#ffe1b8" stroke="#c9895a" stroke-width="3" stroke-linejoin="round"/><path d="M104 103 L150 72 L196 103 Z" fill="#ef6a5a" stroke="#b8402f" stroke-width="3" stroke-linejoin="round"/>' +
+    '<rect x="141" y="129" width="18" height="29" rx="2" fill="#a8703a" stroke="#7a4a1e" stroke-width="2.5"/><circle cx="155" cy="145" r="1.8" fill="#ffd34d"/>' +
+    '<rect x="119" y="111" width="16" height="15" fill="#bfe6ff" stroke="#5a9ad6" stroke-width="2.5"/><rect x="165" y="111" width="16" height="15" fill="#bfe6ff" stroke="#5a9ad6" stroke-width="2.5"/>';
+  if (S.sun){ const r = 7 + S.sun*4.5;
+    if (S.sun >= 3) s += '<g stroke="#f0b21e" stroke-width="3.5" stroke-linecap="round">' + Array.from({length: 10}, (_, k) => { const a = k*Math.PI/5; return `<path d="M${(42 + 25*Math.cos(a)).toFixed(1)} ${(36 + 25*Math.sin(a)).toFixed(1)} L${(42 + 32*Math.cos(a)).toFixed(1)} ${(36 + 32*Math.sin(a)).toFixed(1)}"/>`; }).join('') + '</g>';
+    s += `<circle cx="42" cy="36" r="${r}" fill="#ffd34d" stroke="#f0b21e" stroke-width="3"/>`;
+    if (S.sun >= 3) s += '<circle cx="36" cy="33" r="2" fill="#a8703a"/><circle cx="48" cy="33" r="2" fill="#a8703a"/><path d="M35 40 Q42 47 49 40" fill="none" stroke="#a8703a" stroke-width="2.2" stroke-linecap="round"/>'; }
+  s += '</g>';
+  if (S.star) s += STAR(266, 28, 17);
+  s += '<rect x="8" y="5" width="20" height="9" rx="2" fill="#ffe9a0" opacity=".85" transform="rotate(-35 18 10)"/><rect x="272" y="5" width="20" height="9" rx="2" fill="#ffe9a0" opacity=".85" transform="rotate(35 282 10)"/>' +
+    '<rect x="0" y="191" width="300" height="9" rx="4" fill="#c98a4a" stroke="#9a6232" stroke-width="3"/>' +
+    '<rect x="22" y="185" width="34" height="5.5" rx="2.5" fill="#e2483a"/><rect x="62" y="185" width="30" height="5.5" rx="2.5" fill="#4a8ff0"/><rect x="232" y="185" width="36" height="5.5" rx="2.5" fill="#4cc26b"/>';
+  return s + '</svg>';
+}
+const FLOWER = (c, d) => `<svg viewBox="0 0 52 70"><path d="M26 34 V66" stroke="#4cae4f" stroke-width="4" stroke-linecap="round"/><path d="M26 54 q-12 -2 -13 -12 q11 0 13 12 Z M26 58 q12 -2 13 -12 q-11 0 -13 12 Z" fill="#7ad18a" stroke="#4cae4f" stroke-width="2" stroke-linejoin="round"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="26" cy="12" r="8.5" fill="${c}" stroke="${d}" stroke-width="2" transform="rotate(${a} 26 24)"/>`).join('')}<circle cx="26" cy="24" r="6.5" fill="#ffd34d" stroke="#d6a21e" stroke-width="2"/></svg>`;
+const FC = [['#ff9fbf', '#d6476a'], ['#b38bff', '#6b3fc4'], ['#ff9a7a', '#d65a3b'], ['#8fd3ff', '#3a8fd0'], ['#ff9fbf', '#d6476a']];
+const PENCIL = (c, d) => `<svg viewBox="0 0 60 110"><path d="M18 34 L30 6 L42 34 Z" fill="#f6dba6" stroke="#b8803a" stroke-width="3" stroke-linejoin="round"/><path d="M25 18 L30 6 L35 18 Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><rect x="18" y="34" width="24" height="64" fill="${c}" stroke="${d}" stroke-width="3" stroke-linejoin="round"/><path d="M26 38 V94" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/><rect x="18" y="94" width="24" height="12" rx="4" fill="${d}"/></svg>`;
+const PC = {rot: ['#e2483a', '#a82a20'], gelb: ['#ffd34d', '#d6a21e'], blau: ['#4a8ff0', '#2a5fb0'], gruen: ['#4cc26b', '#2e8d4a']};
+/* блестящий карандаш: целый, две половинки, склеенный */
+const GBODY = (x1, x2) => `<rect x="${x1}" y="8" width="${x2 - x1}" height="14" fill="#ffd34d" stroke="#b8862a" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x1 + 3} 12 H${x2 - 3}" stroke="#fff6c2" stroke-width="3" stroke-linecap="round"/>` + Array.from({length: Math.floor((x2 - x1)/16)}, (_, k) => STAR(x1 + 10 + k*16, 16.5 + (k % 2 ? 2 : -1), 3.2, '#fff', '#f0b21e')).join('');
+const GTIP = '<path d="M112 8 L134 15 L112 22 Z" fill="#f6dba6" stroke="#b8803a" stroke-width="2.5" stroke-linejoin="round"/><path d="M125 12.2 L134 15 L125 17.8 Z" fill="#e0a81e"/>';
+const GEND = '<rect x="4" y="8" width="10" height="14" rx="3" fill="#ff8fc8" stroke="#d6476a" stroke-width="2.5"/>';
+const GOLD = `<svg viewBox="0 0 140 30">${GBODY(14, 112)}${GTIP}${GEND}</svg>`;
+const GOLD_L = `<svg viewBox="0 0 70 30">${GBODY(14, 62)}${GEND}<path d="M62 8 l5 4 l-5 3 l5 4 l-5 3" fill="none" stroke="#b8862a" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+const GOLD_R = `<svg viewBox="70 0 70 30">${GBODY(78, 112)}${GTIP}<path d="M78 8 l-5 4 l5 3 l-5 4 l5 3" fill="none" stroke="#b8862a" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+const GOLD_OK = `<svg viewBox="0 0 140 30">${GBODY(14, 112)}${GTIP}${GEND}<rect x="58" y="5" width="20" height="20" rx="2" fill="#fff" fill-opacity=".8" stroke="#9fb4c8" stroke-width="2"/><path d="M63 8 V22 M68 8 V22 M73 8 V22" stroke="#c9d8e6" stroke-width="1.5"/></svg>`;
+const BALLOON = '<svg viewBox="0 0 100 130"><path d="M50 100 q-8 14 2 28" fill="none" stroke="#c9a77a" stroke-width="3" stroke-linecap="round"/><path d="M44 97 L56 97 L50 106 Z" fill="#e0559a" stroke="#b83a7c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="52" rx="42" ry="48" fill="#ff8fc8" stroke="#d6479a" stroke-width="4"/><ellipse cx="34" cy="32" rx="9" ry="14" fill="#fff" opacity=".55" transform="rotate(-24 34 32)"/></svg>';
+const WUT = '<svg viewBox="0 0 100 70"><path d="M20 50 Q4 48 8 34 Q8 20 24 22 Q28 6 46 12 Q62 2 72 16 Q92 14 92 32 Q98 48 80 50 Q66 60 50 52 Q34 60 20 50 Z" fill="#6b6f80" stroke="#3c4050" stroke-width="4" stroke-linejoin="round"/><path d="M26 34 Q34 26 42 34 Q50 42 58 32 Q66 24 74 34" fill="none" stroke="#3c4050" stroke-width="4" stroke-linecap="round"/><path d="M54 48 L44 60 H54 L48 70" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HANDS = '<svg viewBox="0 0 100 50"><path d="M4 32 L42 27" stroke="#f6c6a6" stroke-width="13" stroke-linecap="round"/><path d="M96 32 L58 27" stroke="#c98f66" stroke-width="13" stroke-linecap="round"/><circle cx="46" cy="27" r="10" fill="#f6c6a6" stroke="#d99a72" stroke-width="2.5"/><circle cx="55" cy="28" r="10" fill="#c98f66" stroke="#9a6a44" stroke-width="2.5"/><path d="M49 22 q5 5 0 11" fill="none" stroke="#d99a72" stroke-width="2.5" stroke-linecap="round"/></svg>';
+/* картинки для карточек выбора */
+const SAD_BUBBLE = '<svg viewBox="0 0 100 80"><path d="M12 6 H88 a8 8 0 0 1 8 8 V50 a8 8 0 0 1 -8 8 H40 L22 76 L26 58 H12 a8 8 0 0 1 -8 -8 V14 a8 8 0 0 1 8 -8 Z" fill="#fff" stroke="#9fb4c8" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="32" r="19" fill="#ffe27a" stroke="#d6a21e" stroke-width="3"/><circle cx="43" cy="28" r="2.6" fill="#5a3a1e"/><circle cx="57" cy="28" r="2.6" fill="#5a3a1e"/><path d="M42 42 Q50 35 58 42" fill="none" stroke="#5a3a1e" stroke-width="3" stroke-linecap="round"/><path d="M60 31 q4 7 0 9 q-4 -2 0 -9 Z" fill="#5aa8f0"/></svg>';
+const MAD_BUBBLE = '<svg viewBox="0 0 100 80"><path d="M10 12 L24 4 L38 12 L52 3 L64 12 L80 5 L90 18 L98 34 L88 48 L92 60 L70 58 L60 76 L50 58 L28 62 L14 54 L4 40 L12 28 Z" fill="#fff" stroke="#e2483a" stroke-width="4" stroke-linejoin="round"/><path d="M26 38 Q34 22 42 34 Q50 46 58 30 Q66 20 74 36" fill="none" stroke="#3c4050" stroke-width="6" stroke-linecap="round"/><path d="M30 24 l8 4 M70 22 l-8 4" stroke="#e2483a" stroke-width="5" stroke-linecap="round"/></svg>';
+const SWAP = '<svg viewBox="0 0 100 60"><path d="M20 22 H74 M62 10 L76 22 L62 34" fill="none" stroke="#32b67a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 44 H26 M38 32 L24 44 L38 56" fill="none" stroke="#2f80ed" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- раскладка: мольберт посередине, его ширина зависит от экрана (на iPad места меньше) ---------- */
+const BW = () => Math.min(1.6, L.W/L.hE - 1.9);          /* ширина мольберта в ростах героя */
+const FX = () => L.W*0.5;
+const U = () => BW()*L.hE/300;                            /* пикселей в одной единице рисунка */
+const bx = u => FX() + (u - 150)*U(), bY = v => L.floorY + L.hE*0.02 - (230 - v)*U();
+const up = k => () => L.floorY - L.hE*k;
+const xf = f => (FX() + f()*L.hE)/L.W;                    /* место героя: смещение от середины в ростах → доля ширины */
+const P = {left: () => -(BW()/2 + 0.35), right: () => BW()/2 + 0.35, tugL: () => -0.36, tugR: () => 0.36, sulk: () => BW()/2 + 0.64,
+  near: () => BW()/2 + 0.18, hand: () => BW()/2 + 0.26, out: () => -(L.W/L.hE/2 + 0.6)};
+let emily, abiha, isabel, heike, board, gold, halfL, halfR, mended, balloon, wut, hands, pens = [], flowers = [];
+const EP = ['idle', 'blink', 'mouth1', 'mouth2', 'talk', 'wave', 'jump', 'surprised', 'laugh', 'walk'];
+const AP = ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'cross', 'peace', 'walk', 'jump', 'laugh', 'think'];
+const KP = ['idle', 'blink', 'talk', 'wave', 'jump'];
+function reseat(){ if (!L.W) return; for (const h of [emily, abiha, isabel]) if (h && h.off) h.x = xf(h.off); }
+const put = (h, f) => { h.off = f; h.x = xf(f); h.place(); };
+const go = (h, f, ms) => { h.off = f; return h.walkTo(xf(f), ms); };
+const hx = h => h.x*L.W;
+const draw = () => { board.el.innerHTML = PIC(); };
+function setup(){
+  stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; pens = []; flowers = [];
+  Object.assign(S, {sun: 0, scribble: false, rainbow: 0, star: false});
+  board = T.prop(PIC(), {px: FX, py: up(-0.02), get w(){ return BW(); }, ratio: 230/300, z: 30});
+  FC.forEach(([c, d], i) => { const f = T.prop(FLOWER(c, d), {px: () => bx(44 + i*53), py: () => bY(181), get w(){ return BW()*52/300; }, ratio: 70/52, z: 31}); f.el.hidden = true; flowers.push(f); });
+  Object.keys(PC).forEach((c, i) => { const p = T.prop(PENCIL(...PC[c]), {px: () => FX() + (i - 1.5)*L.hE*0.36, py: up(0.0), w: 0.32, ratio: 110/60, z: 58}); p.c = c; p.el.hidden = true; pens.push(p); });
+  gold = T.prop(GOLD, {px: FX, py: up(0.44), w: 0.72, ratio: 30/140, z: 58}); gold.el.hidden = true; gold.el.style.pointerEvents = 'none';
+  halfL = T.prop(GOLD_L, {px: () => FX() - L.hE*0.18, py: up(0.44), w: 0.36, ratio: 30/70, z: 36}); halfR = T.prop(GOLD_R, {px: () => FX() + L.hE*0.18, py: up(0.44), w: 0.36, ratio: 30/70, z: 36});
+  mended = T.prop(GOLD_OK, {px: FX, py: up(0.44), w: 0.72, ratio: 30/140, z: 58});
+  balloon = T.prop(BALLOON, {px: () => FX() + L.hE*0.3, py: up(0.42), w: 0.62, ratio: 1.3, z: 58}); balloon.el.style.transform = 'scale(.62)';
+  wut = T.prop(WUT, {px: () => hx(emily) + L.hE*0.3, py: up(0.86), w: 0.4, ratio: 0.7, z: 59});
+  hands = T.prop(HANDS, {px: () => (hx(emily) + hx(abiha))/2, py: up(0.3), w: 0.3, ratio: 0.5, z: 59});
+  [halfL, halfR, mended, balloon, wut, hands].forEach(p => { p.el.hidden = true; }); [halfL, halfR, mended, wut, hands].forEach(p => p.el.style.pointerEvents = 'none');
+  heike = T.hero('sommer', {x: 0.5, h: 1.5, lift: -0.7, poses: ['idle', 'blink', 'talk', 'wave']}); heike.el.style.zIndex = 20; heike.el.hidden = true;
+  isabel = T.hero('isabel', {x: -0.3, h: 0.95, poses: KP}); put(isabel, P.out);
+  abiha = T.hero('abiha', {x: 0.8, poses: AP}); put(abiha, P.right);
+  emily = T.hero('emily', {x: 0.2, poses: EP}); put(emily, P.left);
+}
+async function fly(p, px, py, ms = 450){
+  const r0 = p.el.getBoundingClientRect(); p.o.px = px; p.o.py = py; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+const pop = p => p.el.animate([{transform: 'scale(.3)'}, {transform: 'none'}], {duration: 350, easing: 'cubic-bezier(.3,1.6,.5,1)'}).finished.catch(() => {});
+const hsay = async (h, clip, pose = 'talk') => { h.set(pose); await h.say(clip); h.set('idle'); };
+const count = async i => { showNum(i); await emily.say('e_' + i); };
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+
+async function story(){
+  await play('n54_intro');
+  /* 1. рисуем вместе: солнце и цветы */
+  pens.forEach(p => { p.el.hidden = false; pop(p); }); sfx.pop();
+  await play('n54_gelb');
+  let yel;
+  while (true){ const el = await T.tap(pens, 'n54_gelb', 'r54_gelb'); yel = pens.find(p => p.el === el); if (yel.c === 'gelb'){ sfx.ding(); break; } shake(el); sfx.bonk(); await play('n35_falsch'); }
+  pens.forEach(p => { if (p !== yel) p.el.hidden = true; });
+  await fly(yel, () => hx(emily) + L.hE*0.26, up(0.18), 450);
+  await play('n54_bild');
+  for (let i = 1; i <= 3; i++){ await T.tap([board], 'n54_bild', 'r_tipp_licht'); S.sun = i; draw(); if (i === 3){ sfx.ding(); emily.set('laugh'); } }
+  await sleep(500); yel.el.hidden = true; emily.set('idle');
+  abiha.set('peace');
+  for (const f of flowers){ f.el.hidden = false; sfx.pop(); await pop(f); await sleep(120); }
+  abiha.set('idle');
+  await play('n54_zaehl');
+  let left = [...flowers];
+  for (let i = 1; i <= 5; i++){ const el = await T.tap(left, 'n54_zaehl', 'r_tipp_licht'); left = left.filter(f => f.el !== el);
+    el.animate([{transform: 'none'}, {transform: 'translateY(-18%) scale(1.15)'}, {transform: 'none'}], {duration: 450}); await count(i); }
+  hideNum(); await T.bone(board);
+
+  /* 2. один блестящий карандаш — и ссора */
+  gold.el.hidden = false; sfx.ding(); T.burst(gold, null, '#ffe27a', 14); await pop(gold);
+  emily.set('walk'); await go(emily, P.tugL, 600); emily.set('idle'); await emily.say('e54_will');
+  abiha.set('walk'); await go(abiha, P.tugR, 600); abiha.face(true); abiha.set('idle'); await abiha.say('b54_will');
+  emily.el.classList.add('wobble'); abiha.el.classList.add('wobble');
+  for (let k = 0; k < 6; k++){ sfx.whoosh(); await gold.el.animate([{transform: 'none'}, {transform: `translateX(${(k % 2 ? 1 : -1)*L.hE*0.1}px) rotate(${k % 2 ? 4 : -4}deg)`}, {transform: 'none'}], {duration: 330, easing: 'ease-in-out'}).finished.catch(() => {}); }
+  emily.el.classList.remove('wobble'); abiha.el.classList.remove('wobble');
+  gold.el.hidden = true; halfL.el.hidden = false; halfR.el.hidden = false; sfx.bonk(); sfx.noise(220, 2600, .45);
+  S.scribble = true; draw(); shake(board.el); emily.set('surprised');
+  await Promise.all([fly(halfL, () => FX() - L.hE*0.32, up(-0.05), 500), fly(halfR, () => FX() + L.hE*0.3, up(-0.07), 500)]);
+  await play('n54_kaputt');
+  abiha.set('cross'); await abiha.say('b54_freundin');
+  await go(abiha, P.sulk, 800); abiha.face(false);
+  T.tears(emily, true); emily.set('idle'); await sleep(600);
+
+  /* 3. чувства — словами; злость выдыхаем */
+  const cb = {bg: '#fff6e2', ground: '#8fd0c0'};
+  await T.choose([
+    {parts: [{img: 'emily_talk', x: 28, h: 66}, {svg: MAD_BUBBLE, x: 51, y: 6, w: 30, hh: 32}, {img: 'abiha_cross', x: 76, h: 66}, {fx: 'tears', x: 76, y: 36}], clip: 'n54_opt_bloed', ok: false, ...cb},
+    {parts: [{img: 'emily_idle', x: 28, h: 66}, {fx: 'tears', x: 28, y: 36}, {svg: SAD_BUBBLE, x: 52, y: 6, w: 30, hh: 32}, {img: 'abiha_think', x: 76, h: 50}], clip: 'n54_opt_sagen', ...cb},
+    {parts: [{img: 'emily_walk', x: 34, h: 66}, {fx: 'zap', x: 46, y: 36}, {img: 'abiha_idle', x: 76, h: 66, rot: 20}], clip: 'n54_opt_schubsen', ok: false, ...cb}
+  ], 'n19_was', 'r19_was', 'n54_nein');
+  await T.repeat('e54_traurig');
+  wut.el.hidden = false; sfx.bonk(); await pop(wut);
+  await T.repeat('e20_wuetend');
+  balloon.el.hidden = false; sfx.pop();
+  await play('n54_atmen');
+  for (let i = 1; i <= 3; i++){
+    await T.tap([balloon], 'n54_atmen', 'r54_atmen');
+    sfx.noise(1000, 500, .12);
+    emily.el.animate([{transform: 'none'}, {transform: 'scale(1.05,1.06)'}, {transform: 'none'}], {duration: 2300, easing: 'ease-in-out'});
+    await balloon.el.animate([{transform: 'scale(.62)'}, {transform: 'scale(1.08)'}], {duration: 1000, easing: 'ease-in-out'}).finished.catch(() => {});
+    balloon.el.style.transform = 'scale(1.08)'; await count(i);
+    sfx.noise(1200, 300, .08); wut.el.style.transition = 'transform 1s'; wut.el.style.transform = `scale(${[0.7, 0.4, 0][i - 1]})`; if (i === 2) T.tears(emily, false);
+    await balloon.el.animate([{transform: 'scale(1.08)'}, {transform: 'scale(.62)'}], {duration: 1000, easing: 'ease-in-out'}).finished.catch(() => {});
+    balloon.el.style.transform = 'scale(.62)';
+  }
+  hideNum(); wut.el.hidden = true; wut.el.style.transform = '';
+  await balloon.el.animate([{transform: 'scale(.62)', opacity: 1}, {transform: `translateY(${-L.H}px) scale(.62)`, opacity: .6}], {duration: 900, easing: 'ease-in'}).finished.catch(() => {}); balloon.el.hidden = true;
+  emily.set('idle'); sfx.ding(); await T.bone(emily);
+
+  /* 4. Изабель зовёт играть без Абихи */
+  isabel.set('talk'); await go(isabel, P.left, 1100); await hsay(isabel, 'i54_komm');
+  await T.repeat('e54_freundin');
+  await hsay(isabel, 'i54_okay'); isabel.set('wave'); await go(isabel, P.out, 1000); isabel.set('idle');
+
+  /* 5. мириться: первый шаг делает Эмили */
+  emily.set('walk'); await go(emily, P.near, 900); emily.set('idle');
+  await T.repeat('e54_leid');
+  abiha.set('idle'); abiha.face(true); await sleep(400);
+  await abiha.say('b54_auch');
+  await T.repeat('e54_vertragen');
+  abiha.set('jump'); abiha.hop(); await abiha.say('b39_ja'); abiha.set('idle');
+  await play('n54_hand');
+  await T.tap([emily, abiha], 'n54_hand', 'r_tipp_licht');
+  await go(emily, P.hand, 300); hands.place(); hands.el.hidden = false; pop(hands); sfx.fanfare();
+  T.hearts(emily); T.hearts(abiha); emily.hop(); abiha.hop();
+  await T.repeat('e54_friede');
+  hands.el.hidden = true; emily.set('laugh'); abiha.set('laugh'); emily.hop(); abiha.hop(); await sleep(900); emily.set('idle'); abiha.set('idle');
+  await T.bone(abiha);
+
+  /* 6. как делить один карандаш? чиним и рисуем по очереди радугу */
+  await T.choose([
+    {parts: [{img: 'emily_idle', x: 28, h: 66}, {svg: GOLD, x: 30, y: 52, w: 40, hh: 11.5}, {img: 'abiha_cross', x: 76, h: 66}, {fx: 'tears', x: 76, y: 36}], clip: 'n54_opt_allein', ok: false, ...cb},
+    {parts: [{img: 'emily_laugh', x: 26, h: 66}, {img: 'abiha_peace', x: 78, h: 66}, {svg: SWAP, x: 52, y: 20, w: 26, hh: 21}, {svg: GOLD, x: 52, y: 54, w: 40, hh: 11.5}], clip: 'n54_opt_abwechseln', ...cb}
+  ], 'n19_was', 'r19_was', 'n54_nein');
+  await T.repeat('e54_abwechseln');
+  const nar = play('n54_kleben');
+  await Promise.all([fly(halfL, () => FX() - L.hE*0.18, up(0.44), 600), fly(halfR, () => FX() + L.hE*0.18, up(0.44), 600)]);
+  halfL.el.hidden = halfR.el.hidden = true; mended.el.hidden = false; sfx.clink(); T.burst(mended, null, '#ffe27a', 10); await pop(mended);
+  await nar;
+  mended.o.w = 0.46;
+  for (let b = 1; b <= 6; b++){
+    const h = b % 2 ? abiha : emily;
+    await fly(mended, () => hx(h) - L.hE*0.1, up(0.36), 400);
+    if (b % 2){ abiha.hop(); await sleep(350); }
+    else { if (b === 2) await play('n54_bild'); await T.tap([board], 'n54_bild', 'r_tipp_licht'); emily.hop(); }
+    S.rainbow = b; draw(); sfx.tone(520 + b*90, 700 + b*90, 220, 'triangle', .18);
+  }
+  await sleep(300); sfx.fanfare(); T.burst(board, null, '#ffe27a', 18); emily.set('laugh'); abiha.set('laugh');
+  await fly(mended, FX, () => bY(191), 500);
+  /* Хайке всё видела — выглядывает из-за мольберта */
+  heike.el.hidden = false; await T.glide(heike, 0.5, 0.12, 600, 'ease-out');
+  emily.set('idle'); abiha.set('idle');
+  await hsay(heike, 's54_toll');
+  S.star = true; draw(); sfx.ding(); await T.bone(heike);
+  [emily, abiha].forEach(h => { h.set('jump'); h.hop(); }); heike.set('wave'); T.hearts(emily); T.hearts(abiha);
+  await play('n54_ende');
+  [emily, abiha, heike].forEach(h => h.set('idle'));
+}
+T.start(IMG.abiha_peace[0], setup);
+setup();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>

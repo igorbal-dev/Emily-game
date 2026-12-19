@@ -1,0 +1,342 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Emily"><title>Regentag. Уровень 51</title>
+<link rel="stylesheet" href="js/mini.css">
+<!-- Уровень 51 «Regentag» — дождливый день: одеваемся для дождя, прыгаем по лужам (счёт до 6), один зонт на двоих с Абихой,
+     Изабель брызгает («hör bitte auf» → шаг 2 «Spring in eine andere Pfütze!»), спасаем дождевого червяка, радуга по цветам. -->
+</head><body>
+<div id="stage">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a id="home" href="index.html" aria-label="Карта уровней"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+  <div id="purse" hidden><span id="pursePic"></span><b id="purseNum">0</b></div>
+  <div id="count" hidden><div id="num"></div></div>
+  <div id="numchoice" hidden></div>
+  <button id="mic" hidden aria-label="Микрофон"><span id="level"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3.5"/></svg>
+  </button>
+  <button id="again" hidden aria-label="Ещё раз">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>
+  </button>
+  <div id="start"><button id="go" aria-label="Играть"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg></span></button></div>
+  <div id="rotate" hidden><svg viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#2f80ed" stroke-width="5"/><circle cx="50" cy="78" r="4" fill="#2f80ed"/></svg></div>
+</div>
+<script>
+const IMG = {"emily_idle_shoes": ["assets/img/f3c638bc729d.webp", 208, 407], "emily_blink_shoes": ["assets/img/0f33b1ccf809.webp", 208, 407], "emily_mouth1_shoes": ["assets/img/3b7a1bb44669.webp", 208, 407], "emily_mouth2_shoes": ["assets/img/349db2cdaea9.webp", 208, 407], "emily_wave_shoes": ["assets/img/2ab85334263f.webp", 252, 394], "emily_jump_shoes": ["assets/img/31f33a5548ba.webp", 279, 346], "emily_surprised_shoes": ["assets/img/b65576956668.webp", 208, 407], "emily_idle_out": ["assets/img/75212f3d100c.webp", 220, 407], "emily_blink_out": ["assets/img/8f259a32dae9.webp", 220, 407], "emily_mouth1_out": ["assets/img/9526ce345376.webp", 220, 407], "emily_mouth2_out": ["assets/img/9526ce345376.webp", 220, 407], "emily_wave_out": ["assets/img/acf19e1e2d3e.webp", 218, 410], "emily_surprised_out": ["assets/img/723e0f67193a.webp", 227, 407], "emily_crouch_out": ["assets/img/56b917379eef.webp", 227, 309], "emily_laugh_out": ["assets/img/919bf61cad53.webp", 232, 399], "abiha_idle_out": ["assets/img/6d71ed799083.webp", 141, 375], "abiha_blink_out": ["assets/img/cd9612e1c921.webp", 141, 375], "abiha_mouth1_out": ["assets/img/67d4d4438d8b.webp", 141, 375], "abiha_mouth2_out": ["assets/img/f1119565498c.webp", 141, 375], "isabel_idle": ["assets/img/7961dcd89080.svg", 240, 420], "isabel_blink": ["assets/img/c5a76f73e7d4.svg", 240, 420], "isabel_talk": ["assets/img/baef4844e6b3.svg", 240, 420], "isabel_wave": ["assets/img/288d5ba24e38.svg", 240, 420], "paul_idle": ["assets/img/2e2f9602a3ab.svg", 240, 420], "paul_blink": ["assets/img/54cc2bc8b6a4.svg", 240, 420], "paul_talk": ["assets/img/6c92ec4edba9.svg", 240, 420], "paul_wave": ["assets/img/92efa9ef049b.svg", 240, 420], "sommer_idle": ["assets/img/fad565d14ea5.svg", 300, 600], "sommer_blink": ["assets/img/fd95ef21bb90.svg", 300, 600], "sommer_talk": ["assets/img/870be1664e82.svg", 300, 600], "sommer_wave": ["assets/img/403be1ea2a35.svg", 300, 600]};  /*IMG: emily_{idle,blink,mouth1,mouth2,wave,jump,surprised}_shoes emily_{idle,blink,mouth1,mouth2,wave,surprised,crouch,laugh}_out abiha_{idle,blink,mouth1,mouth2}_out isabel_{idle,blink,talk,wave} paul_{idle,blink,talk,wave} sommer_{idle,blink,talk,wave}*/
+const SND = {"a_final": "assets/snd/1f58eb1ff7c9.mp3", "a_juhu": "assets/snd/ab65e31fd892.mp3", "a_nach": "assets/snd/ca5aa096bdb0.mp3", "a_prima": "assets/snd/4beb6b79b97f.mp3", "a_super": "assets/snd/fe00647daef4.mp3", "a_toll": "assets/snd/288f2e5a7bca.mp3", "a_wunderbar": "assets/snd/2a1e6fe05fd4.mp3", "b22_danke": "assets/snd/9396131538db.mp3", "e_1": "assets/snd/47c925770470.mp3", "e_2": "assets/snd/918ef9b62ef0.mp3", "e_3": "assets/snd/510e7125b84e.mp3", "e_4": "assets/snd/eedc12bfb218.mp3", "e_5": "assets/snd/61057bf82030.mp3", "e_6": "assets/snd/f1d18f32c4f6.mp3", "i_hihi": "assets/snd/9c8910580b2c.mp3", "n24_fester": "assets/snd/62af96e91cb6.mp3", "n35_falsch": "assets/snd/82f97ebe2f1f.mp3", "n_lauter": "assets/snd/514e958e006e.mp3", "p_hihi": "assets/snd/cb778e712f38.mp3", "r_lauter": "assets/snd/2e0c8abce899.mp3", "r_like_emily": "assets/snd/9f24a0a81f00.mp3", "r_tipp_licht": "assets/snd/df132d7b84f0.mp3"};  /*SND: e_{1..6} a_super a_toll a_prima a_juhu a_wunderbar a_nach r_like_emily a_final r_tipp_licht b22_danke n35_falsch i_hihi p_hihi*/
+/* тексты фраз; записи — art/voice_new.json (голоса: n — ведущая, r — русская подсказка, e — Эмили, b — Абиха, i — Изабель, p — Пауль, s — Хайке) */
+const SAY = {
+  n51_intro: 'Heute regnet es. Tropf, tropf, tropf! Die Kinder wollen trotzdem raus.',
+  s51_anziehen: 'Es regnet! Wir ziehen Gummistiefel und Regenjacken an.',
+  n51_was: 'Was braucht Emily im Regen? Tipp darauf!',
+  r51_was: 'Что нужно Эмили в дождь? Нажми!',
+  n51_falsch: 'Das ist für die Sonne. Was brauchst du im Regen?',
+  e51_stiefel: 'Ich brauche Gummistiefel.',
+  e51_schirm: 'Ich brauche einen Regenschirm.',
+  n51_pfuetzen: 'So viele Pfützen! Tipp auf eine Pfütze und zähl mit!',
+  e51_platsch: 'Platsch!',
+  b51_nass: 'Brr! Ich habe keinen Schirm. Ich werde ganz nass!',
+  e51_komm: 'Komm unter meinen Schirm!',
+  e51_hoer: 'Isabel, hör bitte auf. Ich werde nass!',
+  i51_lustig: 'Das ist doch lustig!',
+  n24_fester: 'Das hat nicht geklappt. Sag es noch einmal, mit fester Stimme!',
+  e51_nicht: 'Nein! Ich will das nicht. Spring in eine andere Pfütze!',
+  i51_okay: 'Okay. Entschuldigung, Emily.',
+  p51_wurm: 'Iiih, ein Wurm! Ich trete drauf!',
+  e51_lebt: 'Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!',
+  e51_gras: 'Wir bringen ihn ins Gras.',
+  n51_blatt: 'Tipp auf das Blatt! Emily hebt den Wurm damit auf.',
+  n51_grastipp: 'Und jetzt tipp auf das Gras!',
+  r51_wurm: 'Нажми на листик, а потом на траву!',
+  p51_tschuess: 'Okay … Tschüss, Wurm!',
+  n51_sonne: 'Der Regen hört auf. Die Sonne kommt raus!',
+  n51_rot: 'Tipp auf den roten Tropfen!',
+  n51_gelb: 'Tipp auf den gelben Tropfen!',
+  n51_gruen: 'Tipp auf den grünen Tropfen!',
+  n51_blau: 'Tipp auf den blauen Tropfen!',
+  r51_farbe: 'Нажми на капельку нужного цвета!',
+  e51_regenbogen: 'Schau mal, ein Regenbogen!',
+  n51_ende: 'Super! Emily hat ihren Schirm geteilt, Nein gesagt und den Regenwurm gerettet.',
+  n_lauter: 'Lauter! Sag es mit fester Stimme!',
+  r_lauter: 'Громче! Скажи твёрдо и громко!'
+};
+</script>
+<script src="js/mini.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chunks.js"></script>
+<script src="js/repeat.js"></script>
+<script src="js/firm.js"></script>
+<script src="js/scenes.js"></script>
+<script>
+Object.assign(CHUNKS, {
+  e51_stiefel: ['Ich brauche …', 'Gummistiefel.'],
+  e51_schirm: ['Ich brauche …', 'einen Regenschirm.'],
+  e51_komm: ['Komm …', 'unter meinen Schirm!'],
+  e51_hoer: ['Isabel, …', 'hör bitte auf.', 'Ich werde nass!'],
+  e51_nicht: ['Nein!', 'Ich will das nicht.', 'Spring in eine andere Pfütze!'],
+  e51_lebt: ['Nein, Paul!', 'Der Regenwurm lebt.', 'Tu ihm nicht weh!'],
+  e51_gras: ['Wir bringen ihn …', 'ins Gras.'],
+  e51_regenbogen: ['Schau mal, …', 'ein Regenbogen!']
+});
+/* Уровень 51: дождь. Гардероб: выбираем три вещи для дождя (сапоги, дождевик, зонт; сандалии, очки и шляпа — «für die Sonne»),
+   «Ich brauche Gummistiefel.» / «Ich brauche einen Regenschirm.». Парк: 6 луж — Эмили прыгает, «Platsch!», счёт 1–6.
+   Абиха без зонта мокнет — «Komm unter meinen Schirm!». Изабель брызгает: шаг 1 «Isabel, hör bitte auf. Ich werde nass!»,
+   шаг 2 «Nein! Ich will das nicht. Spring in eine andere Pfütze!». Червяк: «Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!»,
+   «Wir bringen ihn ins Gras.» — листик, потом трава. Дождь кончился: цветные капли → радуга (rot, gelb, grün, blau). */
+const LEVEL = 51, FRIENDS = ['abiha', 'isabel', 'paul'];
+const STICKER = '<svg viewBox="0 0 100 100"><path d="M50 52 V84 q0 8 -8 8 q-7 0 -7 -7" fill="none" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/><path d="M8 52 Q10 14 50 12 Q90 14 92 52 Q81 42 71 52 Q60 42 50 52 Q40 42 29 52 Q19 42 8 52 Z" fill="#ff5a5a" stroke="#c73838" stroke-width="4" stroke-linejoin="round"/><circle cx="34" cy="32" r="4" fill="#fff"/><circle cx="56" cy="26" r="4" fill="#fff"/><circle cx="72" cy="38" r="4" fill="#fff"/><path d="M14 66 q3 6 0 10 q-3 -4 0 -10 M84 62 q3 6 0 10 q-3 -4 0 -10 M72 78 q3 6 0 10 q-3 -4 0 -10" fill="#5aa8f0"/></svg>';
+let RAIN = true, SUN = false, RB = 0;
+const RBC = ['#f2564a', '#ffd34d', '#4cbf6b', '#4a8ff0'];
+const PX = [0.24, 0.368, 0.496, 0.624, 0.752, 0.88];        /* лужи на дорожке (доли ширины) */
+
+/* ---------- фоны ---------- */
+function drawScene(g, W, H, L){ if (T.place === 'park') drawPark(g, W, H, L); else drawGard(g, W, H, L); }
+const SHX = [0.5, 0.68, 0.86];                               /* вещи на полках */
+const shelfY = r => L.floorY - L.hE*(r ? 0.03 : 0.8);
+function drawGard(g, W, H, L){
+  const fy = L.floorY, hE = L.hE; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.fillStyle = '#fdeccb'; g.fillRect(0, 0, W, fy); g.fillStyle = '#f8dca6'; g.fillRect(0, fy - hE*0.5, W, hE*0.5);
+  g.fillStyle = '#c98f55'; g.fillRect(0, fy - hE*0.05, W, H - fy + hE*0.05);
+  /* окно: за ним дождь */
+  const wx = W*0.13, wy = fy - hE*1.62, ww = hE*0.78, wh = hE*0.62;
+  let gr = g.createLinearGradient(0, wy, 0, wy + wh); gr.addColorStop(0, '#8ea3b5'); gr.addColorStop(1, '#bccad6'); g.fillStyle = gr; g.fillRect(wx, wy, ww, wh);
+  g.save(); g.beginPath(); g.rect(wx, wy, ww, wh); g.clip(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = Math.max(1.5, hE*0.012);
+  for (let i = 0; i < 26; i++){ const x = wx + (i*37.3 % 100)/100*ww, y = wy + (i*53.9 % 100)/100*wh; g.beginPath(); g.moveTo(x, y); g.lineTo(x - hE*0.025, y + hE*0.09); g.stroke(); }
+  g.restore(); g.strokeStyle = '#fff'; g.lineWidth = hE*0.045; g.strokeRect(wx, wy, ww, wh); g.beginPath(); g.moveTo(wx + ww/2, wy); g.lineTo(wx + ww/2, wy + wh); g.stroke();
+  /* полки гардероба */
+  const sx = W*0.39, sw = W*0.58, top = fy - hE*1.42;
+  g.fillStyle = '#f3c98f'; g.strokeStyle = '#c98f55'; g.lineWidth = hE*0.03; g.beginPath(); g.roundRect(sx, top, sw, fy - top + hE*0.02, hE*0.05); g.fill(); g.stroke();
+  g.fillStyle = '#e0a868'; g.fillRect(sx, shelfY(0) - hE*0.01, sw, hE*0.07);
+  g.strokeStyle = '#c98f55'; g.lineWidth = hE*0.02; for (const k of [1, 2]){ const x = sx + sw*k/3 - W*0.005; g.beginPath(); g.moveTo(x, top + hE*0.04); g.lineTo(x, fy - hE*0.02); g.stroke(); }
+  /* крючки под потолком полки */
+  g.strokeStyle = '#a8703a'; g.lineWidth = hE*0.018; for (const x of SHX){ g.beginPath(); g.arc(W*x, top + hE*0.09, hE*0.03, 0, Math.PI); g.stroke(); }
+}
+function cloud(g, x, y, r, c){ g.fillStyle = c; for (const [dx, dy, k] of [[-1.1, 0.15, 0.7], [-0.4, -0.25, 0.9], [0.4, -0.15, 1], [1.1, 0.2, 0.65], [0, 0.3, 0.9]]){ g.beginPath(); g.arc(x + dx*r, y + dy*r, r*k, 0, 7); g.fill(); } }
+function drawPark(g, W, H, L){
+  const fy = L.floorY, hE = L.hE, hz = H*0.55; g.lineCap = 'round'; g.lineJoin = 'round';
+  let gr = g.createLinearGradient(0, 0, 0, hz);
+  if (SUN){ gr.addColorStop(0, '#7cc8ff'); gr.addColorStop(1, '#e4f6ff'); } else { gr.addColorStop(0, '#8195a8'); gr.addColorStop(1, '#c6d2dc'); }
+  g.fillStyle = gr; g.fillRect(0, 0, W, hz);
+  if (SUN){ g.fillStyle = '#fff3a8'; g.beginPath(); g.arc(W*0.16, H*0.16, hE*0.2, 0, 7); g.fill(); g.fillStyle = '#ffe066'; g.beginPath(); g.arc(W*0.16, H*0.16, hE*0.14, 0, 7); g.fill(); }
+  /* радуга: дуги появляются по одной */
+  const R = Math.min(hz*0.9, W*0.36), bw = R*0.085;
+  for (let i = 0; i < RB; i++){ g.strokeStyle = RBC[i]; g.lineWidth = bw*1.04; g.lineCap = 'butt'; g.beginPath(); g.arc(W*0.57, hz + bw, R - bw*(i + 0.5), Math.PI, 0); g.stroke(); }
+  g.lineCap = 'round';
+  const cc = SUN ? 'rgba(255,255,255,.95)' : '#6f8194';
+  for (const [x, y, r] of SUN ? [[0.86, 0.1, 0.1], [0.36, 0.07, 0.07]] : [[0.14, 0.1, 0.13], [0.42, 0.06, 0.11], [0.68, 0.11, 0.14], [0.93, 0.07, 0.11]]) cloud(g, W*x, H*y, hE*r, cc);
+  /* деревья и кусты вдали */
+  for (const [x, r, c] of [[0.03, 0.42, '#4f9450'], [0.25, 0.34, '#5fa65a'], [0.9, 0.44, '#4f9450'], [0.99, 0.3, '#5fa65a']]){
+    g.fillStyle = '#6e4a2a'; g.fillRect(W*x - hE*0.05, hz - hE*0.8, hE*0.1, hE*0.8); g.fillStyle = SUN ? c : '#4a8050'; g.beginPath(); g.arc(W*x, hz - hE*0.85, hE*r, 0, 7); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.1)'; g.beginPath(); g.arc(W*x - hE*r*0.3, hz - hE*0.98, hE*r*0.4, 0, 7); g.fill(); }
+  for (let i = 0; i < 12; i++){ const x = W*(i/11), r = hE*(0.11 + (i % 3)*0.035); g.fillStyle = i % 2 ? (SUN ? '#6dbb5a' : '#5a9a58') : (SUN ? '#5fae4a' : '#4f8c50'); g.beginPath(); g.arc(x, hz + r*0.1, r, 0, 7); g.fill(); }
+  /* лужайка и мокрая дорожка */
+  gr = g.createLinearGradient(0, hz, 0, H); gr.addColorStop(0, SUN ? '#a6dd78' : '#86bf70'); gr.addColorStop(1, SUN ? '#7cc35a' : '#68a85a'); g.fillStyle = gr; g.fillRect(0, hz, W, H - hz);
+  g.fillStyle = SUN ? '#e2cfa6' : '#c2b093'; g.fillRect(0, fy - hE*0.13, W, H);
+  g.fillStyle = SUN ? '#d3bd90' : '#b09d80'; g.fillRect(0, fy - hE*0.13, W, hE*0.025);
+  g.fillStyle = 'rgba(255,255,255,.13)'; for (let i = 0; i < 30; i++){ g.beginPath(); g.ellipse((i*41.3 % 100)/100*W, fy - hE*0.06 + (i*29.7 % 100)/100*(H - fy + hE*0.04), hE*0.03, hE*0.008, 0, 0, 7); g.fill(); }
+  /* травинки и цветы на лужайке */
+  for (let i = 0; i < 26; i++){ const x = (i*37.7 % 100)/100*W, y = hz + hE*0.12 + (i*23.1 % 100)/100*(fy - hz - hE*0.32); g.strokeStyle = SUN ? '#5fae4a' : '#4f9450'; g.lineWidth = hE*0.012;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x - hE*0.015, y - hE*0.045); g.moveTo(x, y); g.lineTo(x + hE*0.018, y - hE*0.04); g.stroke();
+    if (i % 4 === 0){ g.fillStyle = ['#fff', '#ffd34d', '#ff9fbf'][i % 3]; g.beginPath(); g.arc(x + hE*0.03, y - hE*0.02, hE*0.018, 0, 7); g.fill(); } }
+}
+
+/* ---------- вещи в гардеробе ---------- */
+const sv = b => `<svg viewBox="0 0 100 100">${b}</svg>`;
+const BOOT1 = '<path d="M10 4 Q10 0 14 0 H34 Q38 0 38 4 V50 Q48 54 47 68 Q46 78 38 80 H12 Q2 80 2 70 Q2 58 10 52 Z" fill="#ffcf33" stroke="#d69a12" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 72 H46" stroke="#d69a12" stroke-width="5" stroke-linecap="round"/><rect x="15" y="8" width="6" height="32" rx="3" fill="#fff" opacity=".55"/>';
+const I_BOOTS = sv(`<g transform="translate(6,14)">${BOOT1}</g><g transform="translate(94,14) scale(-1,1)">${BOOT1}</g>`);
+const I_JACKET = sv('<path d="M34 16 Q50 2 66 16 L64 30 H36 Z" fill="#4f9be0" stroke="#2f6fb0" stroke-width="4" stroke-linejoin="round"/><path d="M36 22 L14 38 L8 70 L22 74 L30 50 L30 92 H70 L70 50 L78 74 L92 70 L86 38 L64 22 Q50 34 36 22 Z" fill="#6bb4f2" stroke="#2f6fb0" stroke-width="4" stroke-linejoin="round"/><path d="M50 32 V92" stroke="#2f6fb0" stroke-width="3"/><rect x="34" y="62" width="12" height="12" rx="3" fill="#4f9be0" stroke="#2f6fb0" stroke-width="2.5"/><rect x="54" y="62" width="12" height="12" rx="3" fill="#4f9be0" stroke="#2f6fb0" stroke-width="2.5"/><circle cx="46" cy="44" r="2.5" fill="#fff"/><circle cx="46" cy="54" r="2.5" fill="#fff"/>');
+const I_UMB = sv('<path d="M50 44 V84 q0 9 -9 9 q-8 0 -8 -8" fill="none" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/><path d="M6 48 Q8 10 50 8 Q92 10 94 48 Q83 38 72 48 Q61 38 50 48 Q39 38 28 48 Q17 38 6 48 Z" fill="#ff5a5a" stroke="#c73838" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="28" r="4" fill="#fff"/><circle cx="54" cy="22" r="4" fill="#fff"/><circle cx="72" cy="34" r="4" fill="#fff"/>');
+const SANDAL = '<ellipse cx="20" cy="40" rx="17" ry="36" fill="#f3b36a" stroke="#b87a3a" stroke-width="3.5"/><path d="M5 30 Q20 18 35 30 M7 48 Q20 38 33 48" fill="none" stroke="#ff6fa5" stroke-width="7" stroke-linecap="round"/><circle cx="20" cy="26" r="4" fill="#fff" stroke="#ff6fa5" stroke-width="2"/>';
+const I_SANDALS = sv(`<g transform="translate(10,14) rotate(-6 20 40)">${SANDAL}</g><g transform="translate(52,14) rotate(6 20 40)">${SANDAL}</g>`);
+const I_GLASSES = sv('<path d="M10 40 L4 30 M90 40 L96 30" stroke="#444" stroke-width="5" stroke-linecap="round"/><path d="M42 46 Q50 38 58 46" fill="none" stroke="#444" stroke-width="5"/><rect x="8" y="36" width="36" height="30" rx="13" fill="#3b4a66" stroke="#222" stroke-width="5"/><rect x="56" y="36" width="36" height="30" rx="13" fill="#3b4a66" stroke="#222" stroke-width="5"/><path d="M16 46 l8 -5 M64 46 l8 -5" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="50" cy="16" r="9" fill="#ffd34d"/><path d="M50 1 v5 M35 16 h5 M60 16 h5 M39 5 l4 4 M61 5 l-4 4" stroke="#ffd34d" stroke-width="3.5" stroke-linecap="round"/>');
+const I_HAT = sv('<ellipse cx="50" cy="70" rx="46" ry="15" fill="#f5d98a" stroke="#c9a24a" stroke-width="4"/><path d="M22 68 Q22 26 50 26 Q78 26 78 68 Q50 80 22 68 Z" fill="#f9e3a2" stroke="#c9a24a" stroke-width="4" stroke-linejoin="round"/><path d="M23 58 Q50 70 77 58 L77 66 Q50 78 23 66 Z" fill="#ff6fa5"/><circle cx="70" cy="62" r="6" fill="#ff9fbf" stroke="#d6476a" stroke-width="2"/>');
+const ITEMS = [{k: 'glasses', svg: I_GLASSES, c: 0, r: 0}, {k: 'stiefel', svg: I_BOOTS, ok: 1, c: 1, r: 0}, {k: 'hat', svg: I_HAT, c: 2, r: 0},
+  {k: 'jacke', svg: I_JACKET, ok: 1, c: 0, r: 1}, {k: 'sandals', svg: I_SANDALS, c: 1, r: 1}, {k: 'schirm', svg: I_UMB, ok: 1, c: 2, r: 1}];
+
+/* ---------- парк: лужи, червяк, листик, трава, цветные капли ---------- */
+const PUDDLE = '<svg viewBox="0 0 120 60"><ellipse cx="60" cy="40" rx="56" ry="16" fill="#8cc4ea" stroke="#5e9fcf" stroke-width="3.5"/><ellipse cx="60" cy="40" rx="34" ry="8" fill="none" stroke="#fff" stroke-width="2.5" opacity=".6"/><ellipse cx="38" cy="35" rx="13" ry="3.5" fill="#fff" opacity=".7"/></svg>';
+const WORM = '<svg viewBox="0 0 100 40"><path d="M10 28 Q24 6 40 24 Q54 38 68 20 Q76 10 88 18" fill="none" stroke="#c96a7a" stroke-width="15" stroke-linecap="round"/><path d="M10 28 Q24 6 40 24 Q54 38 68 20 Q76 10 88 18" fill="none" stroke="#f29aa8" stroke-width="10" stroke-linecap="round"/><path d="M30 13 l4 9 M52 30 l6 -8 M72 13 l5 8" stroke="#d97f8f" stroke-width="2.5" stroke-linecap="round"/><circle cx="86" cy="15" r="2.6" fill="#333"/><path d="M88 21 q3 2 5 -1" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const LEAF = '<svg viewBox="0 0 120 50"><path d="M4 30 Q30 2 76 8 Q104 12 116 26 Q96 46 60 46 Q26 46 4 30 Z" fill="#7ac55a" stroke="#4a9440" stroke-width="4" stroke-linejoin="round"/><path d="M8 30 Q60 22 112 26 M40 26 l-8 -10 M62 25 l-6 -12 M84 25 l-4 -10 M44 27 l-6 10 M68 26 l-4 12" fill="none" stroke="#4a9440" stroke-width="2.5" stroke-linecap="round"/></svg>';
+const TUFT = '<svg viewBox="0 0 120 70"><ellipse cx="60" cy="60" rx="56" ry="9" fill="#4f9e3e" opacity=".5"/><path d="M8 64 L16 22 L26 60 L34 10 L46 58 L56 4 L66 58 L78 12 L86 60 L98 24 L112 64 Z" fill="#58b548" stroke="#3a8a34" stroke-width="3.5" stroke-linejoin="round"/><circle cx="24" cy="30" r="7" fill="#fff" stroke="#e0e0e0" stroke-width="1.5"/><circle cx="24" cy="30" r="3" fill="#ffd34d"/><circle cx="92" cy="34" r="7" fill="#ff9fbf" stroke="#d6476a" stroke-width="1.5"/><circle cx="92" cy="34" r="3" fill="#ffd34d"/></svg>';
+const DROP = (c, d) => `<svg viewBox="0 0 100 100"><path d="M50 6 C50 6 18 46 18 64 a32 32 0 0 0 64 0 C82 46 50 6 50 6 Z" fill="${c}" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M50 6 C50 6 18 46 18 64 a32 32 0 0 0 64 0 C82 46 50 6 50 6 Z" fill="none" stroke="${d}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="38" cy="62" rx="7" ry="12" fill="#fff" opacity=".5" transform="rotate(18 38 62)"/></svg>`;
+const DROPS = {rot: ['#f2564a', '#b8322a'], gelb: ['#ffd34d', '#d6a21e'], gruen: ['#4cbf6b', '#2a8f48'], blau: ['#4a8ff0', '#2a5fb0']};
+
+/* ---------- одежда для дождя поверх картинок: зонт, сапоги Эмили, накидки и сапоги Пауля и Изабель ---------- */
+/* зонт в руке героя: hand — ладонь (% рамки героя), w — ширина купола (% ширины), hx — где ручка под куполом (0…200), bot — низ купола (% высоты) */
+function umbrella(h, o){
+  h.el.querySelectorAll('.umb').forEach(e => e.remove()); if (!o) return;
+  const [, iw, ih] = IMG[h.key('idle')], u = o.w/200*(iw/ih), end = 74 + (o.hand[1] - o.bot)/u, c = o.c || '#ff5a5a', d = o.d || '#c73838';
+  const el = document.createElement('div'); el.className = 'umb';
+  Object.assign(el.style, {position: 'absolute', pointerEvents: 'none', left: (o.hand[0] - o.hx/200*o.w) + '%', top: (o.bot - 74*u) + '%', width: o.w + '%', aspectRatio: `200/${end + 8}`});
+  el.innerHTML = `<svg viewBox="0 0 200 ${(end + 8).toFixed(1)}" style="width:100%;height:100%;display:block;overflow:visible"><path d="M${o.hx} 40 V${end.toFixed(1)}" stroke="#8a6a4a" stroke-width="7" stroke-linecap="round"/>` +
+    `<path d="M4 74 Q8 6 100 4 Q192 6 196 74 Q180 60 164 74 Q148 60 132 74 Q116 60 100 74 Q84 60 68 74 Q52 60 36 74 Q20 60 4 74 Z" fill="${c}" stroke="${d}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M100 6 Q84 36 68 72 M100 6 Q116 36 132 72 M100 6 Q56 30 36 72 M100 6 Q144 30 164 72" fill="none" stroke="${d}" stroke-width="3" opacity=".45"/>` +
+    (o.dots ? '<circle cx="52" cy="40" r="7" fill="#fff"/><circle cx="100" cy="28" r="7" fill="#fff"/><circle cx="148" cy="40" r="7" fill="#fff"/><circle cx="76" cy="56" r="6" fill="#fff"/><circle cx="124" cy="56" r="6" fill="#fff"/>' : '') +
+    `<path d="M100 4 V-6" stroke="${d}" stroke-width="6" stroke-linecap="round"/></svg>`;
+  h.el.appendChild(el);
+}
+const UMB_E = {hand: [84, 66], w: 170, hx: 120, bot: 3, dots: 1};                 /* Эмили одна */
+const UMB_2 = {hand: [16, 66], w: 235, hx: 126, bot: 3, dots: 1};                 /* Эмили и Абиха (слева) под одним зонтом */
+const UMB_H = {hand: [80, 58], w: 135, hx: 112, bot: 5, c: '#5aa8f0', d: '#2f6fb0'};
+/* жёлтые сапоги Эмили: для каждой позы — [центр, верх, низ, ширина] в точках картинки idle (220×407) */
+const EBOOT = '<svg viewBox="0 0 46 84" preserveAspectRatio="none" style="width:100%;height:100%;display:block;overflow:visible"><path d="M8 4 Q8 0 12 0 H34 Q38 0 38 4 V50 Q46 56 45 70 Q44 82 34 83 H12 Q2 82 1 70 Q0 56 8 50 Z" fill="#ffcf33" stroke="#d69a12" stroke-width="2.5" stroke-linejoin="round"/><path d="M3 73 Q23 80 43 73" fill="none" stroke="#d69a12" stroke-width="3" stroke-linecap="round"/><rect x="7.5" y="0.5" width="31" height="8" rx="4" fill="#ffe27a" stroke="#d69a12" stroke-width="2"/><rect x="13" y="13" width="5" height="30" rx="2.5" fill="#fff" opacity=".55"/></svg>';
+const STAND = [[86, 322, 405, 48], [140, 322, 405, 48]];
+const EB = {idle: STAND, blink: STAND, mouth1: STAND, mouth2: STAND, wave: [[86, 326, 405, 48], [156, 326, 405, 48]], surprised: [[83, 326, 405, 48], [140, 326, 405, 48]],
+  laugh: [[101, 334, 405, 46], [169, 334, 405, 46]], crouch: [[85, 356, 402, 48], [136, 356, 402, 48]]};
+function emilyBoots(h){
+  const box = document.createElement('div'); box.className = 'eboots'; Object.assign(box.style, {position: 'absolute', inset: 0, pointerEvents: 'none'}); h.body.appendChild(box);
+  const draw = () => { box.innerHTML = (EB[h.pose] || []).map(([cx, t, b, w]) =>
+    `<div style="position:absolute;left:${((cx - w/2)/220*100).toFixed(2)}%;top:${(t/407*100).toFixed(2)}%;width:${(w/220*100).toFixed(2)}%;height:${((b - t)/407*100).toFixed(2)}%">${EBOOT}</div>`).join(''); };
+  const show = h.show.bind(h); h.show = p => { show(p); draw(); }; draw();
+}
+/* накидка и сапоги для плоских героев (рамка 240×420) */
+const CBOOT = (c, d) => `<path d="M97 338 H118 V400 Q118 407 111 407 H82 Q73 407 73 399 Q73 391 84 389 L97 386 Z" fill="${c}" stroke="${d}" stroke-width="4" stroke-linejoin="round"/>`;
+function cape(h, c, d, bc, bd){
+  const el = document.createElement('div'); Object.assign(el.style, {position: 'absolute', inset: 0, pointerEvents: 'none'});
+  el.innerHTML = `<svg viewBox="0 0 240 420" style="width:100%;height:100%;display:block;overflow:visible">${CBOOT(bc, bd)}<g transform="translate(240,0) scale(-1,1)">${CBOOT(bc, bd)}</g>` +
+    `<path d="M92 160 Q120 152 148 160 L202 294 Q120 320 38 294 Z" fill="${c}" stroke="${d}" stroke-width="5" stroke-linejoin="round"/><path d="M94 162 Q120 182 146 162" fill="none" stroke="${d}" stroke-width="5" stroke-linecap="round"/>` +
+    `<path d="M120 180 V306" stroke="${d}" stroke-width="3" opacity=".5"/><circle cx="120" cy="200" r="5" fill="#fff"/><circle cx="120" cy="232" r="5" fill="#fff"/><circle cx="120" cy="264" r="5" fill="#fff"/></svg>`;
+  h.body.appendChild(el);
+}
+/* капли с шапки Абихи: она мокнет */
+function drip(h, on){ h.el.querySelectorAll('.tear').forEach(t => t.remove()); if (!on) return;
+  for (const [x, y, d] of [[22, 6, 0], [50, -2, .4], [74, 8, .8], [36, 20, .2], [64, 22, .6]]){ const t = document.createElement('i'); t.className = 'tear'; Object.assign(t.style, {left: x + '%', top: y + '%', width: '9%', animationDelay: d + 's'}); h.body.appendChild(t); } }
+(function(){ const css = document.createElement('style');
+  css.textContent = `#rain{position:absolute;inset:0;z-index:58;pointer-events:none;opacity:.9;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='120'%3E%3Cpath d='M30 8 l-6 22 M12 68 l-6 22' stroke='%23ffffff' stroke-opacity='.7' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='240'%3E%3Cpath d='M60 20 l-9 34 M22 130 l-9 34 M70 170 l-9 34' stroke='%23dcecf8' stroke-opacity='.6' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
+    animation:rainfall .7s linear infinite}
+  @keyframes rainfall{from{background-position:0 0,0 0}to{background-position:-80px 240px,-80px 240px}}`;
+  document.head.appendChild(css); })();
+function rain(on){ let r = $('#rain'); if (on && !r){ r = document.createElement('div'); r.id = 'rain'; stage.appendChild(r); } else if (!on && r) r.remove(); }
+
+let emily, abiha, isabel, paul, heike, items = [], puddles = [], worm, leaf, tuft, drops = [];
+const KP = ['idle', 'blink', 'talk', 'wave'];
+const PO = () => L.hE*0.5/L.W;                              /* Абиха под зонтом — слева от Эмили на полроста */
+const clear = () => { stage.querySelectorAll('.char,.prop').forEach(e => e.remove()); T.heroes = {}; T.props = []; };
+function setupGard(){
+  clear(); T.place = 'gard'; RAIN = true; SUN = false; RB = 0; rain(false);
+  const cap = () => Math.min(0.5, L.W*0.15/L.hE);
+  items = ITEMS.map(it => { const p = T.prop(it.svg, {px: () => L.W*SHX[it.c], py: () => shelfY(it.r) - L.hE*0.03, get w(){ return cap(); }, z: 35}); p.it = it; return p; });
+  heike = T.hero('sommer', {x: 0.08, h: 1.3, poses: KP});
+  emily = T.hero('emily', {x: 0.26, outfit: 'shoes', poses: ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'jump', 'surprised']});
+}
+function setupPark(){
+  clear(); rain(true); puddles = []; drops = [];
+  const pw = () => Math.min(0.56, L.W*0.122/L.hE);
+  PX.forEach(x => puddles.push(T.prop(PUDDLE, {x, py: () => L.floorY + L.hE*0.1, get w(){ return pw(); }, ratio: 0.5, z: 30})));
+  tuft = T.prop(TUFT, {x: 0.62, py: () => L.floorY - L.hE*0.36, w: 0.62, ratio: 70/120, z: 20});
+  worm = T.prop(WORM, {x: 0.62, py: () => L.floorY + L.hE*0.07, w: 0.3, ratio: 0.4, z: 57}); worm.el.hidden = true;
+  leaf = T.prop(LEAF, {x: 0.72, py: () => L.floorY + L.hE*0.09, w: 0.34, ratio: 50/120, z: 56}); leaf.el.hidden = true;
+  heike = T.hero('sommer', {x: 0.07, h: 1.3, poses: KP}); umbrella(heike, UMB_H);
+  abiha = T.hero('abiha', {x: -0.2, outfit: 'out', poses: ['idle', 'blink', 'mouth1', 'mouth2']});
+  isabel = T.hero('isabel', {x: 1.25, h: 0.95, poses: KP}); cape(isabel, '#ff6b6b', '#c73838', '#ff8fc8', '#d6476a');
+  paul = T.hero('paul', {x: 1.25, h: 0.97, poses: KP}); cape(paul, '#ffd34d', '#d6a21e', '#4cbf6b', '#2a8f48');
+  emily = T.hero('emily', {x: 0.12, outfit: 'out', poses: ['idle', 'blink', 'mouth1', 'mouth2', 'wave', 'surprised', 'crouch', 'laugh']}); emily.el.style.zIndex = 52;
+  emilyBoots(emily); umbrella(emily, UMB_E);
+}
+const count = async i => { showNum(i); await emily.say('e_' + i); };
+const pair = (x, ms) => Promise.all([emily.walkTo(x, ms), abiha.walkTo(x - PO(), ms)]);
+const splash = (x, to, n = 16) => { sfx.noise(380, 900, .45); return T.burst([L.W*x, L.floorY + L.hE*0.02], to || null, '#9bd4f5', n); };
+/* предмет летит в точку: x — доля ширины, py — функция низа */
+async function fly(p, x, py, ms = 500){
+  const r0 = p.el.getBoundingClientRect(); p.o.px = null; p.o.x = x; p.o.py = py; p.place(); const r1 = p.el.getBoundingClientRect();
+  await p.el.animate([{transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`}, {transform: 'none'}], {duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)'}).finished.catch(() => {});
+}
+
+async function story(){
+  /* гардероб: что нужно для дождя */
+  await play('n51_intro');
+  heike.set('talk'); await heike.say('s51_anziehen'); heike.set('idle');
+  await play('n51_was');
+  let need = 3;
+  while (need){
+    const el = await T.tap(items.filter(p => !p.el.hidden), 'n51_was', 'r51_was'), p = items.find(x => x.el === el);
+    if (!p.it.ok){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); sfx.bonk(); await play('n51_falsch'); continue; }
+    need--; sfx.ding(); await fly(p, emily.x, () => L.floorY - L.hE*0.3, 500); p.el.hidden = true; emily.hop();
+    if (p.it.k === 'stiefel') await T.repeat('e51_stiefel'); else if (p.it.k === 'schirm') await T.repeat('e51_schirm'); else await praise();
+  }
+  emily.set('jump'); emily.hop(); await sleep(500); emily.set('idle');
+  await T.bone(emily);
+
+  /* парк под дождём: прыгаем по лужам */
+  await T.go('park', setupPark);
+  await emily.walkTo(0.14, 300); sfx.whoosh();
+  await play('n51_pfuetzen');
+  let left = [...puddles];
+  for (let i = 1; i <= 6; i++){
+    const el = await T.tap(left, 'n51_pfuetzen', 'r_tipp_licht'), p = left.find(x => x.el === el); left = left.filter(x => x !== p);
+    emily.face(p.o.x < emily.x); await T.glide(emily, p.o.x, 0.3, 300, 'ease-out'); await T.glide(emily, p.o.x, 0, 220, 'ease-in'); emily.face(false);
+    splash(p.o.x); p.el.animate([{transform: 'scale(1)'}, {transform: 'scale(1.25,.8)'}, {transform: 'scale(1)'}], {duration: 400});
+    emily.set('laugh'); await count(i); emily.set('idle');
+    if (i === 1){ hideNum(); await T.repeat('e51_platsch'); }
+  }
+  hideNum(); await praise(); await T.bone(emily);
+
+  /* Абиха без зонта */
+  await emily.walkTo(0.5, 700);
+  drip(abiha, true); await abiha.walkTo(0.3, 1400); abiha.el.classList.add('wobble');
+  await abiha.say('b51_nass'); abiha.el.classList.remove('wobble');
+  await T.repeat('e51_komm');
+  await abiha.walkTo(emily.x - PO(), 700); umbrella(emily, UMB_2); drip(abiha, false); sfx.ding(); T.hearts(abiha);
+  await abiha.say('b22_danke');
+  await T.bone(abiha);
+
+  /* Изабель брызгает */
+  await pair(0.38, 600);
+  await isabel.walkTo(0.58, 1200); isabel.face(true);
+  const spritz = async () => { isabel.hop(); await sleep(250); emily.set('surprised'); await Promise.all([splash(PX[2], emily, 18), isabel.say('i_hihi')]); };
+  await spritz();
+  emily.set('idle'); await T.repeat('e51_hoer');
+  isabel.set('talk'); await isabel.say('i51_lustig'); isabel.set('idle'); await spritz(); emily.set('idle');
+  await play('n24_fester');
+  await T.firm('e51_nicht', {who: isabel, step: 2, dir: 1});
+  isabel.set('talk'); await isabel.say('i51_okay'); isabel.set('idle');
+  await isabel.walkTo(PX[4], 600); isabel.hop(); await sleep(250); emily.set('laugh'); await Promise.all([splash(PX[4], null, 20), isabel.say('i_hihi')]); emily.set('idle');
+  await T.bone(emily);
+  isabel.set('wave'); await isabel.walkTo(1.25, 900); isabel.set('idle');
+
+  /* дождевой червяк */
+  worm.el.hidden = false; const wig = worm.el.animate([{transform: 'scaleX(1)'}, {transform: 'scaleX(.78)'}, {transform: 'scaleX(1)'}], {duration: 900, iterations: Infinity});
+  await paul.walkTo(0.82, 1100); paul.face(true);
+  paul.set('talk'); await paul.say('p51_wurm'); paul.set('idle'); paul.hop(); await T.glide(paul, 0.74, 0, 350, 'ease-out'); emily.set('surprised');
+  await sleep(300); emily.set('idle'); await T.repeat('e51_lebt');
+  sfx.whoosh(); await T.glide(paul, 0.85, 0, 400, 'ease-out');
+  await T.repeat('e51_gras');
+  leaf.el.hidden = false; leaf.el.animate([{transform: 'scale(.3)'}, {transform: 'none'}], {duration: 400, easing: 'cubic-bezier(.3,1.6,.5,1)'});
+  await play('n51_blatt');
+  await T.tap([leaf], 'n51_blatt', 'r51_wurm');
+  await pair(0.5, 500); emily.set('crouch');
+  await fly(leaf, 0.62, () => L.floorY + L.hE*0.11, 450); worm.el.animate([{transform: 'translateY(-30%)'}, {transform: 'none'}], {duration: 300}); sfx.pop();
+  await play('n51_grastipp');
+  await T.tap([tuft], 'n51_grastipp', 'r51_wurm');
+  const gy = () => L.floorY - L.hE*0.38;
+  await Promise.all([fly(leaf, 0.62, () => gy() + L.hE*0.04, 700), fly(worm, 0.62, gy, 700)]);
+  await worm.el.animate([{transform: 'none', opacity: 1}, {transform: 'translate(40%,-60%) scale(.5)', opacity: 0}], {duration: 700, fill: 'forwards'}).finished.catch(() => {});
+  wig.cancel(); worm.el.hidden = true; leaf.el.hidden = true; sfx.ding(); T.hearts(tuft); emily.set('idle');
+  paul.set('wave'); await paul.say('p51_tschuess'); paul.set('idle');
+  await T.bone(tuft);
+
+  /* дождь кончился: радуга */
+  RAIN = false; SUN = true; rain(false); tLayout(); umbrella(emily, null); umbrella(heike, null); sfx.ding();
+  await play('n51_sonne');
+  const dy = () => L.floorY - L.hE*1.1, dw = () => Math.min(0.42, L.W*0.1/L.hE);
+  drops = [['gelb', 0.36], ['blau', 0.5], ['rot', 0.64], ['gruen', 0.78]].map(([c, x]) => { const p = T.prop(DROP(...DROPS[c]), {x, py: dy, get w(){ return dw(); }, z: 56}); p.c = c;
+    p.el.animate([{transform: 'translateY(-150%)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 500, easing: 'cubic-bezier(.3,1.4,.5,1)'}); return p; });
+  for (const c of ['rot', 'gelb', 'gruen', 'blau']){
+    await play('n51_' + c);
+    while (true){
+      const el = await T.tap(drops.filter(d => !d.el.hidden), 'n51_' + c, 'r51_farbe'), d = drops.find(x => x.el === el);
+      if (d.c === c){ sfx.ding(); await d.el.animate([{transform: 'none', opacity: 1}, {transform: 'translateY(-80%) scale(1.5)', opacity: 0}], {duration: 450}).finished.catch(() => {}); d.el.hidden = true; RB++; tLayout(); break; }
+      el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); sfx.bonk(); await play('n35_falsch');
+    }
+  }
+  sfx.fanfare(); emily.set('wave');
+  await T.repeat('e51_regenbogen');
+  emily.set('idle'); await isabel.walkTo(0.68, 900); isabel.face(true);
+  await T.bone(emily);
+  [emily, abiha, isabel, paul].forEach(h => h.hop()); emily.set('laugh'); isabel.set('wave'); paul.set('wave'); await play('n51_ende');
+  [emily, isabel, paul].forEach(h => h.set('idle'));
+}
+T.start(IMG.emily_wave_out[0], setupGard);
+setupGard();
+</script>
+<script src="js/screen.js"></script>
+<script src="js/common.js"></script>
+</body></html>
