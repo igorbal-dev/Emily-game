@@ -1,6 +1,6 @@
 [
   {
-    "file": "e48_absicht__A__emily2.wav",
+    "file": "e51_schirm__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -10,12 +10,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Isabel, das war keine Absicht.",
-    "audio_sec": 4.08,
-    "gen_sec": 60.3
+    "text": "Ich brauche einen Regenschirm.",
+    "audio_sec": 3.4,
+    "gen_sec": 117.2
   },
   {
-    "file": "n51_pfuetzen__A__narr.wav",
+    "file": "i51_okay__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Okay. Entschuldigung, Emily.",
+    "audio_sec": 2.52,
+    "gen_sec": 27.0
+  },
+  {
+    "file": "n51_rot__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -25,27 +40,42 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "So viele Pfützen! Tipp auf eine Pfütze und zähl mit!",
-    "audio_sec": 4.6,
-    "gen_sec": 23.8
+    "text": "Tipp auf den roten Tropfen!",
+    "audio_sec": 2.28,
+    "gen_sec": 25.9
   },
   {
-    "file": "p51_wurm__A__paul.wav",
+    "file": "s52_paul__A__heike.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "paul",
+    "voice": "heike",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Iiih, ein Wurm! Ich trete drauf!",
-    "audio_sec": 4.16,
-    "gen_sec": 47.6
+    "text": "Das große rote Geschenk ist für Paul.",
+    "audio_sec": 2.64,
+    "gen_sec": 27.7
   },
   {
-    "file": "n51_gelb__A__narr.wav",
+    "file": "e52_mein__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Paul, das ist mein Geschenk. Bitte nicht aufmachen.",
+    "audio_sec": 5.36,
+    "gen_sec": 45.0
+  },
+  {
+    "file": "n52_auf__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,12 +85,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Tipp auf den gelben Tropfen!",
-    "audio_sec": 2.16,
-    "gen_sec": 15.0
+    "text": "Jetzt machen alle zusammen auf! Tipp auf dein Geschenk und zähl: eins, zwei, drei!",
+    "audio_sec": 5.96,
+    "gen_sec": 50.3
   },
   {
-    "file": "r52_tipp__A__narr_ru.wav",
+    "file": "i52_teilen__A__isabel.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "isabel",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Sechs Sticker! Ich teile mit euch!",
+    "audio_sec": 3.04,
+    "gen_sec": 31.4
+  },
+  {
+    "file": "r46_kugel__A__narr_ru.wav",
     "model": "mtl",
     "lang": "ru",
     "preset": "A",
@@ -70,42 +115,12 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Найди этот подарок: большой или маленький? Какого цвета? Нажми на него!",
-    "audio_sec": 5.32,
-    "gen_sec": 26.7
+    "text": "Внизу — самый большой шар, потом средний. Нажми на нужный шар!",
+    "audio_sec": 5.04,
+    "gen_sec": 45.7
   },
   {
-    "file": "p52_kurz__A__paul.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "paul",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Nur ganz kurz! Ich bin so neugierig!",
-    "audio_sec": 3.72,
-    "gen_sec": 20.4
-  },
-  {
-    "file": "n52_socken__A__narr.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "narr",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Und in Emilys Geschenk? Oh … Socken.",
-    "audio_sec": 2.96,
-    "gen_sec": 18.1
-  },
-  {
-    "file": "e52_frohe__A__emily2.wav",
+    "file": "e46_regel__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -115,8 +130,83 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Frohe Weihnachten!",
-    "audio_sec": 1.72,
-    "gen_sec": 13.8
+    "text": "Schneebälle nur auf die Beine, okay?",
+    "audio_sec": 1.88,
+    "gen_sec": 23.7
+  },
+  {
+    "file": "b46_hut__A__abiha2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "abiha2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Und ich habe einen Hut für ihn!",
+    "audio_sec": 2.0,
+    "gen_sec": 24.7
+  },
+  {
+    "file": "e47_ziehen__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Komm, wir ziehen zusammen!",
+    "audio_sec": 2.72,
+    "gen_sec": 28.9
+  },
+  {
+    "file": "n47_los__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Los geht’s! Tipp auf den Schlitten!",
+    "audio_sec": 3.08,
+    "gen_sec": 31.1
+  },
+  {
+    "file": "n47_vergessen__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Oh nein! Emily hat vergessen zu rufen. Und da steht Paul!",
+    "audio_sec": 3.84,
+    "gen_sec": 35.5
+  },
+  {
+    "file": "n47_becher__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Tipp auf die Thermoskanne! Jedes Kind bekommt einen Becher Tee.",
+    "audio_sec": 4.92,
+    "gen_sec": 42.6
   }
 ]
