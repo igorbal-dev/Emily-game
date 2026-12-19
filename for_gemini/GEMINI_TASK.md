@@ -7,13 +7,13 @@
 
 | Лист | Образец (приложить) | Сохранить как |
 |---|---|---|
-| 1. Пауль — эмоции | `refs/paul.png` | `out/paul_emotions.png` |
-| 2. Изабель — эмоции | `refs/isabel.png` | `out/isabel_emotions.png` |
-| 3. Пауль и Изабель — зима | `refs/paul.png` + `refs/isabel.png` | `out/kids_winter.png` |
-| 4. Эмили — эмоции (в садике) | `refs/emily_shoes.png` | `out/emily_emotions.png` |
-| 5. Эмили — зима | `refs/emily_jacket.png` | `out/emily_winter.png` |
-| 6. Хайке — улица | `refs/heike.png` | `out/heike_outdoor.png` |
-| 7. Абиха — зима | `refs/abiha_sheet.jpg` | `out/abiha_winter.png` |
+| 1. Пауль — эмоции | `refs/paul.png` | `out/paul_emotions.jpg` |
+| 2. Изабель — эмоции | `refs/isabel.png` | `out/isabel_emotions.jpg` |
+| 3. Пауль и Изабель — зима | `refs/paul.png` + `refs/isabel.png` | `out/kids_winter.jpg` |
+| 4. Эмили — эмоции (в садике) | `refs/emily_shoes.png` | `out/emily_emotions.jpg` |
+| 5. Эмили — зима | `refs/emily_jacket.png` | `out/emily_winter.jpg` |
+| 6. Хайке — улица | `refs/heike.png` | `out/heike_outdoor.jpg` |
+| 7. Абиха — зима | `refs/abiha_sheet.jpg` | `out/abiha_winter.jpg` |
 
 ---
 
