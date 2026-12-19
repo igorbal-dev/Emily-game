@@ -1,36 +1,21 @@
 [
   {
-    "file": "n45_paul__A__narr.wav",
+    "file": "i48_stern__A__isabel.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "narr",
+    "voice": "isabel",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Oh! Paul nimmt alle Formen. Aber Emily braucht den Stern.",
-    "audio_sec": 4.36,
-    "gen_sec": 30.9
+    "text": "Ich will auch den Stern aufhängen!",
+    "audio_sec": 2.96,
+    "gen_sec": 47.8
   },
   {
-    "file": "s45_heiss__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Vorsicht, heiß! Noch nicht anfassen!",
-    "audio_sec": 3.4,
-    "gen_sec": 18.3
-  },
-  {
-    "file": "e45_absicht__A__emily2.wav",
+    "file": "e51_platsch__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -40,68 +25,98 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Entschuldigung, Abiha! Das war keine Absicht.",
-    "audio_sec": 5.2,
-    "gen_sec": 25.7
+    "text": "Platsch!",
+    "audio_sec": 1.6,
+    "gen_sec": 26.6
   },
   {
-    "file": "s48_intro__A__heike.wav",
+    "file": "e51_lebt__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "heike",
+    "voice": "emily2",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Heute schmücken wir den Weihnachtsbaum! Hier sind die Kugeln.",
-    "audio_sec": 4.36,
-    "gen_sec": 21.4
+    "text": "Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!",
+    "audio_sec": 4.12,
+    "gen_sec": 44.0
   },
   {
-    "file": "p48_kaputt__A__paul.wav",
+    "file": "n51_gruen__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "paul",
+    "voice": "narr",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Oh nein! Die Kugel ist kaputt! Das wollte ich nicht!",
-    "audio_sec": 5.24,
-    "gen_sec": 26.2
+    "text": "Tipp auf den grünen Tropfen!",
+    "audio_sec": 2.32,
+    "gen_sec": 31.9
   },
   {
-    "file": "r48_heike__A__narr_ru.wav",
-    "model": "mtl",
-    "lang": "ru",
-    "preset": "A",
-    "voice": "narr_ru",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Осколки руками не трогаем! Позови Хайке — нажми на неё!",
-    "audio_sec": 4.68,
-    "gen_sec": 23.9
-  },
-  {
-    "file": "s48_hopp__A__heike.wav",
+    "file": "e52_paul__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "heike",
+    "voice": "emily2",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Na klar! Hopp! Jetzt häng den Stern auf!",
-    "audio_sec": 3.48,
-    "gen_sec": 18.8
+    "text": "Das ist für dich, Paul!",
+    "audio_sec": 1.68,
+    "gen_sec": 26.9
+  },
+  {
+    "file": "e52_zurueck__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein! Leg es bitte zurück. Wir machen alle zusammen auf.",
+    "audio_sec": 4.0,
+    "gen_sec": 43.4
+  },
+  {
+    "file": "n52_opt_baeh__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily ruft: Bäh, Socken!",
+    "audio_sec": 2.84,
+    "gen_sec": 35.3
+  },
+  {
+    "file": "n52_ende__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily hat gewartet, Danke gesagt und Isabel getröstet. Und Isabel hat geteilt!",
+    "audio_sec": 7.2,
+    "gen_sec": 65.7
   }
 ]
