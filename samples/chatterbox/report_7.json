@@ -1,36 +1,6 @@
 [
   {
-    "file": "s51_anziehen__A__heike.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "heike",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Es regnet! Wir gehen trotzdem raus. Zieht eure Gummistiefel und Regenjacken an!",
-    "audio_sec": 5.92,
-    "gen_sec": 55.1
-  },
-  {
-    "file": "b51_nass__A__abiha2.wav",
-    "model": "mtl",
-    "lang": "de",
-    "preset": "A",
-    "voice": "abiha2",
-    "params": {
-      "exaggeration": 0.6,
-      "cfg_weight": 0.5,
-      "temperature": 0.8
-    },
-    "text": "Brr! Ich habe keinen Schirm. Ich werde ganz nass!",
-    "audio_sec": 5.04,
-    "gen_sec": 39.5
-  },
-  {
-    "file": "e51_gras__A__emily2.wav",
+    "file": "e51_platsch__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -40,12 +10,27 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Wir bringen ihn ins Gras.",
-    "audio_sec": 1.44,
-    "gen_sec": 18.9
+    "text": "Platsch!",
+    "audio_sec": 1.6,
+    "gen_sec": 34.7
   },
   {
-    "file": "n51_blau__A__narr.wav",
+    "file": "e51_lebt__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein, Paul! Der Regenwurm lebt. Tu ihm nicht weh!",
+    "audio_sec": 4.12,
+    "gen_sec": 43.3
+  },
+  {
+    "file": "n51_gruen__A__narr.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -55,27 +40,132 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Tipp auf den blauen Tropfen!",
-    "audio_sec": 2.24,
-    "gen_sec": 23.8
+    "text": "Tipp auf den grünen Tropfen!",
+    "audio_sec": 2.32,
+    "gen_sec": 30.1
   },
   {
-    "file": "s52_isabel__A__heike.wav",
+    "file": "e52_paul__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "heike",
+    "voice": "emily2",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Das kleine rote Geschenk ist für Isabel.",
-    "audio_sec": 3.36,
-    "gen_sec": 30.2
+    "text": "Das ist für dich, Paul!",
+    "audio_sec": 1.68,
+    "gen_sec": 25.7
   },
   {
-    "file": "i52_unfair__A__isabel.wav",
+    "file": "e52_zurueck__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Nein! Leg es bitte zurück. Wir machen alle zusammen auf.",
+    "audio_sec": 4.0,
+    "gen_sec": 42.4
+  },
+  {
+    "file": "n52_opt_baeh__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Emily ruft: Bäh, Socken!",
+    "audio_sec": 2.84,
+    "gen_sec": 33.8
+  },
+  {
+    "file": "n52_ende__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Super! Emily hat gewartet, Danke gesagt und Isabel getröstet. Und Isabel hat geteilt!",
+    "audio_sec": 7.2,
+    "gen_sec": 65.9
+  },
+  {
+    "file": "n46_mitte__A__narr.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "narr",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Und welche Kugel kommt in die Mitte?",
+    "audio_sec": 2.64,
+    "gen_sec": 32.2
+  },
+  {
+    "file": "p46_kaputt__A__paul.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "paul",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Ihr habt mich nicht gefragt! Dann mache ich euren Schneemann kaputt!",
+    "audio_sec": 3.96,
+    "gen_sec": 42.4
+  },
+  {
+    "file": "e46_hilfe__A__emily2.wav",
+    "model": "mtl",
+    "lang": "de",
+    "preset": "A",
+    "voice": "emily2",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Entschuldigung! Ich helfe dir.",
+    "audio_sec": 4.04,
+    "gen_sec": 42.7
+  },
+  {
+    "file": "r47_zieh__A__narr_ru.wav",
+    "model": "mtl",
+    "lang": "ru",
+    "preset": "A",
+    "voice": "narr_ru",
+    "params": {
+      "exaggeration": 0.6,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "text": "Тяни санки в гору! Нажимай на санки и считай шаги!",
+    "audio_sec": 4.92,
+    "gen_sec": 49.4
+  },
+  {
+    "file": "i47_ich__A__isabel.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
@@ -85,23 +175,23 @@
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Das ist unfair! Paul hat ein größeres!",
-    "audio_sec": 2.96,
-    "gen_sec": 28.1
+    "text": "Ein Schlitten! Jetzt fahre ich!",
+    "audio_sec": 2.72,
+    "gen_sec": 33.0
   },
   {
-    "file": "n52_opt_danke__A__narr.wav",
+    "file": "e47_entsch__A__emily2.wav",
     "model": "mtl",
     "lang": "de",
     "preset": "A",
-    "voice": "narr",
+    "voice": "emily2",
     "params": {
       "exaggeration": 0.6,
       "cfg_weight": 0.5,
       "temperature": 0.8
     },
-    "text": "Emily sagt: Danke schön!",
-    "audio_sec": 2.56,
-    "gen_sec": 25.5
+    "text": "Entschuldigung, Paul! Hast du dir wehgetan?",
+    "audio_sec": 2.72,
+    "gen_sec": 32.8
   }
 ]
